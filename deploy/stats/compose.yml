@@ -1,4 +1,4 @@
-# Homelab panel (http://stats.home). Caddy, on the host network, proxies to
+# Homelab panel (https://stats.home.nandomoreira.me). Caddy, on the host network, proxies to
 # the loopback port below and answers 403 to anything outside the tailnet.
 # The service account key lives at ~/.config/stats/sa.json (mode 600) on the
 # homelab and is mounted read-only; it never enters the image or the repo.
@@ -22,3 +22,13 @@ services:
 
 volumes:
   stats-cache:
+
+# CasaOS reads this block: the tile opens the site instead of trying to start the container
+x-casaos:
+  title:
+    custom: Stats
+  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/plausible.png
+  scheme: https
+  hostname: stats.home.nandomoreira.me
+  port_map: "443"
+  index: /

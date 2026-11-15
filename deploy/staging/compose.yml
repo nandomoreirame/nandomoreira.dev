@@ -13,3 +13,13 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:${STAGING_PORT:-4321}:8080"
+
+# CasaOS reads this block: the tile opens the site instead of trying to start the container
+x-casaos:
+  title:
+    custom: nandomoreira.dev (staging)
+  icon: https://nandomoreira.home.nandomoreira.me/favicon.svg
+  scheme: https
+  hostname: nandomoreira.home.nandomoreira.me
+  port_map: "443"
+  index: /
