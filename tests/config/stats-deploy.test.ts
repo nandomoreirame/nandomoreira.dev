@@ -22,9 +22,9 @@ describe('stats web image', () => {
     expect(dockerfile).toContain('FROM debian:bookworm-slim');
   });
 
-  it('serves stats.home inside the container and never opens a browser', () => {
+  it('serves stats.home.nandomoreira.me inside the container and never opens a browser', () => {
     const dockerfile = read('deploy/stats/Dockerfile');
-    expect(dockerfile).toContain('"--host-name", "stats.home"');
+    expect(dockerfile).toContain('"--host-name", "stats.home.nandomoreira.me"');
     expect(dockerfile).toContain('"--bind", "0.0.0.0"');
     expect(dockerfile).toContain('"--no-open"');
   });
