@@ -20,13 +20,13 @@ export const SALES_HOST_LIVE = true;
 export const SALES_DEV_HOST = 'contrate.nandomoreira.local';
 
 /** Homelab staging stand-in (scripts/deploy-staging.sh); also flag-independent. */
-export const SALES_STAGING_HOST = 'contrate.nandomoreira.home';
+export const SALES_STAGING_HOST = 'contrate.home.nandomoreira.me';
 
 const PREVIEW_HOSTS = new Set([SALES_DEV_HOST, SALES_STAGING_HOST]);
 
 /** Main-site hosts of `astro dev` and of the homelab staging. */
 const DEV_MAIN_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
-const STAGING_MAIN_HOST = 'nandomoreira.home';
+const STAGING_MAIN_HOST = 'site.home.nandomoreira.me';
 
 export const SALES_BASE = '/servicos';
 export const SALES_BASE_EN = '/en/services';

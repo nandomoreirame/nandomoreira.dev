@@ -16,7 +16,7 @@
 #                               unset, messages go to stdout only
 #         AUTOWRITER_ROOT       repo root (default: this script's repo)
 #         AUTOWRITER_DEPLOY_CMD deploy command (default: bash scripts/deploy-staging.sh)
-#         AUTOWRITER_STAGING_URL (default: http://nandomoreira.home)
+#         AUTOWRITER_STAGING_URL (default: https://site.home.nandomoreira.me)
 # Evidence: the last line is AUTOWRITER RUN PASSED.
 #
 # No "set -u": DISCORD_WEBHOOK_URL may be unset (messages go to stdout only).
@@ -28,7 +28,7 @@ ENV_FILE="${AUTOWRITER_ENV:-$HOME/.config/post-autowriter/env}"
 
 ROOT="${AUTOWRITER_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
 DEPLOY_CMD="${AUTOWRITER_DEPLOY_CMD:-bash scripts/deploy-staging.sh}"
-STAGING_URL="${AUTOWRITER_STAGING_URL:-http://nandomoreira.home}"
+STAGING_URL="${AUTOWRITER_STAGING_URL:-https://site.home.nandomoreira.me}"
 LOG_DIR="${AUTOWRITER_LOG_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/post-autowriter}"
 STAMP="$(date +%Y-%m-%d-%H%M)"
 REPORT="$LOG_DIR/$STAMP-report.md"

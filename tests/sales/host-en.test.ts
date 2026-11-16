@@ -6,7 +6,7 @@ describe('English sales routing', () => {
   it.each([
     'https://contrate.nandomoreira.dev',
     'http://contrate.nandomoreira.local:4321',
-    'http://contrate.nandomoreira.home',
+    'https://contrate.home.nandomoreira.me',
   ])('rewrites English sales paths on %s', origin => {
     expect(at(`${origin}/en`)).toEqual({ rewrite: '/en/services' });
     expect(at(`${origin}/en/website`)).toEqual({ rewrite: '/en/services/website' });

@@ -6,7 +6,8 @@ const DEFAULT_ORIGINS = [
   'https://nandomoreira.dev',
   'http://localhost:4321',
   'http://127.0.0.1:4321',
-  'http://nandomoreira.home',
+  'https://site.home.nandomoreira.me',
+  'https://contrate.home.nandomoreira.me',
 ];
 
 export const originsFromEnv = (env: Record<string, string | undefined>): readonly string[] => {

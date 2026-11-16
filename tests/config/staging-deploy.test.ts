@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-// The homelab staging environment (http://nandomoreira.home) exists so the
+// The homelab staging environment (https://site.home.nandomoreira.me) exists so the
 // author can review drafts. These assertions keep the three ways it could go
 // wrong from coming back: a production build (no drafts), secrets shipped to the
 // homelab, and the container reachable around the reverse proxy.
@@ -30,8 +30,9 @@ describe('staging deploy', () => {
     expect(read('.dockerignore')).toMatch(/^\.env\*$/m);
   });
 
-  it('keeps the staging host out of search indexes', () => {
-    expect(read('scripts/deploy-staging.sh')).toContain('header X-Robots-Tag "noindex, nofollow"');
+  it('keeps the staging host out of search indexes, proven by the header', () => {
+    const script = read('scripts/deploy-staging.sh');
+    expect(script).toMatch(/grep -i '\^x-robots-tag'/);
   });
 
   it('proves the deploy over HTTP and ends with a marker line', () => {
@@ -40,16 +41,26 @@ describe('staging deploy', () => {
     expect(script).toContain('-o ServerAliveInterval=15 -o ServerAliveCountMax=8');
   });
 
-  it('serves the sales landing at contrate.nandomoreira.home through the same container', () => {
+  it('serves the site and the sales landing under *.home.nandomoreira.me, over https', () => {
     const script = read('scripts/deploy-staging.sh');
-    expect(script).toContain('SALES_DOMAIN="contrate.nandomoreira.home"');
-    // Same Caddy block (noindex included) and Pi-hole entry for both names.
-    expect(script).toMatch(/for D in "\$DOMAIN" "\$SALES_DOMAIN"/);
+    expect(script).toContain('DOMAIN="site.home.nandomoreira.me"');
+    expect(script).toContain('SALES_DOMAIN="contrate.home.nandomoreira.me"');
+    expect(script).toContain('https://$DOMAIN/');
+    expect(script).not.toMatch(/http:\/\/\$(SALES_)?DOMAIN/);
+    expect(read('deploy/staging/compose.yml')).toContain('hostname: site.home.nandomoreira.me');
+  });
+
+  it('never appends site blocks to the shared Caddyfile; it checks the matcher and stops', () => {
+    const script = read('scripts/deploy-staging.sh');
+    expect(script).not.toMatch(/>> "\$CADDYFILE"/);
+    expect(script).toMatch(/grep -qE "\^\\s\*@\[a-z-\]\+ host \$D\$" "\$CADDYFILE"/);
+    // The wildcard *.home.nandomoreira.me in Pi-hole already resolves every name.
+    expect(script).not.toContain('pihole-FTL --config dns.hosts');
   });
 
   it('proves the sales landing over HTTP, not just a 200', () => {
     const script = read('scripts/deploy-staging.sh');
-    expect(script).toContain('http://$SALES_DOMAIN/');
+    expect(script).toContain('https://$SALES_DOMAIN/');
     expect(script).toContain('id="hero-title"');
   });
 });

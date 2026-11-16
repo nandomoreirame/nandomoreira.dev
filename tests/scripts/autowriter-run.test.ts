@@ -74,7 +74,7 @@ describe('scripts/autowriter-run.sh', () => {
   it('deploys the new draft and announces its staging URL and title', () => {
     const { status, out } = run();
     expect(out).toContain('NOTIFY: Rascunho novo para revisar: **Um título: com dois-pontos**');
-    expect(out).toContain('http://nandomoreira.home/post-novo');
+    expect(out).toContain('https://site.home.nandomoreira.me/post-novo');
     expect(out.trim().endsWith('AUTOWRITER RUN PASSED')).toBe(true);
     expect(status).toBe(0);
   });

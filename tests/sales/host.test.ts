@@ -116,7 +116,7 @@ describe('salesLink', () => {
   });
 
   it('points the staging main host at the staging sales host', () => {
-    expect(salesLink(at('http://nandomoreira.home/'))).toBe('http://contrate.nandomoreira.home/');
+    expect(salesLink(at('https://site.home.nandomoreira.me/'))).toBe('https://contrate.home.nandomoreira.me/');
   });
 
   it('follows the flag in production', () => {
@@ -144,8 +144,8 @@ describe('dev and staging main hosts', () => {
   });
 
   it('send /servicos to the staging sales host', () => {
-    expect(salesRouting(at('http://nandomoreira.home/servicos'), false)).toEqual({
-      redirect: 'http://contrate.nandomoreira.home/',
+    expect(salesRouting(at('https://site.home.nandomoreira.me/servicos'), false)).toEqual({
+      redirect: 'https://contrate.home.nandomoreira.me/',
     });
   });
 
@@ -153,7 +153,7 @@ describe('dev and staging main hosts', () => {
     for (const url of [
       'http://localhost:4321/servicos/trabalhos/php-pr.webp',
       'http://localhost:4321/contato',
-      'http://nandomoreira.home/servicosx',
+      'https://site.home.nandomoreira.me/servicosx',
     ]) {
       expect(salesRouting(at(url), false), url).toBeUndefined();
     }
@@ -191,20 +191,20 @@ describe('local sales host', () => {
 });
 
 describe('homelab staging sales host', () => {
-  it('is the .home name Pi-hole resolves on the LAN', () => {
-    expect(SALES_STAGING_HOST).toBe('contrate.nandomoreira.home');
+  it('is the *.home.nandomoreira.me name the Pi-hole wildcard resolves', () => {
+    expect(SALES_STAGING_HOST).toBe('contrate.home.nandomoreira.me');
   });
 
   it('rewrites like the real subdomain whatever the flag says', () => {
-    expect(salesRouting(at('http://contrate.nandomoreira.home/'), false)).toEqual({ rewrite: '/servicos' });
-    expect(salesRouting(at('http://contrate.nandomoreira.home/site-institucional'), true)).toEqual({
+    expect(salesRouting(at('https://contrate.home.nandomoreira.me/'), false)).toEqual({ rewrite: '/servicos' });
+    expect(salesRouting(at('https://contrate.home.nandomoreira.me/site-institucional'), true)).toEqual({
       rewrite: '/servicos/site-institucional',
     });
   });
 
   it('lets the API and assets through on the staging host', () => {
     for (const path of ['/api/hire', '/servicos/trabalhos/php-pr.webp', '/servicos']) {
-      expect(salesRouting(at(`http://contrate.nandomoreira.home${path}`), true), path).toBeUndefined();
+      expect(salesRouting(at(`https://contrate.home.nandomoreira.me${path}`), true), path).toBeUndefined();
     }
   });
 });

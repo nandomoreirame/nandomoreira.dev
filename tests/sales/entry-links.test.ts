@@ -26,7 +26,7 @@ describe('entry points to the sales landing', () => {
 
   it.each([
     ['http://localhost:4321/', 'http://contrate.nandomoreira.local:4321/'],
-    ['http://nandomoreira.home/', 'http://contrate.nandomoreira.home/'],
+    ['https://site.home.nandomoreira.me/', 'https://contrate.home.nandomoreira.me/'],
   ])('links from %s to the sales host of that environment', async (from, to) => {
     const container = await AstroContainer.create();
     const home = await container.renderToString(Services, {

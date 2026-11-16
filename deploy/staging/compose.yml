@@ -1,4 +1,4 @@
-# Homelab staging: Caddy (host network) proxies http://nandomoreira.home to the
+# Homelab staging: Caddy (host network) proxies https://site.home.nandomoreira.me to the
 # loopback port below. No secrets are passed, so /api/hire answers an error here
 # and never sends a real notification.
 name: nandomoreira-dev-staging
@@ -18,8 +18,8 @@ services:
 x-casaos:
   title:
     custom: nandomoreira.dev (staging)
-  icon: https://nandomoreira.home.nandomoreira.me/favicon.svg
+  icon: https://site.home.nandomoreira.me/favicon.svg
   scheme: https
-  hostname: nandomoreira.home.nandomoreira.me
+  hostname: site.home.nandomoreira.me
   port_map: "443"
   index: /

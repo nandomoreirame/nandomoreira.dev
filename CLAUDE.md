@@ -71,7 +71,7 @@ SPOTIFY_CLIENT_ID=... SPOTIFY_CLIENT_SECRET=... node scripts/spotify-refresh-tok
 bash scripts/run-stats.sh                                     # abre a TUI já instalada (visitas, funil e leads)
 bash scripts/run-stats.sh --build                             # reinstala do checkout antes de abrir (depois de mudar tools/stats)
 bash scripts/run-stats.sh web                                 # painel web em http://127.0.0.1:7878 (--demo, --port, --no-open)
-bash scripts/deploy-stats.sh                                  # publica em http://stats.home, só pelo Tailscale (STATS DEPLOY PASSED)
+bash scripts/deploy-stats.sh                                  # publica em https://stats.home.nandomoreira.me, só pelo Tailscale (STATS DEPLOY PASSED)
 bash scripts/run-stats.sh 2026-10-20                          # abre num dia só (AAAA-MM-DD, hoje ou ontem); , e . trocam o dia
 cargo run --release --manifest-path tools/stats/Cargo.toml   # stats: visitas, funil e leads (TUI)
 cargo test --manifest-path tools/stats/Cargo.toml            # testes do leitor
@@ -309,8 +309,9 @@ O texto é escrito pelo comando global `/release-day [data]`, que lê o `--json`
 ## Homologação no homelab
 
 `bash scripts/deploy-staging.sh` publica a árvore local (rascunhos não commitados
-incluídos) em **http://nandomoreira.home**, um container Docker no homelab atrás do
-Caddy, com o nome resolvido pelo Pi-hole. É um build `--mode staging`, o único além do
+incluídos) em **https://site.home.nandomoreira.me** (a landing de vendas em
+`https://contrate.home.nandomoreira.me`, no mesmo container), atrás do Caddy, com o
+coringa `*.home.nandomoreira.me` resolvido pelo Pi-hole e certificado curinga. É um build `--mode staging`, o único além do
 `astro dev` em que os rascunhos aparecem (`showDrafts` em `src/lib/content/posts.ts`).
 Produção não muda: continua sendo push em `main`.
 
@@ -318,9 +319,10 @@ Produção não muda: continua sendo push em `main`.
 - O container escuta só em `127.0.0.1:4321`; o Caddy responde com `X-Robots-Tag: noindex`.
 - Nenhum segredo vai para lá, então `/api/hire` responde erro na homologação e nunca notifica.
 - O SSH do homelab passa pelo Tailscale SSH, que às vezes pede uma verificação no navegador antes de conectar.
+- O Caddyfile do homelab é compartilhado por todos os sites: o script só **confere** que há um `@matcher` para os dois nomes dentro do bloco `*.home.nandomoreira.me` e para com o trecho a acrescentar se faltar. Nunca escreve nele. `nandomoreira.home.nandomoreira.me` e o antigo `http://nandomoreira.home` redirecionam (308) para o nome novo (2026-11-16).
 - A evidência é a linha `STAGING DEPLOY PASSED`.
 
-O painel `http://stats.home` usa outro container (`deploy/stats`), com a chave da conta de serviço `stats-reader` montada somente para leitura. A porta no host fica em loopback e o Caddy só aceita acesso pelo Tailscale. O preparo da conta, a chave no homelab e o split DNS estão em `tools/stats/README.md`, seção "Painel web". A publicação ocorre por `bash scripts/deploy-stats.sh`, com a marca `STATS DEPLOY PASSED`.
+O painel `https://stats.home.nandomoreira.me` usa outro container (`deploy/stats`), com a chave da conta de serviço `stats-reader` montada somente para leitura. A porta no host fica em loopback e o Caddy só aceita acesso pelo Tailscale. O preparo da conta, a chave no homelab e o split DNS estão em `tools/stats/README.md`, seção "Painel web". A publicação ocorre por `bash scripts/deploy-stats.sh`, com a marca `STATS DEPLOY PASSED`.
 
 ## Importar config de outros agentes
 
