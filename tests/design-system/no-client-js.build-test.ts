@@ -30,7 +30,7 @@ const SSR_ROUTES = [
   '/now',
   '/404',
   '/servicos',
-  '/servicos/site-institucional',
+  '/servicos/auditoria-apps-ia',
 ];
 
 const readSrc = (src: string): string => readFileSync(join(CLIENT, src.replace(/^\//, '')), 'utf8');
