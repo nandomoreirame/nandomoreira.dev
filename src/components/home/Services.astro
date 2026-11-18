@@ -4,7 +4,6 @@ import type { Locale } from '../../lib/i18n/locale';
 import { messagesFor } from '../../lib/i18n/messages';
 import { auditOfferFor } from '../../lib/audit/offer';
 import { routeFor } from '../../lib/i18n/routes';
-import { salesLink } from '../../lib/sales/host';
 import SectionHeader from '../ui/SectionHeader.astro';
 import ServiceCards from '../ui/ServiceCards.astro';
 
@@ -31,7 +30,7 @@ const audit = auditOfferFor(locale);
 
   <p class="mt-lg text-small text-muted-foreground">
     {t.salesLead}{' '}
-    <a href={salesLink(Astro.url)} class="text-primary underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{t.salesLink}</a>
+    <a href={routeFor('/servicos', locale)} class="text-primary underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{t.salesLink}</a>
   </p>
   <p class="mt-sm text-small text-muted-foreground">
     <a href={routeFor('/auditoria-apps-ia', locale)} class="text-primary underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{audit.title}</a>

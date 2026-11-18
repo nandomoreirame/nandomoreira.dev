@@ -6,8 +6,7 @@ export const SALES_HOST = 'contrate.nandomoreira.dev';
 
 /**
  * True since the custom domain answered on Firebase Hosting (2026-10-18): the
- * subdomain rewrites onto the pages, the main host 301s /servicos to it and
- * the canonical points there. Flipping it back to false is the rollback.
+ * subdomain serves the original landing and its service details. Flipping it back to false is the rollback.
  * Runbook: docs/runbooks/sales-subdomain.md.
  */
 export const SALES_HOST_LIVE = true;
@@ -24,6 +23,9 @@ export const SALES_STAGING_HOST = 'contrate.home.nandomoreira.me';
 
 const PREVIEW_HOSTS = new Set([SALES_DEV_HOST, SALES_STAGING_HOST]);
 
+export const isSalesHost = (url: URL, live: boolean = SALES_HOST_LIVE): boolean =>
+  PREVIEW_HOSTS.has(url.hostname) || (live && url.hostname === SALES_HOST);
+
 /** Main-site hosts of `astro dev` and of the homelab staging. */
 const DEV_MAIN_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 const STAGING_MAIN_HOST = 'site.home.nandomoreira.me';
@@ -32,7 +34,7 @@ export const SALES_BASE = '/servicos';
 export const SALES_BASE_EN = '/en/services';
 const MAIN_ORIGIN = 'https://nandomoreira.dev';
 
-/** Hosts that 301 /servicos to the subdomain once live (REQ-004). */
+/** Main hosts that send legacy detail URLs to the sales subdomain. */
 const MAIN_HOSTS = new Set(['nandomoreira.dev', 'www.nandomoreira.dev']);
 
 /** First path segments the subdomain must never rewrite. */
@@ -95,7 +97,8 @@ export const salesRouting = (url: URL, live: boolean = SALES_HOST_LIVE, en: bool
   const path = url.pathname.length > 1 ? url.pathname.replace(/\/$/, '') : url.pathname;
   if (PREVIEW_HOSTS.has(url.hostname)) return subdomainRoute(path, en);
 
-  // Dev and staging always move /servicos to their own sales host.
+  // The two landing paths now belong to the main site.
+  if (path === SALES_BASE || path === SALES_BASE_EN) return undefined;
   const preview = previewOrigin(url);
   if (preview) return mainHostRedirect(url, path, preview, en);
 
@@ -115,7 +118,7 @@ export const salesRouting = (url: URL, live: boolean = SALES_HOST_LIVE, en: bool
  */
 export const rewriteTarget = (rewrite: string, url: URL): string => `${rewrite}${url.search}`;
 
-/** 301 from /servicos[/slug] on a main host to the same page on `origin`. */
+/** Send a legacy sales detail path to its sales host. */
 const mainHostRedirect = (url: URL, path: string, origin: string, en: boolean): SalesRoute => {
   if (en && (path === SALES_BASE_EN || path.startsWith(`${SALES_BASE_EN}/`))) {
     const rest = path.slice(SALES_BASE_EN.length);

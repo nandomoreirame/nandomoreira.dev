@@ -1,5 +1,7 @@
 ---
 import SalesLandingPage from '../../components/pages/SalesLandingPage.astro';
+import ServicesPage from '../../components/pages/ServicesPage.astro';
+import { isSalesHost } from '../../lib/sales/host';
 export const prerender = false;
 ---
-<SalesLandingPage />
+{isSalesHost(Astro.url) ? <SalesLandingPage /> : <ServicesPage />}

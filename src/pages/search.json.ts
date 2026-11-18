@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getAllProjects, getArchivedPosts, getCurrentPosts } from '../lib/content';
 import { SALES_SERVICES } from '../lib/sales/catalog';
+import { routeFor } from '../lib/i18n/routes';
 import { salesUrl } from '../lib/sales/host';
 import { buildSearchIndex } from '../lib/search/build-index';
 
@@ -18,7 +19,7 @@ export const GET: APIRoute = async () => {
       summary: service.summary,
       url: salesUrl(service.slug),
     })),
-    landingUrl: salesUrl(),
+    landingUrl: routeFor('/servicos', 'pt-BR'),
   });
   return new Response(JSON.stringify(index), { headers: { 'content-type': 'application/json; charset=utf-8' } });
 };

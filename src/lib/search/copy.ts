@@ -1,5 +1,4 @@
 import type { Locale } from '../i18n/locale';
-import { salesUrl } from '../sales/host';
 import { themeCopy } from '../theme/copy';
 
 /** Visible strings of the command palette (docs/specs/command-palette, D9). */
@@ -110,7 +109,7 @@ const GO_TARGETS_PT: readonly GoTarget[] = [
   { key: 'c', path: '/contato', label: 'Contato' },
   { key: 'm', path: '/mcp', label: 'MCP' },
   // S is taken by Sobre: V, from serViços. The landing lives on the sales host.
-  { key: 'v', path: salesUrl(), label: 'Serviços' },
+  { key: 'v', path: '/servicos', label: 'Serviços' },
 ];
 
 const GO_TARGETS_EN: readonly GoTarget[] = [
@@ -123,7 +122,7 @@ const GO_TARGETS_EN: readonly GoTarget[] = [
   { key: 'n', path: '/now', label: 'Now' },
   { key: 'c', path: '/contato', label: 'Contact' },
   { key: 'm', path: '/mcp', label: 'MCP' },
-  { key: 'v', path: salesUrl(), label: 'Services' },
+  { key: 'v', path: '/en/services', label: 'Services' },
 ];
 
 /** G + letter (D6): global, only in sequence, never a lone key. */

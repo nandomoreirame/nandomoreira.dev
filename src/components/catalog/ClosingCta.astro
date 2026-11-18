@@ -4,7 +4,6 @@ import Card from '../ui/Card.astro';
 import { closingCta, type ClosingCtaPage } from '../../lib/catalog/closing-cta';
 import type { Locale } from '../../lib/i18n/locale';
 import { routeFor } from '../../lib/i18n/routes';
-import { salesLink } from '../../lib/sales/host';
 
 interface Props {
   page: ClosingCtaPage;
@@ -13,7 +12,7 @@ interface Props {
 
 const { page, locale = 'pt-BR' } = Astro.props;
 const copy = closingCta(page, locale);
-const href = copy.toServices ? salesLink(Astro.url) : routeFor('/contato', locale);
+const href = copy.toServices ? routeFor('/servicos', locale) : routeFor('/contato', locale);
 ---
 
 <Card as="section" class="my-3xl flex flex-col gap-lg p-xl lg:flex-row lg:items-center lg:justify-between">

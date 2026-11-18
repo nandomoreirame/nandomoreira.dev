@@ -10,7 +10,7 @@ describe('entry points to the sales landing', () => {
     ).renderToString(Services, {
       props: { services: [], projects: [] },
     });
-    expect(html).toContain('href="https://contrate.nandomoreira.dev/"');
+    expect(html).toContain('href="/servicos"');
     expect(html).toContain('Para o seu negócio');
     expect(html).not.toContain('bg-primary');
   });
@@ -34,13 +34,13 @@ describe('entry points to the sales landing', () => {
     ).renderToString(Contato, {
       request: new Request('https://nandomoreira.dev/contato'),
     });
-    expect(html).toContain('href="https://contrate.nandomoreira.dev/"');
+    expect(html).toContain('href="/servicos"');
   });
 
   it.each([
-    ['http://localhost:4321/', 'http://contrate.nandomoreira.local:4321/'],
-    ['https://site.home.nandomoreira.me/', 'https://contrate.home.nandomoreira.me/'],
-  ])('links from %s to the sales host of that environment', async (from, to) => {
+    ['http://localhost:4321/', '/servicos'],
+    ['https://site.home.nandomoreira.me/', '/servicos'],
+  ])('links from %s to the local services path', async (from, to) => {
     const container = await AstroContainer.create();
     const home = await container.renderToString(Services, {
       props: { services: [], projects: [] },

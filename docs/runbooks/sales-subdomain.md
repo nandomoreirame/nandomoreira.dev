@@ -1,17 +1,13 @@
 # Runbook: ligar contrate.nandomoreira.dev
 
-As páginas de vendas (`docs/specs/sales-landing/SPEC.md`) respondem hoje em
-`https://nandomoreira.dev/servicos`. Este roteiro move a landing para o subdomínio próprio.
-Enquanto `SALES_HOST_LIVE` estiver `false`, nada muda em produção.
-
-Em dev e na homologação o subdomínio já funciona, com a flag ligada ou desligada: o link
-"Ver os serviços" da home e de `/contato` aponta para o host de vendas do ambiente
-(`salesLink` em `src/lib/sales/host.ts`), e `/servicos` no host principal responde 301 para ele.
+O site principal apresenta o catálogo em `/servicos` e `/en/services`.
+O subdomínio preserva a landing original em `/` e `/en`, incluindo seu formulário.
+Os endereços antigos de detalhe no site principal redirecionam para o subdomínio.
 
 | Ambiente | Host principal | Host de vendas |
 |---|---|---|
 | dev (`astro dev`) | `http://localhost:4321` | `http://contrate.nandomoreira.local:4321` (no `/etc/hosts`) |
-| homologação | `http://nandomoreira.home` | `http://contrate.nandomoreira.home` (`bash scripts/deploy-staging.sh`) |
+| homologação | `https://site.home.nandomoreira.me` | `https://contrate.home.nandomoreira.me` (`bash scripts/deploy-staging.sh`) |
 | produção | `https://nandomoreira.dev` | `https://contrate.nandomoreira.dev`, só com `SALES_HOST_LIVE` |
 
 O domínio de produção entra no **Firebase Hosting** (site `nandomoreira-dev`), como o apex,
@@ -30,15 +26,15 @@ domínios do backend do App Hosting só existe o `*.hosted.app`.
 5. Push em `main` e, depois do rollout, conferir:
    - `curl -s https://contrate.nandomoreira.dev/ | grep -c 'id="hero-title"'` → 1
    - `curl -s -o /dev/null -w '%{http_code}' https://contrate.nandomoreira.dev/site-institucional` → 200
-   - `curl -sI https://nandomoreira.dev/servicos | grep -i '^location'` → `https://contrate.nandomoreira.dev/`
+   - `curl -s -o /dev/null -w '%{http_code}' https://nandomoreira.dev/servicos` → 200
    - Enviar o formulário em `https://contrate.nandomoreira.dev/` e ver `?envio=ok`. Um 403 aqui é o `security.allowedDomains` do `astro.config.mjs`.
-6. O sitemap do domínio principal deixa de listar `/servicos` sozinho. Um sitemap próprio do subdomínio fica para depois, se o Search Console pedir.
+6. O sitemap do site principal lista `/servicos` e `/en/services`, com alternados por idioma.
 
-Para voltar atrás: `SALES_HOST_LIVE = false` e push. O 301 some, e `/servicos` volta a responder no domínio principal.
+Para desligar a landing do subdomínio, defina `SALES_HOST_LIVE = false` e publique a alteração.
 
 ## Versão inglesa
 
-O subdomínio atende a landing em `/en`, com par em `/`. O caminho interno é `/en/services`; no host principal, ele responde 301 para o subdomínio e preserva a query. Os hosts local e de staging usam o mesmo mapa.
+O subdomínio atende a landing em `/en`, com par em `/`. A reescrita interna usa `/en/services`. O host da requisição determina qual página é renderizada. Os hosts local e de homologação usam o mesmo mapa.
 
 | pt-BR | Inglês |
 |---|---|

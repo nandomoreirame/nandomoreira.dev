@@ -10,6 +10,7 @@ describe('STATIC_ROUTES', () => {
       { 'pt-BR': '/posts', en: '/en/posts' },
       { 'pt-BR': '/sobre', en: '/en/about' },
       { 'pt-BR': '/contato', en: '/en/contact' },
+      { 'pt-BR': '/servicos', en: '/en/services' },
       { 'pt-BR': '/auditoria-apps-ia', en: '/en/ai-app-audit' },
       { 'pt-BR': '/curriculo', en: '/en/resume' },
       { 'pt-BR': '/mcp', en: '/en/mcp' },

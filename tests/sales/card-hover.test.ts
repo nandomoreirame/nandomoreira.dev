@@ -23,7 +23,7 @@ describe('card hover on the sales pages', () => {
       await AstroContainer.create()
     ).renderToString(page as never, {
       params,
-      request: new Request(`https://nandomoreira.dev${path}`),
+      request: new Request(`https://contrate.nandomoreira.dev${path}`),
     });
     const list = cards(html);
     expect(list.length).toBeGreaterThan(10);
@@ -41,7 +41,7 @@ describe('card hover on the sales pages', () => {
       await AstroContainer.create()
     ).renderToString(page as never, {
       params,
-      request: new Request(`https://nandomoreira.dev${path}`),
+      request: new Request(`https://contrate.nandomoreira.dev${path}`),
     });
     const strongWithHover = [...html.matchAll(/class="([^"]*)"/g)]
       .map(match => match[1]!)
@@ -56,7 +56,7 @@ describe('card hover on the sales pages', () => {
     const html = await (
       await AstroContainer.create()
     ).renderToString(Landing as never, {
-      request: new Request('https://nandomoreira.dev/servicos'),
+      request: new Request('https://contrate.nandomoreira.dev/servicos'),
     });
     const frame = html.match(/<div[^>]*data-hero-art[^>]*>/)?.[0] ?? '';
     expect(frame).not.toBe('');

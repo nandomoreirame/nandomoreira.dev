@@ -54,6 +54,7 @@ export default defineConfig({
   // Validating the slug would mean a page under src/pages/notas/ again, which is
   // the shape that shipped broken; the path was never indexed, so the cost is nil.
   redirects: {
+    '/serviços': '/servicos',
     '/notas': '/posts',
     '/notas/[slug]': '/[slug]',
     // The CV PDF took its career-folder name on 2026-11-14 (full-stack version).

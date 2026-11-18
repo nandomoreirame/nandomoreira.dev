@@ -214,7 +214,7 @@ describe('SiteNav mobile hamburger menu', () => {
     const mobileNav = html.match(/<nav[^>]*aria-label="Menu principal \(mobile\)"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
     const hrefs = [...mobileNav.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
 
-    expect(hrefs).toEqual(['/sobre', '/now', '/setup', '/posts', '/portfolio', '/lab', '/mcp', '/contato']);
+    expect(hrefs).toEqual(['/sobre', '/posts', '/portfolio', '/servicos', '/lab', '/mcp', '/contato']);
   });
 
   it('still ships with no client script', async () => {

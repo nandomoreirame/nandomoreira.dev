@@ -31,7 +31,7 @@ describe('closing CTA', () => {
       props: { page },
       request: new Request(`https://nandomoreira.dev/${page}`),
     });
-    expect(html).toMatch(/<a[^>]*href="https:\/\/contrate\.nandomoreira\.dev\/"[^>]*>[\s\S]*?Ver os serviços/);
+    expect(html).toMatch(/<a[^>]*href="\/servicos"[^>]*>[\s\S]*?Ver os serviços/);
     expect(html).not.toContain('href="/contato"');
     expect(html.match(/(?<=["\s])bg-primary\b/g)).toHaveLength(1);
   });

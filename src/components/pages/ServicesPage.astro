@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../ui/Button.astro';
+import Card from '../ui/Card.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import { withCareerYears } from '../../lib/format/career-years';
+import type { Locale } from '../../lib/i18n/locale';
+import { routeFor } from '../../lib/i18n/routes';
+import { serviceAnchor, servicesFor } from '../../lib/sales/catalog';
+import { salesCopy } from '../../lib/sales/copy';
+import { salesSlugIn } from '../../lib/sales/i18n';
+import { salesProjects } from '../../lib/sales/projects';
+import { moreWorkFor, servicesQuoteFor, testimonialsFor } from '../../lib/sales/proof';
+import { salesLabelsFor } from '../../lib/sales/ui';
+import { TITLE_SEPARATOR } from '../../lib/seo/meta';
+
+interface Props { locale?: Locale }
+const { locale = 'pt-BR' } = Astro.props;
+const copy = salesCopy(locale);
+const labels = salesLabelsFor(locale);
+const services = servicesFor(locale);
+const contact = routeFor('/contato', locale);
+const projects = await salesProjects(locale);
+const quote = servicesQuoteFor(locale);
+---
+
+<BaseLayout title={`${labels.services}${TITLE_SEPARATOR}Fernando Moreira`} description={labels.landingDescription} locale={locale}>
+  <article class="mb-3xl">
+    <PageHeader title={copy.hero.title} description={copy.hero.lead} locale={locale} />
+    <div class="flex flex-wrap gap-md">
+      <Button href={contact} arrow>{copy.hero.primary}</Button>
+      <Button href="#como-trabalho" variant="secondary">{copy.hero.secondary}</Button>
+    </div>
+    <ul class="mt-lg grid gap-sm text-small text-muted-foreground sm:grid-cols-2">
+      {copy.hero.proofs.map(text => <li>{withCareerYears(text, undefined, locale)}</li>)}
+    </ul>
+
+    <section class="mt-2xl" aria-labelledby="situacoes-heading">
+      <SectionHeader id="situacoes-heading" title={copy.situationsHeader.title} description={copy.situationsHeader.lead} level={2} />
+      <ul class="grid gap-sm sm:grid-cols-2">
+        {copy.situations.map(({ service, quote }) => (
+          <li><a class="text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-primary" href={`#${serviceAnchor(salesSlugIn(service, locale)!)}`}>{quote}</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-2xl" aria-labelledby="servicos-heading">
+      <SectionHeader id="servicos-heading" title={copy.servicesHeader.title} description={copy.servicesHeader.lead} level={2} />
+      <ul class="grid gap-md sm:grid-cols-2">
+        {services.map(service => (
+          <Card as="li" id={serviceAnchor(service.slug)} class="flex scroll-mt-xl flex-col gap-sm">
+            <h3 class="text-h3 font-semibold">{service.title}</h3>
+            <p class="text-body text-muted-foreground">{service.summary}</p>
+            <p class="text-small text-muted-foreground"><strong class="text-foreground">{labels.audience}.</strong> {service.audience}</p>
+            <p class="text-small font-semibold">{labels.receives}</p>
+            <ul class="list-disc space-y-xs pl-lg text-small text-muted-foreground">
+              {service.receives.map(text => <li>{text}</li>)}
+            </ul>
+          </Card>
+        ))}
+      </ul>
+      <figure class="mt-lg border-l-2 border-primary pl-md">
+        <blockquote class="text-body">{quote.excerpt}</blockquote>
+        <figcaption class="mt-xs text-small text-muted-foreground">{quote.name}, {quote.company}</figcaption>
+      </figure>
+    </section>
+
+    <section id="como-trabalho" class="mt-2xl scroll-mt-xl" aria-labelledby="processo-heading">
+      <SectionHeader id="processo-heading" title={copy.stepsHeader.title} description={copy.stepsHeader.lead} level={2} />
+      <ol class="list-decimal space-y-md pl-lg">
+        {copy.steps.map(step => (
+          <li>
+            <h3 class="text-h3 font-semibold">{step.title}</h3>
+            <p class="text-body text-muted-foreground">{step.text}</p>
+            <p class="text-small">{labels.youDo}{step.youDo}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-md text-small text-muted-foreground">{copy.stepsNote}</p>
+    </section>
+
+    <section class="mt-2xl" aria-labelledby="tecnologia-heading">
+      <SectionHeader id="tecnologia-heading" title={copy.toolsHeader.title} description={copy.toolsHeader.lead} level={2} />
+      <ul class="grid gap-md sm:grid-cols-2">
+        {copy.toolBenefits.map(({ title, text }) => (
+          <li><h3 class="text-h3 font-semibold">{title}</h3><p class="text-body text-muted-foreground">{text}</p></li>
+        ))}
+      </ul>
+      <details class="mt-lg rounded-md border border-border-strong bg-surface">
+        <summary class="min-h-11 cursor-pointer px-md py-sm font-semibold focus-visible:outline-2 focus-visible:outline-primary">{copy.toolsDetails}</summary>
+        <div class="px-md pb-md">
+          <p class="text-body text-muted-foreground">{copy.toolsDetailsLead}</p>
+          <dl class="mt-md space-y-sm">
+            {copy.tools.map(tool => <><dt class="font-semibold">{tool.name} · {tool.analogy}</dt><dd class="text-small text-muted-foreground">{tool.text}</dd></>)}
+          </dl>
+          <p class="mt-sm text-small text-muted-foreground">{copy.toolsNote}</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="mt-2xl" aria-labelledby="projetos-heading">
+      <SectionHeader id="projetos-heading" title={copy.projectsHeader.title} description={copy.projectsHeader.lead} level={2} />
+      <ul class="grid gap-md sm:grid-cols-2">
+        {projects.map(project => (
+          <Card as="li">
+            <h3 class="text-h3 font-semibold"><a class="text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-primary" href={project.href}>{project.title}</a></h3>
+            <p class="mt-xs text-small">{project.kind} · {project.domain}</p>
+            <p class="mt-xs text-body text-muted-foreground">{project.text}</p>
+          </Card>
+        ))}
+      </ul>
+      <h3 class="mt-lg text-h3 font-semibold">{labels.moreWork}</h3>
+      <p class="text-small text-muted-foreground">{labels.moreWorkLead}</p>
+      <ul class="mt-sm list-disc space-y-xs pl-lg text-small text-muted-foreground">
+        {moreWorkFor(locale).map(project => <li>{project.name} · {project.kind}</li>)}
+      </ul>
+    </section>
+
+    <section class="mt-2xl" aria-labelledby="depoimentos-heading">
+      <SectionHeader id="depoimentos-heading" title={labels.testimonialsTitle} level={2} />
+      <div class="grid gap-md sm:grid-cols-2">
+        {testimonialsFor(locale).map(testimonial => (
+          <figure class="rounded-md border border-border bg-surface p-lg">
+            <blockquote class="text-body">{testimonial.text}</blockquote>
+            <figcaption class="mt-sm text-small text-muted-foreground">{testimonial.name}, {testimonial.company}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-2xl" aria-labelledby="fernando-heading">
+      <SectionHeader id="fernando-heading" title={copy.about.name} description={copy.about.role} level={2} />
+      <ul class="space-y-md">
+        {copy.about.points.map(point => (
+          <li><h3 class="text-h3 font-semibold">{withCareerYears(point.title, undefined, locale)}</h3><p class="text-body text-muted-foreground">{point.text}</p></li>
+        ))}
+      </ul>
+      <p class="mt-md"><a class="text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-primary" href={routeFor('/sobre', locale)}>{labels.aboutLink}</a></p>
+    </section>
+
+    <section class="mt-2xl" aria-labelledby="duvidas-heading">
+      <SectionHeader id="duvidas-heading" title={copy.faqHeader.title} description={copy.faqHeader.lead} level={2} />
+      <div class="space-y-sm">
+        {copy.faq.map(({ question, answer }) => (
+          <details class="rounded-md border border-border-strong bg-surface">
+            <summary class="min-h-11 cursor-pointer px-md py-sm text-body focus-visible:outline-2 focus-visible:outline-primary">{question}</summary>
+            <p class="px-md pb-md text-body text-muted-foreground">{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-2xl" aria-labelledby="orcamento-heading">
+      <SectionHeader id="orcamento-heading" title={copy.contact.title} description={copy.contact.lead} level={2} />
+      <Button href={contact} arrow>{copy.ctaButton}</Button>
+    </section>
+  </article>
+</BaseLayout>

@@ -4,6 +4,7 @@ import { enStaticPaths } from '../../lib/i18n/guard';
 import { EN_PUBLISHED } from '../../lib/i18n/live';
 import { casePath, postPath } from '../../lib/i18n/paths';
 import { SALES_SERVICES_EN } from '../../lib/sales/catalog-en';
+import { routeFor } from '../../lib/i18n/routes';
 import { salesUrl } from '../../lib/sales/host';
 import { buildSearchIndex } from '../../lib/search/build-index';
 
@@ -29,7 +30,7 @@ export const englishSearchResponse = async (live: boolean = EN_PUBLISHED): Promi
       summary: service.summary,
       url: salesUrl(service.slug, undefined, 'en'),
     })),
-    landingUrl: salesUrl(undefined, undefined, 'en'),
+    landingUrl: routeFor('/servicos', 'en'),
   });
   return new Response(JSON.stringify(index), { headers: { 'content-type': 'application/json; charset=utf-8' } });
 };

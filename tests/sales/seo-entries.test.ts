@@ -3,7 +3,7 @@ import { buildSitemap, sitemapEntries } from '../../src/lib/aeo/sitemap';
 import { ogPages } from '../../src/lib/og/pages';
 
 describe('sales pages in the sitemap', () => {
-  it('keeps English sales URLs outside the main-host sitemap (REQ-010)', () => {
+  it('includes both localized landing pages on the main host', () => {
     const xml = buildSitemap({
       site: new URL('https://nandomoreira.dev'),
       projects: [],
@@ -12,7 +12,7 @@ describe('sales pages in the sitemap', () => {
       pairs: [],
       salesLive: true,
     });
-    expect(xml).not.toContain('/en/services');
+    expect(xml).toContain('https://nandomoreira.dev/en/services');
     expect(xml).not.toContain('contrate.nandomoreira.dev');
   });
   it('lists the landing and the detail page while they live on the main host', () => {
@@ -21,9 +21,10 @@ describe('sales pages in the sitemap', () => {
     expect(paths).toContain('/servicos/site-institucional');
   });
 
-  it('drops them once the subdomain is live, since the main host answers 301', () => {
+  it('omits legacy details when the sales subdomain is live', () => {
     const paths = sitemapEntries({ projects: [], salesLive: true }).map(entry => entry.path);
-    expect(paths.some(path => path.startsWith('/servicos'))).toBe(false);
+    expect(paths).toContain('/servicos');
+    expect(paths).not.toContain('/servicos/site-institucional');
   });
 });
 

@@ -26,7 +26,6 @@ import type { Locale } from '../../lib/i18n/locale';
 import { messagesFor } from '../../lib/i18n/messages';
 import { routeFor } from '../../lib/i18n/routes';
 import { salesVisitOf } from '../../lib/sales/form';
-import { salesLink } from '../../lib/sales/host';
 import { serviceLabelsFor } from '../../lib/sales/service-labels';
 
 interface Props {
@@ -83,7 +82,7 @@ const mcpUrl = absoluteUrl(site, '/api/mcp');
       !fromSales && (
         <p class="text-small text-muted-foreground">
           {t.salesLead}{' '}
-          <a href={salesLink(Astro.url)} class="text-primary underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{t.salesLink}</a>
+          <a href={routeFor('/servicos', locale)} class="text-primary underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{t.salesLink}</a>
         </p>
       )
     }

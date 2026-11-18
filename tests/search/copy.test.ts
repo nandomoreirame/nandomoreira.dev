@@ -13,7 +13,7 @@ describe('palette copy', () => {
       ['n', '/now'],
       ['c', '/contato'],
       ['m', '/mcp'],
-      ['v', 'https://contrate.nandomoreira.dev/'],
+      ['v', '/servicos'],
     ]);
     expect(GO_TARGETS.at(-1)?.label).toBe('Serviços');
     expect(new Set(GO_TARGETS.map(target => target.key)).size).toBe(GO_TARGETS.length);

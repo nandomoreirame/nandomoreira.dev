@@ -5,7 +5,7 @@ import { inventedNumbersIn, visibleText } from '../helpers/invented-numbers';
 
 const render = async (query = '') =>
   (await AstroContainer.create()).renderToString(Landing, {
-    request: new Request(`https://nandomoreira.dev/servicos${query}`),
+    request: new Request(`https://contrate.nandomoreira.dev/servicos${query}`),
   });
 
 describe('/servicos', () => {

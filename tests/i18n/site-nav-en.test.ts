@@ -14,15 +14,14 @@ describe('SiteNav in English', () => {
       '/en/posts',
       '/en/portfolio',
       '/en/lab',
-      '/en/setup',
-      '/en/now',
+      '/en/services',
       '/en/about',
       '/en/mcp',
       '/en/contact',
     ]) {
       expect(html).toContain(`href="${href}"`);
     }
-    expect(html).toContain('Now');
+    expect(html).toContain('Services');
     expect(html).toContain('Open menu');
     expect(ptLeftovers(html)).toEqual([]);
   });

@@ -70,22 +70,16 @@ describe('salesRouting', () => {
     }
   });
 
-  it('sends the old main-host address to the subdomain with a 301', () => {
-    expect(salesRouting(at('https://nandomoreira.dev/servicos'), true)).toEqual({
-      redirect: 'https://contrate.nandomoreira.dev/',
-    });
+  it('keeps the landing on the main site and redirects legacy details', () => {
+    expect(salesRouting(at('https://nandomoreira.dev/servicos'), true)).toBeUndefined();
     expect(salesRouting(at('https://nandomoreira.dev/servicos/site-institucional?envio=ok'), true)).toEqual({
       redirect: 'https://contrate.nandomoreira.dev/site-institucional?envio=ok',
     });
-    expect(salesRouting(at('https://www.nandomoreira.dev/servicos'), true)).toEqual({
-      redirect: 'https://contrate.nandomoreira.dev/',
-    });
+    expect(salesRouting(at('https://www.nandomoreira.dev/servicos'), true)).toBeUndefined();
   });
 
   it('treats a trailing slash as the same main-host page', () => {
-    expect(salesRouting(at('https://nandomoreira.dev/servicos/'), true)).toEqual({
-      redirect: 'https://contrate.nandomoreira.dev/',
-    });
+    expect(salesRouting(at('https://nandomoreira.dev/servicos/'), true)).toBeUndefined();
     expect(salesRouting(at('https://nandomoreira.dev/servicos/site-institucional/?envio=ok'), true)).toEqual({
       redirect: 'https://contrate.nandomoreira.dev/site-institucional?envio=ok',
     });
@@ -134,19 +128,15 @@ describe('salesLink', () => {
 });
 
 describe('dev and staging main hosts', () => {
-  it('send /servicos to the local sales host whatever the flag says', () => {
-    expect(salesRouting(at('http://localhost:4321/servicos'), false)).toEqual({
-      redirect: 'http://contrate.nandomoreira.local:4321/',
-    });
+  it('keep the landing local and direct legacy details to the local sales host', () => {
+    expect(salesRouting(at('http://localhost:4321/servicos'), false)).toBeUndefined();
     expect(salesRouting(at('http://localhost:4321/servicos/site-institucional?envio=ok'), true)).toEqual({
       redirect: 'http://contrate.nandomoreira.local:4321/site-institucional?envio=ok',
     });
   });
 
-  it('send /servicos to the staging sales host', () => {
-    expect(salesRouting(at('https://site.home.nandomoreira.me/servicos'), false)).toEqual({
-      redirect: 'https://contrate.home.nandomoreira.me/',
-    });
+  it('keep the landing on the main staging host', () => {
+    expect(salesRouting(at('https://site.home.nandomoreira.me/servicos'), false)).toBeUndefined();
   });
 
   it('leave assets and other pages alone', () => {

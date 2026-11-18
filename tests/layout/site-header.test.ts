@@ -152,8 +152,8 @@ describe('SiteHeader', () => {
   });
 
   it.each([
-    ['pt-BR', 'https://contrate.nandomoreira.dev/', '/now', '/setup'],
-    ['en', 'https://contrate.nandomoreira.dev/en', '/en/now', '/en/setup'],
+    ['pt-BR', '/servicos', '/now', '/setup'],
+    ['en', '/en/services', '/en/now', '/en/setup'],
   ] as const)('links to Services from both %s menus', async (locale, sales, now, setup) => {
     const html = await render({ locale });
     expect(html.split(`href="${sales}"`)).toHaveLength(3);

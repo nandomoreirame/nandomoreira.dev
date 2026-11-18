@@ -15,8 +15,8 @@ describe('English sales routing', () => {
     expect(at('https://nandomoreira.dev/en/services/website?envio=ok')).toEqual({
       redirect: 'https://contrate.nandomoreira.dev/en/website?envio=ok',
     });
-    expect(at('https://nandomoreira.dev/en/services')).toEqual({ redirect: 'https://contrate.nandomoreira.dev/en' });
-    expect(at('http://localhost:4321/en/services')).toEqual({ redirect: 'http://contrate.nandomoreira.local:4321/en' });
+    expect(at('https://nandomoreira.dev/en/services')).toBeUndefined();
+    expect(at('http://localhost:4321/en/services')).toBeUndefined();
   });
   it('leaves unrelated and reserved paths alone and respects rollback', () => {
     expect(at('https://nandomoreira.dev/en/about')).toBeUndefined();
@@ -46,7 +46,7 @@ describe('English sales routing edge cases', () => {
     expect(rewriteTarget(route.rewrite, url)).toBe('/en/services?envio=ok');
   });
   it('redirects main-host English sales paths with a trailing slash', () => {
-    expect(at('https://nandomoreira.dev/en/services/')).toEqual({ redirect: 'https://contrate.nandomoreira.dev/en' });
+    expect(at('https://nandomoreira.dev/en/services/')).toBeUndefined();
     expect(at('https://nandomoreira.dev/en/services/website/?envio=ok')).toEqual({
       redirect: 'https://contrate.nandomoreira.dev/en/website?envio=ok',
     });

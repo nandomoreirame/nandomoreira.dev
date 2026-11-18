@@ -56,7 +56,7 @@ describe('Confetti', () => {
   it('only moves for people who did not ask for less motion, and plays once', () => {
     const css = readFileSync('src/styles/global.css', 'utf8');
     const start = css.indexOf('/* Confetti');
-    const block = css.slice(start, css.indexOf('/* The live strip', start));
+    const block = css.slice(start, css.indexOf('@keyframes live-bar-slide', start));
 
     expect(block).toMatch(/\[data-confetti\][^{]*\{[^}]*display:\s*none/);
     expect(block).toMatch(

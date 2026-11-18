@@ -13,7 +13,7 @@ interface Input {
   posts?: readonly Post[];
   /** Date the /setup page was last revised (SETUP_UPDATED_AT). */
   setupUpdatedAt?: string;
-  /** When true, /servicos is omitted (main host 301s to the subdomain). */
+  /** When true, legacy service details are omitted. */
   salesLive?: boolean;
   /** When true, English static routes and translation pairs enter the sitemap. */
   enLive?: boolean;
@@ -63,6 +63,7 @@ export const sitemapEntries = ({
     { path: '/lab' },
     { path: '/sobre' },
     { path: '/contato' },
+    { path: '/servicos' },
     { path: '/auditoria-apps-ia' },
     { path: '/mcp' },
     { path: '/setup', lastmod: setupUpdatedAt },
@@ -70,8 +71,8 @@ export const sitemapEntries = ({
     { path: '/releases' },
     { path: '/releases/17' },
     { path: '/privacidade' },
-    // On the main host only until the subdomain is live (sales-landing, REQ-033).
-    ...(salesLive ? [] : [salesPath(undefined, false), ...detailSlugs().map(slug => salesPath(slug, false))]).map(
+    // Legacy details live on the main host only when the sales host is off.
+    ...(salesLive ? [] : detailSlugs().map(slug => salesPath(slug, false))).map(
       path => ({ path }),
     ),
     { path: '/api/resume.json' },

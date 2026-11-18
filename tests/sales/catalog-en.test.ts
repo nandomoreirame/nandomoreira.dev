@@ -37,7 +37,7 @@ describe('English sales catalog', () => {
       expect.objectContaining({ title: 'Website', path: 'https://contrate.nandomoreira.dev/en/website' }),
     );
     expect(items).toContainEqual(
-      expect.objectContaining({ title: 'Services', path: 'https://contrate.nandomoreira.dev/en' }),
+      expect.objectContaining({ title: 'Services', path: '/en/services' }),
     );
   });
 });
