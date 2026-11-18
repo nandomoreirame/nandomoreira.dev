@@ -4,6 +4,7 @@ import Card from '../ui/Card.astro';
 import { closingCta, type ClosingCtaPage } from '../../lib/catalog/closing-cta';
 import type { Locale } from '../../lib/i18n/locale';
 import { routeFor } from '../../lib/i18n/routes';
+import { salesCopy } from '../../lib/sales/copy';
 
 interface Props {
   page: ClosingCtaPage;
@@ -12,6 +13,7 @@ interface Props {
 
 const { page, locale = 'pt-BR' } = Astro.props;
 const copy = closingCta(page, locale);
+const quoteLabel = salesCopy(locale).ctaButton;
 const href = copy.toServices ? routeFor('/servicos', locale) : routeFor('/contato', locale);
 ---
 
@@ -21,5 +23,10 @@ const href = copy.toServices ? routeFor('/servicos', locale) : routeFor('/contat
     <h2 class="font-serif text-h1 font-normal tracking-tight text-pretty text-foreground">{copy.title}</h2>
     <p class="max-w-[60ch] text-body text-muted-foreground">{copy.text}</p>
   </div>
-  <Button href={href} variant="primary" arrow>{copy.button}</Button>
+  <div class="flex flex-col gap-sm sm:flex-row">
+    <Button href={href} variant="primary" arrow>{copy.button}</Button>
+    {copy.toServices && (
+      <Button variant="secondary" command="show-modal" commandfor="quote-dialog">{quoteLabel}</Button>
+    )}
+  </div>
 </Card>

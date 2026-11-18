@@ -27,6 +27,13 @@
     });
   });
 
+  // Quote dialog: a CTA's data-quote-service picks the service before the dialog opens.
+  document.addEventListener('click', (event) => {
+    const service = (event.target as Element).closest<HTMLElement>('[data-quote-service]')?.dataset.quoteService;
+    const select = document.getElementById('vendas-servico') as HTMLSelectElement | null;
+    if (service && select) select.value = service;
+  });
+
   // Header fill on scroll: bare at the top, filled once the page moves.
   const header = document.querySelector('[data-site-header]');
   if (header) {

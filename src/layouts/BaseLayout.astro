@@ -3,6 +3,7 @@ import AiSwitcher from '../components/ai-view/AiSwitcher.astro';
 import SiteControls from '../components/layout/SiteControls.astro';
 import CommandPalette from '../components/search/CommandPalette.astro';
 import { aiPathFor, mdPathFor } from '../lib/ai-view/paths';
+import QuoteDialog from '../components/sales/QuoteDialog.astro';
 import PaletteTrigger from '../components/search/PaletteTrigger.astro';
 import BackToTop from '../components/layout/BackToTop.astro';
 import SiteFooter from '../components/layout/SiteFooter.astro';
@@ -241,6 +242,7 @@ const rssHref = locale === 'en' ? '/en/rss.xml' : '/rss.xml';
       aiPath={showSwitcher && switcherView === 'human' ? aiPathFor(switcherHumanPath) : undefined}
       humanPath={showSwitcher && switcherView === 'ai' ? switcherHumanPath : undefined}
     />
+    {view !== 'ai' && <QuoteDialog locale={locale} currentPath={switcherHumanPath} />}
     <SiteControls />
     {
       import.meta.env.PROD && showsPixel({ isPrerendered: Astro.isPrerendered, view }) && (

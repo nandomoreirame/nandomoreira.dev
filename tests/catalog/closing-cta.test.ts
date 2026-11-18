@@ -33,6 +33,7 @@ describe('closing CTA', () => {
     });
     expect(html).toMatch(/<a[^>]*href="\/servicos"[^>]*>[\s\S]*?Ver os serviços/);
     expect(html).not.toContain('href="/contato"');
+    expect(html).toMatch(/<button[^>]*command="show-modal"[^>]*commandfor="quote-dialog"/);
     expect(html.match(/(?<=["\s])bg-primary\b/g)).toHaveLength(1);
   });
 

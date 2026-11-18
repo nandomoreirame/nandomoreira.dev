@@ -3,6 +3,7 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getCurrentPosts, getUpcomingPosts } from '../../src/lib/content';
 import { NOW_STUDYING, NOW_UPDATED_AT } from '../../src/lib/now/now';
+import { withoutQuoteDialog } from '../helpers/without-quote-dialog';
 import NowPage from '../../src/pages/now.astro';
 import SetupPage from '../../src/pages/setup.astro';
 
@@ -16,7 +17,7 @@ const fetchImpl = vi.fn<(url: string, init?: RequestInit) => Promise<unknown>>(a
 
 const render = async (page: typeof NowPage) => {
   const container = await AstroContainer.create();
-  return container.renderToString(page);
+  return withoutQuoteDialog(await container.renderToString(page));
 };
 
 const visibleText = (html: string): string => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
@@ -222,7 +223,7 @@ describe('/now section headings', () => {
   it('styles every section h2 itself, inside or outside Prose', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
     const container = await AstroContainer.create();
-    const html = await container.renderToString(NowPage);
+    const html = withoutQuoteDialog(await container.renderToString(NowPage));
     vi.unstubAllGlobals();
     const h2s = [...html.matchAll(/<h2\b[^>]*>/g)].map(match => match[0]);
     expect(h2s).toHaveLength(8);

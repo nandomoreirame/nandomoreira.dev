@@ -2,13 +2,16 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 import { FORM_HONEYPOT } from '../../src/lib/hire/form';
 import { THEME_BOOT_SCRIPT } from '../../src/lib/theme/boot';
+import { withoutQuoteDialog } from '../helpers/without-quote-dialog';
 import Contato from '../../src/pages/contato.astro';
 
 const render = async (query = '') => {
   const container = await AstroContainer.create();
-  return container.renderToString(Contato, {
-    request: new Request(`https://nandomoreira.dev/contato${query}`),
-  });
+  return withoutQuoteDialog(
+    await container.renderToString(Contato, {
+      request: new Request(`https://nandomoreira.dev/contato${query}`),
+    }),
+  );
 };
 
 describe('/contato', () => {

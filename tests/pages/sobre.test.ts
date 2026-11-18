@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
+import { withoutQuoteDialog } from '../helpers/without-quote-dialog';
 import SobrePage from '../../src/pages/sobre.astro';
 import { getProfile } from '../../src/lib/content';
 
@@ -161,7 +162,7 @@ describe('/sobre', () => {
 
   it('has two primary calls to action: contact at the top, services in the closing card', async () => {
     const container = await AstroContainer.create();
-    const html = await container.renderToString(SobrePage);
+    const html = withoutQuoteDialog(await container.renderToString(SobrePage));
 
     // Unconditional class only: the skip link carries focus-visible:bg-primary.
     expect(html.match(/(?<=["\s])bg-primary\b/g)).toHaveLength(2);

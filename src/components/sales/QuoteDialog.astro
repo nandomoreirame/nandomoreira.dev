@@ -1,0 +1,102 @@
+---
+import { Icon } from 'astro-icon/components';
+import { budgetOptions } from '../../lib/contact/form-options';
+import { FORM_HONEYPOT } from '../../lib/hire/form';
+import type { Locale } from '../../lib/i18n/locale';
+import { salesWhatsappPath } from '../../lib/sales/contact';
+import { salesCopy } from '../../lib/sales/copy';
+import { salesOutcomeMessage } from '../../lib/sales/outcome';
+import { serviceOptionsFor, type Service } from '../../lib/sales/service-labels';
+import { salesLabelsFor } from '../../lib/sales/ui';
+
+interface Props {
+  locale?: Locale;
+  /** Root-relative path of the page the dialog sits on; the form returns here. */
+  currentPath: string;
+  preselect?: Service;
+}
+
+const { locale = 'pt-BR', currentPath, preselect } = Astro.props;
+const t = salesLabelsFor(locale);
+const { contact } = salesCopy(locale);
+const message = salesOutcomeMessage(Astro.url.searchParams.get('orcamento'), locale);
+const sent = message?.role === 'status';
+const action = `/api/hire?modal=orcamento&origem=${encodeURIComponent(currentPath)}`;
+const field =
+  'min-h-11 w-full rounded-md border border-border-strong bg-background px-md py-sm text-body text-foreground placeholder:text-muted-foreground hover:border-primary focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+const label = 'mb-xs block font-mono text-small text-muted-foreground';
+---
+
+{/* Global quote dialog: any CTA with command="show-modal" commandfor="quote-dialog" opens it, no script needed.
+    A submission returns here with ?orcamento=<outcome>#quote-dialog, which renders it open with the result. */}
+<dialog
+  id="quote-dialog"
+  aria-labelledby="quote-dialog-title"
+  open={message ? true : undefined}
+  class="m-auto max-h-dvh w-full max-w-measure overflow-y-auto rounded-lg border border-border-strong bg-surface p-lg text-foreground backdrop:bg-black/60"
+>
+  <div class="flex items-start justify-between gap-md">
+    <h2 id="quote-dialog-title" class="font-serif text-h2 font-normal text-foreground">{contact.title}</h2>
+    <button
+      type="button"
+      command="close"
+      commandfor="quote-dialog"
+      aria-label={t.close}
+      class="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-border-strong hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    >
+      <Icon name="lucide:x" class="size-4" aria-hidden="true" />
+    </button>
+  </div>
+  <p class="mt-sm text-body text-muted-foreground">{contact.lead}</p>
+
+  {message && (
+    <p role={message.role} class:list={['mt-md rounded-md border px-md py-sm text-small', sent ? 'border-success text-foreground' : 'border-destructive text-foreground']}>
+      {message.text}
+    </p>
+  )}
+
+  {!sent && (
+    <form action={action} method="post" class="mt-md flex flex-col gap-md">
+      <div>
+        <label for="vendas-nome" class={label}>{t.name}</label>
+        <input id="vendas-nome" name="nome" type="text" autocomplete="name" maxlength="200" required class={field} placeholder={t.namePlaceholder} />
+      </div>
+      <div>
+        <label for="vendas-contato" class={label}>{t.contact}</label>
+        <input id="vendas-contato" name="contato" type="text" inputmode="email" autocomplete="email" maxlength="320" required class={field} placeholder={t.contactPlaceholder} />
+      </div>
+      <div>
+        <label for="vendas-servico" class={label}>{t.need}</label>
+        <select id="vendas-servico" name="servico" class={field}>
+          {serviceOptionsFor(locale).map((option) => (
+            <option value={option.value} selected={option.value === (preselect ?? 'undecided')}>{option.label}</option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label for="vendas-orcamento" class={label}>{t.budgetField}</label>
+        <select id="vendas-orcamento" name="orcamento" class={field}>
+          <option value="">{t.budgetUndisclosed}</option>
+          {budgetOptions(locale).map((option) => (
+            <option value={option.value}>{option.label}</option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label for="vendas-mensagem" class={label}>{t.message}</label>
+        <textarea id="vendas-mensagem" name="mensagem" rows="4" maxlength="8000" class={field} placeholder={t.messagePlaceholder}></textarea>
+      </div>
+      <div hidden aria-hidden="true">
+        <label for="vendas-hp">{t.honeypot}</label>
+        <input id="vendas-hp" name={FORM_HONEYPOT} type="text" tabindex="-1" autocomplete="off" maxlength="200" />
+      </div>
+      <button type="submit" class="inline-flex min-h-11 items-center justify-center gap-xs rounded-md bg-primary px-lg text-body font-medium text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        {contact.submit}<Icon name="lucide:arrow-right" class="size-4" aria-hidden="true" />
+      </button>
+    </form>
+  )}
+
+  <a href={salesWhatsappPath(locale)} target="_blank" rel="noopener" class="mt-md inline-flex min-h-11 w-fit items-center gap-sm rounded-md border border-border-strong px-lg text-body text-foreground hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+    <Icon name="simple-icons:whatsapp" class="size-4" aria-hidden="true" />{contact.whatsapp}
+  </a>
+</dialog>

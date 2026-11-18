@@ -13,7 +13,6 @@ import { salesUrl } from '../../lib/sales/host';
 interface Props { locale?: Locale }
 const { locale = 'pt-BR' } = Astro.props;
 const { title, detail } = auditOfferFor(locale);
-const contact = `${routeFor('/contato', locale)}?servico=${AI_APP_AUDIT_SERVICE}#form-heading`;
 const headings = locale === 'en'
   ? ['When to get help', 'What I assess', 'How I work', 'Repairs and ongoing support', 'Who handles the work', 'Frequently asked questions']
   : ['Quando buscar ajuda', 'O que eu verifico no diagnóstico', 'Como eu trabalho', 'Correções e acompanhamento', 'Quem faz o trabalho', 'Dúvidas frequentes'];
@@ -36,7 +35,7 @@ const groups = [
     </nav>
     <script type="application/ld+json" set:html={jsonLd} />
     <PageHeader title={title} description={detail.hero.lead} locale={locale} />
-    <Button href={contact} arrow>{detail.hero.cta}</Button>
+    <Button arrow command="show-modal" commandfor="quote-dialog" quoteService={AI_APP_AUDIT_SERVICE}>{detail.hero.cta}</Button>
 
     {groups.map(({ id, heading, items }) => (
       <section aria-labelledby={id} class="mt-2xl border-t border-border pt-xl">
@@ -94,6 +93,6 @@ const groups = [
       </div>
     </section>
 
-    <div class="mt-xl"><Button href={contact} arrow>{detail.hero.cta}</Button></div>
+    <div class="mt-xl"><Button arrow command="show-modal" commandfor="quote-dialog" quoteService={AI_APP_AUDIT_SERVICE}>{detail.hero.cta}</Button></div>
   </article>
 </BaseLayout>

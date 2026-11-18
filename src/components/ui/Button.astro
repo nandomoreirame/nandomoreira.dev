@@ -15,9 +15,14 @@ interface Props {
   type?: 'button' | 'submit';
   /** Trailing arrow that steps forward on hover, as on the Stitch CTAs. */
   arrow?: boolean;
+  /** Invoker command for a <button>, e.g. `show-modal` with `commandfor` naming the dialog. */
+  command?: string;
+  commandfor?: string;
+  /** Service the quote dialog preselects when this button opens it. */
+  quoteService?: string;
 }
 
-const { href, variant = 'primary', disabled = false, label, target, rel, download, type = 'button', arrow = false } = Astro.props;
+const { href, variant = 'primary', disabled = false, label, target, rel, download, type = 'button', arrow = false, command, commandfor, quoteService } = Astro.props;
 
 const isLink = Boolean(href);
 const isDisabledLink = isLink && disabled;
@@ -71,6 +76,9 @@ const Tag = isLink ? 'a' : 'button';
   aria-disabled={disabled ? 'true' : undefined}
   disabled={!isLink && disabled ? true : undefined}
   type={isLink ? undefined : type}
+  command={isLink ? undefined : command}
+  commandfor={isLink ? undefined : commandfor}
+  data-quote-service={quoteService}
 >
   <slot />
   {

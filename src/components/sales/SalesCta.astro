@@ -3,15 +3,15 @@ import type { Locale } from '../../lib/i18n/locale';
 import { Icon } from 'astro-icon/components';
 import { salesCopy } from '../../lib/sales/copy';
 
-const { locale = 'pt-BR', index, contactHref = '#contato', showEyebrow = true, inset = false } = Astro.props;
+const { locale = 'pt-BR', index, service, showEyebrow = true, inset = false } = Astro.props;
 const SALES_COPY = salesCopy(locale);
 
 interface Props {
   locale?: Locale;
   /** Position in SALES_COPY.ctas, so each call on the page has its own copy. */
   index: number;
-  /** Quote CTA target; sales landing keeps #contato, main site uses /contato. */
-  contactHref?: string;
+  /** Service the quote dialog preselects. */
+  service?: string;
   showEyebrow?: boolean;
   /** Skip max-w-page padding when the parent layout already constrains the column. */
   inset?: boolean;
@@ -22,7 +22,7 @@ const id = `cta-${index + 1}-title`;
 const shell = inset ? 'py-xl lg:py-2xl' : 'mx-auto w-full max-w-page px-lg py-xl lg:py-2xl';
 ---
 
-{/* A quote call between the landing sections; it jumps to the form or contact page. */}
+{/* A quote call between the landing sections; it opens the quote dialog. */}
 <section data-sales-cta aria-labelledby={id} class="border-t border-border">
   <div class={shell}>
     <div class="flex flex-col gap-lg rounded-lg border border-border-strong bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-primary sm:p-xl lg:flex-row lg:items-center lg:justify-between">
@@ -31,12 +31,15 @@ const shell = inset ? 'py-xl lg:py-2xl' : 'mx-auto w-full max-w-page px-lg py-xl
         <h2 id={id} class="font-serif text-h1 font-normal text-pretty text-foreground">{copy.title}</h2>
         <p class="max-w-measure text-body text-muted-foreground">{copy.text}</p>
       </div>
-      <a
-        href={contactHref}
+      <button
+        type="button"
+        command="show-modal"
+        commandfor="quote-dialog"
+        data-quote-service={service}
         class="inline-flex min-h-11 w-fit shrink-0 items-center gap-xs rounded-md bg-primary px-lg text-body font-medium text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         {SALES_COPY.ctaButton}<Icon name="lucide:arrow-right" class="size-4" aria-hidden="true" />
-      </a>
+      </button>
     </div>
   </div>
 </section>

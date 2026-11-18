@@ -1,9 +1,7 @@
 ---
-import SalesLandingPage from '../../../components/pages/SalesLandingPage.astro';
 import { EN_PUBLISHED } from '../../../lib/i18n/live';
 import ServicesPage from '../../../components/pages/ServicesPage.astro';
-import { isSalesHost } from '../../../lib/sales/host';
 export const prerender = false;
 if (!EN_PUBLISHED) return new Response(null, {status: 404});
 ---
-{isSalesHost(Astro.url) ? <SalesLandingPage locale="en" /> : <ServicesPage locale="en" />}
+<ServicesPage locale="en" />
