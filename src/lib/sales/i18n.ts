@@ -2,12 +2,11 @@ import type { Locale } from '../i18n/locale';
 
 /** Public service names keep the API service identifiers unchanged. */
 export const SALES_SLUGS_EN: Readonly<Record<string, string>> = {
-  'site-institucional': 'website',
-  'landing-page': 'landing-page',
-  blog: 'blog',
-  'loja-virtual': 'online-store',
-  'produto-web': 'web-product',
-  'automacao-ia': 'ai-automation',
+  'auditoria-apps-ia': 'ai-app-audit',
+  'produtos-web': 'web-products',
+  'ia-dados-automacao': 'ai-data-automation',
+  'governanca-ia': 'ai-governance',
+  'sites-lojas-virtuais': 'websites-stores',
 };
 
 const englishByPortuguese = new Map(Object.entries(SALES_SLUGS_EN));

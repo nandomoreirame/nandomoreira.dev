@@ -12,6 +12,7 @@ export const SERVICE_LABELS: Record<Service, string> = {
   'web-product': 'Produto web completo',
   automation: 'Automação e IA',
   'ai-app-audit': 'Auditoria e correção de apps feitas com IA',
+  'ai-governance': 'Governança de IA',
   undecided: 'Ainda não sei',
 };
 
@@ -28,6 +29,7 @@ const SERVICE_LABELS_EN: Record<Service, string> = {
   'web-product': 'Complete web product',
   automation: 'Automation and AI',
   'ai-app-audit': 'Audit and repair for AI-built apps',
+  'ai-governance': 'AI governance',
   undecided: 'Not sure yet',
 };
 export const serviceLabelsFor = (locale: Locale = 'pt-BR'): Record<Service, string> =>

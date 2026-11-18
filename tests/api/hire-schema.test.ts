@@ -65,6 +65,7 @@ describe('hireSchema', () => {
       'web-product',
       'automation',
       'ai-app-audit',
+      'ai-governance',
       'undecided',
     ]);
   });
