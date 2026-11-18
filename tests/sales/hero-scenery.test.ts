@@ -28,15 +28,6 @@ describe('sales hero scenery', () => {
     expect(scenery(await render())).toMatch(/<svg[^>]*class="[^"]*\boverflow-visible\b/);
   });
 
-  it('moves against the windows: parallax layers at distinct negative depths', async () => {
-    const depths = [...scenery(await render()).matchAll(/data-parallax[^>]*--depth:\s*(-[\d.]+)/g)].map(m =>
-      Number(m[1]),
-    );
-    expect(depths.length).toBeGreaterThanOrEqual(3);
-    expect(new Set(depths).size).toBe(depths.length);
-    expect(depths.every(depth => depth < 0)).toBe(true);
-  });
-
   it('animates with the shared CSS scenery hooks, no script', async () => {
     const svg = scenery(await render());
     for (const hook of ['data-float', 'data-pulse', 'data-packet', 'data-cursor']) {

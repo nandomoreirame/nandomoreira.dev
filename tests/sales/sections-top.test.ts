@@ -41,12 +41,10 @@ describe('SalesHero', () => {
     expect(await html(SalesHero)).toMatch(/data-hero-art[^>]*aria-hidden="true"|aria-hidden="true"[^>]*data-hero-art/);
   });
 
-  it('layers the art like the home portrait: tilt on the frame, parallax at three depths', async () => {
+  it('renders the browser windows without pointer hooks', async () => {
     const out = await html(SalesHero);
-    expect(out).toMatch(/data-hero-art[^>]*data-parallax[^>]*data-tilt|data-parallax[^>]*data-tilt[^>]*data-hero-art/);
-    const depths = [...out.matchAll(/--depth:\s*([\d.]+)/g)].map(match => Number(match[1]));
-    expect(depths).toHaveLength(4);
-    expect(new Set(depths).size).toBe(4);
+    expect(out).toContain('data-hero-art');
+    expect(out).not.toMatch(/data-parallax|data-tilt/);
   });
 });
 

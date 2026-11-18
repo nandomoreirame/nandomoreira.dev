@@ -7,9 +7,9 @@ export interface PageScripts {
   scripts: string[];
 }
 
-export const POINTER_MARKER = 'data-pointer-field';
+export const SITE_CONTROLS_MARKER = 'data-copied';
 // Raised from 1536 on 2026-10-19 (command-palette): Vite wraps the loader's import() in __vitePreload (~717 B gzip).
-export const POINTER_BUDGET_BYTES = 2304;
+export const SITE_CONTROLS_BUDGET_BYTES = 2304;
 
 /**
  * Every executable script of a page: inline bodies, plus external ones read
@@ -70,12 +70,12 @@ export const scriptViolations = (pages: PageScripts[]): string[] =>
           ? [`${route}: audio preview is ${size} B gzip, budget ${NOW_PREVIEW_BUDGET_BYTES}`]
           : [];
       }
-      if (!script.includes(POINTER_MARKER)) return [`${route}: script outside the allowlist`];
-      // The effect covers the whole site since 2026-10-08: any page may carry it.
+      if (!script.includes(SITE_CONTROLS_MARKER)) return [`${route}: script outside the allowlist`];
+      // The controls cover the whole site since 2026-10-08: any page may carry it.
       const problems: string[] = [];
       const size = gzipSync(script).length;
-      if (size > POINTER_BUDGET_BYTES) {
-        problems.push(`${route}: pointer effect is ${size} B gzip, budget ${POINTER_BUDGET_BYTES}`);
+      if (size > SITE_CONTROLS_BUDGET_BYTES) {
+        problems.push(`${route}: shared controls script is ${size} B gzip, budget ${SITE_CONTROLS_BUDGET_BYTES}`);
       }
       return problems;
     }),

@@ -152,11 +152,11 @@ describe('/contato', () => {
     expect(await render()).toContain('href="/go/contato/email"');
   });
 
-  it('ships no client JavaScript besides the pointer effect', async () => {
+  it('ships no client JavaScript besides the shared site controls', async () => {
     const html = await render();
     const scripts = [...html.matchAll(/(<script\b[^>]*>)([\s\S]*?)<\/script>/g)];
 
-    // JSON-LD is data the browser never executes. The pointer effect and the
+    // JSON-LD is data the browser never executes. The shared site controls and the
     // theme boot, byte for byte (theme-modes, REQ-010), are the named
     // exceptions; anything else is an island.
     for (const [, tag, body] of scripts) {
@@ -164,7 +164,7 @@ describe('/contato', () => {
       // LiveBar ships a small fetch script (layout i18n); the real gate is
       // tests/design-system/no-client-js.build-test.ts.
       expect(tag, `executable script on the page: ${tag}`).toMatch(
-        /application\/ld\+json|PointerField\.astro|LiveBar\.astro/,
+        /application\/ld\+json|SiteControls\.astro|LiveBar\.astro/,
       );
     }
 

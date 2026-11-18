@@ -38,7 +38,7 @@ describe('CopyButton', () => {
 
 describe('copy feedback in the single site script', () => {
   it('sets data-copied while confirming, and clears it after', () => {
-    const script = readFileSync('src/components/art/PointerField.astro', 'utf8');
+    const script = readFileSync('src/components/layout/SiteControls.astro', 'utf8');
     expect(script).toContain("toggleAttribute('data-copied', true)");
     expect(script).toContain("removeAttribute('data-copied')");
   });

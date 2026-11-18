@@ -36,7 +36,7 @@ const BY_LOCALE: Record<Locale, Colophon> = {
       },
       {
         label: 'Leve por padrão',
-        text: 'Um único script no navegador, com menos de 1,5 KB, para o efeito do ponteiro e os botões de copiar. As artes dos projetos são SVG gerado no servidor.',
+        text: 'Um script compartilhado cuida de controles como a busca e os botões de copiar. As artes dos projetos são SVG gerado no servidor.',
       },
       {
         label: 'Privacidade',
@@ -65,7 +65,7 @@ const BY_LOCALE: Record<Locale, Colophon> = {
       },
       {
         label: 'Light by default',
-        text: 'A single browser script, under 1.5 KB, for the pointer effect and the copy buttons. Project art is SVG generated on the server.',
+        text: 'A shared browser script handles controls such as search and copy buttons. Project art is SVG generated on the server.',
       },
       {
         label: 'Privacy',

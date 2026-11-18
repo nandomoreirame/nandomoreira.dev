@@ -128,9 +128,9 @@ describe('SalesLayout', () => {
     expect(await render()).toMatch(/group-data-scrolled:min-h-9/);
   });
 
-  it('reuses only the pointer field of the main site, not its header or footer', async () => {
+  it('renders with a plain background and its own navigation', async () => {
     const html = await render();
-    expect(html).toMatch(/<body[^>]*data-pointer-field/);
+    expect(html).not.toContain('data-pointer-field');
     // The main site menu links the blog; the sales frame never does.
     expect(html).not.toContain('href="/posts"');
   });

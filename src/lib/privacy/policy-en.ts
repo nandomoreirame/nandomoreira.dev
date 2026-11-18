@@ -17,7 +17,7 @@ export const privacySectionsEn: PolicySection[] = [
     title: 'What is not collected',
     paragraphs: [
       'The site does not use tracking cookies, ad pixels, session recording, or third-party analytics. The visit counting described in the next section runs on the server itself and does not store your IP or your name. While you only browse, it does not say who you are; if you submit the form or download the résumé, the pages you saw that day go along with the name, company, and e-mail you provided.',
-      'Fonts and styles are served from this domain. The site script drives the pointer effect and the Copy button, and sends nothing anywhere. Comments on current posts load Giscus, as the dedicated section describes.',
+      'Fonts and styles are served from this domain. The site script handles controls such as the Copy button, and sends nothing anywhere. Comments on current posts load Giscus, as the dedicated section describes.',
       'One exception: an older blog post shows an image hosted on CodePen. When you open that post, your browser requests the image from CodePen, which receives your IP address as in any request.',
     ],
   },

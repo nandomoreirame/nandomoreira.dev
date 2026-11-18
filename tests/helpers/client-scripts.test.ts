@@ -13,7 +13,7 @@ import {
   scriptViolations,
 } from './client-scripts';
 
-const POINTER = "document.querySelectorAll('[data-pointer-field]')";
+const SITE_CONTROLS = "document.querySelectorAll('[data-copied]')";
 const PREVIEW = "document.querySelectorAll('[data-now-preview]')";
 const LIVE_BAR = `document.querySelector('[${LIVE_BAR_MARKER}]')`;
 const GISCUS = `document.querySelector('[${GISCUS_MARKER}]')`;
@@ -25,21 +25,21 @@ describe('executableScripts', () => {
   });
 
   it('returns inline scripts, which is how Astro ships a small component script', () => {
-    expect(executableScripts(`<script type="module">${POINTER}</script>`)).toEqual([POINTER]);
+    expect(executableScripts(`<script type="module">${SITE_CONTROLS}</script>`)).toEqual([SITE_CONTROLS]);
   });
 
   it('reads an external script through the given reader', () => {
     const html = '<script type="module" src="/_astro/x.js"></script>';
-    expect(executableScripts(html, () => POINTER)).toEqual([POINTER]);
+    expect(executableScripts(html, () => SITE_CONTROLS)).toEqual([SITE_CONTROLS]);
   });
 });
 
 describe('scriptViolations', () => {
-  it('accepts the pointer effect on the listings and on a case page', () => {
+  it('accepts the shared site controls on the listings and on a case page', () => {
     expect(
       scriptViolations([
-        { route: '/lab', scripts: [POINTER] },
-        { route: '/portfolio/financial-normalization', scripts: [POINTER] },
+        { route: '/lab', scripts: [SITE_CONTROLS] },
+        { route: '/portfolio/financial-normalization', scripts: [SITE_CONTROLS] },
       ]),
     ).toEqual([]);
   });
@@ -50,35 +50,35 @@ describe('scriptViolations', () => {
     ]);
   });
 
-  it('accepts the pointer effect on every page, since it covers the whole site', () => {
+  it('accepts the shared site controls on every page, since it covers the whole site', () => {
     expect(
       scriptViolations([
-        { route: '/', scripts: [POINTER] },
-        { route: '/sobre', scripts: [POINTER] },
-        { route: '/fluxo-rpi-claude-code-grok-codex', scripts: [POINTER] },
+        { route: '/', scripts: [SITE_CONTROLS] },
+        { route: '/sobre', scripts: [SITE_CONTROLS] },
+        { route: '/fluxo-rpi-claude-code-grok-codex', scripts: [SITE_CONTROLS] },
       ]),
     ).toEqual([]);
   });
 
-  it('rejects the pointer effect above 2304 B gzip', () => {
-    const bloated = `${POINTER};${randomBytes(3000).toString('hex')}`;
+  it('rejects the shared site controls above 2304 B gzip', () => {
+    const bloated = `${SITE_CONTROLS};${randomBytes(3000).toString('hex')}`;
     const [violation] = scriptViolations([{ route: '/lab', scripts: [bloated] }]);
-    expect(violation).toMatch(/^\/lab: pointer effect is \d+ B gzip, budget 2304$/);
+    expect(violation).toMatch(/^\/lab: shared controls script is \d+ B gzip, budget 2304$/);
   });
 
-  it('accepts the pointer effect with the palette loader, up to 2304 B gzip', () => {
+  it('accepts the shared site controls with the palette loader, up to 2304 B gzip', () => {
     // Random hex compresses to about half: ~3600 chars land near 1.9 KB gzip, above the old 1536.
-    const loaded = `${POINTER};${randomBytes(1800).toString('hex')}`;
+    const loaded = `${SITE_CONTROLS};${randomBytes(1800).toString('hex')}`;
     expect(scriptViolations([{ route: '/lab', scripts: [loaded] }])).toEqual([]);
   });
 
-  it('accepts the audio preview script on /now and /en/now, beside the pointer effect', () => {
-    expect(scriptViolations([{ route: '/now', scripts: [POINTER, PREVIEW] }])).toEqual([]);
-    expect(scriptViolations([{ route: '/en/now', scripts: [POINTER, PREVIEW] }])).toEqual([]);
+  it('accepts the audio preview script on /now and /en/now, beside the shared site controls', () => {
+    expect(scriptViolations([{ route: '/now', scripts: [SITE_CONTROLS, PREVIEW] }])).toEqual([]);
+    expect(scriptViolations([{ route: '/en/now', scripts: [SITE_CONTROLS, PREVIEW] }])).toEqual([]);
   });
 
   it('rejects the audio preview script on any other page', () => {
-    expect(scriptViolations([{ route: '/sobre', scripts: [POINTER, PREVIEW] }])).toEqual([
+    expect(scriptViolations([{ route: '/sobre', scripts: [SITE_CONTROLS, PREVIEW] }])).toEqual([
       '/sobre: audio preview outside /now',
     ]);
   });
@@ -90,7 +90,7 @@ describe('scriptViolations', () => {
   });
 
   it('accepts the live bar sync on any page and rejects it above 768 B gzip', () => {
-    expect(scriptViolations([{ route: '/sobre', scripts: [POINTER, LIVE_BAR] }])).toEqual([]);
+    expect(scriptViolations([{ route: '/sobre', scripts: [SITE_CONTROLS, LIVE_BAR] }])).toEqual([]);
     const bloated = `${LIVE_BAR};${randomBytes(3000).toString('hex')}`;
     const [violation] = scriptViolations([{ route: '/sobre', scripts: [bloated] }]);
     expect(violation).toMatch(/^\/sobre: live bar sync is \d+ B gzip, budget 768$/);
@@ -122,7 +122,7 @@ describe('scriptViolations', () => {
   });
 
   it('still rejects a third, unnamed script on /now', () => {
-    expect(scriptViolations([{ route: '/now', scripts: [POINTER, PREVIEW, 'console.log(1)'] }])).toEqual([
+    expect(scriptViolations([{ route: '/now', scripts: [SITE_CONTROLS, PREVIEW, 'console.log(1)'] }])).toEqual([
       '/now: script outside the allowlist',
     ]);
   });

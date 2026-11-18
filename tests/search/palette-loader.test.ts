@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { viewFor } from '../../src/lib/search/controller';
 
-const source = readFileSync('src/components/art/PointerField.astro', 'utf8');
+const source = readFileSync('src/components/layout/SiteControls.astro', 'utf8');
 const bare = readFileSync('src/lib/search/bare-letter.ts', 'utf8');
 const loader = source.slice(
   source.indexOf('// Command palette loader'),

@@ -258,9 +258,9 @@ describe('generateArt', () => {
     expect(generateArt({ slug: 'x', block: 'ai-product', aspect: 'banner' })).toContain('viewBox="0 0 210 90"');
   });
 
-  it('splits the drawing into three depth layers for the parallax', () => {
+  it('splits the drawing into three groups for the banner drift', () => {
     const svg = generateArt({ slug: 'x', block: 'professional', aspect: 'card' });
-    expect(svg.match(/style="--depth:\d"/g)).toHaveLength(3);
+    expect(svg.match(/class="art-drift"/g)).toHaveLength(3);
   });
 });
 

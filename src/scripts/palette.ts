@@ -1,6 +1,6 @@
 /**
  * The command palette (docs/specs/command-palette), loaded on demand by the
- * loader in PointerField.astro. Third named JS exception: this file must stay
+ * loader in SiteControls.astro. Third named JS exception: this file must stay
  * under 4 KB gzip (tests/helpers/client-scripts.ts). Text only, never innerHTML.
  */
 import type { Locale } from '../lib/i18n/locale';

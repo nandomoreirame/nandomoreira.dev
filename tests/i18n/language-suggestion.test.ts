@@ -30,7 +30,7 @@ describe('LanguageSuggestion', () => {
 });
 
 describe('the site script', () => {
-  const script = readFileSync('src/components/art/PointerField.astro', 'utf8');
+  const script = readFileSync('src/components/layout/SiteControls.astro', 'utf8');
 
   it('reveals the suggestion from navigator.languages and never redirects', () => {
     expect(script).toContain('[data-lang-suggest]');

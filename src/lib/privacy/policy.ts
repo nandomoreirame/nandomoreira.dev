@@ -68,7 +68,7 @@ export const privacySections: PolicySection[] = [
     title: 'O que não é coletado',
     paragraphs: [
       'O site não usa cookies de rastreamento, pixel de anúncio, gravação de sessão nem serviços de analytics de terceiros. A contagem de visitas descrita na seção seguinte roda no próprio servidor e não guarda seu IP nem seu nome. Enquanto você só navega, ela não diz quem você é; se você enviar o formulário ou baixar o currículo, as páginas que viu naquele dia passam a ir junto com o nome, a empresa e o e-mail que você informou.',
-      'Fontes e estilos são servidos pelo próprio domínio. O script do site faz o efeito do ponteiro e o botão Copiar, e não envia nada a lugar nenhum. Os comentários dos textos atuais carregam o Giscus, como a seção própria descreve.',
+      'Fontes e estilos são servidos pelo próprio domínio. O script do site ativa controles como o botão Copiar, e não envia nada a lugar nenhum. Os comentários dos textos atuais carregam o Giscus, como a seção própria descreve.',
       'Uma exceção: um texto antigo do blog exibe uma imagem hospedada no CodePen. Ao abrir esse texto, seu navegador pede a imagem ao CodePen, que recebe seu endereço IP como em qualquer requisição.',
     ],
   },

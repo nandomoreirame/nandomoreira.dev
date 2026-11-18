@@ -250,11 +250,6 @@
   display: none;
 }
 
-:root:has(#reader-on:checked) [data-pointer-field]::before,
-:root:has(#reader-on:checked) [data-pointer-field]::after {
-  display: none;
-}
-
 /* The title shares the text column. */
 :root:has(#reader-on:checked) [data-reader-article] {
   max-width: var(--reader-measure, 640px);
@@ -1260,21 +1255,7 @@
   transform-origin: left;
 }
 
-/* Generative case art (docs/specs/generative-case-art). Colours only through
-   tokens; motion only under no-preference. Registered so the glow can ease
-   after the cursor instead of jumping to it. */
-@property --gx {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: -9999px;
-}
-
-@property --gy {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: -9999px;
-}
-
+/* Generative case art uses theme tokens and respects reduced motion. */
 @layer components {
   .art {
     display: block;
@@ -1341,50 +1322,10 @@
     stroke-width: 0.25;
   }
 
-  /* Without the script --mx and --my fall back to the centre: no offset. */
-  .art-layer {
-    transform-box: view-box;
-    transform-origin: center;
-    transform: translate(
-      calc((var(--mx, 0.5) - 0.5) * var(--depth) * 6px),
-      calc((var(--my, 0.5) - 0.5) * var(--depth) * 4px)
-    );
-  }
-
   .art-banner {
     aspect-ratio: 21 / 9;
   }
 
-  /* Decorative dot grid. The amber copy shows only near the cursor, through
-     a mask the script positions; the neutral copy is always there. */
-  [data-pointer-field] {
-    position: relative;
-    isolation: isolate;
-  }
-
-  [data-pointer-field]::before,
-  [data-pointer-field]::after {
-    content: '';
-    /* Fixed to the viewport: one layer covers the whole page at any scroll,
-       and the glow is placed in viewport coordinates, with nothing to offset. */
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    /* Half strength at rest: the grid is texture, the amber glow is the contrast. */
-    background-image: radial-gradient(circle, color-mix(in oklch, var(--color-border) 50%, transparent) 1px, transparent 1.5px);
-    background-size: var(--spacing-md) var(--spacing-md);
-  }
-
-  [data-pointer-field]::after {
-    background-image: radial-gradient(circle, var(--color-primary) 1px, transparent 1.5px);
-    mask-image: radial-gradient(circle 7rem at var(--gx) var(--gy), black, transparent);
-    opacity: 0;
-  }
-
-  [data-pointer-field][data-active]::after {
-    opacity: 1;
-  }
 }
 
 @keyframes art-drift {
@@ -1398,22 +1339,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-pointer-field]::after {
-    transition:
-      opacity var(--duration-base) var(--ease-out),
-      --gx var(--duration-base) var(--ease-out),
-      --gy var(--duration-base) var(--ease-out);
-  }
-
-  /* First paint after enter: place the glow, then ease later moves. */
-  [data-pointer-field][data-snap]::after {
-    transition: opacity var(--duration-base) var(--ease-out);
-  }
-
-  .art-layer {
-    transition: transform var(--duration-base) var(--ease-out);
-  }
-
   /* Only the case banner moves on its own; fifteen cards moving at once in
      the grid would tire the eye (REQ-011). */
   .art-banner .art-drift {
@@ -1477,35 +1402,6 @@
 
   [data-float] {
     animation: scenery-float var(--duration) var(--delay) ease-in-out infinite alternate;
-  }
-}
-
-/*
- * Parallax on hover, with no script of its own: the site script already
- * writes the pointer position to --gx/--gy on the body and marks it
- * data-active while the mouse moves (PointerField.astro). Each layer shifts
- * by its distance from the viewport centre times its --depth; opposite signs
- * slide against each other. `translate` composes with the transforms the
- * animations use. Touch, no JavaScript or reduced motion: everything stays put.
- */
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  [data-parallax] {
-    transition: translate 900ms var(--ease-out);
-  }
-
-  [data-pointer-field][data-active] [data-parallax] {
-    translate: calc((var(--gx) - 50vw) * var(--depth)) calc((var(--gy) - 50vh) * var(--depth));
-  }
-
-  /* The portrait also turns toward the pointer, a slight 3D turn with
-     perspective: mouse to the right, it looks right; below, it looks down.
-     --tx/--ty (the pointer relative to the portrait's own box, -0.5 to 0.5)
-     come from the same script. At rest both fall back to 0: no tilt. */
-  [data-tilt] {
-    transform: perspective(1200px) rotateY(calc(var(--tx, 0) * 24deg)) rotateX(calc(var(--ty, 0) * -18deg));
-    transition:
-      translate 900ms var(--ease-out),
-      transform 900ms var(--ease-out);
   }
 }
 

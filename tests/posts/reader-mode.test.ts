@@ -7,7 +7,7 @@ import { READER_SETTINGS, READER_SWITCH_ID, readerInputId } from '../../src/lib/
 
 const css = readFileSync('src/styles/global.css', 'utf8');
 const page = readFileSync('src/components/pages/PostPage.astro', 'utf8');
-const script = readFileSync('src/components/art/PointerField.astro', 'utf8');
+const script = readFileSync('src/components/layout/SiteControls.astro', 'utf8');
 
 const render = async () => (await AstroContainer.create()).renderToString(ReaderMode);
 
@@ -113,8 +113,6 @@ describe('reading mode styles', () => {
   it('hides the site around the article, the main image included', () => {
     expect(css).toContain(`${on} :is([data-site-header], [data-reader-hide])`);
     expect(rule(`${on} :is([data-site-header], [data-reader-hide])`)).toMatch(/display:\s*none/);
-    // The dot grid and its glow are page texture, not text.
-    expect(rule(`${on} [data-pointer-field]::before,\n${on} [data-pointer-field]::after`)).toMatch(/display:\s*none/);
   });
 
   it('marks the post chrome and the cover or art for hiding', () => {

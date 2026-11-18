@@ -65,7 +65,7 @@ describe('header fill without JavaScript', () => {
 describe('scroll state in the single site script', () => {
   it('toggles data-scrolled on the header from the scroll position, passively', async () => {
     const { readFileSync } = await import('node:fs');
-    const script = readFileSync('src/components/art/PointerField.astro', 'utf8');
+    const script = readFileSync('src/components/layout/SiteControls.astro', 'utf8');
 
     expect(script).toContain("querySelector('[data-site-header]')");
     expect(script).toContain("toggleAttribute('data-scrolled'");
@@ -77,7 +77,7 @@ describe('scroll state in the single site script', () => {
     // (forced-reflow insight: 84 ms inline, 45 ms deferred one frame,
     // 2026-10-09). Anchors and restored positions fire scroll anyway.
     const { readFileSync } = await import('node:fs');
-    const script = readFileSync('src/components/art/PointerField.astro', 'utf8');
+    const script = readFileSync('src/components/layout/SiteControls.astro', 'utf8');
     expect(script).not.toMatch(/requestAnimationFrame\(sync\)|^\s*sync\(\);/m);
     expect(script).toContain("addEventListener('scroll', sync, { passive: true })");
   });

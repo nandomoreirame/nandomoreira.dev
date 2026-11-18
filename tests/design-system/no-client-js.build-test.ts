@@ -9,7 +9,7 @@ import {
   NOW_PREVIEW_MARKER,
   TURNSTILE_MARKER,
   PALETTE_MARKER,
-  POINTER_MARKER,
+  SITE_CONTROLS_MARKER,
   executableScripts,
   paletteChunkViolations,
   scriptViolations,
@@ -97,14 +97,14 @@ describe('client JavaScript', () => {
     expect(existsSync('dist/server/entry.mjs')).toBe(true);
   });
 
-  it('ships only the pointer effect, only where allowed, within budget', async () => {
+  it('ships only the shared site controls, only where allowed, within budget', async () => {
     const pages = [...(await Promise.all(SSR_ROUTES.map(served))), ...prerendered()];
     expect(scriptViolations(pages)).toEqual([]);
   });
 
   it.each(['/', '/lab', '/sobre'])('actually ships the effect on %s, so the gate is not vacuous', async route => {
     const { scripts } = await served(route);
-    expect(scripts.some(script => script.includes(POINTER_MARKER))).toBe(true);
+    expect(scripts.some(script => script.includes(SITE_CONTROLS_MARKER))).toBe(true);
   });
 
   it.each(['/', '/sobre', '/servicos'])(
@@ -139,7 +139,7 @@ describe('client JavaScript', () => {
     for (const file of files) {
       const body = readFileSync(join(dir, file), 'utf8');
       expect(
-        body.includes(POINTER_MARKER) ||
+        body.includes(SITE_CONTROLS_MARKER) ||
           body.includes(NOW_PREVIEW_MARKER) ||
           body.includes(LIVE_BAR_MARKER) ||
           body.includes(PALETTE_MARKER) ||

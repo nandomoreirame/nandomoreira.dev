@@ -6,7 +6,7 @@
  * an envelope (the notification e-mail) and a globe with a live ring (on the
  * air), joined by a dashed route that runs round the frame from the talk to
  * the globe. The frame covers the middle, so everything sits in the band
- * around it and the parallax reveals a little more as the pointer moves.
+ * around it.
  *
  * Motion is CSS only, from the shared scenery rules in global.css (the same
  * hooks as the home portrait's PortraitBackdrop), and only without reduced
@@ -47,7 +47,7 @@ const SPARKS = [
 >
   <g stroke="var(--color-primary)">
     {/* The route: a faint dashed line with packets of light running along it. */}
-    <g data-parallax style="--depth: -0.015">
+    <g>
       <path d={ROUTE} stroke-width="1" stroke-dasharray="2 6" opacity="0.45" />
       {
         PACKETS.map((index) => (
@@ -57,7 +57,7 @@ const SPARKS = [
     </g>
 
     {/* The store and the delivery window, on the left. */}
-    <g data-parallax style="--depth: -0.03" stroke-width="1.5">
+    <g stroke-width="1.5">
       <g data-float style={timing(0, 4, 6, 10)}>
         <path d="M14 214 h34 l14 16 l-14 16 h-34 z" opacity="0.8" />
         <circle cx="24" cy="230" r="3" />
@@ -80,7 +80,7 @@ const SPARKS = [
     </g>
 
     {/* The first talk, payments, the e-mail and the site on the air. */}
-    <g data-parallax style="--depth: -0.045" stroke-width="1.5">
+    <g stroke-width="1.5">
       <g data-float style={timing(2, 4, 6, 10)}>
         <path d="M18 14 h98 a10 10 0 0 1 10 10 v32 a10 10 0 0 1 -10 10 h-60 l-16 14 v-14 h-22 a10 10 0 0 1 -10 -10 v-32 a10 10 0 0 1 10 -10 z" fill="var(--color-background)" opacity="0.9" />
         <rect data-typing style="--delay: 0.4s" x="24" y="30" width="62" height="5" rx="1" fill="var(--color-primary)" stroke="none" />
@@ -106,10 +106,10 @@ const SPARKS = [
     </g>
 
     {/* Loose dots and sparks, closest to the viewer. */}
-    <g data-parallax style="--depth: -0.06" fill="var(--color-primary)" stroke="none">
+    <g fill="var(--color-primary)" stroke="none">
       {DOTS.map(([cx, cy, r], index) => <circle data-float style={timing(index, 9, 5, 9)} cx={cx} cy={cy} r={r} opacity="0.7" />)}
     </g>
-    <g data-parallax style="--depth: -0.075" stroke-width="1.5" opacity="0.7">
+    <g stroke-width="1.5" opacity="0.7">
       {SPARKS.map(([x, y], index) => <path data-pulse style={timing(index, 11, 3, 6)} d={`M${x - 5} ${y} h10 M${x} ${y - 5} v10`} />)}
     </g>
   </g>

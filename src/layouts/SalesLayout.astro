@@ -7,7 +7,7 @@ import { SALES_HOST_LIVE, salesPath, salesUrl } from '../lib/sales/host';
 import { serviceLd } from '../lib/sales/service-ld';
 import { contactGoPath } from '../lib/analytics/outbound';
 import FloatingActions from '../components/sales/FloatingActions.astro';
-import PointerField from '../components/art/PointerField.astro';
+import SiteControls from '../components/layout/SiteControls.astro';
 import serifHeadingFont from '../assets/fonts/newsreader-latin-variable.woff2?url';
 import sansBodyFont from '../assets/fonts/inter-latin-variable.woff2?url';
 import { THEME_BOOT_SCRIPT } from '../lib/theme/boot';
@@ -92,7 +92,7 @@ const link =
     <link rel="preload" href={serifHeadingFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sansBodyFont} as="font" type="font/woff2" crossorigin />
   </head>
-  <body data-pointer-field>
+  <body>
     <div id="topo"></div>
     <a
       href="#main"
@@ -144,6 +144,6 @@ const link =
       </div>
     </footer>
     <FloatingActions locale={locale} />
-    <PointerField />
+    <SiteControls />
   </body>
 </html>

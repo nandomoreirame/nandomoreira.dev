@@ -7,7 +7,7 @@ import { POST_TOC_ID, tocFrom } from '../../src/lib/posts/toc';
 
 const css = readFileSync('src/styles/global.css', 'utf8');
 const page = readFileSync('src/components/pages/PostPage.astro', 'utf8');
-const script = readFileSync('src/components/art/PointerField.astro', 'utf8');
+const script = readFileSync('src/components/layout/SiteControls.astro', 'utf8');
 
 const heading = (depth: number, slug: string, text = slug) => ({ depth, slug, text });
 

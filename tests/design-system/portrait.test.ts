@@ -97,33 +97,7 @@ describe('Portrait', () => {
     expect(rows.some(([x, y]) => x! < 150 && y! > 700)).toBe(true);
   });
 
-  it('splits the drawing into parallax layers at different depths, the portrait moving against the scenery', async () => {
-    const html = await render({ name: 'F' });
-    const depths = [...html.matchAll(/data-parallax[^>]*--depth:\s*(-?[\d.]+)/g)].map(([, depth]) => Number(depth));
-    const portrait = Number(html.match(/<picture[^>]*--depth:\s*(-?[\d.]+)/)?.[1]);
-
-    expect(new Set(depths).size).toBeGreaterThan(2);
-    expect(depths.some(depth => Math.sign(depth) !== Math.sign(portrait))).toBe(true);
-  });
-
-  it('drives the parallax from the pointer variables the site script already writes, adding no script', () => {
-    const source = readFileSync('src/components/ui/Portrait.astro', 'utf8');
-    const css = readFileSync('src/styles/global.css', 'utf8');
-    const source2 = css.slice(css.indexOf('Scenery motion'));
-
-    expect(source).not.toContain('<script');
-    expect(source2).toContain('var(--gx)');
-    expect(source2).toMatch(/\[data-pointer-field\]\[data-active\]/);
-    expect(source2).toContain('(pointer: fine)');
-    expect(source2).toContain('prefers-reduced-motion: no-preference');
-  });
-
-  it('tilts the portrait toward the pointer, in CSS fed by the --tx/--ty the site script writes', async () => {
-    const html = await render({ name: 'F' });
-    const css = readFileSync('src/styles/global.css', 'utf8');
-    const scenery = css.slice(css.indexOf('Scenery motion'));
-
-    expect(html).toMatch(/<picture[^>]*data-tilt/);
-    expect(scenery).toMatch(/\[data-tilt\][^}]*perspective\([^}]*var\(--tx, 0\)[^}]*var\(--ty, 0\)/);
+  it('renders the portrait without pointer hooks', async () => {
+    expect(await render({ name: 'F' })).not.toMatch(/data-parallax|data-tilt/);
   });
 });
