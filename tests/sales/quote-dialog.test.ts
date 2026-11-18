@@ -38,5 +38,6 @@ describe('global QuoteDialog and CTA triggers', () => {
     const source = readFileSync('src/components/layout/SiteControls.astro', 'utf8');
     expect(source).toContain('data-quote-service');
     expect(source).toContain('vendas-servico');
+    expect(source).toContain('showModal');
   });
 });

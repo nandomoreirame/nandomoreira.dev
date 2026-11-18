@@ -41,7 +41,8 @@ const SAFE_PATH = /^\/(?!\/)[^\\\s\u0000-\u001f]*$/;
 export const quoteOriginOf = (url: URL, en: boolean = EN_PUBLISHED): string | undefined => {
   if (url.searchParams.get('modal') !== 'orcamento') return undefined;
   const origin = url.searchParams.get('origem') ?? '';
-  if (!SAFE_PATH.test(origin)) return salesPath();
+  const fallback = en && origin.startsWith('/en') ? salesPath(undefined, false, 'en') : salesPath();
+  if (!SAFE_PATH.test(origin)) return fallback;
   const path = new URL(origin, 'https://nandomoreira.dev').pathname;
   return !en && (path === '/en' || path.startsWith('/en/')) ? salesPath() : path;
 };

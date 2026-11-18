@@ -25,8 +25,9 @@ describe('card hover on the sales pages', () => {
       request: new Request(`https://nandomoreira.dev${path}`),
     });
     const list = cards(html);
-    expect(list.length).toBeGreaterThanOrEqual(4);
+    expect(list.length).toBeGreaterThanOrEqual(6);
     for (const card of list) {
+      expect(card, card).toContain('hover:border-border-strong');
       expect(card, card).toContain('transition-[border-color]');
     }
   });
