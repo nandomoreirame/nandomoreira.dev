@@ -139,13 +139,12 @@
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
 
   /* Layout */
-  /* Since 2026-10-17 the content shares the header frame (Terminal Noir):
-     69rem / 1104px, so the brand and the page column line up. Long-form text
-     keeps its own measure through Prose. */
-  --container-page: 69rem;
-  /* Header and footer span 1104px (Terminal Noir, 2026-10-16), as in the
-     Stitch file. Same value as page since 2026-10-17. */
-  --container-frame: 69rem;
+  /* Content shares the header frame (Terminal Noir): 80rem / 1280px, so the
+     brand and the page column line up. Long-form text keeps its own measure
+     through Prose. Widened from 69rem on 2026-11-18. */
+  --container-page: 80rem;
+  /* Header and footer match the page column. */
+  --container-frame: 80rem;
   /* Centred column for list sections: blog, portfolio and lab on the home,
      and the blog index, as in the Stitch file. */
   --container-list: 53rem;

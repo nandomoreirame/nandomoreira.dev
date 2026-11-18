@@ -85,12 +85,10 @@ const NEW_TOKENS = {
   '--text-micro': '0.6875rem',
   // Lead paragraph under a hero or page title (Terminal Noir body-lead).
   '--text-lead': '1.2rem',
-  // Since 2026-10-17 the content shares the header frame (Terminal Noir):
-  // 69rem / 1104px, so the brand and the page column line up.
-  '--container-page': '69rem',
-  // Terminal Noir (2026-10-16): header and footer span a wider frame than the
-  // content, 1104px as in the Stitch file. Same value as page since 2026-10-17.
-  '--container-frame': '69rem',
+  // Content shares the header frame (Terminal Noir): 80rem / 1280px.
+  '--container-page': '80rem',
+  // Header and footer match the page column.
+  '--container-frame': '80rem',
   // Centred column for list sections: blog, portfolio and lab on the home,
   // and the blog index, as in the Stitch file (848px).
   '--container-list': '53rem',
