@@ -41,10 +41,12 @@ describe('SalesHero', () => {
     expect(await html(SalesHero)).toMatch(/data-hero-art[^>]*aria-hidden="true"|aria-hidden="true"[^>]*data-hero-art/);
   });
 
-  it('renders the browser windows without pointer hooks', async () => {
+  it('renders the browser windows with scoped parallax roots, without portrait tilt', async () => {
     const out = await html(SalesHero);
     expect(out).toContain('data-hero-art');
-    expect(out).not.toMatch(/data-parallax|data-tilt/);
+    expect(out).toContain('data-parallax-root');
+    expect(out).toContain('data-parallax');
+    expect(out).not.toContain('data-tilt');
   });
 });
 

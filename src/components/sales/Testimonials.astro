@@ -5,16 +5,16 @@ import { Icon } from 'astro-icon/components';
 import { testimonialsFor } from '../../lib/sales/proof';
 import SectionIntro from './SectionIntro.astro';
 
-const { locale = 'pt-BR' } = Astro.props;
+const { locale = 'pt-BR', showEyebrow = true } = Astro.props;
 const t = salesLabelsFor(locale);
 const TESTIMONIALS = testimonialsFor(locale);
 
-interface Props { locale?: Locale; }
+interface Props { locale?: Locale; showEyebrow?: boolean; }
 ---
 
 <section aria-labelledby="depoimentos-title" class="border-t border-border">
   <div class="mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl">
-    <SectionIntro id="depoimentos-title" eyebrow={t.testimonialsEyebrow} title={t.testimonialsTitle} />
+    <SectionIntro id="depoimentos-title" eyebrow={showEyebrow ? t.testimonialsEyebrow : undefined} title={t.testimonialsTitle} />
     <div class="grid gap-md md:grid-cols-2">
       {TESTIMONIALS.map((item) => (
         <figure class="flex flex-col gap-md rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">

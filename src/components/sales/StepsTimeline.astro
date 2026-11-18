@@ -5,16 +5,16 @@ import { Icon } from 'astro-icon/components';
 import { salesCopy } from '../../lib/sales/copy';
 import SectionIntro from './SectionIntro.astro';
 
-const { locale = 'pt-BR' } = Astro.props;
+const { locale = 'pt-BR', variant = 'full', showEyebrow = true } = Astro.props;
 const t = salesLabelsFor(locale);
 const SALES_COPY = salesCopy(locale);
 
 interface Props {
   locale?: Locale;
   variant?: 'full' | 'compact';
+  showEyebrow?: boolean;
 }
 
-const { variant = 'full' } = Astro.props;
 const { steps, stepsHeader, stepsNote } = SALES_COPY;
 const number = (index: number) => String(index + 1).padStart(2, '0');
 ---
@@ -22,9 +22,9 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
 <section id={variant === 'full' ? 'como-trabalho' : undefined} aria-labelledby={`etapas-${variant}`} class="scroll-mt-2xl border-t border-border">
   <div class="mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl">
     {variant === 'full' ? (
-      <SectionIntro id={`etapas-${variant}`} {...stepsHeader} centered />
+      <SectionIntro id={`etapas-${variant}`} eyebrow={showEyebrow ? stepsHeader.eyebrow : undefined} title={stepsHeader.title} lead={stepsHeader.lead} centered />
     ) : (
-      <SectionIntro id={`etapas-${variant}`} eyebrow={t.stepsCompactEyebrow} title={t.stepsCompactTitle} />
+      <SectionIntro id={`etapas-${variant}`} eyebrow={showEyebrow ? t.stepsCompactEyebrow : undefined} title={t.stepsCompactTitle} />
     )}
     {variant === 'full' ? (
       <ol class="mx-auto flex w-full max-w-narrow flex-col gap-md">

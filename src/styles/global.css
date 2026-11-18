@@ -1405,6 +1405,21 @@
   }
 }
 
+/*
+ * Parallax for the services hero windows only. The site script writes
+ * --gx/--gy on [data-parallax-root] and marks it data-active while the
+ * pointer moves over that root. No global pointer-field grid.
+ */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-parallax] {
+    transition: translate 900ms var(--ease-out);
+  }
+
+  [data-parallax-root][data-active] [data-parallax] {
+    translate: calc((var(--gx) - 50vw) * var(--depth)) calc((var(--gy) - 50vh) * var(--depth));
+  }
+}
+
 @keyframes scenery-spin {
   to {
     transform: rotate(360deg);

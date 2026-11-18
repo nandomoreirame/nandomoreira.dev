@@ -146,4 +146,26 @@
       } catch {}
     });
   }
+
+  // Window parallax on pages that mark [data-parallax-root] (/servicos, sales).
+  if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-parallax-root]').forEach((root) => {
+      let last: PointerEvent | null = null;
+      let frame = 0;
+      root.addEventListener('pointermove', (event) => {
+        last = event;
+        root.dataset.active = '';
+        frame ||= requestAnimationFrame(() => {
+          frame = 0;
+          if (!last) return;
+          root.style.setProperty('--gx', `${last.clientX}px`);
+          root.style.setProperty('--gy', `${last.clientY}px`);
+        });
+      });
+      root.addEventListener('pointerleave', () => {
+        last = null;
+        delete root.dataset.active;
+      });
+    });
+  }
 </script>

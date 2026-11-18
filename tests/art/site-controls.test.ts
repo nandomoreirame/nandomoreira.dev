@@ -33,11 +33,14 @@ describe('Copy in the single site script (ai-view REQ-007)', () => {
   });
 });
 
-it('keeps the layouts, stylesheet and shared script free of cursor effects', () => {
+it('keeps the pointer-field grid gone and scopes window parallax to marked roots', () => {
   const css = readFileSync('src/styles/global.css', 'utf8');
   for (const file of ['BaseLayout', 'SalesLayout']) {
     expect(readFileSync(`src/layouts/${file}.astro`, 'utf8')).not.toContain('data-pointer-field');
   }
-  expect(css).not.toMatch(/data-pointer-field|data-parallax|data-tilt|--gx|--gy/);
-  expect(source).not.toMatch(/pointermove|pointerleave/);
+  expect(css).not.toContain('data-pointer-field');
+  expect(css).not.toContain('data-tilt');
+  expect(css).toContain('[data-parallax-root][data-active] [data-parallax]');
+  expect(source).toContain('[data-parallax-root]');
+  expect(source).toContain('pointermove');
 });

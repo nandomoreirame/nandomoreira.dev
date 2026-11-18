@@ -6,18 +6,19 @@ import { salesCopy } from '../../lib/sales/copy';
 import { salesProjects } from '../../lib/sales/projects';
 import SectionIntro from './SectionIntro.astro';
 
-const { locale = 'pt-BR' } = Astro.props;
+const { locale = 'pt-BR', showEyebrow = true } = Astro.props;
 const t = salesLabelsFor(locale);
 const SALES_COPY = salesCopy(locale);
+const { projectsHeader } = SALES_COPY;
 
 const projects = await salesProjects(locale);
 
-interface Props { locale?: Locale; }
+interface Props { locale?: Locale; showEyebrow?: boolean; }
 ---
 
 <section id="projetos" aria-labelledby="projetos-title" class="scroll-mt-2xl border-t border-border">
   <div class="mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl">
-    <SectionIntro id="projetos-title" {...SALES_COPY.projectsHeader} />
+    <SectionIntro id="projetos-title" eyebrow={showEyebrow ? projectsHeader.eyebrow : undefined} title={projectsHeader.title} lead={projectsHeader.lead} />
     <ul class="grid gap-md md:grid-cols-2">
       {projects.map((project) => (
         <li class="flex flex-col gap-md rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">

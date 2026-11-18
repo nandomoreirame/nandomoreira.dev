@@ -15,7 +15,13 @@ interface Props {
   lead?: string;
 }
 
-const { id, items, eyebrow = salesCopy(locale).faqHeader.eyebrow, title = salesCopy(locale).faqHeader.title, lead } = Astro.props;
+const {
+  id,
+  items,
+  eyebrow = salesCopy(locale).faqHeader.eyebrow,
+  title = salesCopy(locale).faqHeader.title,
+  lead,
+} = Astro.props;
 ---
 
 <section id={id} aria-labelledby={`${id}-title`} class="scroll-mt-2xl border-t border-border">
