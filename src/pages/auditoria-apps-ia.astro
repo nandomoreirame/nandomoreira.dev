@@ -1,5 +1,4 @@
 ---
-import AuditPage from '../components/pages/AuditPage.astro';
+export const prerender = false;
+return Astro.redirect('/servicos/auditoria-apps-ia', 301);
 ---
-
-<AuditPage />

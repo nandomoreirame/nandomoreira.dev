@@ -1,8 +1,6 @@
 ---
-import AuditPage from '../../components/pages/AuditPage.astro';
 import { EN_PUBLISHED } from '../../lib/i18n/live';
-
+export const prerender = false;
 if (!EN_PUBLISHED) return new Response(null, { status: 404 });
+return Astro.redirect('/en/services/ai-app-audit', 301);
 ---
-
-<AuditPage locale="en" />

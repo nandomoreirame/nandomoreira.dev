@@ -2,7 +2,6 @@
 import type { Locale } from '../../lib/i18n/locale';
 import { messagesFor } from '../../lib/i18n/messages';
 import { routeFor } from '../../lib/i18n/routes';
-import { salesLink } from '../../lib/sales/host';
 
 interface Props {
   locale?: Locale;
@@ -12,8 +11,8 @@ const { locale = 'pt-BR' } = Astro.props;
 const { liveBar } = messagesFor(locale).chrome;
 const items = [
   { text: liveBar.availability, badge: liveBar.badge, href: routeFor('/contato', locale) },
-  { text: liveBar.sales, badge: liveBar.salesBadge, href: salesLink(Astro.url, undefined, undefined, locale) },
-  { text: liveBar.audit, badge: liveBar.auditBadge, href: routeFor('/auditoria-apps-ia', locale) },
+  { text: liveBar.sales, badge: liveBar.salesBadge, href: routeFor('/servicos', locale) },
+  { text: liveBar.audit, badge: liveBar.auditBadge, href: routeFor('/servicos/auditoria-apps-ia', locale) },
 ];
 ---
 

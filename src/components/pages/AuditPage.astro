@@ -6,6 +6,9 @@ import { AI_APP_AUDIT_SERVICE, auditOfferFor } from '../../lib/audit/offer';
 import type { Locale } from '../../lib/i18n/locale';
 import { routeFor } from '../../lib/i18n/routes';
 import { TITLE_SEPARATOR } from '../../lib/seo/meta';
+import { serialiseJsonLd } from '../../lib/aeo/json-ld';
+import { serviceLd } from '../../lib/sales/service-ld';
+import { salesUrl } from '../../lib/sales/host';
 
 interface Props { locale?: Locale }
 const { locale = 'pt-BR' } = Astro.props;
@@ -14,6 +17,12 @@ const contact = `${routeFor('/contato', locale)}?servico=${AI_APP_AUDIT_SERVICE}
 const headings = locale === 'en'
   ? ['When to get help', 'What I assess', 'How I work', 'Repairs and ongoing support', 'Who handles the work', 'Frequently asked questions']
   : ['Quando buscar ajuda', 'O que eu verifico no diagnóstico', 'Como eu trabalho', 'Correções e acompanhamento', 'Quem faz o trabalho', 'Dúvidas frequentes'];
+const hubPath = routeFor('/servicos', locale);
+const hubLabel = locale === 'en' ? 'Services' : 'Serviços';
+const breadcrumbLabel = locale === 'en' ? 'Breadcrumb' : 'Trilha';
+const jsonLd = serialiseJsonLd(
+  serviceLd({ name: title, description: detail.hero.lead, url: salesUrl(locale === 'en' ? 'ai-app-audit' : 'auditoria-apps-ia', false, locale), locale }),
+);
 const groups = [
   { id: 'symptoms', heading: headings[0], items: detail.fit },
   { id: 'assessment', heading: headings[1], items: detail.included },
@@ -22,6 +31,10 @@ const groups = [
 
 <BaseLayout title={`${title}${TITLE_SEPARATOR}Fernando Moreira`} description={detail.hero.lead} locale={locale}>
   <article class="mb-3xl">
+    <nav aria-label={breadcrumbLabel} class="mb-md text-small text-muted-foreground">
+      <a href={hubPath} class="underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{hubLabel}</a>
+    </nav>
+    <script type="application/ld+json" set:html={jsonLd} />
     <PageHeader title={title} description={detail.hero.lead} locale={locale} />
     <Button href={contact} arrow>{detail.hero.cta}</Button>
 
