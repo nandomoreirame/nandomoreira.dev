@@ -71,16 +71,16 @@ export const SALES_COPY = {
     lead: 'Escolha a frase que mais parece com o seu momento.',
   },
   situations: [
-    { label: 'Presença', quote: 'Quero que me encontrem no Google', service: 'site-institucional' },
+    { label: 'Presença', quote: 'Quero que me encontrem no Google', service: 'sites-lojas-virtuais' },
     {
       label: 'Divulgação',
       quote: 'Preciso de uma página para divulgar uma oferta ou um evento',
-      service: 'landing-page',
+      service: 'sites-lojas-virtuais',
     },
-    { label: 'Vendas', quote: 'Quero vender pela internet sem depender do WhatsApp', service: 'loja-virtual' },
-    { label: 'Autoridade', quote: 'Quero escrever e atrair clientes com conteúdo', service: 'blog' },
-    { label: 'Aplicativo', quote: 'Tenho uma ideia de aplicativo ou sistema', service: 'produto-web' },
-    { label: 'Tempo', quote: 'Perco horas com tarefas repetitivas e planilhas', service: 'automacao-ia' },
+    { label: 'Vendas', quote: 'Quero vender pela internet sem depender do WhatsApp', service: 'sites-lojas-virtuais' },
+    { label: 'Autoridade', quote: 'Quero escrever e atrair clientes com conteúdo', service: 'sites-lojas-virtuais' },
+    { label: 'Aplicativo', quote: 'Tenho uma ideia de aplicativo ou sistema', service: 'produtos-web' },
+    { label: 'Tempo', quote: 'Perco horas com tarefas repetitivas e planilhas', service: 'ia-dados-automacao' },
   ],
   servicesHeader: {
     eyebrow: 'O que eu faço',
@@ -301,6 +301,66 @@ export const SALES_COPY = {
     note: 'Respondo pessoalmente, pelo canal que você escolher.',
     submit: 'Quero meu orçamento',
     whatsapp: 'Prefiro conversar pelo WhatsApp',
+  },
+  /** Services hub on /servicos (services-hub): the seven sections, in order. */
+  hub: {
+    title: 'Serviços de engenharia de software e IA',
+    description:
+      'Auditoria de apps feitas com IA, produtos web, dados e automação, governança de IA, sites e lojas virtuais. Quem atende é quem constrói.',
+    hero: {
+      eyebrow: 'Serviços',
+      title: 'Engenharia de software com IA que você consegue auditar.',
+      lead: 'Eu construo e conserto produtos web, pipelines de dados e fluxos com agentes de IA. Cada entrega vem com testes, evidências e um caminho claro para você continuar sem mim.',
+      primary: 'Pedir orçamento',
+      secondary: 'Ver os serviços',
+    },
+    featured: {
+      eyebrow: 'Em destaque',
+      title: 'Auditoria e correção de apps feitas com IA',
+      text: 'O app saiu de uma ferramenta de IA, já tem usuários e cada mudança ameaça quebrar outra coisa? Eu investigo a causa, explico o impacto no seu negócio e corrijo o que você aprovar.',
+      points: ['Diagnóstico com evidências', 'Correção com testes', 'Publicação que dá para reverter'],
+      cta: 'Conhecer a auditoria',
+    },
+    services: {
+      title: 'Mais serviços',
+      lead: 'Escolha pelo problema que você quer resolver. Cada serviço tem um trabalho meu como prova.',
+      caseLabel: 'Ver o trabalho que prova',
+      detailLabel: 'Entender em detalhes',
+      quote: 'Pedir orçamento deste serviço',
+    },
+    method: {
+      title: 'Como eu trabalho: especificação, testes e revisão',
+      lead: 'O mesmo método que uso nos meus próprios projetos vale para o seu. Nada é construído sem que o objetivo esteja escrito e sem um teste que prove o resultado.',
+      steps: [
+        { title: 'Pesquisa', text: 'Entendo o problema, leio o que já existe e registro o que é fato e o que é suposição.' },
+        { title: 'Plano', text: 'Escrevo o que vai ser feito, em tarefas pequenas, com o critério para saber que cada uma funcionou.' },
+        { title: 'Implementação com testes', text: 'Cada tarefa começa por um teste que falha. Só depois escrevo o código que o faz passar.' },
+        { title: 'Revisão independente', text: 'Uma segunda leitura confere o resultado antes da entrega, e você recebe as evidências.' },
+      ],
+      link: 'Leia sobre o meu processo com RPI',
+    },
+    proofs: {
+      title: 'Provas de trabalho',
+      lead: 'Casos reais, com decisões e resultados escritos. Quando houver depoimento, ele aparece aqui.',
+    },
+    faq: [
+      {
+        question: 'Preciso entender de tecnologia para contratar?',
+        answer: 'Não. Você me conta o problema com as suas palavras, e eu explico cada passo sem jargão e sem esconder o que não funciona.',
+      },
+      {
+        question: 'Quem faz o trabalho?',
+        answer: 'Eu, Fernando. Uso agentes de IA como ferramenta, mas cada linha entregue passa por teste e por revisão minha.',
+      },
+      {
+        question: 'Como funciona o pagamento?',
+        answer: PAYMENT_ANSWER,
+      },
+      {
+        question: 'O código e as contas ficam comigo?',
+        answer: 'Sim. O código, o domínio e as contas dos serviços ficam no seu nome, e eu deixo a documentação para quem vier depois.',
+      },
+    ],
   },
 } as const;
 

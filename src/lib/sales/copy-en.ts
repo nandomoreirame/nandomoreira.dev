@@ -22,12 +22,12 @@ export const SALES_COPY_EN: SalesCopy = {
     lead: 'Choose the statement closest to where you are today.',
   },
   situations: [
-    { label: 'Presence', quote: 'I want people to find me on Google', service: 'site-institucional' },
-    { label: 'Promotion', quote: 'I need a page to promote an offer or an event', service: 'landing-page' },
-    { label: 'Sales', quote: 'I want to sell online without relying on WhatsApp', service: 'loja-virtual' },
-    { label: 'Authority', quote: 'I want to write and attract clients with content', service: 'blog' },
-    { label: 'Application', quote: 'I have an idea for an app or system', service: 'produto-web' },
-    { label: 'Time', quote: 'I lose hours on repetitive tasks and spreadsheets', service: 'automacao-ia' },
+    { label: 'Presence', quote: 'I want people to find me on Google', service: 'sites-lojas-virtuais' },
+    { label: 'Promotion', quote: 'I need a page to promote an offer or an event', service: 'sites-lojas-virtuais' },
+    { label: 'Sales', quote: 'I want to sell online without relying on WhatsApp', service: 'sites-lojas-virtuais' },
+    { label: 'Authority', quote: 'I want to write and attract clients with content', service: 'sites-lojas-virtuais' },
+    { label: 'Application', quote: 'I have an idea for an app or system', service: 'produtos-web' },
+    { label: 'Time', quote: 'I lose hours on repetitive tasks and spreadsheets', service: 'ia-dados-automacao' },
   ],
   servicesHeader: {
     eyebrow: 'What I build',
@@ -279,5 +279,64 @@ export const SALES_COPY_EN: SalesCopy = {
     note: 'I reply personally through the channel you choose.',
     submit: 'I want a quote',
     whatsapp: 'I prefer to talk on WhatsApp',
+  },
+  hub: {
+    title: 'Software engineering and AI services',
+    description:
+      'Audit of AI-built apps, web products, data and automation, AI governance, websites and online stores. The person who answers is the person who builds.',
+    hero: {
+      eyebrow: 'Services',
+      title: 'Software engineering with AI that you can audit.',
+      lead: 'I build and repair web products, data pipelines and AI agent workflows. Every delivery comes with tests, evidence and a clear way for you to carry on without me.',
+      primary: 'I want a quote',
+      secondary: 'See the services',
+    },
+    featured: {
+      eyebrow: 'Featured',
+      title: 'Audit and repair for AI-built apps',
+      text: 'Did your app start in an AI tool, already have users, and every change threatens to break something else? I investigate the cause, explain the impact on your business and fix what you approve.',
+      points: ['Diagnosis with evidence', 'Fixes with tests', 'A release you can roll back'],
+      cta: 'Explore the audit',
+    },
+    services: {
+      title: 'More services',
+      lead: 'Choose by the problem you want solved. Each service has a piece of my work as proof.',
+      caseLabel: 'See the work that proves it',
+      detailLabel: 'Explore the details',
+      quote: 'Request a quote for this service',
+    },
+    method: {
+      title: 'How I work: specs, tests and review',
+      lead: 'The method I use on my own projects applies to yours. Nothing gets built unless the goal is written down and a test proves the result.',
+      steps: [
+        { title: 'Research', text: 'I understand the problem, read what exists and record what is fact and what is assumption.' },
+        { title: 'Plan', text: 'I write what will be built, in small tasks, with the criterion that tells us each one works.' },
+        { title: 'Implementation with tests', text: 'Each task starts with a failing test. Afterwards I write the code that makes it pass.' },
+        { title: 'Independent review', text: 'A second reading checks the result before delivery, and you receive the evidence.' },
+      ],
+      link: 'Read about my RPI workflow',
+    },
+    proofs: {
+      title: 'Proof of work',
+      lead: 'Real cases, with decisions and outcomes written down. When there is a testimonial, it appears here.',
+    },
+    faq: [
+      {
+        question: 'Must I understand technology to hire you?',
+        answer: 'No. Tell me the problem in your own words, and I explain every step without jargon and without hiding what does not work.',
+      },
+      {
+        question: 'Who does the work?',
+        answer: 'Me, Fernando. I use AI agents as a tool, but every line delivered goes through tests and my own review.',
+      },
+      {
+        question: 'How does payment work?',
+        answer: paymentAnswer('en'),
+      },
+      {
+        question: 'Will the code and the accounts stay with me?',
+        answer: 'Yes. The code, the domain and the service accounts stay in your name, and I leave documentation for whoever comes next.',
+      },
+    ],
   },
 };

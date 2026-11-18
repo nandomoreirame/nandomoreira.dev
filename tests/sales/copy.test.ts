@@ -161,6 +161,6 @@ describe('SALES_COPY', () => {
   });
 
   it('builds the anchor the situation cards link to', () => {
-    expect(serviceAnchor(SALES_COPY.situations[0]!.service)).toBe('servico-site-institucional');
+    expect(serviceAnchor(SALES_COPY.situations[0]!.service)).toBe('servico-sites-lojas-virtuais');
   });
 });
