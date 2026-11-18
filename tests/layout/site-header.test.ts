@@ -94,8 +94,12 @@ describe('SiteHeader', () => {
     expect(html.indexOf('Fernando Moreira Costa')).toBeLessThan(html.indexOf('<nav'));
   });
 
-  it('pushes the navigation to the opposite edge of the wordmark', async () => {
-    expect(await render()).toContain('justify-between');
+  it('keeps the logo and menu together and pushes the controls to the right on desktop', async () => {
+    const html = await render({ availability: { status: 'open' } });
+    const controls = html.indexOf('md:ml-auto md:flex md:shrink-0');
+    expect(html.indexOf('contents md:flex md:items-center md:gap-md')).toBeLessThan(html.indexOf('<nav'));
+    expect(controls).toBeGreaterThan(html.indexOf('<nav'));
+    expect(html.indexOf('data-header-availability')).toBeGreaterThan(controls);
   });
 
   it('keeps wordmark and hamburger on one row on mobile, left and right', async () => {
@@ -104,7 +108,7 @@ describe('SiteHeader', () => {
 
     expect(row).toMatch(/\bflex\b/);
     expect(row).toMatch(/\bitems-center\b/);
-    expect(row).toMatch(/\bjustify-between\b/);
+    expect(row).toContain('max-md:justify-between');
     expect(row).not.toMatch(/\bflex-col\b/);
     expect(html).toMatch(/aria-label="Abrir menu"/);
   });
