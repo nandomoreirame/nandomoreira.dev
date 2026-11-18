@@ -4,6 +4,8 @@ import { messagesFor } from '../../lib/i18n/messages';
 import type { Locale } from '../../lib/i18n/locale';
 import { routeFor } from '../../lib/i18n/routes';
 import { navCurrent } from '../../lib/layout/nav-current';
+import { salesLink } from '../../lib/sales/host';
+import { salesLabelsFor } from '../../lib/sales/ui';
 
 interface Props {
   current?: string;
@@ -18,10 +20,9 @@ const { current, section, hasPosts = false, locale = 'pt-BR' } = Astro.props;
 const t = messagesFor(locale).nav;
 const items = [
   { href: routeFor('/sobre', locale), label: t.about },
-  { href: routeFor('/now', locale), label: t.now },
-  { href: routeFor('/setup', locale), label: t.setup },
   ...(hasPosts ? [{ href: routeFor('/posts', locale), label: t.blog }] : []),
   { href: routeFor('/portfolio', locale), label: t.portfolio },
+  { href: salesLink(Astro.url, undefined, undefined, locale), label: salesLabelsFor(locale).services },
   { href: routeFor('/lab', locale), label: t.lab },
   { href: routeFor('/mcp', locale), label: t.mcp },
   { href: routeFor('/contato', locale), label: t.contact },

@@ -1,7 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
-import SiteNav from '../../src/components/layout/SiteNav.astro';
 import SetupPage from '../../src/pages/setup.astro';
 import { buildAiIndex } from '../../src/lib/aeo/ai-index';
 import { buildSitemap } from '../../src/lib/aeo/sitemap';
@@ -180,13 +179,8 @@ describe('/setup page', () => {
 });
 
 describe('Setup across the site', () => {
-  it('sits in the main menu, after Agora and before Blog', async () => {
-    const container = await AstroContainer.create();
-    const html = await container.renderToString(SiteNav, { props: { hasPosts: true } });
-    const desktop = html.slice(0, html.indexOf('id="site-menu"'));
-    expect(desktop).toMatch(/<a[^>]*href="\/setup"[^>]*>[\s\S]*?Setup/);
-    expect(desktop.indexOf('href="/now"')).toBeLessThan(desktop.indexOf('href="/setup"'));
-    expect(desktop.indexOf('href="/setup"')).toBeLessThan(desktop.indexOf('href="/posts"'));
+  it('highlights About as the parent section', async () => {
+    expect(await render()).toMatch(/<a[^>]*href="\/sobre"[^>]*aria-current="true"/);
   });
 
   it('has an AI view with every section', async () => {

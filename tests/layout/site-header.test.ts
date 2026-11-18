@@ -151,6 +151,16 @@ describe('SiteHeader', () => {
     expect(row).toContain('md:gap-md');
   });
 
+  it.each([
+    ['pt-BR', 'https://contrate.nandomoreira.dev/', '/now', '/setup'],
+    ['en', 'https://contrate.nandomoreira.dev/en', '/en/now', '/en/setup'],
+  ] as const)('links to Services from both %s menus', async (locale, sales, now, setup) => {
+    const html = await render({ locale });
+    expect(html.split(`href="${sales}"`)).toHaveLength(3);
+    expect(html).not.toContain(`href="${now}"`);
+    expect(html).not.toContain(`href="${setup}"`);
+  });
+
   it('forwards the posts flag and the current route to the navigation', async () => {
     const html = await render({ hasPosts: true, current: '/portfolio' });
 

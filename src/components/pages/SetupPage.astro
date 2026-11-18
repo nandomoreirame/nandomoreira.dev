@@ -6,6 +6,7 @@ import SectionHeader from '../ui/SectionHeader.astro';
 import TocColumns from '../ui/TocColumns.astro';
 import NewsletterCard from '../posts/NewsletterCard.astro';
 import PostTocToggle from '../posts/PostTocToggle.astro';
+import { routeFor } from '../../lib/i18n/routes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { displayNameOf } from '../../lib/content/display-name';
 import { getProfile } from '../../lib/content';
@@ -29,6 +30,7 @@ const toc = sections.map((section) => ({ depth: 2 as const, slug: section.id, te
 ---
 
 <BaseLayout
+  section={routeFor('/sobre', locale)}
   title={`${t.title}${TITLE_SEPARATOR}${displayNameOf(profile)}`}
   description={t.description}
   locale={locale}

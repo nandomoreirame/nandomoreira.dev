@@ -27,7 +27,7 @@ interface Props {
 }
 
 const { locale = 'pt-BR' } = Astro.props;
-const t = messagesFor(locale).about;
+const { about: t, nav, nowPage, setupPage } = messagesFor(locale);
 const siteColophon = colophon(locale);
 
 const [profile, projects] = await Promise.all([getProfile(locale), getAllProjects(locale)]);
@@ -99,6 +99,21 @@ const serviceProjects = projects.map((project) => ({
 
       <Portrait name={displayNameOf(profile)} locale={locale} />
     </div>
+
+    <ul class="mt-xl grid gap-md sm:grid-cols-2">
+      <Card as="li">
+        <h2 class="font-serif text-h2">
+          <a href={routeFor('/setup', locale)} class="text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{nav.setup}</a>
+        </h2>
+        <p class="mt-xs text-body text-muted-foreground">{setupPage.description}</p>
+      </Card>
+      <Card as="li">
+        <h2 class="font-serif text-h2">
+          <a href={routeFor('/now', locale)} class="text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{nav.now}</a>
+        </h2>
+        <p class="mt-xs text-body text-muted-foreground">{nowPage.description}</p>
+      </Card>
+    </ul>
 
     <section id="resultados" class="mt-2xl" aria-labelledby="resultados-heading">
       <SectionHeader

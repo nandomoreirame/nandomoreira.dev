@@ -28,6 +28,15 @@ describe('AboutPage', () => {
     expect(ptLeftovers(cleaned)).toEqual([]);
   });
 
+  it.each([
+    ['pt-BR', '/setup', '/now'],
+    ['en', '/en/setup', '/en/now'],
+  ])('links to Setup and Now within the %s article', async (locale, setup, now) => {
+    const main = (await render(locale)).match(/<main[\s\S]*?<\/main>/)?.[0];
+    expect(main).toContain(`href="${setup}"`);
+    expect(main).toContain(`href="${now}"`);
+  });
+
   it('formats periods in English', async () => {
     const html = await render('en');
     expect(html).toMatch(/Building software since 20\d\d/);

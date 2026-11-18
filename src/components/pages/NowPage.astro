@@ -11,6 +11,7 @@ import PageHeader from '../ui/PageHeader.astro';
 import TocColumns from '../ui/TocColumns.astro';
 import PostTocToggle from '../posts/PostTocToggle.astro';
 import TechBadge from '../ui/TechBadge.astro';
+import { routeFor } from '../../lib/i18n/routes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getAllProjects, getProfile } from '../../lib/content';
 import { displayNameOf } from '../../lib/content/display-name';
@@ -48,6 +49,7 @@ const writing = data.writing;
 ---
 
 <BaseLayout
+  section={routeFor('/sobre', locale)}
   title={`${t.title}${TITLE_SEPARATOR}${displayNameOf(profile)}`}
   description={t.description}
   locale={locale}
