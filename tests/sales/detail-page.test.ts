@@ -47,3 +47,15 @@ describe('/servicos/<other>', () => {
     expect((await render(slug)).status).toBe(404);
   });
 });
+
+describe('AI app audit', () => {
+  it('publishes the dedicated offer and preselects the audit in the contact form', async () => {
+    const response = await render('auditoria-apps-ia');
+    expect(response.status).toBe(200);
+    const html = await response.text();
+    expect(html).toContain('Auditoria e correção de apps feitas com IA');
+    expect(html).toContain('action="/api/hire?origem=auditoria-apps-ia"');
+    expect(html).toMatch(/<option[^>]*value="ai-app-audit"[^>]*selected/);
+    expect(html).not.toContain('Como vamos fazer, em 7 etapas');
+  });
+});

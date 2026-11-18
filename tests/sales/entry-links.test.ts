@@ -15,6 +15,19 @@ describe('entry points to the sales landing', () => {
     expect(html).not.toContain('bg-primary');
   });
 
+  it.each([
+    ['pt-BR', 'auditoria-apps-ia'],
+    ['en', 'en/ai-app-audit'],
+  ] as const)('links straight to the audit offer from the %s home', async (locale, path) => {
+    const html = await (
+      await AstroContainer.create()
+    ).renderToString(Services, {
+      props: { services: [], projects: [], locale },
+      request: new Request('https://nandomoreira.dev/'),
+    });
+    expect(html).toContain(`href="https://contrate.nandomoreira.dev/${path}"`);
+  });
+
   it('links from /contato', async () => {
     const html = await (
       await AstroContainer.create()

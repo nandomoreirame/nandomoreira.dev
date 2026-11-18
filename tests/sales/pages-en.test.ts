@@ -43,7 +43,7 @@ describe('English sales pages', () => {
     expect(html).toContain(`action="/api/hire?origem=${slug}"`);
     expect(html).toContain('role="alert"');
     expect(html).toContain('aria-label="Breadcrumb"');
-    expect(html).toContain('Part 01');
+    expect(html).toContain(slug === 'website' ? 'Part 01' : 'How I investigate and fix your app');
     expect(html).not.toMatch(/Parte \d{2}|Metodologia transparente|Como vamos fazer/);
     expect(ptLeftovers(html)).toEqual([]);
   });

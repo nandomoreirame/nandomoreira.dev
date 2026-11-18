@@ -26,6 +26,7 @@ export const SERVICES = [
   'online-store',
   'web-product',
   'automation',
+  'ai-app-audit',
   'undecided',
 ] as const;
 

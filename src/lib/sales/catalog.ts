@@ -1,3 +1,4 @@
+import { AI_APP_AUDIT_PT } from './ai-app-audit';
 import { z } from 'zod';
 import type { Locale } from '../i18n/locale';
 import { serviceSchema, type SalesService, type ServiceDetail } from './catalog-schema';
@@ -216,6 +217,7 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
       'Menos erros manuais',
     ],
   },
+  AI_APP_AUDIT_PT,
 ]);
 
 /**

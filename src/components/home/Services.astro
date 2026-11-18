@@ -2,6 +2,7 @@
 import type { Block } from '../../content/blocks';
 import type { Locale } from '../../lib/i18n/locale';
 import { messagesFor } from '../../lib/i18n/messages';
+import { AI_APP_AUDIT_EN, AI_APP_AUDIT_PT } from '../../lib/sales/ai-app-audit';
 import { salesLink } from '../../lib/sales/host';
 import SectionHeader from '../ui/SectionHeader.astro';
 import ServiceCards from '../ui/ServiceCards.astro';
@@ -14,6 +15,7 @@ interface Props {
 
 const { services, projects, locale = 'pt-BR' } = Astro.props;
 const t = messagesFor(locale).home.services;
+const audit = locale === 'en' ? AI_APP_AUDIT_EN : AI_APP_AUDIT_PT;
 ---
 
 <section id="servicos" class="pt-2xl lg:pt-3xl">
@@ -29,5 +31,8 @@ const t = messagesFor(locale).home.services;
   <p class="mt-lg text-small text-muted-foreground">
     {t.salesLead}{' '}
     <a href={salesLink(Astro.url)} class="text-primary underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{t.salesLink}</a>
+  </p>
+  <p class="mt-sm text-small text-muted-foreground">
+    <a href={salesLink(Astro.url, audit.slug, undefined, locale)} class="text-primary underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{audit.title}</a>
   </p>
 </section>
