@@ -48,14 +48,18 @@ describe('Services hub page', () => {
     ['/servicos', Services],
     ['/en/services', EnglishServices],
   ] as const)('shows no invented figure on %s', async (path, page) => {
-    const html = await (await AstroContainer.create()).renderToString(page, {
+    const html = await (
+      await AstroContainer.create()
+    ).renderToString(page, {
       request: new Request(`https://nandomoreira.dev${path}`),
     });
     expect(inventedNumbersIn(visibleText(html))).toEqual([]);
   });
 
   it('shows the dialog result after a quote submission', async () => {
-    const html = await (await AstroContainer.create()).renderToString(Services, {
+    const html = await (
+      await AstroContainer.create()
+    ).renderToString(Services, {
       request: new Request('https://nandomoreira.dev/servicos?orcamento=ok'),
     });
     expect(html).toMatch(/<dialog[^>]*id="quote-dialog"[^>]*open/);

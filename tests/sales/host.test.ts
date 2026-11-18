@@ -48,7 +48,13 @@ describe('sales host retirement and audit redirects', () => {
 
   it('lets the API, /go, the pixel and assets through on the retired hosts', () => {
     for (const host of ['https://contrate.nandomoreira.dev', 'https://contrate.home.nandomoreira.me']) {
-      for (const path of ['/api/hire', '/go/contato/whatsapp', '/v.gif', '/_astro/x.css', '/servicos/projetos/mousai.webp']) {
+      for (const path of [
+        '/api/hire',
+        '/go/contato/whatsapp',
+        '/v.gif',
+        '/_astro/x.css',
+        '/servicos/projetos/mousai.webp',
+      ]) {
         expect(salesRouting(at(`${host}${path}`)), `${host}${path}`).toBeUndefined();
       }
     }

@@ -68,7 +68,10 @@ export const contactOriginOf = (url: URL): string =>
 export const formRedirect = (outcome: FormOutcome, base = '/contato'): Response =>
   new Response(null, {
     status: 303,
-    headers: { location: `${base}${base.includes('?') ? '&' : '?'}envio=${outcome}#envio`, 'cache-control': 'no-store' },
+    headers: {
+      location: `${base}${base.includes('?') ? '&' : '?'}envio=${outcome}#envio`,
+      'cache-control': 'no-store',
+    },
   });
 
 /**

@@ -84,6 +84,7 @@ export const salesRouting = (url: URL, _live: boolean = SALES_HOST_LIVE, en: boo
   const mainHost = MAIN_HOSTS.has(url.hostname) || url.hostname === 'localhost' || url.hostname === STAGING_MAIN_HOST;
   if (!mainHost) return undefined;
   if (path === `/${AUDIT_SLUG}`) return { redirect: `${salesPath(AUDIT_SLUG)}${url.search}` };
-  if (en && path === `/en/${AUDIT_SLUG_EN}`) return { redirect: `${salesPath(AUDIT_SLUG_EN, false, 'en')}${url.search}` };
+  if (en && path === `/en/${AUDIT_SLUG_EN}`)
+    return { redirect: `${salesPath(AUDIT_SLUG_EN, false, 'en')}${url.search}` };
   return undefined;
 };

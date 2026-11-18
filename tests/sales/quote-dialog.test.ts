@@ -24,7 +24,9 @@ describe('global QuoteDialog and CTA triggers', () => {
   });
 
   it('renders the dialog in English with an English close label', async () => {
-    const html = await (await AstroContainer.create()).renderToString(AuditPage, {
+    const html = await (
+      await AstroContainer.create()
+    ).renderToString(AuditPage, {
       props: { locale: 'en' },
       request: new Request('https://nandomoreira.dev/en/services/ai-app-audit'),
     });

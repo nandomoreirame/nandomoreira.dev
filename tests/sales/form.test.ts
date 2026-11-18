@@ -190,9 +190,15 @@ describe('handleHire from a sales page', () => {
 
 describe('quote dialog form handling', () => {
   it('redirects quote dialog submissions with orcamento query and hash', async () => {
-    expect(quoteOriginOf(new URL('https://nandomoreira.dev/api/hire?modal=orcamento&origem=/portfolio'))).toBe('/portfolio');
-    expect(quoteOriginOf(new URL('https://nandomoreira.dev/api/hire?modal=orcamento&origem=//evil.com'))).toBe('/servicos');
-    expect(quoteOriginOf(new URL('https://nandomoreira.dev/api/hire?modal=orcamento&origem=https://evil.com'))).toBe('/servicos');
+    expect(quoteOriginOf(new URL('https://nandomoreira.dev/api/hire?modal=orcamento&origem=/portfolio'))).toBe(
+      '/portfolio',
+    );
+    expect(quoteOriginOf(new URL('https://nandomoreira.dev/api/hire?modal=orcamento&origem=//evil.com'))).toBe(
+      '/servicos',
+    );
+    expect(quoteOriginOf(new URL('https://nandomoreira.dev/api/hire?modal=orcamento&origem=https://evil.com'))).toBe(
+      '/servicos',
+    );
     expect(quoteOriginOf(new URL('https://nandomoreira.dev/api/hire?modal=orcamento&origem=/a?x=1%23y'))).toBe('/a');
     expect(quoteOriginOf(new URL('https://nandomoreira.dev/api/hire?origem=/portfolio'))).toBeUndefined();
 

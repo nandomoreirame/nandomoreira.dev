@@ -165,9 +165,7 @@ describe('/contato', () => {
     for (const [, tag, body] of scripts) {
       if (body === THEME_BOOT_SCRIPT) continue;
       // tests/design-system/no-client-js.build-test.ts.
-      expect(tag, `executable script on the page: ${tag}`).toMatch(
-        /application\/ld\+json|SiteControls\.astro/,
-      );
+      expect(tag, `executable script on the page: ${tag}`).toMatch(/application\/ld\+json|SiteControls\.astro/);
     }
 
     expect(html).not.toContain('client:');

@@ -309,10 +309,22 @@ export const SALES_COPY_EN: SalesCopy = {
       title: 'How I work: specs, tests and review',
       lead: 'The method I use on my own projects applies to yours. Nothing gets built unless the goal is written down and a test proves the result.',
       steps: [
-        { title: 'Research', text: 'I understand the problem, read what exists and record what is fact and what is assumption.' },
-        { title: 'Plan', text: 'I write what will be built, in small tasks, with the criterion that tells us each one works.' },
-        { title: 'Implementation with tests', text: 'Each task starts with a failing test. Afterwards I write the code that makes it pass.' },
-        { title: 'Independent review', text: 'A second reading checks the result before delivery, and you receive the evidence.' },
+        {
+          title: 'Research',
+          text: 'I understand the problem, read what exists and record what is fact and what is assumption.',
+        },
+        {
+          title: 'Plan',
+          text: 'I write what will be built, in small tasks, with the criterion that tells us each one works.',
+        },
+        {
+          title: 'Implementation with tests',
+          text: 'Each task starts with a failing test. Afterwards I write the code that makes it pass.',
+        },
+        {
+          title: 'Independent review',
+          text: 'A second reading checks the result before delivery, and you receive the evidence.',
+        },
       ],
       link: 'Read about my RPI workflow',
     },
@@ -323,11 +335,13 @@ export const SALES_COPY_EN: SalesCopy = {
     faq: [
       {
         question: 'Must I understand technology to hire you?',
-        answer: 'No. Tell me the problem in your own words, and I explain every step without jargon and without hiding what does not work.',
+        answer:
+          'No. Tell me the problem in your own words, and I explain every step without jargon and without hiding what does not work.',
       },
       {
         question: 'Who does the work?',
-        answer: 'Me, Fernando. I use AI agents as a tool, but every line delivered goes through tests and my own review.',
+        answer:
+          'Me, Fernando. I use AI agents as a tool, but every line delivered goes through tests and my own review.',
       },
       {
         question: 'How does payment work?',
@@ -335,7 +349,8 @@ export const SALES_COPY_EN: SalesCopy = {
       },
       {
         question: 'Will the code and the accounts stay with me?',
-        answer: 'Yes. The code, the domain and the service accounts stay in your name, and I leave documentation for whoever comes next.',
+        answer:
+          'Yes. The code, the domain and the service accounts stay in your name, and I leave documentation for whoever comes next.',
       },
     ],
   },

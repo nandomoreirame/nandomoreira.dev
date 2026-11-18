@@ -28,7 +28,10 @@ export const serviceSchema = z.object({
   receives: z.array(z.string().min(1)).min(3).max(4),
   detail: detailSchema.optional(),
   /** Slug of the portfolio or lab case that proves the service. */
-  caseSlug: z.string().regex(/^[a-z0-9-]+$/).optional(),
+  caseSlug: z
+    .string()
+    .regex(/^[a-z0-9-]+$/)
+    .optional(),
   /** Root-relative sub-page; set only on services whose detail page is published. */
   href: z.string().startsWith('/').optional(),
 });

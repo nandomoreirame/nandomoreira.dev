@@ -3,9 +3,10 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 import LiveBar from '../../src/components/layout/LiveBar.astro';
 
-const render = async () => (await AstroContainer.create()).renderToString(LiveBar, {
-  request: new Request('https://nandomoreira.dev/'),
-});
+const render = async () =>
+  (await AstroContainer.create()).renderToString(LiveBar, {
+    request: new Request('https://nandomoreira.dev/'),
+  });
 
 describe('LiveBar', () => {
   it('links to contact, sales and the app audit', async () => {

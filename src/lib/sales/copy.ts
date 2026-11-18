@@ -332,10 +332,22 @@ export const SALES_COPY = {
       title: 'Como eu trabalho: especificação, testes e revisão',
       lead: 'O mesmo método que uso nos meus próprios projetos vale para o seu. Nada é construído sem que o objetivo esteja escrito e sem um teste que prove o resultado.',
       steps: [
-        { title: 'Pesquisa', text: 'Entendo o problema, leio o que já existe e registro o que é fato e o que é suposição.' },
-        { title: 'Plano', text: 'Escrevo o que vai ser feito, em tarefas pequenas, com o critério para saber que cada uma funcionou.' },
-        { title: 'Implementação com testes', text: 'Cada tarefa começa por um teste que falha. Só depois escrevo o código que o faz passar.' },
-        { title: 'Revisão independente', text: 'Uma segunda leitura confere o resultado antes da entrega, e você recebe as evidências.' },
+        {
+          title: 'Pesquisa',
+          text: 'Entendo o problema, leio o que já existe e registro o que é fato e o que é suposição.',
+        },
+        {
+          title: 'Plano',
+          text: 'Escrevo o que vai ser feito, em tarefas pequenas, com o critério para saber que cada uma funcionou.',
+        },
+        {
+          title: 'Implementação com testes',
+          text: 'Cada tarefa começa por um teste que falha. Só depois escrevo o código que o faz passar.',
+        },
+        {
+          title: 'Revisão independente',
+          text: 'Uma segunda leitura confere o resultado antes da entrega, e você recebe as evidências.',
+        },
       ],
       link: 'Leia sobre o meu processo com RPI',
     },
@@ -346,11 +358,13 @@ export const SALES_COPY = {
     faq: [
       {
         question: 'Preciso entender de tecnologia para contratar?',
-        answer: 'Não. Você me conta o problema com as suas palavras, e eu explico cada passo sem jargão e sem esconder o que não funciona.',
+        answer:
+          'Não. Você me conta o problema com as suas palavras, e eu explico cada passo sem jargão e sem esconder o que não funciona.',
       },
       {
         question: 'Quem faz o trabalho?',
-        answer: 'Eu, Fernando. Uso agentes de IA como ferramenta, mas cada linha entregue passa por teste e por revisão minha.',
+        answer:
+          'Eu, Fernando. Uso agentes de IA como ferramenta, mas cada linha entregue passa por teste e por revisão minha.',
       },
       {
         question: 'Como funciona o pagamento?',
@@ -358,7 +372,8 @@ export const SALES_COPY = {
       },
       {
         question: 'O código e as contas ficam comigo?',
-        answer: 'Sim. O código, o domínio e as contas dos serviços ficam no seu nome, e eu deixo a documentação para quem vier depois.',
+        answer:
+          'Sim. O código, o domínio e as contas dos serviços ficam no seu nome, e eu deixo a documentação para quem vier depois.',
       },
     ],
   },

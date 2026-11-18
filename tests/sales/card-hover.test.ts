@@ -8,7 +8,10 @@ const cards = (html: string) =>
   [...html.matchAll(/<[^>]*\bclass="([^"]*)"[^>]*>/g)]
     .filter(match => !match[0].includes('data-hero-art'))
     .map(match => match[1]!)
-    .filter(cls => /(?:^|\s)border(?:\s|$)/.test(cls) && /\bborder-border(?!-)\b/.test(cls) && /\bbg-surface(?!-)\b/.test(cls));
+    .filter(
+      cls =>
+        /(?:^|\s)border(?:\s|$)/.test(cls) && /\bborder-border(?!-)\b/.test(cls) && /\bbg-surface(?!-)\b/.test(cls),
+    );
 
 describe('card hover on the sales pages', () => {
   it.each([

@@ -24,10 +24,14 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
     service: 'web-product',
     icon: 'lucide:layout-dashboard',
     title: 'Web products',
-    summary:
-      'A system with login, sign-up and securely stored data, built as a real product and not as a prototype.',
+    summary: 'A system with login, sign-up and securely stored data, built as a real product and not as a prototype.',
     audience: 'Founders and teams with a platform or digital service to get off the ground.',
-    receives: ['A logged-in area with login', 'An admin panel', 'Automated tests from day one', 'Documented code that is yours'],
+    receives: [
+      'A logged-in area with login',
+      'An admin panel',
+      'Automated tests from day one',
+      'Documented code that is yours',
+    ],
     caseSlug: 'bragstack',
   },
   {

@@ -29,5 +29,4 @@ describe('FloatingActions', () => {
       expect(link).toContain('focus-visible:outline-2');
     }
   });
-
 });
