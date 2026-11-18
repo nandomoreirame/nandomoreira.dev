@@ -8,6 +8,7 @@ import { displayNameOf } from '../../lib/content/display-name';
 import LatestPosts from '../home/LatestPosts.astro';
 import Services from '../home/Services.astro';
 import Trajectory from '../home/Trajectory.astro';
+import SalesCta from '../sales/SalesCta.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { serialiseJsonLd } from '../../lib/aeo/json-ld';
 import { getAllPosts, getAllProjects, getProfile } from '../../lib/content';
@@ -15,6 +16,7 @@ import { homeMeta } from '../../lib/home/meta';
 import { organizationLd } from '../../lib/home/organization-ld';
 import { personLd } from '../../lib/home/person-ld';
 import type { Locale } from '../../lib/i18n/locale';
+import { routeFor } from '../../lib/i18n/routes';
 import { latestPosts } from '../../lib/posts/latest';
 import { outcomeOf } from '../../lib/newsletter/copy';
 
@@ -67,5 +69,12 @@ const hireBrief = buildHireBrief({
   </div>
   <Trajectory stats={profile.trajectory} narrative={profile.positioning} locale={locale} />
   <Services services={profile.services} projects={serviceProjects} locale={locale} />
+  <SalesCta
+    locale={locale}
+    index={0}
+    contactHref={routeFor('/contato', locale)}
+    showEyebrow={false}
+    inset
+  />
   <AgentBrief brief={hireBrief} locale={locale} />
 </BaseLayout>

@@ -15,7 +15,7 @@ const { stats, narrative, locale = 'pt-BR' } = Astro.props;
 const t = messagesFor(locale).home.trajectory;
 ---
 
-<section id="trajetoria" class="pt-2xl lg:pt-3xl">
+<section id="trajetoria" class="border-t border-border pt-2xl lg:pt-3xl">
   <SectionHeader title={t.title} level={2} index={2} />
 
   <p class="mb-xl max-w-[68ch] text-body text-muted-foreground">{narrative}</p>
