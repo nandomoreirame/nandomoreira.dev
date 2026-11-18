@@ -37,7 +37,7 @@ const alt = messagesFor(locale).about.portraitAlt(name);
   ]}
 >
   <PortraitBackdrop />
-  <picture class="relative block">
+  <picture data-parallax data-tilt style="--depth: 0.02" class="relative block">
     {
       PORTRAIT.sources.map((source) => (
         <source

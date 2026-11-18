@@ -1405,17 +1405,26 @@
 }
 
 /*
- * Parallax for the services hero windows only. The site script writes
- * --gx/--gy on [data-parallax-root] and marks it data-active while the
- * pointer moves over that root. No global pointer-field grid.
+ * Parallax for the home portrait and the services hero windows. The site
+ * script writes --gx/--gy on :root (and on each [data-parallax-root]) while
+ * the pointer moves, and --tx/--ty on [data-tilt]. No pointer-field grid.
  */
 @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
   [data-parallax] {
     transition: translate 900ms var(--ease-out);
   }
 
+  :root[data-parallax-active] [data-parallax],
   [data-parallax-root][data-active] [data-parallax] {
     translate: calc((var(--gx) - 50vw) * var(--depth)) calc((var(--gy) - 50vh) * var(--depth));
+  }
+
+  /* Portrait turns toward the pointer: mouse right → looks right. */
+  [data-tilt] {
+    transform: perspective(1200px) rotateY(calc(var(--tx, 0) * 24deg)) rotateX(calc(var(--ty, 0) * -18deg));
+    transition:
+      translate 900ms var(--ease-out),
+      transform 900ms var(--ease-out);
   }
 }
 

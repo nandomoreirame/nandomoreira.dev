@@ -33,14 +33,15 @@ describe('Copy in the single site script (ai-view REQ-007)', () => {
   });
 });
 
-it('keeps the pointer-field grid gone and scopes window parallax to marked roots', () => {
+it('keeps the pointer-field grid gone and drives portrait tilt plus window parallax', () => {
   const css = readFileSync('src/styles/global.css', 'utf8');
   for (const file of ['BaseLayout', 'SalesLayout']) {
     expect(readFileSync(`src/layouts/${file}.astro`, 'utf8')).not.toContain('data-pointer-field');
   }
   expect(css).not.toContain('data-pointer-field');
-  expect(css).not.toContain('data-tilt');
-  expect(css).toContain('[data-parallax-root][data-active] [data-parallax]');
+  expect(css).toContain('[data-tilt]');
+  expect(css).toContain(':root[data-parallax-active] [data-parallax]');
+  expect(source).toContain('[data-tilt]');
   expect(source).toContain('[data-parallax-root]');
   expect(source).toContain('pointermove');
 });

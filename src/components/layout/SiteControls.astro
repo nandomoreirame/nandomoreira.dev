@@ -128,25 +128,52 @@
   }
   // End command palette loader
 
-  // Window parallax on pages that mark [data-parallax-root] (/servicos, sales).
+  // Parallax / tilt: home portrait ([data-tilt], pointer-events-none) and
+  // services windows ([data-parallax-root]). Track the document so the
+  // portrait still moves; no pointer-field grid.
   if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll<HTMLElement>('[data-parallax-root]').forEach((root) => {
+    const roots = [...document.querySelectorAll<HTMLElement>('[data-parallax-root]')];
+    const tilts = [...document.querySelectorAll<HTMLElement>('[data-tilt]')];
+    if (roots.length || tilts.length || document.querySelector('[data-portrait]')) {
+      const clamp = (value: number) => Math.max(-0.5, Math.min(0.5, value)).toFixed(3);
       let last: PointerEvent | null = null;
       let frame = 0;
-      root.addEventListener('pointermove', (event) => {
-        last = event;
-        root.dataset.active = '';
-        frame ||= requestAnimationFrame(() => {
-          frame = 0;
-          if (!last) return;
-          root.style.setProperty('--gx', `${last.clientX}px`);
-          root.style.setProperty('--gy', `${last.clientY}px`);
+      const paint = () => {
+        frame = 0;
+        if (!last) return;
+        const gx = `${last.clientX}px`;
+        const gy = `${last.clientY}px`;
+        document.documentElement.style.setProperty('--gx', gx);
+        document.documentElement.style.setProperty('--gy', gy);
+        roots.forEach((root) => {
+          root.style.setProperty('--gx', gx);
+          root.style.setProperty('--gy', gy);
         });
-      });
-      root.addEventListener('pointerleave', () => {
+        tilts.forEach((tilt) => {
+          const box = tilt.getBoundingClientRect();
+          tilt.style.setProperty('--tx', clamp((last!.clientX - box.left) / box.width - 0.5));
+          tilt.style.setProperty('--ty', clamp((last!.clientY - box.top) / box.height - 0.5));
+        });
+      };
+      const arm = (event: PointerEvent) => {
+        last = event;
+        document.documentElement.dataset.parallaxActive = '';
+        roots.forEach((root) => (root.dataset.active = ''));
+        frame ||= requestAnimationFrame(paint);
+      };
+      const release = () => {
         last = null;
-        delete root.dataset.active;
-      });
-    });
+        delete document.documentElement.dataset.parallaxActive;
+        document.documentElement.style.removeProperty('--gx');
+        document.documentElement.style.removeProperty('--gy');
+        roots.forEach((root) => delete root.dataset.active);
+        tilts.forEach((tilt) => {
+          tilt.style.removeProperty('--tx');
+          tilt.style.removeProperty('--ty');
+        });
+      };
+      document.addEventListener('pointermove', arm);
+      document.documentElement.addEventListener('mouseleave', release);
+    }
   }
 </script>

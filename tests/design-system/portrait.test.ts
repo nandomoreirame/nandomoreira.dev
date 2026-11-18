@@ -97,7 +97,10 @@ describe('Portrait', () => {
     expect(rows.some(([x, y]) => x! < 150 && y! > 700)).toBe(true);
   });
 
-  it('renders the portrait without pointer hooks', async () => {
-    expect(await render({ name: 'F' })).not.toMatch(/data-parallax|data-tilt/);
+  it('renders the portrait with parallax layers and tilt toward the pointer', async () => {
+    const html = await render({ name: 'F' });
+    expect(html).toContain('data-parallax');
+    expect(html).toMatch(/<picture[^>]*data-tilt/);
+    expect(html).toMatch(/data-parallax[^>]*style="--depth:\s*-0\.015"/);
   });
 });
