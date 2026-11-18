@@ -50,6 +50,11 @@ interface Props {
   alternates?: TranslationPair;
   /** Wins over the path when set (404 under /en/... needs English chrome). */
   locale?: Locale;
+  /**
+   * Full-bleed main: sections own max-w-page and horizontal padding
+   * (sales composition on /servicos). Default keeps the shared container.
+   */
+  bleed?: boolean;
 }
 
 const {
@@ -62,6 +67,7 @@ const {
   pageType,
   pageItems,
   section,
+  bleed = false,
 } = Astro.props;
 const current = Astro.url?.pathname ? pagePath(Astro.url.pathname) : undefined;
 // Container tests may omit Astro.site; production always has config.site.
@@ -181,8 +187,6 @@ const rssHref = locale === 'en' ? '/en/rss.xml' : '/rss.xml';
     />
   </head>
   <body>
-    {/* The body is the pointer field: the dot grid and its glow cover every
-        page, behind everything (generative-case-art, amendment 2). */}
     <a
       href="#main"
       class="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-md focus-visible:left-md focus-visible:z-50 focus-visible:rounded-md focus-visible:bg-primary focus-visible:px-md focus-visible:py-sm focus-visible:text-primary-foreground"
@@ -212,11 +216,19 @@ const rssHref = locale === 'en' ? '/en/rss.xml' : '/rss.xml';
       )
     }
 
-    <div class="mx-auto w-full max-w-page px-lg">
-      <main id="main" tabindex="-1" class="focus:outline-none">
-        <slot />
-      </main>
-    </div>
+    {
+      bleed ? (
+        <main id="main" tabindex="-1" class="focus:outline-none">
+          <slot />
+        </main>
+      ) : (
+        <div class="mx-auto w-full max-w-page px-lg">
+          <main id="main" tabindex="-1" class="focus:outline-none">
+            <slot />
+          </main>
+        </div>
+      )
+    }
 
     <SiteFooter name={displayNameOf(profile)} year={year} contacts={profile.contacts} version={version} locale={locale} />
     {/* Bottom-right corner stack: the palette trigger, the AI switcher and the way back to the top. Not on phones. */}

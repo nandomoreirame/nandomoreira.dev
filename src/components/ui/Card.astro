@@ -1,12 +1,15 @@
 ---
 /**
  * Layer 1 of the Terminal Noir elevation: a raised surface bounded by the
- * hairline, never a drop shadow. An interactive card lifts its border to the
- * strong token on hover; the hairline alone never delimits a target.
+ * hairline. An interactive card lifts its border to the strong token on hover;
+ * the hairline alone never delimits a target. `window` adds the sales-landing
+ * depth shadow used on stacked browser frames.
  */
 interface Props {
   as?: 'div' | 'li' | 'article' | 'section' | 'aside';
   interactive?: boolean;
+  /** Sales window elevation (`shadow-window`) on top of the hairline. */
+  window?: boolean;
   class?: string;
   id?: string;
   'aria-labelledby'?: string;
@@ -16,6 +19,7 @@ interface Props {
 const {
   as: Tag = 'div',
   interactive = false,
+  window: asWindow = false,
   class: extra,
   id,
   'aria-labelledby': ariaLabelledby,
@@ -24,6 +28,7 @@ const {
 
 const classes = [
   'rounded-md border border-border bg-surface p-lg',
+  asWindow ? 'shadow-window' : '',
   interactive
     ? 'transition-[border-color] duration-(--duration-fast) ease-out hover:border-border-strong'
     : '',
