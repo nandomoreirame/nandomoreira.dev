@@ -3,25 +3,37 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 import LiveBar from '../../src/components/layout/LiveBar.astro';
 
-const render = async () => (await AstroContainer.create()).renderToString(LiveBar);
+const render = async () => (await AstroContainer.create()).renderToString(LiveBar, {
+  request: new Request('https://nandomoreira.dev/'),
+});
 
 describe('LiveBar', () => {
-  it('announces the daily live, 9h00 to 12h00, with one link per channel through /go', async () => {
+  it('links to contact, sales and the app audit', async () => {
     const html = await render();
-
-    expect(html).toContain('data-live-bar');
-    expect(html).toContain('9h00 às 12h00');
-    for (const kind of ['youtube', 'twitch']) {
-      expect(html).toMatch(new RegExp(`<a[^>]*href="/go/contato/${kind}"[^>]*target="_blank"[^>]*rel="noopener"`));
+    expect(html).toContain('DISPONÍVEL: estou disponível para novos projetos');
+    expect(html).toContain('SITES E LOJAS: Seu site ou sua loja no ar em 5 úteis');
+    expect(html).toContain('AUDITORIA: Auditoria e correção de apps feitas com IA');
+    expect(html).toContain('<span aria-hidden="true" class="font-mono text-caption text-primary">//</span>');
+    for (const href of ['/contato', 'https://contrate.nandomoreira.dev/', '/auditoria-apps-ia']) {
+      expect(html).toContain(`href="${href}"`);
     }
   });
 
-  it('repeats the channels in a second copy that screen readers and the tab order skip', async () => {
+  it('renders the bar without executable scripts or a data endpoint', async () => {
+    const html = await render();
+    expect(html).not.toMatch(/<script|data-live-bar-sync|data-live-bar-api/);
+    expect(html).not.toContain('/api/live-bar');
+  });
+
+  it('repeats the links without adding stops to the tab order', async () => {
     const html = await render();
 
-    expect(html.match(/<a /g)?.length).toBe(4);
-    expect(html.match(/tabindex="-1"/g)?.length).toBe(2);
-    expect(html.match(/aria-label="Live todos/g)?.length).toBe(2);
+    expect(html.match(/<a /g)?.length).toBe(18);
+    expect(html.match(/>\/\/<\/span>/g)).toHaveLength(18);
+    expect(html).not.toContain('→');
+    expect(html).not.toContain('min-w-screen');
+    expect(html.match(/tabindex="-1"/g)?.length).toBe(15);
+    expect(html.match(/aria-label="/g)?.length).toBe(3);
   });
 
   it('slides right to left and stops under reduced motion', () => {

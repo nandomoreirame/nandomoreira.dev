@@ -207,10 +207,16 @@ export const ptBR = {
     mcpHowTo: 'Como conectar',
   },
   chrome: {
+    liveBar: {
+      badge: 'DISPONÍVEL',
+      availability: 'estou disponível para novos projetos',
+      salesBadge: 'SITES E LOJAS',
+      sales: 'Seu site ou sua loja no ar em 5 úteis',
+      auditBadge: 'AUDITORIA',
+      audit: 'Auditoria e correção de apps feitas com IA',
+    },
     backToTop: 'Voltar ao topo',
     backToTopShort: 'Topo',
-    /** Aria-label of a live-bar link that opens in a new tab. */
-    opensInNewTab: (label: string) => `${label}. Abre em nova aba`,
     /** Prefix of the date strip under a page title ("Atualizada em …."). */
     updatedAtPrefix: 'Atualizada em',
   },

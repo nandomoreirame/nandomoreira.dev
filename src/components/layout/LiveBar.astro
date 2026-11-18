@@ -1,50 +1,46 @@
 ---
 import type { Locale } from '../../lib/i18n/locale';
-import { DEFAULT_LIVE_BAR } from '../../lib/live-bar/config';
-import { liveBarHtml } from '../../lib/live-bar/render';
+import { messagesFor } from '../../lib/i18n/messages';
+import { routeFor } from '../../lib/i18n/routes';
+import { salesLink } from '../../lib/sales/host';
 
 interface Props {
   locale?: Locale;
 }
 
 const { locale = 'pt-BR' } = Astro.props;
-const html = liveBarHtml(DEFAULT_LIVE_BAR.items, locale);
-const hasCopy = locale !== 'en' || DEFAULT_LIVE_BAR.items.some(item => item.textEn);
-const apiUrl = locale === 'en' ? '/api/live-bar?locale=en' : '/api/live-bar';
+const { liveBar } = messagesFor(locale).chrome;
+const items = [
+  { text: liveBar.availability, badge: liveBar.badge, href: routeFor('/contato', locale) },
+  { text: liveBar.sales, badge: liveBar.salesBadge, href: salesLink(Astro.url, undefined, undefined, locale) },
+  { text: liveBar.audit, badge: liveBar.auditBadge, href: routeFor('/auditoria-apps-ia', locale) },
+];
 ---
 
-{/* Announcement strip above the header. It scrolls away with the page, so the
-    sticky header stays the only fixed bar. The track holds the items twice
-    and slides one copy to the left in a loop (global.css); the copy is hidden
-    from screen readers and the tab order. With reduced motion it stops and
-    shows the first copy only. The rule sits on the wrapper to span the viewport.
-    The markup is the default items; the script below swaps the track for the
-    ones in Firestore (site_config/live_bar), built by the same function. */}
-<div
-  data-live-bar
-  data-live-bar-sync
-  data-live-bar-api={apiUrl}
-  data-reader-hide
-  class="overflow-hidden border-b border-border bg-surface"
-  hidden={!hasCopy}
->
-  <div class="live-bar-track flex w-max" set:html={html} />
+{/* Six equal-width groups fill wide screens while the track moves by half
+    its width. Only the first group is exposed to assistive technology. */}
+<div data-live-bar data-reader-hide class="overflow-hidden border-b border-border bg-surface">
+  <div class="live-bar-track flex w-max">
+    {Array.from({ length: 6 }, (_, index) => index > 0).map(copy => (
+      <div class:list={['live-bar-group flex shrink-0 items-center gap-md pr-md', copy && 'motion-reduce:hidden']} aria-hidden={copy ? 'true' : undefined}>
+        {items.map(({ text, badge, href }, index) => (
+          <>
+            {index > 0 && <span aria-hidden="true" class="font-mono text-caption text-primary">//</span>}
+            <a
+              href={href}
+              tabindex={copy ? '-1' : undefined}
+              aria-label={copy ? undefined : `${badge}: ${text}`}
+              class="group inline-flex min-h-10 items-center gap-sm whitespace-nowrap text-caption leading-none motion-reduce:whitespace-normal text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+            >
+              <span aria-hidden="true" class="contents">
+                <span class="inline-flex shrink-0 items-center rounded-sm border border-primary/50 px-sm py-0.5 font-mono text-micro leading-none tracking-wide text-primary uppercase"><span class="relative top-px">{badge}</span></span>
+                <span class="underline-offset-4 group-hover:underline group-focus-visible:underline">{text}</span>
+              </span>
+            </a>
+          </>
+        ))}
+        <span aria-hidden="true" class="font-mono text-caption text-primary motion-reduce:hidden">//</span>
+      </div>
+    ))}
+  </div>
 </div>
-
-<script>
-  // Announcement items from Firestore through /api/live-bar, so they change
-  // without a deploy, also on prerendered pages. Without JS or on a failed
-  // fetch the default items stay. The URL (with ?locale=en on English pages)
-  // comes from data-live-bar-api so the AstroContainer HTML carries it.
-  const bar = document.querySelector<HTMLElement>('[data-live-bar-sync]');
-  const url = bar?.getAttribute('data-live-bar-api') || '/api/live-bar';
-  bar &&
-    fetch(url)
-      .then((response) => response.json())
-      .then(({ enabled, html }) => {
-        if (!enabled) return void (bar.hidden = true);
-        bar.hidden = false;
-        bar.firstElementChild!.innerHTML = html;
-      })
-      .catch(() => {});
-</script>

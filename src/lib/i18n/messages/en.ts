@@ -203,9 +203,16 @@ export const en: Messages = {
     mcpHowTo: 'How to connect',
   },
   chrome: {
+    liveBar: {
+      badge: 'AVAILABLE',
+      availability: 'I’m available for new projects',
+      salesBadge: 'WEBSITES AND STORES',
+      sales: 'Get your website or online store live in 5 business days',
+      auditBadge: 'AUDIT',
+      audit: 'Audit and repair for AI-built apps',
+    },
     backToTop: 'Back to top',
     backToTopShort: 'Top',
-    opensInNewTab: (label: string) => `${label}. Opens in a new tab`,
     updatedAtPrefix: 'Updated on',
   },
   availability: {

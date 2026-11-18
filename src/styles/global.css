@@ -1530,8 +1530,8 @@
   }
 }
 
-/* The live strip above the header: two copies of the channels, the track
-   slides one copy to the left and loops. Hover or focus pauses it. */
+/* The announcement strip moves by three equal groups and repeats.
+   Hover or focus pauses it. */
 @keyframes live-bar-slide {
   to {
     transform: translateX(-50%);
@@ -1539,7 +1539,7 @@
 }
 
 .live-bar-track {
-  animation: live-bar-slide 40s linear infinite;
+  animation: live-bar-slide 72s linear infinite;
 }
 
 .live-bar-track:hover,
@@ -1553,8 +1553,9 @@
     width: 100%;
   }
 
-  /* The second copy stays out of sight, clipped past the right edge. */
   .live-bar-group {
+    width: 100%;
     flex-wrap: wrap;
+    padding-inline: var(--spacing-sm);
   }
 }
