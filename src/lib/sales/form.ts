@@ -29,6 +29,23 @@ export const salesOriginOf = (url: URL, en: boolean = EN_PUBLISHED): string | un
   return slug ? salesPath(slug, undefined, 'en') : undefined;
 };
 
+/** Paths the quote dialog may return to: one leading slash, no scheme, backslash or control character. */
+const SAFE_PATH = /^\/(?!\/)[^\\\s\u0000-\u001f]*$/;
+
+/**
+ * The page a quote dialog submission came from (`?modal=orcamento&origem=<path>`).
+ * Only a same-site root-relative path is kept, without query or hash; anything
+ * else falls back to the services hub, so the redirect is never open.
+ * Undefined when the request is not a quote dialog submission.
+ */
+export const quoteOriginOf = (url: URL, en: boolean = EN_PUBLISHED): string | undefined => {
+  if (url.searchParams.get('modal') !== 'orcamento') return undefined;
+  const origin = url.searchParams.get('origem') ?? '';
+  if (!SAFE_PATH.test(origin)) return salesPath();
+  const path = new URL(origin, 'https://nandomoreira.dev').pathname;
+  return !en && (path === '/en' || path.startsWith('/en/')) ? salesPath() : path;
+};
+
 /** The message is optional on the sales form, but `brief` is required by the schema. */
 export const salesFormToPayload = (params: URLSearchParams): Record<string, unknown> => {
   const payload = formToPayload(params);

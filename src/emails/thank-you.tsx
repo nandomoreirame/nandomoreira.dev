@@ -61,7 +61,7 @@ const COPY: Record<Kind, { eyebrow: string; title: string; preview: string; foot
     eyebrow: 'pedido de orçamento',
     title: 'Obrigado pelo pedido de orçamento',
     preview: 'Seu pedido de orçamento chegou, e eu retorno em breve.',
-    footer: `${AUTOMATIC} Você recebeu este e-mail porque pediu um orçamento em contrate.nandomoreira.dev. Ele não entra em nenhuma lista, e não vou mandar newsletter sem você pedir.`,
+    footer: `${AUTOMATIC} Você recebeu este e-mail porque pediu um orçamento em nandomoreira.dev/servicos. Ele não entra em nenhuma lista, e não vou mandar newsletter sem você pedir.`,
   },
   newsletter: {
     eyebrow: 'assinatura confirmada',

@@ -80,7 +80,7 @@ describe('ThankYou', () => {
     expect(ai).toMatch(/orçamento para automação e IA/);
     expect(text).toMatch(/conversa/);
     expect(text).toMatch(/proposta/);
-    expect(text).toMatch(/contrate\.nandomoreira\.dev/);
+    expect(text).toMatch(/nandomoreira\.dev\/servicos/);
     expect(text).toMatch(/mensagem automática/i);
     expect(text).not.toMatch(/horas|[–—]/);
   });

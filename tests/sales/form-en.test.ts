@@ -6,22 +6,22 @@ const at = (origin: string) =>
   new URL(`https://contrate.nandomoreira.dev/api/hire?origem=${encodeURIComponent(origin)}`);
 describe('English sales form', () => {
   it('returns to English pages while preserving the Portuguese defaults', () => {
-    expect(salesOriginOf(at('landing-en'), true)).toBe('/en');
-    expect(salesOriginOf(at('website'), true)).toBe('/en/website');
-    expect(salesOriginOf(at('landing'), true)).toBe('/');
-    expect(salesOriginOf(at('site-institucional'), true)).toBe('/site-institucional');
+    expect(salesOriginOf(at('landing-en'), true)).toBe('/en/services');
+    expect(salesOriginOf(at('ai-app-audit'), true)).toBe('/en/services/ai-app-audit');
+    expect(salesOriginOf(at('landing'), true)).toBe('/servicos');
+    expect(salesOriginOf(at('auditoria-apps-ia'), true)).toBe('/servicos/auditoria-apps-ia');
     expect(salesOriginOf(at('landing-en'), false)).toBeUndefined();
-    expect(salesOriginOf(at('website'), false)).toBeUndefined();
+    expect(salesOriginOf(at('ai-app-audit'), false)).toBeUndefined();
   });
   it.each(['https://evil.example', '/en', '__proto__', 'constructor', 'nope'])('rejects unknown origin %s', origin => {
     expect(salesOriginOf(at(origin), true)).toBeUndefined();
   });
-  it('disambiguates coinciding service slugs without enabling unpublished details', () => {
-    expect(salesFormOrigin('landing-page', 'en')).toBe('landing-page-en');
-    expect(salesFormOrigin('blog', 'en')).toBe('blog-en');
-    expect(salesFormOrigin('website', 'en')).toBe('website');
-    expect(salesOriginOf(at('landing-page-en'), true)).toBeUndefined();
-    expect(salesOriginOf(at('blog-en'), true)).toBeUndefined();
+  it('maps public slugs per locale without enabling unpublished details', () => {
+    expect(salesFormOrigin('ai-governance', 'en')).toBe('ai-governance');
+    expect(salesFormOrigin('ai-app-audit', 'en')).toBe('ai-app-audit');
+    expect(salesFormOrigin('auditoria-apps-ia', 'pt-BR')).toBe('auditoria-apps-ia');
+    expect(salesOriginOf(at('ai-governance'), true)).toBeUndefined();
+    expect(salesOriginOf(at('web-products'), true)).toBeUndefined();
   });
   it('keeps the automatic briefing in Portuguese', () => {
     const payload = salesFormToPayload(
@@ -49,6 +49,6 @@ describe('English sales form', () => {
       },
     );
     expect(response.status).toBe(303);
-    expect(response.headers.get('location')).toBe('/en?envio=invalido#envio');
+    expect(response.headers.get('location')).toBe('/en/services?envio=invalido#envio');
   });
 });

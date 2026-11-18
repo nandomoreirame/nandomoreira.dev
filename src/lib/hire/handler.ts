@@ -3,8 +3,8 @@ import type { Recorder } from '../analytics/recorder';
 import type { ThankYouSender } from '../mail/thank-you';
 import { thankYouMail } from '../mail/thank-you';
 import { isEmailContact, isReachableContact } from '../sales/contact';
-import { salesFormToPayload, salesOriginOf } from '../sales/form';
-import { contactOriginOf, type FormOutcome, formRedirect, formToPayload } from './form';
+import { quoteOriginOf, salesFormToPayload, salesOriginOf } from '../sales/form';
+import { contactOriginOf, type FormOutcome, formRedirect, formToPayload, quoteRedirect } from './form';
 import type { Notifier } from './notify';
 import { BodyTimeoutError, BodyTooLargeError, readLimitedText } from './read-body';
 import { type Limiter, clientIpOf } from './rate-limit';
@@ -85,11 +85,15 @@ export const handleHire = async (
   // Sales pages and the English contact form post with ?origem=; salesBase
   // picks the schema, returnBase picks the redirect (never an open redirect).
   const url = new URL(request.url);
-  const salesBase = fromForm ? salesOriginOf(url) : undefined;
+  const quoteBase = fromForm ? quoteOriginOf(url) : undefined;
+  const salesBase = quoteBase ?? (fromForm ? salesOriginOf(url) : undefined);
   const returnBase = fromForm ? (salesBase ?? contactOriginOf(url)) : undefined;
+  // The quote dialog reads `?orcamento=#quote-dialog`; every other form reads `?envio=`.
+  const redirect = (outcome: FormOutcome): Response =>
+    quoteBase ? quoteRedirect(outcome, quoteBase) : formRedirect(outcome, returnBase);
 
   const fail = (kind: keyof typeof RESPONSES): Response => {
-    if (fromForm) return formRedirect(FORM_OUTCOMES[kind], returnBase);
+    if (fromForm) return redirect(FORM_OUTCOMES[kind]);
     const [status, message] = RESPONSES[kind];
 
     return json(status, { error: message });
@@ -97,7 +101,7 @@ export const handleHire = async (
 
   // 202: received and stored. Delivery of the notification is not the caller's problem.
   const accepted = (id: string): Response =>
-    fromForm ? formRedirect('ok', returnBase) : json(202, { status: 'accepted', id, message: 'Briefing received.' });
+    fromForm ? redirect('ok') : json(202, { status: 'accepted', id, message: 'Briefing received.' });
 
   if (request.method !== 'POST') return fail('methodNotAllowed');
 
@@ -105,13 +109,13 @@ export const handleHire = async (
 
   if (!limiter.check(sourceIp)) return fail('rateLimited');
   if (origins && !originAllowed(request.headers.get('origin'), origins)) {
-    return fromForm ? formRedirect('erro', returnBase) : json(403, { error: 'Request origin is not allowed.' });
+    return fromForm ? redirect('erro') : json(403, { error: 'Request origin is not allowed.' });
   }
   if (hourly && fromForm) {
     try {
-      if (!(await hourly.allow(sourceIp, now()))) return formRedirect('limite', returnBase);
+      if (!(await hourly.allow(sourceIp, now()))) return redirect('limite');
     } catch {
-      return formRedirect('erro', returnBase);
+      return redirect('erro');
     }
   }
 
@@ -137,9 +141,9 @@ export const handleHire = async (
 
   if (fromForm && captcha?.required) {
     try {
-      if (!(await captcha.verify(turnstileToken, sourceIp))) return formRedirect('captcha', returnBase);
+      if (!(await captcha.verify(turnstileToken, sourceIp))) return redirect('captcha');
     } catch {
-      return formRedirect('erro', returnBase);
+      return redirect('erro');
     }
   }
 

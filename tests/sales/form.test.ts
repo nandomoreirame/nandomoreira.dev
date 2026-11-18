@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { type Dependencies, handleHire } from '../../src/lib/hire/handler';
 import { FORM_HONEYPOT } from '../../src/lib/hire/form';
 import type { StoredBriefing } from '../../src/lib/hire/store';
-import { salesFormToPayload, salesOriginOf, salesVisitOf } from '../../src/lib/sales/form';
+import { quoteOriginOf, salesFormToPayload, salesOriginOf, salesVisitOf } from '../../src/lib/sales/form';
 
 const saved: StoredBriefing[] = [];
 
@@ -57,9 +57,9 @@ const visit = (query: string) => salesVisitOf(new URLSearchParams(query));
 describe('salesVisitOf', () => {
   it('reads a visit from the landing or a detail page', () => {
     expect(visit('origem=landing')).toEqual({ origin: 'landing', service: undefined });
-    expect(visit('origem=site-institucional&servico=website')).toEqual({
-      origin: 'site-institucional',
-      service: 'website',
+    expect(visit('origem=auditoria-apps-ia&servico=ai-app-audit')).toEqual({
+      origin: 'auditoria-apps-ia',
+      service: 'ai-app-audit',
     });
   });
 
@@ -77,12 +77,12 @@ describe('salesVisitOf', () => {
 
 describe('salesOriginOf', () => {
   it('maps the landing and each detail slug to its page', () => {
-    expect(salesOriginOf(new URL('https://x/api/hire?origem=landing'))).toBe('/');
-    expect(salesOriginOf(new URL('https://x/api/hire?origem=site-institucional'))).toBe('/site-institucional');
+    expect(salesOriginOf(new URL('https://x/api/hire?origem=landing'))).toBe('/servicos');
+    expect(salesOriginOf(new URL('https://x/api/hire?origem=auditoria-apps-ia'))).toBe('/servicos/auditoria-apps-ia');
   });
 
   it('ignores anything outside the closed list (no open redirect)', () => {
-    for (const value of ['https://evil.example', '//evil.example', 'loja-virtual', '']) {
+    for (const value of ['https://evil.example', '//evil.example', 'site-institucional', '']) {
       expect(salesOriginOf(new URL(`https://x/api/hire?origem=${encodeURIComponent(value)}`)), value).toBeUndefined();
     }
     expect(salesOriginOf(new URL('https://x/api/hire'))).toBeUndefined();
@@ -118,42 +118,42 @@ describe('handleHire from a sales page', () => {
     const response = await post('?origem=landing', lead);
 
     expect(response.status).toBe(303);
-    expect(response.headers.get('location')).toBe('/?envio=ok#envio');
+    expect(response.headers.get('location')).toBe('/servicos?envio=ok#envio');
     expect(saved[0]?.service).toBe('website');
   });
 
   it('returns to the detail page it came from', async () => {
-    const response = await post('?origem=site-institucional', lead);
-    expect(response.headers.get('location')).toBe('/site-institucional?envio=ok#envio');
+    const response = await post('?origem=auditoria-apps-ia', lead);
+    expect(response.headers.get('location')).toBe('/servicos/auditoria-apps-ia?envio=ok#envio');
   });
 
   it('redirects with limite on the landing when rate limited before the body is read', async () => {
     const response = await post('?origem=landing', lead, {
       limiter: { check: () => false, size: () => 0 },
     });
-    expect(response.headers.get('location')).toBe('/?envio=limite#envio');
+    expect(response.headers.get('location')).toBe('/servicos?envio=limite#envio');
   });
 
   it('redirects with limite on the detail page when rate limited', async () => {
-    const response = await post('?origem=site-institucional', lead, {
+    const response = await post('?origem=auditoria-apps-ia', lead, {
       limiter: { check: () => false, size: () => 0 },
     });
-    expect(response.headers.get('location')).toBe('/site-institucional?envio=limite#envio');
+    expect(response.headers.get('location')).toBe('/servicos/auditoria-apps-ia?envio=limite#envio');
   });
 
   it('refuses a contact that is neither e-mail nor phone', async () => {
     const fields = lead.map(([key, value]): [string, string] => [key, key === 'contato' ? 'me chama' : value]);
     const response = await post('?origem=landing', fields);
 
-    expect(response.headers.get('location')).toBe('/?envio=invalido#envio');
+    expect(response.headers.get('location')).toBe('/servicos?envio=invalido#envio');
     expect(saved).toHaveLength(0);
   });
 
   it('refuses an unreachable contact on the detail page too', async () => {
     const fields = lead.map(([key, value]): [string, string] => [key, key === 'contato' ? 'me chama' : value]);
-    const response = await post('?origem=site-institucional', fields);
+    const response = await post('?origem=auditoria-apps-ia', fields);
 
-    expect(response.headers.get('location')).toBe('/site-institucional?envio=invalido#envio');
+    expect(response.headers.get('location')).toBe('/servicos/auditoria-apps-ia?envio=invalido#envio');
     expect(saved).toHaveLength(0);
   });
 
@@ -185,5 +185,47 @@ describe('handleHire from a sales page', () => {
     expect(response.status).toBe(202);
     expect(saved).toHaveLength(1);
     expect(saved[0]?.contact).toBe('me chama');
+  });
+});
+
+describe('quote dialog form handling', () => {
+  it('redirects quote dialog submissions with orcamento query and hash', async () => {
+    expect(quoteOriginOf(new URL('https://nandomoreira.dev/api/hire?modal=orcamento&origem=/portfolio'))).toBe('/portfolio');
+    expect(quoteOriginOf(new URL('https://nandomoreira.dev/api/hire?modal=orcamento&origem=//evil.com'))).toBe('/servicos');
+    expect(quoteOriginOf(new URL('https://nandomoreira.dev/api/hire?modal=orcamento&origem=https://evil.com'))).toBe('/servicos');
+    expect(quoteOriginOf(new URL('https://nandomoreira.dev/api/hire?modal=orcamento&origem=/a?x=1%23y'))).toBe('/a');
+    expect(quoteOriginOf(new URL('https://nandomoreira.dev/api/hire?origem=/portfolio'))).toBeUndefined();
+
+    const fields: Array<[string, string]> = [
+      ['nome', 'Ada'],
+      ['contato', '11 91234-5678'],
+      ['servico', 'ai-app-audit'],
+      ['mensagem', ''],
+    ];
+    const ok = await post('?modal=orcamento&origem=/servicos/auditoria-apps-ia', fields);
+    expect(ok.status).toBe(303);
+    expect(ok.headers.get('location')).toBe('/servicos/auditoria-apps-ia?orcamento=ok#quote-dialog');
+    expect(saved[0]?.service).toBe('ai-app-audit');
+
+    const bad = await post(
+      '?modal=orcamento&origem=/portfolio',
+      fields.map(([k, v]): [string, string] => [k, k === 'contato' ? 'me chama' : v]),
+    );
+    expect(bad.headers.get('location')).toBe('/portfolio?orcamento=invalido#quote-dialog');
+
+    const limited = await post('?modal=orcamento&origem=/portfolio', fields, {
+      limiter: { check: () => false, size: () => 0 },
+    });
+    expect(limited.headers.get('location')).toBe('/portfolio?orcamento=limite#quote-dialog');
+  });
+
+  it('accepts the ai-governance service from the dialog', async () => {
+    const response = await post('?modal=orcamento&origem=/servicos', [
+      ['nome', 'Ada'],
+      ['contato', 'ada@example.com'],
+      ['servico', 'ai-governance'],
+    ]);
+    expect(response.headers.get('location')).toBe('/servicos?orcamento=ok#quote-dialog');
+    expect(saved[0]?.service).toBe('ai-governance');
   });
 });

@@ -70,3 +70,14 @@ export const formRedirect = (outcome: FormOutcome, base = '/contato'): Response 
     status: 303,
     headers: { location: `${base}${base.includes('?') ? '&' : '?'}envio=${outcome}#envio`, 'cache-control': 'no-store' },
   });
+
+/**
+ * Where the quote dialog lands after a submission: the page it was opened on,
+ * with the outcome in `?orcamento=` and the dialog hash, so the page reopens it.
+ * `base` comes from `quoteOriginOf`, never raw from the request.
+ */
+export const quoteRedirect = (outcome: FormOutcome, base = '/servicos'): Response =>
+  new Response(null, {
+    status: 303,
+    headers: { location: `${base}?orcamento=${outcome}#quote-dialog`, 'cache-control': 'no-store' },
+  });
