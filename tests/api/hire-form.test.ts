@@ -134,9 +134,12 @@ it.each([
   ['audit', '/contato'],
   ['audit-en', '/en/contact'],
 ])('keeps the audit selected after validation fails for %s', async (origin, contact) => {
-  const response = await handleHire(new Request(`https://nandomoreira.dev/api/hire?origem=${origin}`, {
-    method: 'POST',
-    body: new URLSearchParams({ nome: '', servico: 'ai-app-audit' }),
-  }), deps());
+  const response = await handleHire(
+    new Request(`https://nandomoreira.dev/api/hire?origem=${origin}`, {
+      method: 'POST',
+      body: new URLSearchParams({ nome: '', servico: 'ai-app-audit' }),
+    }),
+    deps(),
+  );
   expect(response.headers.get('location')).toBe(`${contact}?servico=ai-app-audit&envio=invalido#envio`);
 });

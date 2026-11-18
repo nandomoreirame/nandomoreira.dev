@@ -9,7 +9,9 @@ describe('language suggestion removed', () => {
   });
 
   it('keeps the site chrome free of the suggestion banner', async () => {
-    const html = await (await AstroContainer.create()).renderToString(BaseLayout, {
+    const html = await (
+      await AstroContainer.create()
+    ).renderToString(BaseLayout, {
       props: { title: 'T', description: 'D', locale: 'en' },
       request: new Request('https://nandomoreira.dev/en'),
     });
