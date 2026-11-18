@@ -40,8 +40,27 @@ describe('Services hub page', () => {
     });
     expect(ORDER.every(id => enHtml.includes(`id="${id}"`))).toBe(true);
     expect(enHtml).toContain('href="/en/services/ai-app-audit"');
-    expect(enHtml).toContain('/en/portfolio/bragstack');
+    const cards = enHtml.match(/<section id="servicos"[\s\S]*?<\/section>/)?.[0];
+    expect(cards).toMatch(/<a href="\/en\/portfolio\/bragstack"[^>]*>See the work that proves it: Bragstack/i);
+    expect(cards).not.toContain('Ver o trabalho que prova');
     expect(ptLeftovers(enHtml)).toEqual([]);
+  });
+
+  it.each([
+    ['/servicos', Services],
+    ['/en/services', EnglishServices],
+  ] as const)('renders the hero artwork and a working back-to-top link on %s', async (path, page) => {
+    const html = await (
+      await AstroContainer.create()
+    ).renderToString(page, {
+      request: new Request(`https://nandomoreira.dev${path}`),
+    });
+    const hero = html.match(/<section[^>]*aria-labelledby="hero-title"[\s\S]*?<\/section>/)?.[0];
+    expect(hero).toContain('id="topo"');
+    expect(hero).toContain('data-parallax-root');
+    expect(hero).toContain('data-hero-art');
+    expect(html).toMatch(/<a[^>]*href="#topo"[^>]*aria-label="/);
+    expect(html).toContain('data-command-palette');
   });
 
   it.each([

@@ -2,6 +2,8 @@
 import { Icon } from 'astro-icon/components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../ui/Button.astro';
+import FloatingActions from '../sales/FloatingActions.astro';
+import HeroArt from '../sales/HeroArt.astro';
 import FaqList from '../sales/FaqList.astro';
 import SectionIntro from '../sales/SectionIntro.astro';
 import Testimonials from '../sales/Testimonials.astro';
@@ -30,21 +32,24 @@ const link =
 ---
 
 <BaseLayout title={`${hub.title}${TITLE_SEPARATOR}Fernando Moreira`} description={hub.description} locale={locale} bleed>
-  <section aria-labelledby="hero-title" class="border-b border-border">
-    <div class="mx-auto flex w-full max-w-page flex-col gap-lg px-lg py-2xl lg:py-3xl">
-      <p class="font-mono text-micro uppercase tracking-eyebrow text-primary">{hub.hero.eyebrow}</p>
-      <h1 id="hero-title" class="max-w-narrow font-serif text-display font-semibold text-pretty text-foreground">{hub.hero.title}</h1>
-      <p class="max-w-measure text-body text-muted-foreground">{hub.hero.lead}</p>
-      <div class="flex flex-col gap-sm sm:flex-row">
-        <Button arrow command="show-modal" commandfor="quote-dialog">{hub.hero.primary}</Button>
-        <Button href="#servicos" variant="secondary">{hub.hero.secondary}</Button>
+  <section id="topo" aria-labelledby="hero-title" class="border-b border-border">
+    <div class="mx-auto grid w-full max-w-page items-center gap-xl px-lg py-2xl lg:grid-cols-2 lg:py-3xl">
+      <div class="flex flex-col gap-lg">
+        <p class="font-mono text-micro uppercase tracking-eyebrow text-primary">{hub.hero.eyebrow}</p>
+        <h1 id="hero-title" class="max-w-narrow font-serif text-display font-semibold text-pretty text-foreground">{hub.hero.title}</h1>
+        <p class="max-w-measure text-body text-muted-foreground">{hub.hero.lead}</p>
+        <div class="flex flex-col gap-sm sm:flex-row">
+          <Button arrow command="show-modal" commandfor="quote-dialog">{hub.hero.primary}</Button>
+          <Button href="#servicos" variant="secondary">{hub.hero.secondary}</Button>
+        </div>
       </div>
+      <HeroArt locale={locale} />
     </div>
   </section>
 
   <section id={serviceAnchor(audit!.slug)} aria-labelledby="destaque-auditoria-title" class="scroll-mt-2xl border-b border-border">
     <div class="mx-auto flex w-full max-w-page flex-col gap-lg px-lg py-2xl lg:py-3xl">
-      <div class="flex flex-col gap-md rounded-lg border border-border-strong bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-primary sm:p-xl">
+      <div class="flex w-full max-w-measure flex-col gap-md rounded-lg border border-border-strong bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-primary sm:p-xl">
         <p class="font-mono text-micro uppercase tracking-eyebrow text-primary">{hub.featured.eyebrow}</p>
         <h2 id="destaque-auditoria-title" class="font-serif text-h1 font-normal text-pretty text-foreground">{hub.featured.title}</h2>
         <p class="max-w-measure text-body text-muted-foreground">{hub.featured.text}</p>
@@ -128,4 +133,5 @@ const link =
       <div><Button arrow command="show-modal" commandfor="quote-dialog">{ctaButton}</Button></div>
     </div>
   </section>
+  <FloatingActions locale={locale} />
 </BaseLayout>
