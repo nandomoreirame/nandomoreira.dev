@@ -16,7 +16,7 @@ export const STATIC_ROUTES: readonly RoutePair[] = [
   { 'pt-BR': '/sobre', en: '/en/about' },
   { 'pt-BR': '/contato', en: '/en/contact' },
   { 'pt-BR': '/servicos', en: '/en/services' },
-  { 'pt-BR': '/auditoria-apps-ia', en: '/en/ai-app-audit' },
+  { 'pt-BR': '/servicos/auditoria-apps-ia', en: '/en/services/ai-app-audit' },
   { 'pt-BR': '/curriculo', en: '/en/resume' },
   { 'pt-BR': '/mcp', en: '/en/mcp' },
   { 'pt-BR': '/setup', en: '/en/setup' },

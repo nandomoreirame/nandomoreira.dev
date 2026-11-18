@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 const source = readFileSync('src/middleware.ts', 'utf8');
 
-describe('middleware wiring for the sales host', () => {
+describe('middleware wiring for the retired sales host', () => {
   it('asks salesRouting what to do with each request', () => {
     expect(source).toContain('salesRouting(context.url)');
   });
@@ -12,7 +12,7 @@ describe('middleware wiring for the sales host', () => {
     expect(source).toMatch(/status:\s*301/);
   });
 
-  it('rewrites through next() instead of redirecting', () => {
-    expect(source).toContain('next(rewriteTarget(sales.rewrite, context.url))');
+  it('no longer rewrites through next()', () => {
+    expect(source).not.toContain('rewriteTarget');
   });
 });

@@ -2,7 +2,7 @@ import { defineMiddleware } from 'astro:middleware';
 import { measureRequest } from './lib/analytics/measure';
 import { recorder } from './lib/analytics/runtime';
 import { handleListingView } from './lib/posts/listing-view';
-import { rewriteTarget, salesRouting } from './lib/sales/host';
+import { salesRouting } from './lib/sales/host';
 import { robotsTagFor } from './lib/seo/backend-host';
 
 export const onRequest = defineMiddleware(async (context, next) => {
@@ -15,21 +15,19 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return handleListingView(context.request, context.url);
   }
 
-  // Dev and staging always; production once SALES_HOST_LIVE
-  // (docs/runbooks/sales-subdomain.md).
+  // The retired sales subdomain and the legacy audit paths answer 301.
   const sales = salesRouting(context.url);
-  if (sales && 'redirect' in sales) {
+  if (sales) {
     return new Response(null, { status: 301, headers: { location: sales.redirect } });
   }
 
-  const response = await (sales ? next(rewriteTarget(sales.rewrite, context.url)) : next());
+  const response = await next();
 
   await measureRequest(recorder, {
     request: context.request,
     url: context.url,
     isPrerendered: context.isPrerendered,
     response,
-    rewrite: sales && 'rewrite' in sales ? sales.rewrite : undefined,
   });
 
   const tag = robotsTagFor(context.url.hostname);
