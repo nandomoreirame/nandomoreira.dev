@@ -16,8 +16,8 @@ describe('entry points to the sales landing', () => {
   });
 
   it.each([
-    ['pt-BR', 'auditoria-apps-ia'],
-    ['en', 'en/ai-app-audit'],
+    ['pt-BR', 'servicos/auditoria-apps-ia'],
+    ['en', 'en/services/ai-app-audit'],
   ] as const)('links straight to the audit offer from the %s home', async (locale, path) => {
     const html = await (
       await AstroContainer.create()

@@ -14,7 +14,7 @@ describe('LiveBar', () => {
     expect(html).toContain('SITES E LOJAS: Seu site ou sua loja no ar em 5 úteis');
     expect(html).toContain('AUDITORIA: Auditoria e correção de apps feitas com IA');
     expect(html).toContain('<span aria-hidden="true" class="font-mono text-caption text-primary">//</span>');
-    for (const href of ['/contato', 'https://contrate.nandomoreira.dev/', '/auditoria-apps-ia']) {
+    for (const href of ['/contato', '/servicos', '/servicos/auditoria-apps-ia']) {
       expect(html).toContain(`href="${href}"`);
     }
   });

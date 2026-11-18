@@ -2,36 +2,30 @@ import { describe, expect, it } from 'vitest';
 import { buildSitemap, sitemapEntries } from '../../src/lib/aeo/sitemap';
 import { ogPages } from '../../src/lib/og/pages';
 
-describe('sales pages in the sitemap', () => {
-  it('includes both localized landing pages on the main host', () => {
+describe('updated service URLs across sitemap, OG and search', () => {
+  it('lists /servicos and /servicos/auditoria-apps-ia on the main host', async () => {
     const xml = buildSitemap({
       site: new URL('https://nandomoreira.dev'),
       projects: [],
       posts: [],
       enLive: true,
       pairs: [],
-      salesLive: true,
     });
     expect(xml).toContain('https://nandomoreira.dev/en/services');
+    expect(xml).toContain('https://nandomoreira.dev/en/services/ai-app-audit');
     expect(xml).not.toContain('contrate.nandomoreira.dev');
-  });
-  it('lists the landing and the detail page while they live on the main host', () => {
-    const paths = sitemapEntries({ projects: [], salesLive: false }).map(entry => entry.path);
-    expect(paths).toContain('/servicos');
-    expect(paths).toContain('/servicos/site-institucional');
-  });
 
-  it('omits legacy details when the sales subdomain is live', () => {
-    const paths = sitemapEntries({ projects: [], salesLive: true }).map(entry => entry.path);
+    const paths = sitemapEntries({ projects: [], enLive: true }).map(e => e.path);
     expect(paths).toContain('/servicos');
+    expect(paths).toContain('/servicos/auditoria-apps-ia');
+    expect(paths).toContain('/en/services');
+    expect(paths).toContain('/en/services/ai-app-audit');
+    expect(paths).not.toContain('/auditoria-apps-ia');
     expect(paths).not.toContain('/servicos/site-institucional');
-  });
-});
 
-describe('sales share cards', () => {
-  it('generates a card for each sales page', async () => {
-    const keys = (await ogPages()).map(page => page.key);
+    const keys = (await ogPages()).map(p => p.key);
     expect(keys).toContain('servicos');
-    expect(keys).toContain('servicos/site-institucional');
+    expect(keys).toContain('servicos/auditoria-apps-ia');
+    expect(keys).not.toContain('auditoria-apps-ia');
   });
 });

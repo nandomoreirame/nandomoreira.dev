@@ -54,7 +54,7 @@ describe('SituationGrid', () => {
   it('links each situation to the service anchor on the page', async () => {
     const out = await html(SituationGrid);
     expect(out.match(/href="#servico-/g)).toHaveLength(6);
-    expect(out).toContain('href="#servico-loja-virtual"');
+    expect(out).toContain('href="#servico-sites-lojas-virtuais"');
   });
 });
 
@@ -67,9 +67,9 @@ describe('ServiceBlocks', () => {
     expect(quote).toContain(SERVICES_QUOTE.name);
   });
 
-  it('renders six anchored services', async () => {
+  it('renders five anchored services', async () => {
     const out = await html(ServiceBlocks);
-    expect(out.match(/id="servico-/g)).toHaveLength(6);
+    expect(out.match(/id="servico-/g)).toHaveLength(5);
     expect(out).toContain('id="servicos"');
   });
 

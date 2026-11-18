@@ -3,8 +3,6 @@ import type { Project } from '../../content/schemas/project';
 import type { TranslationPair } from '../content';
 import { collectionOfBlock } from '../catalog/groups';
 import { STATIC_ROUTES } from '../i18n/routes';
-import { detailSlugs } from '../sales/catalog';
-import { SALES_HOST_LIVE, salesPath } from '../sales/host';
 import { absoluteUrl } from './urls';
 
 interface Input {
@@ -13,8 +11,6 @@ interface Input {
   posts?: readonly Post[];
   /** Date the /setup page was last revised (SETUP_UPDATED_AT). */
   setupUpdatedAt?: string;
-  /** When true, legacy service details are omitted. */
-  salesLive?: boolean;
   /** When true, English static routes and translation pairs enter the sitemap. */
   enLive?: boolean;
   /** Content translation pairs (posts/cases) for xhtml:link alternates. */
@@ -53,7 +49,6 @@ export const sitemapEntries = ({
   projects,
   posts = [],
   setupUpdatedAt,
-  salesLive = SALES_HOST_LIVE,
   enLive = false,
   pairs = [],
 }: Omit<Input, 'site'>): SitemapEntry[] => {
@@ -64,17 +59,13 @@ export const sitemapEntries = ({
     { path: '/sobre' },
     { path: '/contato' },
     { path: '/servicos' },
-    { path: '/auditoria-apps-ia' },
+    { path: '/servicos/auditoria-apps-ia' },
     { path: '/mcp' },
     { path: '/setup', lastmod: setupUpdatedAt },
     { path: '/now' },
     { path: '/releases' },
     { path: '/releases/17' },
     { path: '/privacidade' },
-    // Legacy details live on the main host only when the sales host is off.
-    ...(salesLive ? [] : detailSlugs().map(slug => salesPath(slug, false))).map(
-      path => ({ path }),
-    ),
     { path: '/api/resume.json' },
     { path: '/api/resume.txt' },
     ...projects.map(project => ({

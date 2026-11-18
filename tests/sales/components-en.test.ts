@@ -13,13 +13,10 @@ import SalesCta from '../../src/components/sales/SalesCta.astro';
 import SalesHero from '../../src/components/sales/SalesHero.astro';
 import SectionIntro from '../../src/components/sales/SectionIntro.astro';
 import ServiceBlocks from '../../src/components/sales/ServiceBlocks.astro';
-import ServiceComparison from '../../src/components/sales/ServiceComparison.astro';
-import ServiceDetail from '../../src/components/sales/ServiceDetail.astro';
 import SituationGrid from '../../src/components/sales/SituationGrid.astro';
 import StepsTimeline from '../../src/components/sales/StepsTimeline.astro';
 import Testimonials from '../../src/components/sales/Testimonials.astro';
 import ToolsGrid from '../../src/components/sales/ToolsGrid.astro';
-import { detailFor } from '../../src/lib/sales/catalog';
 import { salesCopy } from '../../src/lib/sales/copy';
 import type { Locale } from '../../src/lib/i18n/locale';
 import { ptLeftovers } from '../helpers/pt-leftovers';
@@ -38,8 +35,6 @@ const components = {
   SalesHero,
   SectionIntro,
   ServiceBlocks,
-  ServiceComparison,
-  ServiceDetail,
   SituationGrid,
   StepsTimeline,
   Testimonials,
@@ -60,15 +55,12 @@ const EXPECTED: Record<keyof typeof components, string[]> = {
   SalesHero: ['Websites, stores and systems for your business', 'I want a quote'],
   SectionIntro: [],
   ServiceBlocks: ['Choose by the problem you want to solve', 'What you receive'],
-  ServiceComparison: ['Comparison: which one fits?', 'Number of pages'],
-  ServiceDetail: ['Project anatomy', 'I want a website like this'],
   SituationGrid: ['Not sure where to start?', 'Choose the statement closest to where you are today.'],
   StepsTimeline: ['How I work', 'Interview'],
   Testimonials: ['What they say', 'translated from Portuguese'],
   ToolsGrid: ['What technology does for your business', 'Fast anywhere'],
 };
 const render = async (name: keyof typeof components, locale: Locale) => {
-  const service = detailFor(locale === 'en' ? 'website' : 'site-institucional', locale)!;
   const props: Record<string, unknown> = { locale };
   if (name === 'AboutProfile') Object.assign(props, { eyebrow: 'Profile', headingId: 'about', aboutHref: '/about' });
   if (name === 'FaqList') Object.assign(props, { id: 'faq', items: salesCopy(locale).faq });
@@ -76,8 +68,6 @@ const render = async (name: keyof typeof components, locale: Locale) => {
     Object.assign(props, { origin: locale === 'en' ? 'landing-en' : 'landing', outcome: null });
   if (name === 'SalesCta') props.index = 0;
   if (name === 'SectionIntro') Object.assign(props, { id: 'intro', eyebrow: 'E', title: 'T', lead: 'L' });
-  if (name === 'ServiceComparison') props.comparison = service.detail.comparison;
-  if (name === 'ServiceDetail') props.service = service;
   return (await AstroContainer.create()).renderToString(components[name] as never, { props });
 };
 

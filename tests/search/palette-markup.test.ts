@@ -2,7 +2,6 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 import CommandPalette from '../../src/components/search/CommandPalette.astro';
 import BaseLayout from '../../src/layouts/BaseLayout.astro';
-import SalesLayout from '../../src/layouts/SalesLayout.astro';
 import Sobre from '../../src/pages/sobre.astro';
 
 describe('CommandPalette markup', () => {
@@ -46,16 +45,10 @@ describe('CommandPalette markup', () => {
     expect(close).toMatch(/min-w-11/);
   });
 
-  it('ships on the main site, never on the sales layout', async () => {
+  it('ships on the main site', async () => {
     const container = await AstroContainer.create();
     const site = await container.renderToString(Sobre, { request: new Request('https://nandomoreira.dev/sobre') });
     expect(site).toContain('data-command-palette');
-    const sales = await container.renderToString(SalesLayout, {
-      props: { title: 'x', description: 'y' },
-      slots: { default: '<h1>x</h1>' },
-      request: new Request('https://nandomoreira.dev/servicos'),
-    });
-    expect(sales).not.toContain('data-command-palette');
   });
 
   it('hands the page markdown and AI paths to the palette where the AI switcher shows', async () => {

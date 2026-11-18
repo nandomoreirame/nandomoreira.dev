@@ -1,7 +1,6 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 import FloatingActions from '../../src/components/sales/FloatingActions.astro';
-import SalesLayout from '../../src/layouts/SalesLayout.astro';
 
 const render = async () => (await AstroContainer.create()).renderToString(FloatingActions);
 
@@ -31,15 +30,4 @@ describe('FloatingActions', () => {
     }
   });
 
-  it('is on every sales page, with the #topo anchor at the top', async () => {
-    const html = await (
-      await AstroContainer.create()
-    ).renderToString(SalesLayout, {
-      props: { title: 'T', description: 'D' },
-      slots: { default: '<h1>T</h1>' },
-      request: new Request('https://nandomoreira.dev/servicos'),
-    });
-    expect(html).toContain('aria-label="Voltar ao topo"');
-    expect(html.indexOf('id="topo"')).toBeLessThan(html.indexOf('<header'));
-  });
 });

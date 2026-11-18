@@ -17,8 +17,8 @@ describe('live bar and back-to-top in English', () => {
     expect(html).toContain('WEBSITES AND STORES: Get your website or online store live in 5 business days');
     expect(html).toContain('AUDIT: Audit and repair for AI-built apps');
     expect(html).toContain('href="/en/contact"');
-    expect(html).toContain('href="https://contrate.nandomoreira.dev/en"');
-    expect(html).toContain('href="/en/ai-app-audit"');
+    expect(html).toContain('href="/en/services"');
+    expect(html).toContain('href="/en/services/ai-app-audit"');
     expect(html).not.toContain('/api/live-bar');
     expect(ptLeftovers(html)).toEqual([]);
   });

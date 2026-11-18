@@ -42,7 +42,7 @@ const groups = [
         <h2 id={id} class="font-serif text-h1 text-foreground">{heading}</h2>
         <ul class="mt-lg grid gap-lg sm:grid-cols-2">
           {items.map(({ title, text }) => (
-            <li class="rounded-md border border-border bg-surface p-lg">
+            <li class="rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
               <h3 class="text-h3 font-semibold text-foreground">{title}</h3>
               <p class="mt-xs text-body text-muted-foreground">{text}</p>
             </li>
