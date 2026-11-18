@@ -6,9 +6,11 @@
 - **spec_path:** docs/specs/services-hub/SPEC.md
 - **plan_path:** docs/plans/2026-11-18-services-hub.md
 - **Tasks:** 8/8 implemented in commits fa617e3 through e3482cd.
-- **Validation:** `npm run verify` passed. Astro reported zero errors. Vitest passed 4,015 unit tests and 43 build tests.
+- **Validation:** `npm run verify` passed. Astro reported zero errors. Vitest passed 4,015 unit tests and 43 build tests. Prettier passed.
+- **Coverage:** 97.67% of lines for `src/lib/**/*.ts`. Tier 2 passed.
+- **Proofs:** C1 through C6 passed at 1536278.
 - **Browser:** Checked both hub and audit routes in both locales. Enter opens the modal. Escape closes it. Layout fits 390 px.
-- **Accessibility:** axe found zero violations after the entry animation. Computed colors passed the two manual contrast checks.
+- **Accessibility:** axe found zero violations after the entry animation. Computed colors passed manual contrast checks on the hub and result banner.
 - **Review:** Independent review is pending.
 - **Deployment:** Pending.
 
