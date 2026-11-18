@@ -9,11 +9,12 @@ import { FORM_HONEYPOT } from '../../lib/hire/form';
 import { salesCopy } from '../../lib/sales/copy';
 import { salesOutcomeMessage } from '../../lib/sales/outcome';
 import { serviceOptionsFor, type Service } from '../../lib/sales/service-labels';
+import { AI_APP_AUDIT_SERVICE } from '../../lib/audit/offer';
 
 const { locale = 'pt-BR' } = Astro.props;
 const t = salesLabelsFor(locale);
 const BUDGET_OPTIONS = budgetOptions(locale);
-const SERVICE_OPTIONS = serviceOptionsFor(locale);
+const SERVICE_OPTIONS = serviceOptionsFor(locale).filter(option => option.value !== AI_APP_AUDIT_SERVICE);
 const SALES_COPY = salesCopy(locale);
 
 interface Props {

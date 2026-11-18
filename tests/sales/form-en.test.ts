@@ -29,13 +29,9 @@ describe('English sales form', () => {
     );
     expect(payload.brief).toBe('Interesse: Site institucional');
   });
-  it.each([
-    ['landing-en', '/en'],
-    ['auditoria-apps-ia', '/auditoria-apps-ia'],
-    ['ai-app-audit', '/en/ai-app-audit'],
-  ])('redirects validation failures from %s back to the right form', async (origin, path) => {
+  it('redirects validation failures to the English form using the real handler', async () => {
     const response = await handleHire(
-      new Request(at(origin), {
+      new Request(at('landing-en'), {
         method: 'POST',
         headers: { 'content-type': 'application/x-www-form-urlencoded' },
         body: 'nome=&contato=invalid',
@@ -53,6 +49,6 @@ describe('English sales form', () => {
       },
     );
     expect(response.status).toBe(303);
-    expect(response.headers.get('location')).toBe(`${path}?envio=invalido#envio`);
+    expect(response.headers.get('location')).toBe('/en?envio=invalido#envio');
   });
 });

@@ -67,12 +67,6 @@ const PT = {
   landingDescription:
     'Site institucional, landing page, blog, loja virtual, produto web e automação com IA, explicados sem jargão. Do primeiro papo até estar no ar.',
   serviceName: 'Desenvolvimento de sites e produtos web',
-  auditProcessTitle: 'Como eu investigo e corrijo seu app',
-  auditIncludedTitle: 'O que eu verifico no diagnóstico',
-  auditAddonsTitle: 'O que posso corrigir depois do diagnóstico',
-  auditAboutTitle: 'Quem faz o trabalho',
-  auditProofLink: 'Ver o Forja, meu projeto aberto para trabalhar com agentes de código',
-  auditContactTitle: 'Conte o que está acontecendo com seu app',
   detailFaqLead: 'Respostas práticas para as perguntas mais comuns de quem contrata pela primeira vez.',
 } as const;
 const EN: Record<keyof typeof PT, string> = {
@@ -141,12 +135,6 @@ const EN: Record<keyof typeof PT, string> = {
   landingDescription:
     'Websites, landing pages, blogs, online stores, web products and AI automation, explained without jargon. From the first conversation to going live.',
   serviceName: 'Website and web product development',
-  auditProcessTitle: 'How I investigate and fix your app',
-  auditIncludedTitle: 'What I check in the assessment',
-  auditAddonsTitle: 'What I can fix after the assessment',
-  auditAboutTitle: 'Who handles the work',
-  auditProofLink: 'See Forja, my open-source project for working with coding agents',
-  auditContactTitle: 'Tell me what is happening with your app',
   detailFaqLead: 'Practical answers to the most common questions from first-time clients.',
 };
 

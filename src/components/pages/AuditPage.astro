@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../ui/Button.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import { AI_APP_AUDIT_SERVICE, auditOfferFor } from '../../lib/audit/offer';
+import type { Locale } from '../../lib/i18n/locale';
+import { routeFor } from '../../lib/i18n/routes';
+import { TITLE_SEPARATOR } from '../../lib/seo/meta';
+
+interface Props { locale?: Locale }
+const { locale = 'pt-BR' } = Astro.props;
+const { title, detail } = auditOfferFor(locale);
+const contact = `${routeFor('/contato', locale)}?servico=${AI_APP_AUDIT_SERVICE}#form-heading`;
+const headings = locale === 'en'
+  ? ['When to get help', 'What I assess', 'How I work', 'Repairs and ongoing support', 'Who handles the work', 'Frequently asked questions']
+  : ['Quando buscar ajuda', 'O que eu verifico no diagnóstico', 'Como eu trabalho', 'Correções e acompanhamento', 'Quem faz o trabalho', 'Dúvidas frequentes'];
+const groups = [
+  { id: 'symptoms', heading: headings[0], items: detail.fit },
+  { id: 'assessment', heading: headings[1], items: detail.included },
+];
+---
+
+<BaseLayout title={`${title}${TITLE_SEPARATOR}Fernando Moreira`} description={detail.hero.lead} locale={locale}>
+  <article class="mb-3xl">
+    <PageHeader title={title} description={detail.hero.lead} locale={locale} />
+    <Button href={contact} arrow>{detail.hero.cta}</Button>
+
+    {groups.map(({ id, heading, items }) => (
+      <section aria-labelledby={id} class="mt-2xl border-t border-border pt-xl">
+        <h2 id={id} class="font-serif text-h1 text-foreground">{heading}</h2>
+        <ul class="mt-lg grid gap-lg sm:grid-cols-2">
+          {items.map(({ title, text }) => (
+            <li class="rounded-md border border-border bg-surface p-lg">
+              <h3 class="text-h3 font-semibold text-foreground">{title}</h3>
+              <p class="mt-xs text-body text-muted-foreground">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section aria-labelledby="audit-process" class="mt-2xl border-t border-border pt-xl">
+      <h2 id="audit-process" class="font-serif text-h1 text-foreground">{headings[2]}</h2>
+      <ol class="mt-lg grid gap-lg sm:grid-cols-2">
+        {detail.anatomy.map(({ title, text, note }) => (
+          <li class="border-l-2 border-primary pl-md">
+            <h3 class="text-h3 font-semibold text-foreground">{title}</h3>
+            <p class="mt-xs text-body text-muted-foreground">{text}</p>
+            <p class="mt-sm text-small text-muted-foreground">{note}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="audit-repairs" class="mt-2xl border-t border-border pt-xl">
+      <h2 id="audit-repairs" class="font-serif text-h1 text-foreground">{headings[3]}</h2>
+      <ul class="mt-lg flex max-w-measure flex-col gap-md">
+        {detail.addons.map(({ title, text }) => (
+          <li><h3 class="text-h3 font-semibold text-foreground">{title}</h3><p class="text-body text-muted-foreground">{text}</p></li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="audit-about" class="mt-2xl border-t border-border pt-xl">
+      <h2 id="audit-about" class="font-serif text-h1 text-foreground">{headings[4]}</h2>
+      <div class="mt-md flex max-w-measure flex-col gap-md">
+        {detail.underTheHood.map(text => <p class="text-body text-muted-foreground">{text}</p>)}
+        <a class="w-fit text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href={locale === 'en' ? '/en/ai-harness-with-rpi' : '/meu-harness-de-ia-com-rpi'}>{locale === 'en' ? 'Read about my RPI workflow' : 'Leia sobre meu processo com RPI'}</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="audit-faq" class="mt-2xl border-t border-border pt-xl">
+      <h2 id="audit-faq" class="font-serif text-h1 text-foreground">{headings[5]}</h2>
+      <div class="mt-md flex max-w-measure flex-col gap-sm">
+        {detail.faq.map(({ question, answer }) => (
+          <details class="rounded-md border border-border-strong bg-surface">
+            <summary class="min-h-11 cursor-pointer px-md py-sm text-body text-foreground focus-visible:outline-2 focus-visible:outline-primary">{question}</summary>
+            <p class="px-md pb-md text-body text-muted-foreground">{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <div class="mt-xl"><Button href={contact} arrow>{detail.hero.cta}</Button></div>
+  </article>
+</BaseLayout>

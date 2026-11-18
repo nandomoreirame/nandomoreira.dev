@@ -63,6 +63,7 @@ export const sitemapEntries = ({
     { path: '/lab' },
     { path: '/sobre' },
     { path: '/contato' },
+    { path: '/auditoria-apps-ia' },
     { path: '/mcp' },
     { path: '/setup', lastmod: setupUpdatedAt },
     { path: '/now' },

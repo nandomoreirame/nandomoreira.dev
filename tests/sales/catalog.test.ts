@@ -3,8 +3,8 @@ import { SERVICES } from '../../src/lib/hire/schema';
 import { SALES_SERVICES, SHOW_DETAIL_LINKS, detailFor, detailSlugs, serviceAnchor } from '../../src/lib/sales/catalog';
 
 describe('sales catalog', () => {
-  it('offers the services in the landing order', () => {
-    expect(SALES_SERVICES.map(service => service.service)).toEqual(SERVICES.filter(value => value !== 'undecided'));
+  it('offers the six services in the landing order', () => {
+    expect(SALES_SERVICES.map(service => service.service)).toEqual(SERVICES.filter(value => value !== 'undecided' && value !== 'ai-app-audit'));
   });
 
   it('gives every service 3 or 4 items of what the client receives', () => {
@@ -14,8 +14,8 @@ describe('sales catalog', () => {
     }
   });
 
-  it('publishes exactly the services with a dedicated offer', () => {
-    expect(detailSlugs()).toEqual(['site-institucional', 'auditoria-apps-ia']);
+  it('publishes a detail page only for the institutional website', () => {
+    expect(detailSlugs()).toEqual(['site-institucional']);
     expect(detailFor('loja-virtual')).toBeUndefined();
     expect(detailFor('constructor')).toBeUndefined();
   });

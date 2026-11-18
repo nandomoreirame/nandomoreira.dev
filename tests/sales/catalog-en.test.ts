@@ -24,8 +24,8 @@ describe('English sales catalog', () => {
   });
 
   it('keeps the Portuguese default and resolves English details', () => {
-    expect(detailSlugs()).toEqual(['site-institucional', 'auditoria-apps-ia']);
-    expect(detailSlugs('en')).toEqual(['website', 'ai-app-audit']);
+    expect(detailSlugs()).toEqual(['site-institucional']);
+    expect(detailSlugs('en')).toEqual(['website']);
     expect(detailFor('website', 'en')?.service).toBe('website');
     expect(detailFor('website')).toBeUndefined();
   });

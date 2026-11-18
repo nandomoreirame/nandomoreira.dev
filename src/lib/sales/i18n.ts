@@ -8,7 +8,6 @@ export const SALES_SLUGS_EN: Readonly<Record<string, string>> = {
   'loja-virtual': 'online-store',
   'produto-web': 'web-product',
   'automacao-ia': 'ai-automation',
-  'auditoria-apps-ia': 'ai-app-audit',
 };
 
 const englishByPortuguese = new Map(Object.entries(SALES_SLUGS_EN));

@@ -1,4 +1,5 @@
 ---
+import { AI_APP_AUDIT_SERVICE } from '../../lib/audit/offer';
 import { TITLE_SEPARATOR } from '../../lib/seo/meta';
 import { Icon } from 'astro-icon/components';
 import TurnstileWidget from '../security/TurnstileWidget.astro';
@@ -26,7 +27,7 @@ import { messagesFor } from '../../lib/i18n/messages';
 import { routeFor } from '../../lib/i18n/routes';
 import { salesVisitOf } from '../../lib/sales/form';
 import { salesLink } from '../../lib/sales/host';
-import { SERVICE_LABELS } from '../../lib/sales/service-labels';
+import { serviceLabelsFor } from '../../lib/sales/service-labels';
 
 interface Props {
   locale?: Locale;
@@ -44,13 +45,16 @@ const turnstileSiteKey = (process.env.TURNSTILE_SITE_KEY ?? '').trim();
 // for agents and developers, and the chosen service goes along with the form.
 const visit = salesVisitOf(Astro.url.searchParams);
 const fromSales = visit !== undefined;
-const serviceLabel = visit?.service ? SERVICE_LABELS[visit.service] : undefined;
+const serviceLabel = visit?.service ? serviceLabelsFor(locale)[visit.service] : undefined;
 // Success replaces the form; a failure keeps it, with the alert above it.
 const sent = outcome?.role === 'status';
 
 const budgets = budgetOptions(locale);
 const interests = interestOptions(locale);
-const formAction = locale === 'en' ? '/api/hire?origem=contact-en' : '/api/hire';
+const formOrigin = visit?.service === AI_APP_AUDIT_SERVICE
+  ? (locale === 'en' ? 'audit-en' : 'audit')
+  : (locale === 'en' ? 'contact-en' : undefined);
+const formAction = formOrigin ? `/api/hire?origem=${formOrigin}` : '/api/hire';
 const contactPath = routeFor('/contato', locale);
 
 const field =

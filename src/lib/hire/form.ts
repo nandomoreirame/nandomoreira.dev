@@ -1,3 +1,4 @@
+import { AI_APP_AUDIT_SERVICE } from '../audit/offer';
 import { HONEYPOT_FIELD } from './schema';
 
 /**
@@ -50,7 +51,11 @@ export const formToPayload = (params: URLSearchParams): Record<string, unknown> 
 export type FormOutcome = 'ok' | 'invalido' | 'limite' | 'erro' | 'captcha';
 
 /** Return pages of the contact form, by its ?origem; anything else is /contato (never an open redirect). */
-const CONTACT_ORIGINS = new Map<string, string>([['contact-en', '/en/contact']]);
+const CONTACT_ORIGINS = new Map<string, string>([
+  ['contact-en', '/en/contact'],
+  ['audit', `/contato?servico=${AI_APP_AUDIT_SERVICE}`],
+  ['audit-en', `/en/contact?servico=${AI_APP_AUDIT_SERVICE}`],
+]);
 
 export const contactOriginOf = (url: URL): string =>
   CONTACT_ORIGINS.get(url.searchParams.get('origem') ?? '') ?? '/contato';
@@ -63,5 +68,5 @@ export const contactOriginOf = (url: URL): string =>
 export const formRedirect = (outcome: FormOutcome, base = '/contato'): Response =>
   new Response(null, {
     status: 303,
-    headers: { location: `${base}?envio=${outcome}#envio`, 'cache-control': 'no-store' },
+    headers: { location: `${base}${base.includes('?') ? '&' : '?'}envio=${outcome}#envio`, 'cache-control': 'no-store' },
   });

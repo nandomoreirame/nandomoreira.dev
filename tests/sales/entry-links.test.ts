@@ -25,7 +25,7 @@ describe('entry points to the sales landing', () => {
       props: { services: [], projects: [], locale },
       request: new Request('https://nandomoreira.dev/'),
     });
-    expect(html).toContain(`href="https://contrate.nandomoreira.dev/${path}"`);
+    expect(html).toContain(`href="/${path}"`);
   });
 
   it('links from /contato', async () => {

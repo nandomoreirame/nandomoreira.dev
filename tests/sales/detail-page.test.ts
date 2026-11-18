@@ -1,5 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
+import AuditPage from '../../src/pages/auditoria-apps-ia.astro';
+import EnglishAuditPage from '../../src/pages/en/ai-app-audit.astro';
 import Detail from '../../src/pages/servicos/[slug].astro';
 import { inventedNumbersIn, visibleText } from '../helpers/invented-numbers';
 
@@ -48,14 +50,22 @@ describe('/servicos/<other>', () => {
   });
 });
 
-describe('AI app audit', () => {
-  it('publishes the dedicated offer and preselects the audit in the contact form', async () => {
-    const response = await render('auditoria-apps-ia');
+describe('AI app audit on the main site', () => {
+  it.each([
+    ['/auditoria-apps-ia', AuditPage, '/contato', 'Auditoria e correção de apps feitas com IA'],
+    ['/en/ai-app-audit', EnglishAuditPage, '/en/contact', 'Audit and repair for AI-built apps'],
+  ] as const)('renders %s with a main-site canonical and contact link', async (path, component, contact, title) => {
+    const response = await (await AstroContainer.create()).renderToResponse(component, {
+      request: new Request(`http://localhost:4321${path}`),
+    });
     expect(response.status).toBe(200);
     const html = await response.text();
-    expect(html).toContain('Auditoria e correção de apps feitas com IA');
-    expect(html).toContain('action="/api/hire?origem=auditoria-apps-ia"');
-    expect(html).toMatch(/<option[^>]*value="ai-app-audit"[^>]*selected/);
-    expect(html).not.toContain('Como vamos fazer, em 7 etapas');
+    expect(html).toContain(title);
+    expect(html).toContain(`rel="canonical" href="https://nandomoreira.dev${path}"`);
+    expect(html).toContain(`href="${contact}?servico=ai-app-audit#form-heading"`);
+  });
+
+  it('removes the offer from the sales routes', async () => {
+    expect((await render('auditoria-apps-ia')).status).toBe(404);
   });
 });

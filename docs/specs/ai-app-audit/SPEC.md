@@ -8,16 +8,16 @@ O serviço atende fundadores e empresas sem equipe técnica que já têm usuári
 
 - **REQ-001** QUANDO o visitante abrir a página do serviço ENTÃO o site DEVE apresentar a oferta no idioma da rota.
 - **REQ-002** QUANDO o visitante consultar a oferta ENTÃO a página DEVE explicar o diagnóstico pago, as correções separadas e as verificações antes de publicar.
-- **REQ-003** QUANDO o visitante acessar a página inicial ou o catálogo de vendas ENTÃO o site DEVE oferecer um link para a página do serviço no idioma atual.
-- **REQ-004** QUANDO o visitante abrir o formulário da oferta ENTÃO o site DEVE selecionar o serviço de auditoria e usar a rota localizada no retorno do formulário.
+- **REQ-003** QUANDO o visitante acessar a página inicial ENTÃO o site DEVE oferecer um link para a página do serviço no site principal e no idioma atual.
+- **REQ-004** QUANDO o visitante seguir o link de contato da oferta ENTÃO o site DEVE selecionar o serviço de auditoria e usar a rota localizada no retorno do formulário.
 
 ## Plano de implementação
 
-1. Registrar um teste de rota que falhe com 404.
-2. Registrar a oferta bilíngue no catálogo e na validação existente do formulário.
-3. Reutilizar as seções de venda e adequar a mensagem ao diagnóstico de sistemas existentes.
+1. Confirmar que a rota do site principal responde com o conteúdo da oferta.
+2. Registrar a oferta bilíngue no site principal.
+3. Usar o leiaute e o formulário de contato do site principal.
 4. Verificar as rotas, os links de entrada, o formulário e os portões do projeto.
 
 ## Verificação
 
-O teste da rota retornou 404 antes da implementação. A suíte verificou as duas versões da oferta e o retorno do formulário com dados inválidos. O build local confirmou os links de entrada, a navegação por teclado e a largura das páginas a 390 e 1280 pixels.
+Os testes confirmaram HTTP 200 e a URL canônica do site principal nos dois idiomas. A rota do catálogo de vendas retornou 404. A validação do formulário preservou o assunto da auditoria e o idioma. O navegador confirmou a navegação por teclado e a largura da página a 390 e 1280 pixels.

@@ -1,20 +1,12 @@
 import { CAREER_START_YEAR } from '../format/career-years';
-import type { SalesService } from './catalog-schema';
+import type { Locale } from '../i18n/locale';
 
 export const AI_APP_AUDIT_SERVICE = 'ai-app-audit';
 
-const shared = { service: AI_APP_AUDIT_SERVICE, icon: 'lucide:shield-check' } as const;
-
 export const AI_APP_AUDIT_PT = {
-  ...shared,
-  slug: 'auditoria-apps-ia',
   title: 'Auditoria e correção de apps feitas com IA',
-  summary: 'Investigo e corrijo falhas em aplicativos que já têm usuários, vendas ou dados reais.',
-  audience: 'Fundadores e empresas sem equipe técnica que dependem de um app criado com IA.',
-  receives: ['Diagnóstico em linguagem clara', 'Prioridades por impacto no negócio', 'Proposta de correção com escopo definido'],
   detail: {
     hero: {
-      title: 'Auditoria e correção de apps feitas com IA',
       lead: 'Seu app feito com Lovable, Replit ou Cursor já tem usuários, mas cada mudança ameaça quebrar outra coisa? Eu investigo a causa, explico o impacto no seu negócio e corrijo o que foi aprovado com testes e uma publicação que dá para reverter.',
       cta: 'Conversar sobre meu app',
     },
@@ -45,14 +37,6 @@ export const AI_APP_AUDIT_PT = {
       `Sou desenvolvedor sênior e conduzo o trabalho diretamente, da primeira conversa à revisão da entrega. Desenvolvo software profissionalmente desde ${CAREER_START_YEAR}. Uso o RPI para dividir o trabalho em pesquisa, planejamento e implementação, com revisão e evidências em cada entrega.`,
       'Meus agentes ajudam a ler o código, organizar achados e revisar mudanças. Eu valido as conclusões, reviso o código e respondo pelas decisões técnicas. Acessos e tratamento de dados são combinados antes do trabalho.',
     ],
-    comparison: {
-      caption: 'O que você recebe em cada etapa',
-      columns: ['Diagnóstico', 'Correção', 'Acompanhamento'],
-      rows: [
-        { criterion: 'Entrega', values: ['Evidências e prioridades', 'Mudanças testadas e documentadas', 'Melhorias e verificação contínua'] },
-        { criterion: 'Contratação', values: ['Escopo fechado após a conversa inicial', 'Proposta baseada nos achados', 'Escopo combinado após a entrega'] },
-      ],
-    },
     faq: [
       { question: 'Preciso saber explicar o problema tecnicamente?', answer: 'Conte o que deveria acontecer, o que acontece hoje e quem é afetado. Diga em qual plataforma o app foi criado, se souber. Na primeira conversa, alinhamos o escopo e o valor do diagnóstico.' },
       { question: 'Meu app precisa ser refeito?', answer: 'A decisão vem da investigação. Preservo os fluxos que funcionam e proponho reescrita apenas se os achados justificarem o custo e o risco da mudança.' },
@@ -60,18 +44,12 @@ export const AI_APP_AUDIT_PT = {
       { question: 'O diagnóstico já inclui a correção?', answer: 'O diagnóstico é um trabalho pago com escopo próprio. Depois de receber o relatório, você decide quais correções quer contratar.' },
     ],
   },
-} satisfies SalesService;
+};
 
 export const AI_APP_AUDIT_EN = {
-  ...shared,
-  slug: 'ai-app-audit',
   title: 'Audit and repair for AI-built apps',
-  summary: 'I investigate and fix failures in apps with active users, sales or live data.',
-  audience: 'Founders and businesses without an engineering team who rely on an AI-built app.',
-  receives: ['Plain-language assessment', 'Priorities ranked by business impact', 'A repair proposal with a defined scope'],
   detail: {
     hero: {
-      title: 'Audit and repair for AI-built apps',
       lead: 'Does your Lovable, Replit or Cursor app have real users, but every change risks breaking something else? I find the cause, explain the business impact and fix the issues you approve, with tests and a release you can roll back.',
       cta: 'Talk about my app',
     },
@@ -102,14 +80,6 @@ export const AI_APP_AUDIT_EN = {
       `I lead the engagement as a senior software developer, from the first conversation through delivery review. I have built software professionally since ${CAREER_START_YEAR}. My RPI workflow splits the work into research, planning and implementation, with review and evidence at delivery.`,
       'My coding agents help read code, organize findings and review changes. I verify their conclusions, review the code and own the technical decisions. We agree on access and data handling before work starts.',
     ],
-    comparison: {
-      caption: 'What you get at each stage',
-      columns: ['Assessment', 'Repair', 'Ongoing support'],
-      rows: [
-        { criterion: 'Deliverable', values: ['Evidence and priorities', 'Tested and documented changes', 'Improvements and ongoing checks'] },
-        { criterion: 'Engagement', values: ['Fixed scope after the initial call', 'Proposal based on findings', 'Scope agreed after delivery'] },
-      ],
-    },
     faq: [
       { question: 'What should I say about the issue?', answer: 'Tell me what should happen, what happens today and who is affected. Include the platform if you know it. On the initial call we agree on the assessment scope and fee.' },
       { question: 'Will my app need a rewrite?', answer: 'The findings guide that decision. I preserve working flows and propose rewriting only if the findings justify the cost and risk.' },
@@ -117,4 +87,6 @@ export const AI_APP_AUDIT_EN = {
       { question: 'Are repairs included in the assessment?', answer: 'The assessment is a paid engagement with its own scope. Once you have the report, you decide which fixes to commission.' },
     ],
   },
-} satisfies SalesService;
+};
+
+export const auditOfferFor = (locale: Locale) => locale === 'en' ? AI_APP_AUDIT_EN : AI_APP_AUDIT_PT;

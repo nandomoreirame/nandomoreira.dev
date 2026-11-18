@@ -6,7 +6,6 @@ import { servicesFor, SHOW_DETAIL_LINKS, serviceAnchor } from '../../lib/sales/c
 import { salesCopy } from '../../lib/sales/copy';
 import { salesPath } from '../../lib/sales/host';
 import { servicesQuoteFor } from '../../lib/sales/proof';
-import { AI_APP_AUDIT_SERVICE } from '../../lib/sales/ai-app-audit';
 import SectionIntro from './SectionIntro.astro';
 
 const { locale = 'pt-BR' } = Astro.props;
@@ -42,8 +41,8 @@ interface Props { locale?: Locale; }
               </li>
             ))}
           </ul>
-          {service.detail && (SHOW_DETAIL_LINKS || service.service === AI_APP_AUDIT_SERVICE) && (
-            <a href={salesPath(service.slug, undefined, locale)} aria-label={`${t.details} · ${service.title}`} class="mt-auto inline-flex min-h-11 items-center justify-between border-t border-border pt-sm text-small text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          {SHOW_DETAIL_LINKS && service.detail && (
+            <a href={salesPath(service.slug, undefined, locale)} class="mt-auto inline-flex min-h-11 items-center justify-between border-t border-border pt-sm text-small text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
               {t.details}<Icon name="lucide:arrow-right" class="size-4" aria-hidden="true" />
             </a>
           )}

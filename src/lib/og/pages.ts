@@ -1,4 +1,5 @@
 import type { ArtMotif } from '../../content/motifs';
+import { AI_APP_AUDIT_EN, AI_APP_AUDIT_PT } from '../audit/offer';
 import type { Block } from '../../content/blocks';
 import { collectionOfBlock } from '../catalog/groups';
 import { COLLECTION_COPY, collectionCopy } from '../catalog/collection-copy';
@@ -54,6 +55,7 @@ export const englishOgPages = async (live: boolean = EN_PUBLISHED): Promise<OgPa
     staticPage('/en/lab', collectionCopy('lab', 'en').title, t.nav.lab, 'wireframe'),
     staticPage('/en/about', profile.headline, t.nav.about, 'mosaic'),
     staticPage('/en/contact', contactTitle, t.nav.contact, 'wave'),
+    staticPage('/en/ai-app-audit', AI_APP_AUDIT_EN.title, t.nav.contact, 'terminal'),
     staticPage('/en/mcp', t.mcpPage.heading, t.nav.mcp, 'terminal'),
     staticPage('/en/setup', t.setupPage.heading, t.nav.setup, 'windows'),
     staticPage('/en/now', t.nowPage.heading, t.nav.now, 'timeline'),
@@ -97,6 +99,7 @@ export const ogPages = async (): Promise<OgPage[]> => {
     staticPage('/lab', COLLECTION_COPY.lab.title, 'Lab', 'wireframe'),
     staticPage('/sobre', profile.headline, 'Sobre', 'mosaic'),
     staticPage('/contato', 'Fale comigo sobre um projeto, uma vaga ou uma proposta', 'Contato', 'wave'),
+    staticPage('/auditoria-apps-ia', AI_APP_AUDIT_PT.title, 'Serviços', 'terminal'),
     staticPage('/mcp', 'Este site fala com Agentes de IA', 'MCP', 'terminal'),
     staticPage('/setup', 'O que eu uso', 'Setup', 'windows'),
     staticPage('/now', 'O que estou fazendo agora', 'Agora', 'timeline'),

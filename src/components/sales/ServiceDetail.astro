@@ -4,7 +4,6 @@ import { salesLabelsFor } from '../../lib/sales/ui';
 import { Icon } from 'astro-icon/components';
 import type { SalesService, ServiceDetail } from '../../lib/sales/catalog';
 import { salesPath } from '../../lib/sales/host';
-import { AI_APP_AUDIT_SERVICE } from '../../lib/sales/ai-app-audit';
 import SectionIntro from './SectionIntro.astro';
 
 const { locale = 'pt-BR' } = Astro.props;
@@ -17,13 +16,12 @@ interface Props {
 
 const { service } = Astro.props;
 const { detail } = service;
-const isAudit = service.service === AI_APP_AUDIT_SERVICE;
 const wrap = 'mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl';
 ---
 
 <section aria-labelledby="detalhe-title" class="mx-auto flex w-full max-w-page flex-col gap-lg px-lg py-2xl lg:py-3xl">
   <nav aria-label={t.breadcrumb} class="font-mono text-small text-muted-foreground">
-    <a href={`${salesPath(undefined, undefined, locale)}#servicos`} class:list={['hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary', isAudit && 'underline underline-offset-4']}>{t.services}</a>
+    <a href={`${salesPath(undefined, undefined, locale)}#servicos`} class="hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary">{t.services}</a>
     <span aria-hidden="true"> / </span><span aria-current="page" class="text-foreground">{service.title}</span>
   </nav>
   <h1 id="detalhe-title" class="max-w-narrow font-serif text-display font-normal text-foreground">{detail.hero.title}</h1>
@@ -36,11 +34,11 @@ const wrap = 'mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-
 
 <section aria-labelledby="anatomia-title" class="border-t border-border">
   <div class={wrap}>
-    <SectionIntro id="anatomia-title" eyebrow={isAudit ? undefined : t.anatomyEyebrow} title={isAudit ? t.auditProcessTitle : t.anatomyTitle} lead={isAudit ? undefined : t.anatomyLead} />
+    <SectionIntro id="anatomia-title" eyebrow={t.anatomyEyebrow} title={t.anatomyTitle} lead={t.anatomyLead} />
     <ol class="grid gap-md sm:grid-cols-2 lg:grid-cols-4">
       {detail.anatomy.map((part, index) => (
         <li class="flex flex-col gap-sm rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
-          {!isAudit && <span class="font-mono text-micro uppercase tracking-eyebrow text-primary">{t.part} {String(index + 1).padStart(2, '0')}</span>}
+          <span class="font-mono text-micro uppercase tracking-eyebrow text-primary">{t.part} {String(index + 1).padStart(2, '0')}</span>
           <h3 class="text-h3 font-semibold text-foreground">{part.title}</h3>
           <p class="text-small text-muted-foreground">{part.text}</p>
           <p class="mt-auto border-t border-border pt-sm font-mono text-micro text-muted-foreground">{part.note}</p>
@@ -66,7 +64,7 @@ const wrap = 'mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-
 
 <section id="incluso" aria-labelledby="incluso-title" class="scroll-mt-2xl border-t border-border">
   <div class={wrap}>
-    <SectionIntro id="incluso-title" eyebrow={t.includedEyebrow} title={isAudit ? t.auditIncludedTitle : t.includedTitle} />
+    <SectionIntro id="incluso-title" eyebrow={t.includedEyebrow} title={t.includedTitle} />
     <ul class="grid gap-md md:grid-cols-2">
       {detail.included.map((item) => (
         <li class="flex items-start gap-sm rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
@@ -80,7 +78,7 @@ const wrap = 'mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-
 
 <section aria-labelledby="extras-title" class="border-t border-border">
   <div class={wrap}>
-    <SectionIntro id="extras-title" eyebrow={isAudit ? undefined : t.addonsEyebrow} title={isAudit ? t.auditAddonsTitle : t.addonsTitle} lead={isAudit ? undefined : t.addonsLead} />
+    <SectionIntro id="extras-title" eyebrow={t.addonsEyebrow} title={t.addonsTitle} lead={t.addonsLead} />
     <ul class="grid gap-md sm:grid-cols-2 lg:grid-cols-3">
       {detail.addons.map((item) => (
         <li class="flex flex-col gap-xs rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
@@ -95,10 +93,9 @@ const wrap = 'mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-
 
 <section aria-labelledby="por-baixo-title" class="border-t border-border">
   <div class={wrap}>
-    <SectionIntro id="por-baixo-title" eyebrow={isAudit ? undefined : t.infrastructureEyebrow} title={isAudit ? t.auditAboutTitle : t.infrastructureTitle} />
+    <SectionIntro id="por-baixo-title" eyebrow={t.infrastructureEyebrow} title={t.infrastructureTitle} />
     <div class="flex max-w-measure flex-col gap-md">
       {detail.underTheHood.map((paragraph) => <p class="text-body text-muted-foreground">{paragraph}</p>)}
-      {isAudit && <a href="https://github.com/nandomoreirame/forja" class="w-fit text-body text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{t.auditProofLink}</a>}
     </div>
   </div>
 </section>

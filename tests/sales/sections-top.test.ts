@@ -67,15 +67,15 @@ describe('ServiceBlocks', () => {
     expect(quote).toContain(SERVICES_QUOTE.name);
   });
 
-  it('renders seven anchored services', async () => {
+  it('renders six anchored services', async () => {
     const out = await html(ServiceBlocks);
-    expect(out.match(/id="servico-/g)).toHaveLength(7);
+    expect(out.match(/id="servico-/g)).toHaveLength(6);
     expect(out).toContain('id="servicos"');
   });
 
-  it('links the audit while keeping the website detail link off', async () => {
+  it('shows no detail link while SHOW_DETAIL_LINKS is off', async () => {
     const out = await html(ServiceBlocks);
-    expect(out).toContain('href="/auditoria-apps-ia"');
-    expect(out).not.toContain('href="/site-institucional"');
+    expect(out).not.toContain('Entender em detalhes');
+    expect(out).not.toContain('href="/servicos/site-institucional"');
   });
 });
