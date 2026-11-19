@@ -11,7 +11,9 @@ import EnDetail from '../../src/pages/en/services/[slug].astro';
 import Detail from '../../src/pages/servicos/[slug].astro';
 
 const render = async (component: typeof Detail, url: string, slug: string) => {
-  const response = await (await AstroContainer.create()).renderToResponse(component, {
+  const response = await (
+    await AstroContainer.create()
+  ).renderToResponse(component, {
     params: { slug },
     request: new Request(url),
   });
@@ -71,8 +73,16 @@ describe('audit detail page offer', () => {
   });
 
   it('renders published detail pages through one template and 404s unpublished slugs', async () => {
-    const { status: ok } = await render(Detail, 'https://nandomoreira.dev/servicos/auditoria-apps-ia', 'auditoria-apps-ia');
-    const { status: enOk } = await render(EnDetail, 'https://nandomoreira.dev/en/services/ai-app-audit', 'ai-app-audit');
+    const { status: ok } = await render(
+      Detail,
+      'https://nandomoreira.dev/servicos/auditoria-apps-ia',
+      'auditoria-apps-ia',
+    );
+    const { status: enOk } = await render(
+      EnDetail,
+      'https://nandomoreira.dev/en/services/ai-app-audit',
+      'ai-app-audit',
+    );
     const { status: missing } = await render(Detail, 'https://nandomoreira.dev/servicos/produtos-web', 'produtos-web');
     expect(ok).toBe(200);
     expect(enOk).toBe(200);
@@ -81,7 +91,9 @@ describe('audit detail page offer', () => {
 });
 
 const htmlOf = async () => {
-  const response = await (await AstroContainer.create()).renderToResponse(Services, {
+  const response = await (
+    await AstroContainer.create()
+  ).renderToResponse(Services, {
     request: new Request('https://nandomoreira.dev/servicos'),
   });
   return response.text();
@@ -93,10 +105,15 @@ describe('services hub redesign', () => {
     const hub = salesCopy('pt-BR').hub;
     expect(html).toContain(hub.hero.title);
     expect(html).not.toMatch(/HeroArt|hero-art|hero-scenery/i);
-    const order = ['hero-title', 'destaque-auditoria-title', 'servicos-title', 'metodo-title', 'provas-title', 'orcamento-heading'].map(
-      (id) => html.indexOf(`id="${id}"`),
-    );
-    expect(order.every((index) => index >= 0)).toBe(true);
+    const order = [
+      'hero-title',
+      'destaque-auditoria-title',
+      'servicos-title',
+      'metodo-title',
+      'provas-title',
+      'orcamento-heading',
+    ].map(id => html.indexOf(`id="${id}"`));
+    expect(order.every(index => index >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(html).toContain(hub.featured.cta);
     expect(html).toContain('commandfor="quote-dialog"');
@@ -154,8 +171,12 @@ describe('services pages invented numbers', () => {
   it('allowlists published offer figures and rejects other amounts', async () => {
     const container = await AstroContainer.create();
     const pages = [
-      await (await container.renderToResponse(Services, { request: new Request('https://nandomoreira.dev/servicos') })).text(),
-      await (await container.renderToResponse(EnServices, { request: new Request('https://nandomoreira.dev/en/services') })).text(),
+      await (
+        await container.renderToResponse(Services, { request: new Request('https://nandomoreira.dev/servicos') })
+      ).text(),
+      await (
+        await container.renderToResponse(EnServices, { request: new Request('https://nandomoreira.dev/en/services') })
+      ).text(),
       await (
         await container.renderToResponse(Detail, {
           params: { slug: 'auditoria-apps-ia' },

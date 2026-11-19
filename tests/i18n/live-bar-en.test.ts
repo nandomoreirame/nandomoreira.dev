@@ -15,7 +15,9 @@ describe('live bar and back-to-top in English', () => {
 
     expect(html).not.toMatch(/data-live-bar[^>]*\s+hidden(?=\s|=|>)/);
     expect(html).toContain('AVAILABLE: I’m available for new projects');
-    expect(html).toContain('WEBSITES AND STORES: Websites, landing pages and online stores with a timeline in the proposal');
+    expect(html).toContain(
+      'WEBSITES AND STORES: Websites, landing pages and online stores with a timeline in the proposal',
+    );
     expect(html).not.toMatch(/online store live in 5 business days/i);
     expect(html.indexOf('href="/en/services/ai-app-audit"')).toBeLessThan(html.indexOf('href="/en/contact"'));
     expect(html).toContain('AUDIT: Security and quality assessment for AI-built apps');

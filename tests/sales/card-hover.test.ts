@@ -15,7 +15,9 @@ const cards = (html: string) =>
 
 describe('card hover on the sales pages', () => {
   it('keeps the unpublished service cards visually static on the hub', async () => {
-    const html = await (await AstroContainer.create()).renderToString(Landing, {
+    const html = await (
+      await AstroContainer.create()
+    ).renderToString(Landing, {
       request: new Request('https://nandomoreira.dev/servicos'),
     });
     const section = html.match(/<section id="servicos"[\s\S]*?<\/section>/)?.[0] ?? '';
@@ -27,7 +29,9 @@ describe('card hover on the sales pages', () => {
   });
 
   it('softens the audit detail card borders on hover', async () => {
-    const html = await (await AstroContainer.create()).renderToString(Detail, {
+    const html = await (
+      await AstroContainer.create()
+    ).renderToString(Detail, {
       params: { slug: 'auditoria-apps-ia' },
       request: new Request('https://nandomoreira.dev/servicos/auditoria-apps-ia'),
     });

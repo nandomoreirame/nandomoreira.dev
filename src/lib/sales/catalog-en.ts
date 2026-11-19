@@ -122,23 +122,52 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
           answer:
             'The assessment is a paid engagement with its own scope. Once you have the report, you decide which fixes to commission.',
         },
-        { question: 'Can I apply the assessment fee to repairs?', answer: 'The fee is credited on the first invoice if repairs start within 60 days of report delivery. The credit is capped at the invoice total and is not a refund.' },
+        {
+          question: 'Can I apply the assessment fee to repairs?',
+          answer:
+            'The fee is credited on the first invoice if repairs start within 60 days of report delivery. The credit is capped at the invoice total and is not a refund.',
+        },
       ],
       offerFacts: [
-        { label: 'Starting at', value: 'R$ 5,900, with the exact fee agreed on the first call before any access is shared.' },
-        { label: 'Typical timeline', value: 'Usually 5 business days after payment and read-only access for a single-repository app.' },
-        { label: 'Repair credit', value: '100% of the fee is credited on the first repair invoice if work starts within 60 days of report delivery.' },
+        {
+          label: 'Starting at',
+          value: 'R$ 5,900, with the exact fee agreed on the first call before any access is shared.',
+        },
+        {
+          label: 'Typical timeline',
+          value: 'Usually 5 business days after payment and read-only access for a single-repository app.',
+        },
+        {
+          label: 'Repair credit',
+          value:
+            '100% of the fee is credited on the first repair invoice if work starts within 60 days of report delivery.',
+        },
       ],
       workflow: [
-        { title: 'Initial call', text: 'We have a free 30-minute call to understand the app and agree on the scope and fee.' },
-        { title: 'Proposal and acceptance', text: 'You get a proposal with the timeline and deliverables. Full payment is due on acceptance, before access.' },
-        { title: 'Access and review', text: 'We arrange read-only access and an NDA if requested. App builders include Lovable, Replit, Cursor, Bolt, v0 and Claude Code.' },
-        { title: 'Report and walkthrough', text: 'You get a report with evidence and priorities and a 45 to 60 minute walkthrough. We revoke access at the end.' },
+        {
+          title: 'Initial call',
+          text: 'We have a free 30-minute call to understand the app and agree on the scope and fee.',
+        },
+        {
+          title: 'Proposal and acceptance',
+          text: 'You get a proposal with the timeline and deliverables. Full payment is due on acceptance, before access.',
+        },
+        {
+          title: 'Access and review',
+          text: 'We arrange read-only access and an NDA if requested. App builders include Lovable, Replit, Cursor, Bolt, v0 and Claude Code.',
+        },
+        {
+          title: 'Report and walkthrough',
+          text: 'You get a report with evidence and priorities and a 45 to 60 minute walkthrough. We revoke access at the end.',
+        },
       ],
       excluded: ['Penetration testing', 'A full cloud cost review', 'Code repairs'],
       stages: [
         { title: 'Assessment', text: 'A report, walkthrough and separate repair proposal.' },
-        { title: 'Repairs', text: 'You choose which changes to commission. You can also take the report to someone else.' },
+        {
+          title: 'Repairs',
+          text: 'You choose which changes to commission. You can also take the report to someone else.',
+        },
         { title: 'Ongoing support', text: 'Optional monthly support to monitor issues and make improvements.' },
       ],
     },

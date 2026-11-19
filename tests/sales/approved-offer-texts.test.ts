@@ -8,10 +8,10 @@ describe('approved offer texts', () => {
     const texts = approvedOfferTexts();
     expect(texts.length).toBeGreaterThan(0);
     const ptFacts = (detailFor('auditoria-apps-ia')?.detail.offerFacts ?? [])
-      .map((fact) => `${fact.label} ${fact.value}`)
+      .map(fact => `${fact.label} ${fact.value}`)
       .join(' ');
     const enFacts = (detailFor('ai-app-audit', 'en')?.detail.offerFacts ?? [])
-      .map((fact) => `${fact.label} ${fact.value}`)
+      .map(fact => `${fact.label} ${fact.value}`)
       .join(' ');
     expect(inventedNumbersIn(ptFacts)).toEqual([]);
     expect(inventedNumbersIn(enFacts)).toEqual([]);

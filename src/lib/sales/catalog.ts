@@ -126,23 +126,52 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
           answer:
             'O diagnóstico é um trabalho pago com escopo próprio. Depois de receber o relatório, você decide quais correções quer contratar.',
         },
-        { question: 'Posso aproveitar o valor na correção?', answer: 'O valor pago vira crédito na primeira fatura se a correção começar em até 60 dias da entrega do relatório. O crédito fica limitado ao valor da fatura e não é reembolso.' },
+        {
+          question: 'Posso aproveitar o valor na correção?',
+          answer:
+            'O valor pago vira crédito na primeira fatura se a correção começar em até 60 dias da entrega do relatório. O crédito fica limitado ao valor da fatura e não é reembolso.',
+        },
       ],
       offerFacts: [
-        { label: 'A partir de', value: 'R$ 5.900, com o valor exato fechado na primeira conversa, antes de qualquer acesso.' },
-        { label: 'Prazo típico', value: 'Em geral 5 dias úteis após o pagamento e o acesso de leitura, para um app com um repositório.' },
-        { label: 'Crédito na correção', value: '100% do valor pago vira crédito na primeira fatura de correção se o trabalho começar em até 60 dias da entrega do relatório.' },
+        {
+          label: 'A partir de',
+          value: 'R$ 5.900, com o valor exato fechado na primeira conversa, antes de qualquer acesso.',
+        },
+        {
+          label: 'Prazo típico',
+          value: 'Em geral 5 dias úteis após o pagamento e o acesso de leitura, para um app com um repositório.',
+        },
+        {
+          label: 'Crédito na correção',
+          value:
+            '100% do valor pago vira crédito na primeira fatura de correção se o trabalho começar em até 60 dias da entrega do relatório.',
+        },
       ],
       workflow: [
-        { title: 'Primeira conversa', text: 'Conversamos por 30 minutos, sem custo, para entender o app e fechar o escopo e o valor.' },
-        { title: 'Proposta e aceite', text: 'Você recebe a proposta com prazo e entregáveis. Após o aceite, o pagamento integral vem antes do acesso.' },
-        { title: 'Acesso e revisão', text: 'Combinamos acesso somente de leitura e, se precisar, um acordo de confidencialidade. Reviso apps criados com ferramentas como Lovable, Replit, Cursor, Bolt, v0 ou Claude Code.' },
-        { title: 'Relatório e apresentação', text: 'Entrego o relatório com evidências e prioridades e apresento o diagnóstico em uma conversa de 45 a 60 minutos. Revogamos o acesso ao final.' },
+        {
+          title: 'Primeira conversa',
+          text: 'Conversamos por 30 minutos, sem custo, para entender o app e fechar o escopo e o valor.',
+        },
+        {
+          title: 'Proposta e aceite',
+          text: 'Você recebe a proposta com prazo e entregáveis. Após o aceite, o pagamento integral vem antes do acesso.',
+        },
+        {
+          title: 'Acesso e revisão',
+          text: 'Combinamos acesso somente de leitura e, se precisar, um acordo de confidencialidade. Reviso apps criados com ferramentas como Lovable, Replit, Cursor, Bolt, v0 ou Claude Code.',
+        },
+        {
+          title: 'Relatório e apresentação',
+          text: 'Entrego o relatório com evidências e prioridades e apresento o diagnóstico em uma conversa de 45 a 60 minutos. Revogamos o acesso ao final.',
+        },
       ],
       excluded: ['Teste de invasão', 'Revisão completa de custos de nuvem', 'Correção do código'],
       stages: [
         { title: 'Diagnóstico', text: 'Relatório, apresentação e proposta separada de correção.' },
-        { title: 'Correção', text: 'Você escolhe quais mudanças contratar. O relatório também pode ser levado para outra pessoa.' },
+        {
+          title: 'Correção',
+          text: 'Você escolhe quais mudanças contratar. O relatório também pode ser levado para outra pessoa.',
+        },
         { title: 'Acompanhamento', text: 'Suporte mensal opcional para acompanhar falhas e melhorias.' },
       ],
     },
