@@ -2,7 +2,6 @@
 import { Icon } from 'astro-icon/components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../ui/Button.astro';
-import HeroArt from '../sales/HeroArt.astro';
 import FaqList from '../sales/FaqList.astro';
 import SectionIntro from '../sales/SectionIntro.astro';
 import Testimonials from '../sales/Testimonials.astro';
@@ -32,9 +31,8 @@ const link =
 
 <BaseLayout title={`${hub.title}${TITLE_SEPARATOR}Fernando Moreira`} description={hub.description} locale={locale} bleed>
   <section aria-labelledby="hero-title" class="border-b border-border">
-    <div class="mx-auto grid w-full max-w-page items-center gap-xl px-lg py-2xl lg:grid-cols-2 lg:py-3xl">
+    <div class="mx-auto grid w-full max-w-page items-center gap-xl px-lg py-2xl lg:py-3xl">
       <div class="flex flex-col gap-lg">
-        <p class="font-mono text-micro uppercase tracking-eyebrow text-primary">{hub.hero.eyebrow}</p>
         <h1 id="hero-title" class="max-w-narrow font-serif text-display font-semibold text-pretty text-foreground">{hub.hero.title}</h1>
         <p class="max-w-measure text-body text-muted-foreground">{hub.hero.lead}</p>
         <div class="flex flex-col gap-sm sm:flex-row">
@@ -42,25 +40,24 @@ const link =
           <Button href="#servicos" variant="secondary">{hub.hero.secondary}</Button>
         </div>
       </div>
-      <HeroArt locale={locale} />
     </div>
   </section>
 
-  <section id={serviceAnchor(audit!.slug)} aria-labelledby="destaque-auditoria-title" class="scroll-mt-2xl border-b border-border">
+  <section id={serviceAnchor(audit.slug)} aria-labelledby="destaque-auditoria-title" class="scroll-mt-2xl border-b border-border bg-surface">
     <div class="mx-auto flex w-full max-w-page flex-col gap-lg px-lg py-2xl lg:py-3xl">
-      <div class="flex w-full max-w-measure flex-col gap-md rounded-lg border border-border-strong bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-primary sm:p-xl">
-        <p class="font-mono text-micro uppercase tracking-eyebrow text-primary">{hub.featured.eyebrow}</p>
-        <h2 id="destaque-auditoria-title" class="font-serif text-h1 font-normal text-pretty text-foreground">{hub.featured.title}</h2>
-        <p class="max-w-measure text-body text-muted-foreground">{hub.featured.text}</p>
-        <ul class="flex flex-col gap-xs text-body text-foreground">
-          {hub.featured.points.map(point => (
-            <li class="flex items-center gap-sm"><Icon name="lucide:check" class="size-4 shrink-0 text-primary" aria-hidden="true" />{point}</li>
-          ))}
-        </ul>
-        <div class="flex flex-col gap-sm sm:flex-row">
-          <Button href={audit!.href} arrow>{hub.featured.cta}</Button>
-          <Button variant="secondary" command="show-modal" commandfor="quote-dialog" quoteService={audit!.service}>{ctaButton}</Button>
-        </div>
+      <h2 id="destaque-auditoria-title" class="max-w-narrow font-serif text-h1 text-pretty text-foreground">{audit.title}</h2>
+      <p class="max-w-measure text-lead text-muted-foreground">{audit.detail?.hero.lead ?? audit.summary}</p>
+      {audit.detail?.offerFacts && <dl class="grid gap-md border-y border-border py-lg md:grid-cols-3">
+        {audit.detail.offerFacts.map(({ label, value }) => (
+          <div>
+            <dt class="font-semibold text-foreground">{label}</dt>
+            <dd class="mt-xs text-body text-muted-foreground">{value}</dd>
+          </div>
+        ))}
+      </dl>}
+      <div class="flex flex-col gap-sm sm:flex-row">
+        <Button arrow command="show-modal" commandfor="quote-dialog" quoteService={audit.service}>{hub.featured.cta}</Button>
+        {audit.href && <Button href={audit.href} variant="secondary">{hub.featured.detailLabel}</Button>}
       </div>
     </div>
   </section>
@@ -70,7 +67,7 @@ const link =
       <SectionIntro id="servicos-title" title={hub.services.title} lead={hub.services.lead} />
       <ul class="grid gap-md md:grid-cols-2">
         {others.map(service => (
-            <li id={serviceAnchor(service.slug)} class="scroll-mt-2xl flex flex-col gap-md rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
+            <li id={serviceAnchor(service.slug)} class="scroll-mt-2xl flex flex-col gap-md rounded-md border border-border bg-surface p-lg">
               <Icon name={service.icon} class="size-6 text-primary" aria-hidden="true" />
               <h3 class="text-h3 font-semibold text-foreground">{service.title}</h3>
               <p class="text-body text-muted-foreground">{service.summary}</p>
@@ -90,12 +87,12 @@ const link =
     </div>
   </section>
 
-  <section aria-labelledby="metodo-title" class="border-b border-border">
+  <section aria-labelledby="metodo-title" class="border-b border-border bg-surface">
     <div class="mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl">
       <SectionIntro id="metodo-title" title={hub.method.title} lead={hub.method.lead} />
       <ol class="grid gap-lg sm:grid-cols-2">
         {hub.method.steps.map(step => (
-          <li class="border-l-2 border-primary pl-md">
+          <li class="border-l border-primary pl-md">
             <h3 class="text-h3 font-semibold text-foreground">{step.title}</h3>
             <p class="mt-xs text-body text-muted-foreground">{step.text}</p>
           </li>

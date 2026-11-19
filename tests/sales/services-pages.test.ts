@@ -1,6 +1,8 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
-import { detailFor } from '../../src/lib/sales/catalog';
+import { detailFor, servicesFor } from '../../src/lib/sales/catalog';
+import { salesCopy } from '../../src/lib/sales/copy';
+import Services from '../../src/pages/servicos/index.astro';
 import { TITLE_SEPARATOR } from '../../src/lib/seo/meta';
 import { inventedNumbersIn, visibleText } from '../helpers/invented-numbers';
 import EnDetail from '../../src/pages/en/services/[slug].astro';
@@ -73,5 +75,40 @@ describe('audit detail page offer', () => {
     expect(ok).toBe(200);
     expect(enOk).toBe(200);
     expect(missing).toBe(404);
+  });
+});
+
+const htmlOf = async () => {
+  const response = await (await AstroContainer.create()).renderToResponse(Services, {
+    request: new Request('https://nandomoreira.dev/servicos'),
+  });
+  return response.text();
+};
+
+describe('services hub redesign', () => {
+  it('redesigns the services hub offer and section order', async () => {
+    const html = await htmlOf();
+    const hub = salesCopy('pt-BR').hub;
+    expect(html).toContain(hub.hero.title);
+    expect(html).not.toMatch(/HeroArt|hero-art|hero-scenery/i);
+    const order = ['hero-title', 'destaque-auditoria-title', 'servicos-title', 'metodo-title', 'provas-title', 'orcamento-heading'].map(
+      (id) => html.indexOf(`id="${id}"`),
+    );
+    expect(order.every((index) => index >= 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(html).toContain(hub.featured.cta);
+    expect(html).toContain('commandfor="quote-dialog"');
+    expect(inventedNumbersIn(visibleText(html))).toEqual([]);
+  });
+
+  it('links hub service cards only when href is set', async () => {
+    const html = await htmlOf();
+    const [audit, ...others] = servicesFor('pt-BR');
+    expect(html).toContain(`href="${audit.href}"`);
+    for (const service of others) {
+      expect(service.href).toBeUndefined();
+      expect(html).not.toMatch(new RegExp(`href="/servicos/${service.slug}"`));
+    }
+    expect(html).not.toMatch(/<a[^>]+id="[^"]*produtos-web/);
   });
 });
