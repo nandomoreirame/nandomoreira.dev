@@ -3,10 +3,12 @@ slug: pay-to-win-na-bolha-de-ia
 title: "Pay-to-win na bolha da IA: entrar é de graça, continuar relevante não é"
 summary: "Em 2016 quem começava com web estudava e trabalhava quase de graça. Em 2026 o plano free existe, mas o mercado cobra o plano pro pra você continuar relevante."
 date: "2026-11-19"
+publishedAt: "2026-11-19T15:31:15-03:00"
 markers:
   - ia
   - agentes
   - carreira
+art: calendar
 extras:
   - "Plano de US$ 200 = 75% do salário mínimo (R$ 1.621)"
   - "Claude · ChatGPT · Cursor · Copilot · Ollama"
@@ -28,7 +30,6 @@ snapshot:
       value: "75% do mínimo"
     - label: "Minha conta de IA"
       value: "~R$ 509 + US$ 25 (créditos)"
-draft: true
 ---
 
 Em 2016, quem começava com web, PHP e JavaScript trabalhava e estudava quase de graça. O [VS Code](https://code.visualstudio.com/blogs/2016/04/14/vscode-1.0) tinha acabado de chegar na versão 1.0, em abril daquele ano, e o [Visual Studio Community](https://www.informationweek.com/it-leadership/microsoft-streamlines-visual-studio-pricing-structure) era grátis pra projetos open source, ensino e pequenas equipes. Repositório público no GitHub nunca custou nada.
