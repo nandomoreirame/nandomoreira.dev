@@ -285,7 +285,7 @@ export const SALES_COPY_EN: SalesCopy = {
       title: 'Illustrative report',
       context: 'Fictional example of an assessment for an ordering app.',
       entries: [
-        { title: 'Finding', text: 'Server permissions do not check whether the order belongs to the account requesting it.' },
+        { title: 'Finding', text: 'The server fails to check whether the order belongs to the account requesting it.' },
         { title: 'Impact', text: 'One account can view data from another. The issue is a high priority.' },
         { title: 'Next step', text: 'Review server permissions and add tests for isolation between accounts.' },
       ],

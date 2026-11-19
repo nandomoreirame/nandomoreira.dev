@@ -14,15 +14,22 @@ const cards = (html: string) =>
     );
 
 describe('card hover on the sales pages', () => {
-  it.each([
-    ['/servicos', Landing, {}],
-    ['/servicos/auditoria-apps-ia', Detail, { slug: 'auditoria-apps-ia' }],
-  ])('%s softens every card border on hover', async (path, page, params) => {
-    const html = await (
-      await AstroContainer.create()
-    ).renderToString(page as never, {
-      params,
-      request: new Request(`https://nandomoreira.dev${path}`),
+  it('keeps the unpublished service cards visually static on the hub', async () => {
+    const html = await (await AstroContainer.create()).renderToString(Landing, {
+      request: new Request('https://nandomoreira.dev/servicos'),
+    });
+    const section = html.match(/<section id="servicos"[\s\S]*?<\/section>/)?.[0] ?? '';
+    const list = cards(section);
+    expect(list).toHaveLength(4);
+    for (const card of list) {
+      expect(card, card).not.toMatch(/hover:|focus-visible:|cursor-pointer/);
+    }
+  });
+
+  it('softens the audit detail card borders on hover', async () => {
+    const html = await (await AstroContainer.create()).renderToString(Detail, {
+      params: { slug: 'auditoria-apps-ia' },
+      request: new Request('https://nandomoreira.dev/servicos/auditoria-apps-ia'),
     });
     const list = cards(html);
     expect(list.length).toBeGreaterThanOrEqual(6);
