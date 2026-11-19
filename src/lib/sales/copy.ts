@@ -304,6 +304,15 @@ export const SALES_COPY = {
   },
   /** Services hub on /servicos (services-hub): the seven sections, in order. */
   detail: {
+    sample: {
+      title: 'Relatório ilustrativo',
+      context: 'Exemplo fictício de um diagnóstico de aplicativo de pedidos.',
+      entries: [
+        { title: 'Achado', text: 'As permissões do servidor não conferem se o pedido pertence à conta que o consulta.' },
+        { title: 'Impacto', text: 'Uma conta pode visualizar dados de outra. A correção tem prioridade alta.' },
+        { title: 'Próximo passo', text: 'Revisar as permissões no servidor e cobrir com testes o isolamento entre contas.' },
+      ],
+    },
     fit: 'Quando buscar ajuda',
     included: 'O que eu verifico no diagnóstico',
     workflow: 'Como vai funcionar',

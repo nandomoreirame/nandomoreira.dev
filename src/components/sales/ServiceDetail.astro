@@ -1,7 +1,9 @@
 ---
+import { AI_APP_AUDIT_SERVICE } from '../../lib/audit/offer';
 import type { Locale } from '../../lib/i18n/locale';
 import type { SalesService, ServiceDetail } from '../../lib/sales/catalog';
 import { salesCopy } from '../../lib/sales/copy';
+import IllustrativeSample from './IllustrativeSample.astro';
 import Button from '../ui/Button.astro';
 
 interface Props {
@@ -75,7 +77,7 @@ const groups = [
       </ul>
     </section>}
 
-    <div data-sample-report><slot name="sample" /></div>
+    {service.service === AI_APP_AUDIT_SERVICE && <IllustrativeSample {locale} />}
 
     <section aria-labelledby="audit-about" class="border-t border-border px-lg py-xl">
       <h2 id="audit-about" class="font-serif text-h1 text-foreground">{labels.about}</h2>

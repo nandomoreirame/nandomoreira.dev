@@ -1,0 +1,27 @@
+---
+import type { Locale } from '../../lib/i18n/locale';
+import { salesCopy } from '../../lib/sales/copy';
+import { showIllustrativeSample } from '../../lib/sales/illustrative-sample';
+
+interface Props { locale: Locale }
+
+const { locale } = Astro.props;
+const sample = salesCopy(locale).detail.sample;
+---
+
+<div data-sample-report>
+  {showIllustrativeSample(import.meta.env) && (
+    <section aria-labelledby="sample-report-title" class="rounded-md border border-border bg-surface-elevated p-lg">
+      <h2 id="sample-report-title" class="font-serif text-h2 text-foreground">{sample.title}</h2>
+      <p class="mt-sm max-w-measure text-body text-muted-foreground">{sample.context}</p>
+      <dl class="mt-md grid max-w-measure gap-md">
+        {sample.entries.map(({ title, text }) => (
+          <div>
+            <dt class="font-semibold text-foreground">{title}</dt>
+            <dd class="mt-xs text-muted-foreground">{text}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+</div>

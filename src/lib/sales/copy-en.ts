@@ -281,6 +281,15 @@ export const SALES_COPY_EN: SalesCopy = {
     whatsapp: 'I prefer to talk on WhatsApp',
   },
   detail: {
+    sample: {
+      title: 'Illustrative report',
+      context: 'Fictional example of an assessment for an ordering app.',
+      entries: [
+        { title: 'Finding', text: 'Server permissions do not check whether the order belongs to the account requesting it.' },
+        { title: 'Impact', text: 'One account can view data from another. The issue is a high priority.' },
+        { title: 'Next step', text: 'Review server permissions and add tests for isolation between accounts.' },
+      ],
+    },
     fit: 'When to get help',
     included: 'What I assess',
     workflow: 'How it works',
