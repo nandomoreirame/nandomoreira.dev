@@ -9,8 +9,10 @@ const render = async () =>
   });
 
 describe('LiveBar', () => {
-  it('links to contact, sales and the app audit', async () => {
+  it('keeps the sales CTAs in markup but hides the strip for now', async () => {
     const html = await render();
+    expect(html).toMatch(/data-live-bar[^>]*\bhidden\b/);
+    expect(html).toContain('aria-hidden="true"');
     expect(html).toContain('DISPONÍVEL: estou disponível para novos projetos');
     expect(html).toContain('SITES E LOJAS: Seu site ou sua loja no ar em 5 úteis');
     expect(html).toContain('AUDITORIA: Auditoria e correção de apps feitas com IA');

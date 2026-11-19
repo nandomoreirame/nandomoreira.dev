@@ -5,7 +5,7 @@ import LiveBar from '../../src/components/layout/LiveBar.astro';
 import { ptLeftovers } from '../helpers/pt-leftovers';
 
 describe('live bar and back-to-top in English', () => {
-  it('LiveBar with locale en renders the English offers as HTML', async () => {
+  it('LiveBar with locale en keeps the English offers hidden for now', async () => {
     const html = await (
       await AstroContainer.create()
     ).renderToString(LiveBar, {
@@ -13,6 +13,7 @@ describe('live bar and back-to-top in English', () => {
       request: new Request('https://nandomoreira.dev/en'),
     });
 
+    expect(html).toMatch(/data-live-bar[^>]*\bhidden\b/);
     expect(html).toContain('AVAILABLE: I’m available for new projects');
     expect(html).toContain('WEBSITES AND STORES: Get your website or online store live in 5 business days');
     expect(html).toContain('AUDIT: Audit and repair for AI-built apps');

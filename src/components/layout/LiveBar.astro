@@ -9,6 +9,9 @@ interface Props {
 
 const { locale = 'pt-BR' } = Astro.props;
 const { liveBar } = messagesFor(locale).chrome;
+// Sales CTAs from the retired contrate. host. Hidden for now (product
+// decision): keep the markup so the strip can return without a rewrite.
+const LIVE_BAR_VISIBLE = false;
 const items = [
   { text: liveBar.availability, badge: liveBar.badge, href: routeFor('/contato', locale) },
   { text: liveBar.sales, badge: liveBar.salesBadge, href: routeFor('/servicos', locale) },
@@ -18,7 +21,7 @@ const items = [
 
 {/* Six equal-width groups fill wide screens while the track moves by half
     its width. Only the first group is exposed to assistive technology. */}
-<div data-live-bar data-reader-hide class="overflow-hidden border-b border-border bg-surface">
+<div data-live-bar data-reader-hide class="overflow-hidden border-b border-border bg-surface" hidden={!LIVE_BAR_VISIBLE} aria-hidden={LIVE_BAR_VISIBLE ? undefined : 'true'}>
   <div class="live-bar-track flex w-max">
     {Array.from({ length: 6 }, (_, index) => index > 0).map(copy => (
       <div class:list={['live-bar-group flex shrink-0 items-center gap-md pr-md', copy && 'motion-reduce:hidden']} aria-hidden={copy ? 'true' : undefined}>
