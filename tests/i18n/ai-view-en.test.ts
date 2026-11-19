@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { markdownForPathIn } from '../../src/lib/ai-view/registry';
+import { getCurrentPosts } from '../../src/lib/content';
 import { resetLoadNowForTests } from '../../src/lib/now/load';
 import { ptLeftovers } from '../helpers/pt-leftovers';
 
@@ -75,8 +76,13 @@ describe('English AI view', () => {
       const cleaned = withoutFalsePositives(page!.markdown);
       expect(ptLeftovers(cleaned)).toEqual([]);
       if (path === 'en/now') {
-        expect(page!.markdown).toContain('https://nandomoreira.dev/en/ai-harness-with-rpi');
-        expect(page!.markdown).not.toContain('/en/meu-harness-de-ia-com-rpi');
+        // The writing section links the newest published English post, so derive it from the content.
+        const latest = (await getCurrentPosts('en')).find(post => post.draft !== true);
+        const latestPt = (await getCurrentPosts()).find(post => post.draft !== true);
+        expect(latest).toBeDefined();
+        expect(latestPt).toBeDefined();
+        expect(page!.markdown).toContain(`https://nandomoreira.dev/en/${latest!.slug}`);
+        expect(page!.markdown).not.toContain(`/en/${latestPt!.slug}`);
         expect(page!.markdown).toContain('End-to-end product');
         expect(page!.markdown).toContain('hybrid search');
       }

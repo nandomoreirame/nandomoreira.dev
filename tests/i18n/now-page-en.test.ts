@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import NowPage from '../../src/components/pages/NowPage.astro';
+import { getCurrentPosts } from '../../src/lib/content';
 import { resetLoadNowForTests } from '../../src/lib/now/load';
 import { ptLeftovers } from '../helpers/pt-leftovers';
 
@@ -83,15 +84,20 @@ describe('NowPage', () => {
     expect(html).toContain('"inLanguage":"en"');
 
     const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    // The writing section links the newest published English post, so derive it from the content.
+    const latest = (await getCurrentPosts('en')).find(post => post.draft !== true);
+    const latestPt = (await getCurrentPosts()).find(post => post.draft !== true);
+    expect(latest).toBeDefined();
+    expect(latestPt).toBeDefined();
     expect(main).toContain('End-to-end product');
     expect(main).toContain('hybrid search');
     expect(main).toContain('Last commit');
     expect(main).toMatch(/<time datetime="2026-10-10">October 10, 2026<\/time>/);
-    expect(main).toContain('href="/en/ai-harness-with-rpi"');
-    expect(main).toContain('My AI harness with RPI');
+    expect(main).toContain(`href="/en/${latest!.slug}"`);
+    expect(main).toContain(latest!.title.replace(/&/g, '&amp;'));
     expect(main).not.toContain('Produto de ponta a ponta');
     expect(main).not.toContain('Último commit');
-    expect(main).not.toContain('/en/meu-harness-de-ia-com-rpi');
+    expect(main).not.toContain(`/en/${latestPt!.slug}`);
     // The page index and its toggle are named in English too (REQ-003, REQ-008).
     expect(html).toContain('aria-label="Table of contents"');
     expect(html).toContain('aria-label="Post table of contents"');
