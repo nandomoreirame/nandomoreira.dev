@@ -149,3 +149,31 @@ describe('services pages i18n', () => {
     expect(`${hubHtml}${auditHtml}`).not.toMatch(/Pedir orçamento|Como vai funcionar|A partir de R\$/);
   });
 });
+
+describe('services pages invented numbers', () => {
+  it('allowlists published offer figures and rejects other amounts', async () => {
+    const container = await AstroContainer.create();
+    const pages = [
+      await (await container.renderToResponse(Services, { request: new Request('https://nandomoreira.dev/servicos') })).text(),
+      await (await container.renderToResponse(EnServices, { request: new Request('https://nandomoreira.dev/en/services') })).text(),
+      await (
+        await container.renderToResponse(Detail, {
+          params: { slug: 'auditoria-apps-ia' },
+          request: new Request('https://nandomoreira.dev/servicos/auditoria-apps-ia'),
+        })
+      ).text(),
+      await (
+        await container.renderToResponse(EnDetail, {
+          params: { slug: 'ai-app-audit' },
+          request: new Request('https://nandomoreira.dev/en/services/ai-app-audit'),
+        })
+      ).text(),
+    ];
+    for (const html of pages) {
+      const visible = visibleText(html);
+      expect(inventedNumbersIn(visible)).toEqual([]);
+      expect(inventedNumbersIn(`${visible} R$ 800`)).toContain('brl amount');
+      expect(inventedNumbersIn(`${visible} 99%`)).toContain('percentage');
+    }
+  });
+});
