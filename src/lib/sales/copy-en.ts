@@ -280,6 +280,17 @@ export const SALES_COPY_EN: SalesCopy = {
     submit: 'I want a quote',
     whatsapp: 'I prefer to talk on WhatsApp',
   },
+  detail: {
+    fit: 'When to get help',
+    included: 'What I assess',
+    workflow: 'How it works',
+    stages: 'Engagement stages',
+    excluded: 'What the assessment excludes',
+    about: 'Who handles the work',
+    faq: 'Frequently asked questions',
+    rpiLink: 'Read about my RPI workflow',
+    rpiHref: '/en/ai-harness-with-rpi',
+  },
   hub: {
     title: 'Software engineering and AI services',
     description:

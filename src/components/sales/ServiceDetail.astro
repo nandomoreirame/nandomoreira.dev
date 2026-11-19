@@ -1,101 +1,112 @@
 ---
 import type { Locale } from '../../lib/i18n/locale';
-import { salesLabelsFor } from '../../lib/sales/ui';
-import { Icon } from 'astro-icon/components';
 import type { SalesService, ServiceDetail } from '../../lib/sales/catalog';
-import { salesPath } from '../../lib/sales/host';
-import SectionIntro from './SectionIntro.astro';
-
-const { locale = 'pt-BR' } = Astro.props;
-const t = salesLabelsFor(locale);
+import { salesCopy } from '../../lib/sales/copy';
+import Button from '../ui/Button.astro';
 
 interface Props {
-  locale?: Locale;
+  locale: Locale;
   service: SalesService & { detail: ServiceDetail };
 }
 
-const { service } = Astro.props;
+const { locale, service } = Astro.props;
 const { detail } = service;
-const wrap = 'mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl';
+const labels = salesCopy(locale).detail;
+const groups = [
+  { id: 'symptoms', heading: labels.fit, items: detail.fit },
+  { id: 'assessment', heading: labels.included, items: detail.included },
+];
 ---
 
-<section aria-labelledby="detalhe-title" class="mx-auto flex w-full max-w-page flex-col gap-lg px-lg py-2xl lg:py-3xl">
-  <nav aria-label={t.breadcrumb} class="font-mono text-small text-muted-foreground">
-    <a href={`${salesPath(undefined, undefined, locale)}#servicos`} class="hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary">{t.services}</a>
-    <span aria-hidden="true"> / </span><span aria-current="page" class="text-foreground">{service.title}</span>
-  </nav>
-  <h1 id="detalhe-title" class="max-w-narrow font-serif text-display font-normal text-foreground">{detail.hero.title}</h1>
-  <p class="max-w-measure text-lead text-muted-foreground">{detail.hero.lead}</p>
-  <div class="flex flex-wrap gap-md">
-    <a href="#contato" class="inline-flex min-h-11 items-center gap-xs rounded-md bg-primary px-lg text-body font-medium text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{detail.hero.cta}<Icon name="lucide:arrow-right" class="size-4" aria-hidden="true" /></a>
-    <a href="#incluso" class="inline-flex min-h-11 items-center rounded-md border border-border-strong px-lg text-body text-foreground hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{t.showIncluded}</a>
-  </div>
-</section>
-
-<section aria-labelledby="anatomia-title" class="border-t border-border">
-  <div class={wrap}>
-    <SectionIntro id="anatomia-title" eyebrow={t.anatomyEyebrow} title={t.anatomyTitle} lead={t.anatomyLead} />
-    <ol class="grid gap-md sm:grid-cols-2 lg:grid-cols-4">
-      {detail.anatomy.map((part, index) => (
-        <li class="flex flex-col gap-sm rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
-          <span class="font-mono text-micro uppercase tracking-eyebrow text-primary">{t.part} {String(index + 1).padStart(2, '0')}</span>
-          <h3 class="text-h3 font-semibold text-foreground">{part.title}</h3>
-          <p class="text-small text-muted-foreground">{part.text}</p>
-          <p class="mt-auto border-t border-border pt-sm font-mono text-micro text-muted-foreground">{part.note}</p>
-        </li>
+<article class="mx-auto max-w-page">
+  <section aria-labelledby="detail-title" class="flex flex-col gap-lg px-lg py-2xl lg:py-3xl">
+    <h1 id="detail-title" class="max-w-narrow font-serif text-display text-pretty text-foreground">{detail.hero.title}</h1>
+    <p class="max-w-measure text-lead text-muted-foreground">{detail.hero.lead}</p>
+    {detail.offerFacts && <dl class="grid gap-md border-y border-border py-lg md:grid-cols-3">
+      {detail.offerFacts.map(({ label, value }) => (
+        <div>
+          <dt class="font-semibold text-foreground">{label}</dt>
+          <dd class="mt-xs text-body text-muted-foreground">{value}</dd>
+        </div>
       ))}
-    </ol>
-  </div>
-</section>
+    </dl>}
+    <div><Button arrow command="show-modal" commandfor="quote-dialog" quoteService={service.service}>{detail.hero.cta}</Button></div>
+  </section>
 
-<section aria-labelledby="para-voce-title" class="border-t border-border">
-  <div class={wrap}>
-    <SectionIntro id="para-voce-title" eyebrow={t.fitEyebrow} title={t.fitTitle} />
-    <ul class="grid gap-md md:grid-cols-2">
-      {detail.fit.map((item) => (
-        <li class="flex flex-col gap-xs rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
-          <h3 class="text-body font-semibold text-foreground">{item.title}</h3>
-          <p class="text-small text-muted-foreground">{item.text}</p>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
+    {groups.map(({ id, heading, items }) => (
+      <section aria-labelledby={id} class="border-t border-border px-lg py-xl">
+        <h2 id={id} class="font-serif text-h1 text-foreground">{heading}</h2>
+        <ul class="mt-lg grid gap-lg sm:grid-cols-2">
+          {items.map(({ title, text }) => (
+            <li class="rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
+              <h3 class="text-h3 font-semibold text-foreground">{title}</h3>
+              <p class="mt-xs text-body text-muted-foreground">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
 
-<section id="incluso" aria-labelledby="incluso-title" class="scroll-mt-2xl border-t border-border">
-  <div class={wrap}>
-    <SectionIntro id="incluso-title" eyebrow={t.includedEyebrow} title={t.includedTitle} />
-    <ul class="grid gap-md md:grid-cols-2">
-      {detail.included.map((item) => (
-        <li class="flex items-start gap-sm rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
-          <Icon name="lucide:circle-check" class="mt-xs size-4 shrink-0 text-primary" aria-hidden="true" />
-          <div><h3 class="text-body font-semibold text-foreground">{item.title}</h3><p class="text-small text-muted-foreground">{item.text}</p></div>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
+    {detail.workflow && <section aria-labelledby="audit-process" class="border-t border-border bg-surface px-lg py-xl">
+      <h2 id="audit-process" class="font-serif text-h1 text-foreground">{labels.workflow}</h2>
+      <ol class="mt-lg grid gap-lg sm:grid-cols-2">
+        {detail.workflow.map(({ title, text }) => (
+          <li class="border-l border-primary pl-md">
+            <h3 class="text-h3 font-semibold text-foreground">{title}</h3>
+            <p class="mt-xs text-body text-muted-foreground">{text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>}
 
-<section aria-labelledby="extras-title" class="border-t border-border">
-  <div class={wrap}>
-    <SectionIntro id="extras-title" eyebrow={t.addonsEyebrow} title={t.addonsTitle} lead={t.addonsLead} />
-    <ul class="grid gap-md sm:grid-cols-2 lg:grid-cols-3">
-      {detail.addons.map((item) => (
-        <li class="flex flex-col gap-xs rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
-          <h3 class="text-body font-semibold text-foreground">{item.title}</h3>
-          <p class="text-small text-muted-foreground">{item.text}</p>
-          <p class="mt-auto pt-sm font-mono text-micro text-muted-foreground">{t.onRequest}</p>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
+    {detail.stages && <section aria-labelledby="audit-stages" class="border-t border-border px-lg py-xl">
+      <h2 id="audit-stages" class="font-serif text-h1 text-foreground">{labels.stages}</h2>
+      <ol class="mt-lg grid gap-lg md:grid-cols-3">
+        {detail.stages.map(({ title, text }) => (
+          <li><h3 class="text-h3 font-semibold text-foreground">{title}</h3><p class="text-body text-muted-foreground">{text}</p></li>
+        ))}
+      </ol>
+    </section>}
 
-<section aria-labelledby="por-baixo-title" class="border-t border-border">
-  <div class={wrap}>
-    <SectionIntro id="por-baixo-title" eyebrow={t.infrastructureEyebrow} title={t.infrastructureTitle} />
-    <div class="flex max-w-measure flex-col gap-md">
-      {detail.underTheHood.map((paragraph) => <p class="text-body text-muted-foreground">{paragraph}</p>)}
-    </div>
+    {detail.excluded && <section aria-labelledby="audit-excluded" class="border-t border-border bg-surface px-lg py-xl">
+      <h2 id="audit-excluded" class="font-serif text-h1 text-foreground">{labels.excluded}</h2>
+      <ul class="mt-md list-disc space-y-xs pl-lg text-muted-foreground">
+        {detail.excluded.map(text => <li>{text}</li>)}
+      </ul>
+    </section>}
+
+    <div data-sample-report><slot name="sample" /></div>
+
+    <section aria-labelledby="audit-about" class="border-t border-border px-lg py-xl">
+      <h2 id="audit-about" class="font-serif text-h1 text-foreground">{labels.about}</h2>
+      <div class="mt-md flex max-w-measure flex-col gap-md">
+        {detail.underTheHood.map(text => <p class="text-body text-muted-foreground">{text}</p>)}
+        <a class="w-fit text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href={labels.rpiHref}>{labels.rpiLink}</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="audit-faq" class="border-t border-border px-lg py-xl">
+      <h2 id="audit-faq" class="font-serif text-h1 text-foreground">{labels.faq}</h2>
+      <div class="mt-md flex max-w-measure flex-col gap-sm">
+        {detail.faq.map(({ question, answer }) => (
+          <details class="rounded-md border border-border-strong bg-surface">
+            <summary class="min-h-11 cursor-pointer px-md py-sm text-body text-foreground focus-visible:outline-2 focus-visible:outline-primary">{question}</summary>
+            <p class="px-md pb-md text-body text-muted-foreground">{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+
+  <div class="sticky bottom-0 z-10 border-t border-border bg-background px-lg pt-sm md:static md:py-lg" data-detail-cta>
+    <Button arrow command="show-modal" commandfor="quote-dialog" quoteService={service.service}>{detail.hero.cta}</Button>
   </div>
-</section>
+</article>
+
+<style>
+  @media (width < 48rem) {
+    [data-detail-cta] {
+      padding-bottom: max(var(--spacing-sm), env(safe-area-inset-bottom));
+    }
+  }
+</style>

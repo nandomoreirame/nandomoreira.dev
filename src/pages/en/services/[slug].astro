@@ -1,10 +1,11 @@
 ---
 import AuditPage from '../../../components/pages/AuditPage.astro';
 import { EN_PUBLISHED } from '../../../lib/i18n/live';
-import { detailSlugs } from '../../../lib/sales/catalog';
+import { detailFor } from '../../../lib/sales/catalog';
 export const prerender = false;
 if (!EN_PUBLISHED) return new Response(null, { status: 404 });
 const slug = Astro.params.slug ?? '';
-if (!detailSlugs('en').includes(slug)) return new Response(null, { status: 404 });
+const service = detailFor(slug, 'en');
+if (!service?.href) return new Response(null, { status: 404 });
 ---
-<AuditPage locale="en" />
+<AuditPage {service} locale="en" />

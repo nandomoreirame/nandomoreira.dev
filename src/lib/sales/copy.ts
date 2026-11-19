@@ -303,6 +303,17 @@ export const SALES_COPY = {
     whatsapp: 'Prefiro conversar pelo WhatsApp',
   },
   /** Services hub on /servicos (services-hub): the seven sections, in order. */
+  detail: {
+    fit: 'Quando buscar ajuda',
+    included: 'O que eu verifico no diagnóstico',
+    workflow: 'Como vai funcionar',
+    stages: 'Etapas do trabalho',
+    excluded: 'O que o diagnóstico não inclui',
+    about: 'Quem faz o trabalho',
+    faq: 'Dúvidas frequentes',
+    rpiLink: 'Leia sobre meu processo com RPI',
+    rpiHref: '/meu-harness-de-ia-com-rpi',
+  },
   hub: {
     title: 'Serviços de engenharia de software e IA',
     description:

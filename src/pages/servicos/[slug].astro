@@ -1,8 +1,9 @@
 ---
 import AuditPage from '../../components/pages/AuditPage.astro';
-import { detailSlugs } from '../../lib/sales/catalog';
+import { detailFor } from '../../lib/sales/catalog';
 export const prerender = false;
 const slug = Astro.params.slug ?? '';
-if (!detailSlugs('pt-BR').includes(slug)) return new Response(null, { status: 404 });
+const service = detailFor(slug, 'pt-BR');
+if (!service?.href) return new Response(null, { status: 404 });
 ---
-<AuditPage />
+<AuditPage {service} />
