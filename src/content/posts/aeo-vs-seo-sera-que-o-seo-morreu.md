@@ -3,10 +3,14 @@ slug: aeo-vs-seo-sera-que-o-seo-morreu
 title: "AEO vs SEO: será que o SEO morreu?"
 summary: "SEO é pra quem clica no resultado da busca; AEO é pra quem responde no lugar do leitor. Como eu preparei o meu site pras duas coisas, o que 15 dias de dados mostraram sobre quem lê o quê e onde a pesquisa da indústria discorda de mim."
 date: "2026-10-28"
+publishedAt: "2026-10-28T12:00:00-03:00"
 markers:
   - seo
   - ia
   - agentes
+cover:
+  src: ../../assets/posts/2026/aeo-painel-ao-vivo.webp
+  alt: "Faixa do painel ao vivo do analytics do site: 488 pessoas hoje, 496 páginas vistas, 15 agentes, 1.335 robôs, 73 cliques em links de saída, 1 lead e 0 tools MCP."
 extras:
   - "3 em cada 4 leituras de agentes foram nas rotas de máquina"
   - "llms.txt · robots.txt · JSON-LD · MCP"
@@ -26,12 +30,9 @@ snapshot:
       value: "MCP · /api/hire"
     - label: "Medição"
       value: "analytics no servidor"
-draft: true
 ---
 
 Hoje o painel do meu site mostrou 488 pessoas, 15 agentes de IA e 1.335 robôs. E zero chamadas de tool no servidor MCP que eu deixei lá justamente pros agentes.
-
-![Faixa do painel ao vivo do analytics do site: 488 pessoas hoje, 496 páginas vistas, 15 agentes, 1.335 robôs, 73 cliques em links de saída, 1 lead e 0 tools MCP.](../../assets/posts/2026/aeo-painel-ao-vivo.webp)
 
 Dá pra perguntar se o SEO morreu, agora que muita gente pergunta pro ChatGPT em vez de procurar no Google. Antes de responder, vale olhar quem lê o seu site de verdade. O meu é lido por gente, por buscador e por agente, e cada um quer um formato diferente. Os números de 15 dias mostram uma coisa que eu não esperava: **pra um agente de IA, o HTML é o formato que ele menos lê no meu site.**
 

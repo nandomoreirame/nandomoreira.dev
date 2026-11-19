@@ -7,6 +7,7 @@ markers:
   - seo
   - ai
   - agents
+coverAlt: "Live analytics panel strip for the site: 488 people today, 496 page views, 15 agents, 1,335 bots, 73 outbound link clicks, 1 lead and 0 MCP tools."
 extras:
   - "3 in 4 agent reads were on machine routes"
   - "llms.txt · robots.txt · JSON-LD · MCP"
@@ -29,8 +30,6 @@ snapshot:
 ---
 
 Today the site panel showed 488 people, 15 AI agents and 1,335 bots. And zero tool calls on the MCP server I left there precisely for agents.
-
-![Live analytics panel strip for the site: 488 people today, 496 page views, 15 agents, 1,335 bots, 73 outbound link clicks, 1 lead and 0 MCP tools.](../../assets/posts/2026/aeo-painel-ao-vivo.webp)
 
 You can ask whether SEO is dead, now that a lot of people ask ChatGPT instead of searching on Google. Before answering, it is worth looking at who actually reads your site. Mine is read by people, by search engines and by agents, and each one wants a different format. The numbers from 15 days show something I did not expect: **for an AI agent, HTML is the format it reads least on my site.**
 
