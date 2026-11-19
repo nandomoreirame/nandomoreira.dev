@@ -334,17 +334,12 @@ export const SALES_COPY = {
     description:
       'Auditoria de apps feitas com IA, produtos web, dados e automação, governança de IA, sites e lojas virtuais. Quem atende é quem constrói.',
     hero: {
-      eyebrow: 'Serviços',
       title: 'App, site ou automação: eu entrego e deixo com você.',
       lead: 'Se o sistema já existe e trava, começo pelo diagnóstico. Se ainda precisa ir ao ar, começo pelo escopo. Em todo caso, quem conversa com você é quem escreve o código.',
       primary: 'Pedir orçamento',
       secondary: 'Ver os serviços',
     },
     featured: {
-      eyebrow: 'Em destaque',
-      title: 'Auditoria e correção de apps feitas com IA',
-      text: 'O app saiu de uma ferramenta de IA, já tem usuários e cada mudança ameaça quebrar outra coisa? Eu investigo a causa, explico o impacto no seu negócio e corrijo o que você aprovar.',
-      points: ['Diagnóstico com evidências', 'Correção com testes', 'Publicação que dá para reverter'],
       cta: 'Pedir o diagnóstico do meu app',
       detailLabel: 'Conhecer a auditoria',
     },

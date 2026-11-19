@@ -305,17 +305,12 @@ export const SALES_COPY_EN: SalesCopy = {
     description:
       'Audit of AI-built apps, web products, data and automation, AI governance, websites and online stores. The person who answers is the person who builds.',
     hero: {
-      eyebrow: 'Services',
       title: 'App, website or automation: I build it and hand it over to you.',
       lead: 'If your system already exists and keeps breaking, I start with an assessment. If it still needs to go live, I start with scope. Either way, you speak directly with the person writing the code.',
       primary: 'I want a quote',
       secondary: 'See the services',
     },
     featured: {
-      eyebrow: 'Featured',
-      title: 'Audit and repair for AI-built apps',
-      text: 'Did your app start in an AI tool, already have users, and every change threatens to break something else? I investigate the cause, explain the impact on your business and fix what you approve.',
-      points: ['Diagnosis with evidence', 'Fixes with tests', 'A release you can roll back'],
       cta: 'Request an assessment for my app',
       detailLabel: 'Explore the audit',
     },
