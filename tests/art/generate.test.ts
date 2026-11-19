@@ -262,6 +262,11 @@ describe('generateArt', () => {
     const svg = generateArt({ slug: 'x', block: 'professional', aspect: 'card' });
     expect(svg.match(/class="art-drift"/g)).toHaveLength(3);
   });
+
+  it('wraps each drift group in an art-layer carrying its parallax depth (1 to 3)', () => {
+    const svg = generateArt({ slug: 'x', block: 'professional', aspect: 'card' });
+    expect([...svg.matchAll(/<g class="art-layer" style="--depth:(\d)"><g class="art-drift">/g)].map(match => match[1])).toEqual(['1', '2', '3']);
+  });
 });
 
 describe('heroCount', () => {

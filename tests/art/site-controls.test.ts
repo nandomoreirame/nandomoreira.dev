@@ -45,3 +45,23 @@ it('keeps the pointer-field grid gone and drives portrait tilt plus window paral
   expect(source).toContain('[data-parallax-root]');
   expect(source).toContain('pointermove');
 });
+
+describe('Generative art hover parallax', () => {
+  const css = readFileSync('src/styles/global.css', 'utf8');
+
+  it('writes the pointer position inside the hovered [data-art] box to --mx/--my, and clears it', () => {
+    expect(source).toContain("closest<HTMLElement>('[data-art]')");
+    for (const variable of ['--mx', '--my']) {
+      expect(source).toContain(`setProperty('${variable}'`);
+      expect(source).toContain(`removeProperty('${variable}'`);
+    }
+  });
+
+  it('arms the pointer listener on pages that only have art, with no portrait or window', () => {
+    expect(source).toContain("'[data-portrait], [data-art]'");
+  });
+
+  it('shifts each .art-layer by --mx/--my times its --depth, centred when unset', () => {
+    expect(css).toMatch(/\.art-layer\s*\{[^}]*var\(--mx, 0\.5\)[^}]*var\(--depth\)[^}]*var\(--my, 0\.5\)/s);
+  });
+});

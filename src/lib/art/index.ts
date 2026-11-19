@@ -141,7 +141,7 @@ export const generateArt = ({ slug, block, art, aspect }: ArtInput): string => {
         .filter(({ shape }) => shape.layer === layer)
         .map(({ shape, index }) => element(shape, toneOf(shape, heroes.has(index))))
         .join('');
-      return `<g class="art-drift">${body}</g>`;
+      return `<g class="art-layer" style="--depth:${layer + 1}"><g class="art-drift">${body}</g></g>`;
     })
     .join('');
 

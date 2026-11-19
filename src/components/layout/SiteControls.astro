@@ -142,16 +142,23 @@
   }
   // End command palette loader
 
-  // Parallax / tilt: home portrait ([data-tilt], pointer-events-none) and
-  // services windows ([data-parallax-root]). Track the document so the
+  // Parallax / tilt: home portrait ([data-tilt], pointer-events-none),
+  // services windows ([data-parallax-root]) and the generative art of cards,
+  // rows and banners ([data-art], --mx/--my). Track the document so the
   // portrait still moves; no pointer-field grid.
   if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const roots = [...document.querySelectorAll<HTMLElement>('[data-parallax-root]')];
     const tilts = [...document.querySelectorAll<HTMLElement>('[data-tilt]')];
-    if (roots.length || tilts.length || document.querySelector('[data-portrait]')) {
+    if (roots.length || tilts.length || document.querySelector('[data-portrait], [data-art]')) {
       const clamp = (value: number) => Math.max(-0.5, Math.min(0.5, value)).toFixed(3);
       let last: PointerEvent | null = null;
       let frame = 0;
+      let art: HTMLElement | null = null;
+      const releaseArt = () => {
+        art?.style.removeProperty('--mx');
+        art?.style.removeProperty('--my');
+        art = null;
+      };
       const paint = () => {
         frame = 0;
         if (!last) return;
@@ -168,6 +175,15 @@
           tilt.style.setProperty('--tx', clamp((last!.clientX - box.left) / box.width - 0.5));
           tilt.style.setProperty('--ty', clamp((last!.clientY - box.top) / box.height - 0.5));
         });
+        // Art under the pointer: its position inside the art's own box, 0 to 1.
+        const over = (last.target as Element | null)?.closest<HTMLElement>('[data-art]') ?? null;
+        if (over !== art) releaseArt();
+        if (over) {
+          const rect = over.getBoundingClientRect();
+          over.style.setProperty('--mx', ((last.clientX - rect.left) / rect.width).toFixed(3));
+          over.style.setProperty('--my', ((last.clientY - rect.top) / rect.height).toFixed(3));
+          art = over;
+        }
       };
       const arm = (event: PointerEvent) => {
         last = event;
@@ -181,6 +197,7 @@
         document.documentElement.style.removeProperty('--gx');
         document.documentElement.style.removeProperty('--gy');
         roots.forEach((root) => delete root.dataset.active);
+        releaseArt();
         tilts.forEach((tilt) => {
           tilt.style.removeProperty('--tx');
           tilt.style.removeProperty('--ty');

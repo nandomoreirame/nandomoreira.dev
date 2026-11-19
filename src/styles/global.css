@@ -1321,10 +1321,20 @@
     stroke-width: 0.25;
   }
 
+  /* Hover parallax: --mx/--my (0..1, pointer inside the [data-art] box) are
+     written by SiteControls. Without them they fall back to the centre: no offset. */
+  .art-layer {
+    transform-box: view-box;
+    transform-origin: center;
+    transform: translate(
+      calc((var(--mx, 0.5) - 0.5) * var(--depth) * 6px),
+      calc((var(--my, 0.5) - 0.5) * var(--depth) * 4px)
+    );
+  }
+
   .art-banner {
     aspect-ratio: 21 / 9;
   }
-
 }
 
 @keyframes art-drift {
@@ -1338,6 +1348,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .art-layer {
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
   /* Only the case banner moves on its own; fifteen cards moving at once in
      the grid would tire the eye (REQ-011). */
   .art-banner .art-drift {
