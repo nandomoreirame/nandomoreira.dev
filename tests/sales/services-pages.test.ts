@@ -2,8 +2,10 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 import { detailFor, servicesFor } from '../../src/lib/sales/catalog';
 import { salesCopy } from '../../src/lib/sales/copy';
+import EnServices from '../../src/pages/en/services/index.astro';
 import Services from '../../src/pages/servicos/index.astro';
 import { TITLE_SEPARATOR } from '../../src/lib/seo/meta';
+import { ptLeftovers } from '../helpers/pt-leftovers';
 import { inventedNumbersIn, visibleText } from '../helpers/invented-numbers';
 import EnDetail from '../../src/pages/en/services/[slug].astro';
 import Detail from '../../src/pages/servicos/[slug].astro';
@@ -110,5 +112,40 @@ describe('services hub redesign', () => {
       expect(html).not.toMatch(new RegExp(`href="/servicos/${service.slug}"`));
     }
     expect(html).not.toMatch(/<a[^>]+id="[^"]*produtos-web/);
+  });
+});
+
+describe('services pages i18n', () => {
+  it('renders English services pages with full offer fields and no Portuguese leakage', async () => {
+    const container = await AstroContainer.create();
+    const hubHtml = await (
+      await container.renderToResponse(EnServices, {
+        request: new Request('https://nandomoreira.dev/en/services'),
+      })
+    ).text();
+    const auditHtml = await (
+      await container.renderToResponse(EnDetail, {
+        params: { slug: 'ai-app-audit' },
+        request: new Request('https://nandomoreira.dev/en/services/ai-app-audit'),
+      })
+    ).text();
+    const hub = salesCopy('en').hub;
+    const audit = detailFor('ai-app-audit', 'en')!;
+    expect(hubHtml).toContain(hub.hero.title);
+    expect(hubHtml).toContain(hub.featured.cta);
+    expect(auditHtml).toContain(audit.detail.hero.title);
+    expect(auditHtml).toContain(audit.detail.hero.cta);
+    for (const step of audit.detail.workflow ?? []) {
+      expect(auditHtml).toContain(step.title);
+    }
+    for (const fact of audit.detail.offerFacts ?? []) {
+      for (const html of [hubHtml, auditHtml]) {
+        expect(html).toContain(fact.label);
+        expect(html).toContain(fact.value);
+      }
+    }
+    expect(ptLeftovers(hubHtml)).toEqual([]);
+    expect(ptLeftovers(auditHtml)).toEqual([]);
+    expect(`${hubHtml}${auditHtml}`).not.toMatch(/Pedir orçamento|Como vai funcionar|A partir de R\$/);
   });
 });
