@@ -24,12 +24,13 @@ describe('audit detail page offer', () => {
   it('splits the audit H1 from the document title and JSON-LD name', async () => {
     const pt = detailFor('auditoria-apps-ia')!;
     const { html } = await render(Detail, 'https://nandomoreira.dev/servicos/auditoria-apps-ia', 'auditoria-apps-ia');
-    expect(html).toContain(`<h1`);
-    expect(html).toContain(pt.detail.hero.title);
-    expect(html).toContain(`<title>`);
-    expect(html).toContain(`${pt.title}${TITLE_SEPARATOR}Fernando Moreira`);
-    expect(html).toContain('"@type":"Service"');
-    expect(html).toContain(`"name":"${pt.title}"`);
+    expect(html.match(/<h1[^>]*>([^<]+)<\/h1>/g)).toHaveLength(1);
+    expect(html.match(/<h1[^>]*>([^<]+)<\/h1>/)?.[1]).toBe(pt.detail.hero.title);
+    expect(html).toContain(`<title>${pt.title}${TITLE_SEPARATOR}Fernando Moreira</title>`);
+    const jsonLd = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([^<]+)<\/script>/g)].map(match =>
+      JSON.parse(match[1]),
+    );
+    expect(jsonLd.find(entry => entry['@type'] === 'Service')?.name).toBe(pt.title);
     expect(html).not.toContain('Voltar para serviços');
     expect(html).not.toMatch(/aria-label="Trilha/);
   });
@@ -67,9 +68,12 @@ describe('audit detail page offer', () => {
 
   it('renders a CSS sticky diagnosis CTA on the audit page', async () => {
     const { html } = await render(Detail, 'https://nandomoreira.dev/servicos/auditoria-apps-ia', 'auditoria-apps-ia');
-    expect(html).toMatch(/sticky/);
-    expect(html).toContain('commandfor="quote-dialog"');
-    expect(html).not.toMatch(/src="\/src\/components\/layout\/SiteControls/);
+    const sticky = html.match(/<div class="[^"]*\bsticky\b[^"]*" data-detail-cta[^>]*>[\s\S]*?<\/div>/)?.[0];
+    expect(sticky).toContain('commandfor="quote-dialog"');
+    expect(sticky).toContain('data-quote-service="ai-app-audit"');
+    const page = html.match(/<article[\s\S]*?<\/article>/)?.[0] ?? '';
+    expect(page).toContain('data-detail-cta');
+    expect(page).not.toContain('<script');
   });
 
   it('renders published detail pages through one template and 404s unpublished slugs', async () => {
@@ -111,6 +115,8 @@ describe('services hub redesign', () => {
       'servicos-title',
       'metodo-title',
       'provas-title',
+      'depoimentos-title',
+      'duvidas-title',
       'orcamento-heading',
     ].map(id => html.indexOf(`id="${id}"`));
     expect(order.every(index => index >= 0)).toBe(true);
