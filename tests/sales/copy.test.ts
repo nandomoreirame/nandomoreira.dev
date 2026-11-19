@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { salesCopy } from '../../src/lib/sales/copy';
 import { SALES_SERVICES, serviceAnchor } from '../../src/lib/sales/catalog';
 import { SALES_COPY } from '../../src/lib/sales/copy';
 import { PAYMENT_ANSWER } from '../../src/lib/sales/payment';
@@ -162,5 +163,20 @@ describe('SALES_COPY', () => {
 
   it('builds the anchor the situation cards link to', () => {
     expect(serviceAnchor(SALES_COPY.situations[0]!.service)).toBe('servico-sites-lojas-virtuais');
+  });
+});
+
+describe('services hub copy data', () => {
+  it('reads commercial audit and hub strings from catalog and copy data', () => {
+    const pt = salesCopy('pt-BR').hub;
+    const en = salesCopy('en').hub;
+    expect(pt.hero.title).toBe('App, site ou automação: eu entrego e deixo com você.');
+    expect(pt.hero.lead).toContain('começo pelo diagnóstico');
+    expect(pt.hero.title).not.toBe(en.hero.title);
+    expect(pt.featured.cta.toLowerCase()).not.toContain('orçamento');
+    expect(pt.services.quote.toLowerCase()).toContain('orçamento');
+    expect(pt.method.steps.length).toBeGreaterThan(0);
+    expect(en.hero.title).not.toMatch(/[áéíóúãõçÁÉÍÓÚÃÕÇ]/);
+    expect(en.featured.cta.toLowerCase()).not.toContain('orçamento');
   });
 });

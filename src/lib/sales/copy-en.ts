@@ -286,8 +286,8 @@ export const SALES_COPY_EN: SalesCopy = {
       'Audit of AI-built apps, web products, data and automation, AI governance, websites and online stores. The person who answers is the person who builds.',
     hero: {
       eyebrow: 'Services',
-      title: 'Software engineering with AI that you can audit.',
-      lead: 'I build and repair web products, data pipelines and AI agent workflows. Every delivery comes with tests, evidence and a clear way for you to carry on without me.',
+      title: 'App, website or automation: I build it and hand it over to you.',
+      lead: 'If your system already exists and keeps breaking, I start with an assessment. If it still needs to go live, I start with scope. Either way, you speak directly with the person writing the code.',
       primary: 'I want a quote',
       secondary: 'See the services',
     },
@@ -296,7 +296,8 @@ export const SALES_COPY_EN: SalesCopy = {
       title: 'Audit and repair for AI-built apps',
       text: 'Did your app start in an AI tool, already have users, and every change threatens to break something else? I investigate the cause, explain the impact on your business and fix what you approve.',
       points: ['Diagnosis with evidence', 'Fixes with tests', 'A release you can roll back'],
-      cta: 'Explore the audit',
+      cta: 'Request an assessment for my app',
+      detailLabel: 'Explore the audit',
     },
     services: {
       title: 'More services',
@@ -305,25 +306,13 @@ export const SALES_COPY_EN: SalesCopy = {
       quote: 'Request a quote for this service',
     },
     method: {
-      title: 'How I work: specs, tests and review',
-      lead: 'The method I use on my own projects applies to yours. Nothing gets built unless the goal is written down and a test proves the result.',
+      title: 'How we get started',
+      lead: 'You know what you will get and what it will cost before sharing access.',
       steps: [
-        {
-          title: 'Research',
-          text: 'I understand the problem, read what exists and record what is fact and what is assumption.',
-        },
-        {
-          title: 'Plan',
-          text: 'I write what will be built, in small tasks, with the criterion that tells us each one works.',
-        },
-        {
-          title: 'Implementation with tests',
-          text: 'Each task starts with a failing test. Afterwards I write the code that makes it pass.',
-        },
-        {
-          title: 'Independent review',
-          text: 'A second reading checks the result before delivery, and you receive the evidence.',
-        },
+        { title: 'Conversation', text: 'Tell me what you need and who uses the system.' },
+        { title: 'Proposal', text: 'I send the scope, timeline, deliverables and cost for you to review.' },
+        { title: 'Access', text: 'Once you accept, we agree on the access needed for the work.' },
+        { title: 'Delivery', text: 'You receive the agreed deliverables and documentation to carry on.' },
       ],
       link: 'Read about my RPI workflow',
     },

@@ -309,8 +309,8 @@ export const SALES_COPY = {
       'Auditoria de apps feitas com IA, produtos web, dados e automação, governança de IA, sites e lojas virtuais. Quem atende é quem constrói.',
     hero: {
       eyebrow: 'Serviços',
-      title: 'Engenharia de software com IA que você consegue auditar.',
-      lead: 'Eu construo e conserto produtos web, pipelines de dados e fluxos com agentes de IA. Cada entrega vem com testes, evidências e um caminho claro para você continuar sem mim.',
+      title: 'App, site ou automação: eu entrego e deixo com você.',
+      lead: 'Se o sistema já existe e trava, começo pelo diagnóstico. Se ainda precisa ir ao ar, começo pelo escopo. Em todo caso, quem conversa com você é quem escreve o código.',
       primary: 'Pedir orçamento',
       secondary: 'Ver os serviços',
     },
@@ -319,7 +319,8 @@ export const SALES_COPY = {
       title: 'Auditoria e correção de apps feitas com IA',
       text: 'O app saiu de uma ferramenta de IA, já tem usuários e cada mudança ameaça quebrar outra coisa? Eu investigo a causa, explico o impacto no seu negócio e corrijo o que você aprovar.',
       points: ['Diagnóstico com evidências', 'Correção com testes', 'Publicação que dá para reverter'],
-      cta: 'Conhecer a auditoria',
+      cta: 'Pedir o diagnóstico do meu app',
+      detailLabel: 'Conhecer a auditoria',
     },
     services: {
       title: 'Mais serviços',
@@ -328,25 +329,13 @@ export const SALES_COPY = {
       quote: 'Pedir orçamento deste serviço',
     },
     method: {
-      title: 'Como eu trabalho: especificação, testes e revisão',
-      lead: 'O mesmo método que uso nos meus próprios projetos vale para o seu. Nada é construído sem que o objetivo esteja escrito e sem um teste que prove o resultado.',
+      title: 'Como começa',
+      lead: 'Você sabe o que será entregue e quanto vai pagar antes de liberar acesso.',
       steps: [
-        {
-          title: 'Pesquisa',
-          text: 'Entendo o problema, leio o que já existe e registro o que é fato e o que é suposição.',
-        },
-        {
-          title: 'Plano',
-          text: 'Escrevo o que vai ser feito, em tarefas pequenas, com o critério para saber que cada uma funcionou.',
-        },
-        {
-          title: 'Implementação com testes',
-          text: 'Cada tarefa começa por um teste que falha. Só depois escrevo o código que o faz passar.',
-        },
-        {
-          title: 'Revisão independente',
-          text: 'Uma segunda leitura confere o resultado antes da entrega, e você recebe as evidências.',
-        },
+        { title: 'Conversa', text: 'Você me conta o que precisa e quem usa o sistema.' },
+        { title: 'Proposta', text: 'Eu envio escopo, prazo, entregáveis e valor para você decidir.' },
+        { title: 'Acesso', text: 'Depois do aceite, combinamos apenas os acessos necessários.' },
+        { title: 'Entrega', text: 'Você recebe o que foi combinado, com documentação para continuar.' },
       ],
       link: 'Leia sobre o meu processo com RPI',
     },
