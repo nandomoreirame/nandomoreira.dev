@@ -17,8 +17,8 @@
 ## Review follow-up
 
 - Restore the existing hero artwork and parallax on desktop.
-- Restore the floating actions and top anchor on both hubs.
+- Remove FloatingActions (WhatsApp FAB, theme, #topo); hub uses BaseLayout corner stack only.
 - Limit the audit card to the existing measure token.
-- Keep case links per REQ-002. Removing them requires a product decision.
+- Remove per-card case links (product decision after review). Cases stay in the Proof section only. REQ-002 updated.
 - Cover the localized case links and palette on the hub.
 - Record the retired layout tests and their replacements in Task 7.

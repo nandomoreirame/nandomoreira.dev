@@ -35,7 +35,7 @@ The claims below anchor the existing declarations in the repository.
 ### P1 (MVP)
 
 1. **[REQ-001]** WHEN a visitor requests `/servicos` or `/en/services` THEN the system SHALL return HTTP 200 with `ServicesPage.astro` inside `BaseLayout.astro`.
-2. **[REQ-002]** WHEN `ServicesPage.astro` renders THEN the system SHALL show hero, featured audit, 4 service cards with cases, RPI method, proof, FAQ, and CTA.
+2. **[REQ-002]** WHEN `ServicesPage.astro` renders THEN the system SHALL show hero, featured audit, 4 service cards (without per-card case links), RPI method, proof (shared case links), FAQ, and CTA.
 3. **[REQ-003]** WHEN the catalog loads in `pt-BR` or `en` THEN the system SHALL validate the 5 core services with `serviceSchema` and accept `ai-governance` in `hireSchema`.
 4. **[REQ-004]** WHEN a visitor requests `/servicos/auditoria-apps-ia` or `/en/services/ai-app-audit` THEN the system SHALL return HTTP 200 with `AuditPage.astro` and a hub breadcrumb.
 5. **[REQ-005]** WHEN a visitor requests `/auditoria-apps-ia` or `/en/ai-app-audit` THEN the system SHALL return HTTP 301 to `/servicos/auditoria-apps-ia` or `/en/services/ai-app-audit`.
@@ -74,7 +74,7 @@ Decisions surfaced and resolved during the grilling pass (pre-build stress test,
 | 1 | Relationship between `/servicos` and `contrate.nandomoreira.dev` | Step 1 | Retire `contrate.nandomoreira.dev` with 301 redirects and concentrate all sales on `/servicos` and `/en/services` | Unifies brand, layout, and SEO on the main domain |
 | 2 | Service catalog composition | Step 2 | 5 services (`ai-app-audit` featured + `web-product`, `automation`, `ai-governance`, `website`) | Covers the full senior career profile while keeping AI app audit first |
 | 3 | Sub-page URL pattern and first-delivery links | Step 3 | Use `/servicos/<slug>` and `/en/services/<slug>`, 301 redirect `/auditoria-apps-ia`, link only the audit detail page in this delivery | Establishes the clean hierarchy now while deferring the other 4 detail pages |
-| 4 | Structure of `/servicos` | Step 4 | Authorial hub structure (Hero + Featured Audit + 4 services with cases + RPI/TDD method + Proof/Testimonials + FAQ + CTA) | Matches the senior engineering identity while staying clear to non-technical buyers |
+| 4 | Structure of `/servicos` | Step 4 | Authorial hub structure (Hero + Featured Audit + 4 service cards + RPI/TDD method + Proof/Testimonials + FAQ + CTA). Case links live only in the Proof section (product decision after grill: remove per-card "Ver o trabalho que prova") | Matches the senior engineering identity while staying clear to non-technical buyers |
 | 5 | Legacy subdomain code and routes | Step 5 | Redirect `contrate.*` to the main host and remove `SalesLayout.astro` and `SalesLandingPage.astro` | Avoids dead layout code and broken legacy links |
 | 6 | Home, About, and LiveBar alignment | Step 6 | Keep the 3 cards on Home and About (`profile.md`), update footer/LiveBar links to `/servicos` and `/servicos/auditoria-apps-ia` | Preserves the verified 3-pillar summary on Home/About while routing traffic to the new hub |
 | 7 | Global quote modal dialog | Step 7 (user adjustment) | Render `<dialog id="quote-dialog">` in `BaseLayout.astro` and open it from all quote CTAs across the site, preselecting the service when applicable | Restores the frictionless quote form from `contrate.` across the entire site while keeping `/contato` for general contact |
@@ -100,7 +100,7 @@ The test suite verifies behavior at these public boundaries.
 | Seam | What it catches | What it misses |
 |------|-----------------|----------------|
 | `salesRouting(url)` in `src/lib/sales/host.ts` | 301 redirects from `contrate.*` and legacy paths, plus pass-through for `/api/*`, `/go/*`, and assets | Astro middleware wiring |
-| `AstroContainer.renderToString` on `/servicos`, `/en/services`, `/servicos/auditoria-apps-ia`, `/en/services/ai-app-audit` | Section order, 5 services, case links, `quote-dialog` markup, preselected service attributes, and locale translation completeness | Browser dialog open/close interaction |
+| `AstroContainer.renderToString` on `/servicos`, `/en/services`, `/servicos/auditoria-apps-ia`, `/en/services/ai-app-audit` | Section order, 5 services, case links only in the Proof section, `quote-dialog` markup, preselected service attributes, and locale translation completeness | Browser dialog open/close interaction |
 | `handleHire(request, deps)` in `src/lib/hire/handler.ts` | Quote form POST validation, `ai-governance` service enum, reachable contact check, and 303 redirect with `?orcamento=<outcome>#quote-dialog` | Live Resend and Firestore network calls |
 | `tests/design-system/no-client-js.build-test.ts` | Client JS budget compliance and SSR route HTTP 200 checks on the built server | Visual layout regressions |
 

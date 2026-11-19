@@ -463,7 +463,7 @@ Run: `/git commit`
 The retired sales layout and landing tests are replaced by hub route coverage.
 
 - **Test changes:** `tests/sales/landing-page.test.ts`, `tests/sales/layout.test.ts`, `tests/sales/layout-en.test.ts`, `tests/sales/pages-en.test.ts` cover removed entry points. Use `tests/sales/main-services.test.ts`, `tests/sales/detail-page.test.ts`, and `tests/sales/host.test.ts` for their replacements.
-- **Test changes:** `tests/sales/floating-actions.test.ts`, `tests/search/palette-markup.test.ts` had sales-layout assertions. Test the controls and palette on the hub in `tests/sales/main-services.test.ts`.
+- **Test changes:** Deleted `tests/sales/floating-actions.test.ts` with `FloatingActions.astro` (hub uses BaseLayout corner stack). `tests/search/palette-markup.test.ts` had sales-layout assertions. Test the controls and palette on the hub in `tests/sales/main-services.test.ts`.
 - **Test changes:** `tests/sales/review-copy-en.test.ts` had a legacy detail link assertion. Test the localized case link and audit destination in `tests/sales/main-services.test.ts`.
 
 **Team:**
