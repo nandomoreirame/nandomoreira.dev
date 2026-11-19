@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { z } from 'zod';
+import { serviceSchema } from '../../src/lib/sales/catalog-schema';
 import { SERVICES } from '../../src/lib/hire/schema';
 import { SALES_SERVICES, detailSlugs, serviceAnchor } from '../../src/lib/sales/catalog';
 import { SALES_SERVICES_EN } from '../../src/lib/sales/catalog-en';
@@ -29,5 +31,71 @@ describe('5-service catalog', () => {
 
   it('derives the anchor from the slug', () => {
     expect(serviceAnchor('blog')).toBe('servico-blog');
+  });
+});
+
+const base = {
+  slug: 'auditoria-apps-ia',
+  service: 'ai-app-audit' as const,
+  icon: 'lucide:shield-check',
+  title: 'Auditoria e correção de apps feitas com IA',
+  summary: 'Diagnóstico do app.',
+  audience: 'Quem lançou um app com IA.',
+  receives: ['Relatório', 'Prioridades', 'Proposta de correção'],
+};
+
+const item = { title: 'Título', text: 'Texto', note: 'Nota' };
+
+describe('ServiceDetail offer fields', () => {
+  it('accepts offer fields without a comparison and requires a hero title', () => {
+    const parsed = serviceSchema.parse({
+      ...base,
+      href: '/servicos/auditoria-apps-ia',
+      detail: {
+        hero: { title: 'H1 de problema', lead: 'Lead', cta: 'Pedir o diagnóstico do meu app' },
+        anatomy: [item, item, item, item],
+        fit: [
+          { title: 'A', text: 'a' },
+          { title: 'B', text: 'b' },
+          { title: 'C', text: 'c' },
+          { title: 'D', text: 'd' },
+        ],
+        included: [{ title: 'Relatório', text: 'Com evidências.' }],
+        addons: [{ title: 'Correção', text: 'Contrato à parte.' }],
+        underTheHood: ['Método visível.'],
+        faq: [{ question: 'A correção entra?', answer: 'Não. É contratada à parte.' }],
+        workflow: [{ title: 'Conversa', text: '30 minutos, sem custo.' }],
+        offerFacts: [{ label: 'A partir de', value: 'R$ 5.900' }],
+        excluded: ['Teste de invasão', 'Correção do código'],
+        stages: [
+          { title: 'Diagnóstico', text: 'Relatório e apresentação.' },
+          { title: 'Correção', text: 'Só do que for aprovado.' },
+          { title: 'Acompanhamento', text: 'Mensal, opcional.' },
+        ],
+      },
+    });
+    expect(parsed.detail?.hero.title).toBe('H1 de problema');
+    expect(parsed.detail?.comparison).toBeUndefined();
+    expect(parsed.detail?.workflow).toHaveLength(1);
+    expect(parsed.detail?.stages).toHaveLength(3);
+    expect(() =>
+      serviceSchema.parse({
+        ...base,
+        detail: {
+          hero: { lead: 'Lead', cta: 'CTA' },
+          anatomy: [item, item, item, item],
+          fit: [
+            { title: 'A', text: 'a' },
+            { title: 'B', text: 'b' },
+            { title: 'C', text: 'c' },
+            { title: 'D', text: 'd' },
+          ],
+          included: [{ title: 'A', text: 'a' }],
+          addons: [{ title: 'A', text: 'a' }],
+          underTheHood: ['x'],
+          faq: [{ question: 'Q', answer: 'A' }],
+        },
+      }),
+    ).toThrow(z.ZodError);
   });
 });

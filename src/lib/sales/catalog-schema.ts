@@ -10,11 +10,18 @@ const detailSchema = z.object({
   included: z.array(item).min(1),
   addons: z.array(item).min(1),
   underTheHood: z.array(z.string().min(1)).min(1),
-  comparison: z.object({
-    caption: z.string().min(1),
-    columns: z.array(z.string()).length(3),
-    rows: z.array(z.object({ criterion: z.string(), values: z.array(z.string()).length(3) })).min(1),
-  }),
+  comparison: z
+    .object({
+      caption: z.string().min(1),
+      columns: z.array(z.string()).length(3),
+      rows: z.array(z.object({ criterion: z.string(), values: z.array(z.string()).length(3) })).min(1),
+    })
+    .optional(),
+  workflow: z.array(item).optional(),
+  offerFacts: z.array(z.object({ label: z.string().min(1), value: z.string().min(1) })).optional(),
+  excluded: z.array(z.string().min(1)).optional(),
+  stages: z.array(item).optional(),
+  sampleReportHref: z.string().min(1).optional(),
   faq: z.array(z.object({ question: z.string().min(1), answer: z.string().min(1) })).min(1),
 });
 

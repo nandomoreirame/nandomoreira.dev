@@ -9,7 +9,7 @@ const t = salesLabelsFor(locale);
 
 interface Props {
   locale?: Locale;
-  comparison: ServiceDetail['comparison'];
+  comparison: NonNullable<ServiceDetail['comparison']>;
 }
 
 const { comparison } = Astro.props;
