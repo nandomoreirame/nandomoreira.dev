@@ -15,7 +15,8 @@ describe('service detail sub-pages', () => {
     expect(ptOk.status).toBe(200);
     const ptHtml = await ptOk.text();
     expect(ptHtml).toContain('Auditoria e correção de apps feitas com IA');
-    expect(ptHtml).toContain('href="/servicos"');
+    expect(ptHtml).not.toContain('Voltar para serviços');
+    expect(ptHtml).not.toMatch(/aria-label="Trilha/);
     expect(ptHtml).toContain('rel="canonical" href="https://nandomoreira.dev/servicos/auditoria-apps-ia"');
     expect(ptHtml).toContain('"@type":"Service"');
 
@@ -24,7 +25,9 @@ describe('service detail sub-pages', () => {
       request: new Request('https://nandomoreira.dev/en/services/ai-app-audit'),
     });
     expect(enOk.status).toBe(200);
-    expect(await enOk.text()).toContain('href="/en/services"');
+    const enHtml = await enOk.text();
+    expect(enHtml).not.toContain('Back to services');
+    expect(enHtml).not.toMatch(/aria-label="Breadcrumb"/);
 
     const ptMissing = await container.renderToResponse(Detail, {
       params: { slug: 'site-institucional' },

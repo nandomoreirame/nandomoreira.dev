@@ -3,7 +3,6 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import AboutCard from '../../src/components/sales/AboutCard.astro';
 import AboutProfile from '../../src/components/sales/AboutProfile.astro';
 import FaqList from '../../src/components/sales/FaqList.astro';
-import FloatingActions from '../../src/components/sales/FloatingActions.astro';
 import HeroArt from '../../src/components/sales/HeroArt.astro';
 import HeroScenery from '../../src/components/sales/HeroScenery.astro';
 import MoreWork from '../../src/components/sales/MoreWork.astro';
@@ -25,7 +24,6 @@ const components = {
   AboutCard,
   AboutProfile,
   FaqList,
-  FloatingActions,
   HeroArt,
   HeroScenery,
   MoreWork,
@@ -45,7 +43,6 @@ const EXPECTED: Record<keyof typeof components, string[]> = {
   AboutCard: ['Who will build it', 'Senior software developer in São Paulo'],
   AboutProfile: ['Senior software developer in São Paulo', 'Talk directly to the person building it'],
   FaqList: ['Frequently asked questions', 'How much does it cost?'],
-  FloatingActions: ['Talk to me on WhatsApp', 'Use dark theme'],
   HeroArt: ['storefront'],
   HeroScenery: [],
   MoreWork: ['Other work', 'Online store'],

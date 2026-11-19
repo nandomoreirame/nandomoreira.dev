@@ -30,36 +30,45 @@ describe('Services hub page', () => {
     expect(ptHtml).toContain('href="/servicos/auditoria-apps-ia"');
     expect(ptHtml).toContain('commandfor="quote-dialog"');
     expect(ptHtml).toContain('data-quote-service="web-product"');
-    expect(ptHtml).toContain('/portfolio/bragstack');
-    expect(ptHtml).toContain('/portfolio/financial-normalization');
-    expect(ptHtml).toContain('/lab/amnesia-claude-code');
-    expect(ptHtml).toContain('/portfolio/encantos-brincantes');
+    const ptCards = ptHtml.match(/<section id="servicos"[\s\S]*?<\/section>/)?.[0] ?? '';
+    expect(ptCards).not.toContain('Ver o trabalho que prova');
+    expect(ptCards).not.toContain('/portfolio/bragstack');
+    const ptProofs = ptHtml.match(/<section[^>]*aria-labelledby="provas-title"[\s\S]*?<\/section>/)?.[0] ?? '';
+    expect(ptProofs).toContain('/portfolio/bragstack');
+    expect(ptProofs).toContain('/portfolio/financial-normalization');
+    expect(ptProofs).toContain('/lab/amnesia-claude-code');
+    expect(ptProofs).toContain('/portfolio/encantos-brincantes');
 
     const enHtml = await container.renderToString(EnglishServices, {
       request: new Request('https://nandomoreira.dev/en/services'),
     });
     expect(ORDER.every(id => enHtml.includes(`id="${id}"`))).toBe(true);
     expect(enHtml).toContain('href="/en/services/ai-app-audit"');
-    const cards = enHtml.match(/<section id="servicos"[\s\S]*?<\/section>/)?.[0];
-    expect(cards).toMatch(/<a href="\/en\/portfolio\/bragstack"[^>]*>See the work that proves it: Bragstack/i);
+    const cards = enHtml.match(/<section id="servicos"[\s\S]*?<\/section>/)?.[0] ?? '';
+    expect(cards).not.toContain('See the work that proves it');
     expect(cards).not.toContain('Ver o trabalho que prova');
+    expect(cards).not.toContain('/en/portfolio/bragstack');
+    const enProofs = enHtml.match(/<section[^>]*aria-labelledby="provas-title"[\s\S]*?<\/section>/)?.[0] ?? '';
+    expect(enProofs).toContain('/en/portfolio/bragstack');
     expect(ptLeftovers(enHtml)).toEqual([]);
   });
 
   it.each([
     ['/servicos', Services],
     ['/en/services', EnglishServices],
-  ] as const)('renders the hero artwork and a working back-to-top link on %s', async (path, page) => {
+  ] as const)('renders the hero artwork and uses the site corner stack on %s', async (path, page) => {
     const html = await (
       await AstroContainer.create()
     ).renderToString(page, {
       request: new Request(`https://nandomoreira.dev${path}`),
     });
     const hero = html.match(/<section[^>]*aria-labelledby="hero-title"[\s\S]*?<\/section>/)?.[0];
-    expect(hero).toContain('id="topo"');
     expect(hero).toContain('data-parallax-root');
     expect(hero).toContain('data-hero-art');
-    expect(html).toMatch(/<a[^>]*href="#topo"[^>]*aria-label="/);
+    expect(html).toContain('data-corner-actions');
+    expect(html).toContain('data-back-to-top');
+    expect(html).not.toContain('bg-whatsapp');
+    expect(html).not.toMatch(/<a[^>]*href="#topo"/);
     expect(html).toContain('data-command-palette');
   });
 
