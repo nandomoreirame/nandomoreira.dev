@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { serviceSchema } from '../../src/lib/sales/catalog-schema';
+import { auditOfferFor } from '../../src/lib/audit/offer';
 import { SERVICES } from '../../src/lib/hire/schema';
-import { SALES_SERVICES, detailSlugs, serviceAnchor } from '../../src/lib/sales/catalog';
+import { SALES_SERVICES, detailFor, detailSlugs, serviceAnchor } from '../../src/lib/sales/catalog';
 import { SALES_SERVICES_EN } from '../../src/lib/sales/catalog-en';
 
 const CORE = ['ai-app-audit', 'web-product', 'automation', 'ai-governance', 'website'];
@@ -97,5 +98,25 @@ describe('ServiceDetail offer fields', () => {
         },
       }),
     ).toThrow(z.ZodError);
+  });
+});
+
+describe('audit catalog source', () => {
+  it('stores the audit offer as ServiceDetail in the catalog', () => {
+    const pt = detailFor('auditoria-apps-ia');
+    const en = detailFor('ai-app-audit', 'en');
+    expect(pt?.detail).toBeDefined();
+    expect(en?.detail).toBeDefined();
+    expect(pt?.title).toBe('Auditoria e correção de apps feitas com IA');
+    expect(pt?.detail.hero.title).not.toBe(pt?.title);
+    expect(en?.detail.hero.title).not.toBe(en?.title);
+    expect(pt?.detail.workflow?.length).toBeGreaterThan(0);
+    expect(pt?.detail.stages).toHaveLength(3);
+    expect(pt?.detail.excluded?.length).toBeGreaterThan(0);
+    expect(pt?.detail.offerFacts?.length).toBeGreaterThan(0);
+    expect(auditOfferFor('pt-BR').detail).toEqual(pt?.detail);
+    expect(auditOfferFor('en').detail).toEqual(en?.detail);
+    expect(SALES_SERVICES[0].detail).toBe(pt?.detail);
+    expect(SALES_SERVICES_EN[0].detail).toBe(en?.detail);
   });
 });

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { CAREER_START_YEAR } from '../format/career-years';
 import type { Locale } from '../i18n/locale';
 import { serviceSchema, type SalesService, type ServiceDetail } from './catalog-schema';
 import { SALES_SERVICES_EN } from './catalog-en';
@@ -13,15 +14,138 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
     icon: 'lucide:shield-check',
     title: 'Auditoria e correção de apps feitas com IA',
     summary:
-      'Seu app nasceu numa ferramenta de IA e ficou frágil? Eu leio o código, aponto o que pode quebrar ou vazar dados e corrijo o que importa.',
+      'Seu app nasceu numa ferramenta de IA e ficou frágil? Eu reviso o código e aponto o que pode quebrar ou vazar dados. Você decide se quer contratar a correção.',
     audience: 'Quem lançou um app com ajuda de IA e precisa confiar nele antes de mostrar a clientes.',
     receives: [
       'Relatório claro dos riscos encontrados',
-      'Correção das falhas mais graves',
-      'Testes que protegem o que foi corrigido',
-      'Plano para o que fica para depois',
+      'Prioridades pelo impacto no negócio',
+      'Apresentação do diagnóstico',
+      'Proposta separada de correção',
     ],
     href: '/servicos/auditoria-apps-ia',
+    detail: {
+      hero: {
+        title: 'O app funciona. Isso ainda não diz se ele está seguro.',
+        lead: 'Eu reviso login, dados, chaves, pagamentos e publicação. Você recebe um diagnóstico escrito, uma conversa de apresentação e uma proposta de correção, se quiser seguir.',
+        cta: 'Pedir o diagnóstico do meu app',
+      },
+      anatomy: [
+        {
+          title: 'Investigo a causa',
+          text: 'Começo pelo fluxo que falha e por quem depende dele. Reviso código, configuração e registros de erro com os acessos autorizados.',
+          note: 'Pesquisa do RPI · causas e evidências',
+        },
+        {
+          title: 'Defino o plano com você',
+          text: 'Explico o que precisa de atenção, o que pode esperar e como vamos conferir se a correção funcionou.',
+          note: 'Planejamento do RPI · escopo e critérios de aceite',
+        },
+        {
+          title: 'Corrijo com testes',
+          text: 'Quando a falha pode ser reproduzida em teste, registro o erro antes de editar o código. Depois verifico a correção e os fluxos que ela pode afetar.',
+          note: 'Implementação do RPI · testes e revisão do código',
+        },
+        {
+          title: 'Verifico antes de publicar',
+          text: 'Valido em um ambiente de teste, combino a publicação com você e preparo a volta à versão anterior. Depois confiro os fluxos afetados no ar.',
+          note: 'Entrega · evidências e instruções de operação',
+        },
+      ],
+      fit: [
+        {
+          title: 'Corrigir uma tela quebra outra',
+          text: 'Você já refez o mesmo ajuste mais de uma vez e ficou difícil prever o que vai parar de funcionar.',
+        },
+        {
+          title: 'O erro já afeta o negócio',
+          text: 'O cliente não consegue entrar, o pagamento não aparece ou a equipe volta para a planilha quando o sistema falha.',
+        },
+        {
+          title: 'Há dados reais no sistema',
+          text: 'Você precisa saber se cada pessoa vê apenas o que tem permissão para acessar.',
+        },
+        {
+          title: 'Publicar virou um risco',
+          text: 'Só uma pessoa sabe colocar mudanças no ar e ninguém tem certeza de como voltar se algo der errado.',
+        },
+      ],
+      included: [
+        {
+          title: 'Segurança e dados',
+          text: 'Reviso login, permissões no servidor e no banco e o armazenamento de chaves e outros dados sensíveis.',
+        },
+        {
+          title: 'Infraestrutura',
+          text: 'Reviso hospedagem, configuração e registros de erro. Avalio backups e como recuperar o serviço se uma mudança falhar.',
+        },
+        {
+          title: 'Testes e qualidade do código',
+          text: 'Identifico os fluxos essenciais sem cobertura e os pontos do código que tornam mudanças caras ou imprevisíveis.',
+        },
+        {
+          title: 'Relatório e proposta',
+          text: 'Você recebe os achados com evidências, prioridades pelo impacto no negócio e uma proposta separada para as correções.',
+        },
+      ],
+      addons: [
+        {
+          title: 'Correções prioritárias',
+          text: 'Implemento as mudanças aprovadas e mostro os testes e verificações de cada entrega.',
+        },
+        {
+          title: 'Publicação e recuperação',
+          text: 'Posso preparar ambiente de teste, publicação automatizada e procedimentos de volta e recuperação.',
+        },
+        {
+          title: 'Acompanhamento',
+          text: 'Posso assumir melhorias após a entrega e acompanhar os sinais de falha que importam para o negócio.',
+        },
+      ],
+      underTheHood: [
+        `Sou desenvolvedor sênior e conduzo o trabalho diretamente, da primeira conversa à revisão da entrega. Desenvolvo software profissionalmente desde ${CAREER_START_YEAR}. Uso o RPI para dividir o trabalho em pesquisa, planejamento e implementação, com revisão e evidências em cada entrega.`,
+        'Meus agentes ajudam a ler o código, organizar achados e revisar mudanças. Eu valido as conclusões, reviso o código e respondo pelas decisões técnicas. Acessos e tratamento de dados são combinados antes do trabalho.',
+      ],
+      faq: [
+        {
+          question: 'Preciso saber explicar o problema tecnicamente?',
+          answer:
+            'Conte o que deveria acontecer, o que acontece hoje e quem é afetado. Diga em qual plataforma o app foi criado, se souber. Na primeira conversa, alinhamos o escopo e o valor do diagnóstico.',
+        },
+        {
+          question: 'Meu app precisa ser refeito?',
+          answer:
+            'A decisão vem da investigação. Preservo os fluxos que funcionam e proponho reescrita apenas se os achados justificarem o custo e o risco da mudança.',
+        },
+        {
+          question: 'Como compartilho acesso ao app?',
+          answer:
+            'Pelo formulário, envie apenas uma descrição do problema. Depois combinamos acesso somente de leitura, por convite ou canal seguro. Revogamos o acesso no fim.',
+        },
+        {
+          question: 'O diagnóstico já inclui a correção?',
+          answer:
+            'O diagnóstico é um trabalho pago com escopo próprio. Depois de receber o relatório, você decide quais correções quer contratar.',
+        },
+        { question: 'Posso aproveitar o valor na correção?', answer: 'O valor pago vira crédito na primeira fatura se a correção começar em até 60 dias da entrega do relatório. O crédito fica limitado ao valor da fatura e não é reembolso.' },
+      ],
+      offerFacts: [
+        { label: 'A partir de', value: 'R$ 5.900, com o valor exato fechado na primeira conversa, antes de qualquer acesso.' },
+        { label: 'Prazo típico', value: 'Em geral 5 dias úteis após o pagamento e o acesso de leitura, para um app com um repositório.' },
+        { label: 'Crédito na correção', value: '100% do valor pago vira crédito na primeira fatura de correção se o trabalho começar em até 60 dias da entrega do relatório.' },
+      ],
+      workflow: [
+        { title: 'Primeira conversa', text: 'Conversamos por 30 minutos, sem custo, para entender o app e fechar o escopo e o valor.' },
+        { title: 'Proposta e aceite', text: 'Você recebe a proposta com prazo e entregáveis. Após o aceite, o pagamento integral vem antes do acesso.' },
+        { title: 'Acesso e revisão', text: 'Combinamos acesso somente de leitura e, se precisar, um acordo de confidencialidade. Reviso apps criados com ferramentas como Lovable, Replit, Cursor, Bolt, v0 ou Claude Code.' },
+        { title: 'Relatório e apresentação', text: 'Entrego o relatório com evidências e prioridades e apresento o diagnóstico em uma conversa de 45 a 60 minutos. Revogamos o acesso ao final.' },
+      ],
+      excluded: ['Teste de invasão', 'Revisão completa de custos de nuvem', 'Correção do código'],
+      stages: [
+        { title: 'Diagnóstico', text: 'Relatório, apresentação e proposta separada de correção.' },
+        { title: 'Correção', text: 'Você escolhe quais mudanças contratar. O relatório também pode ser levado para outra pessoa.' },
+        { title: 'Acompanhamento', text: 'Suporte mensal opcional para acompanhar falhas e melhorias.' },
+      ],
+    },
   },
   {
     slug: 'produtos-web',
