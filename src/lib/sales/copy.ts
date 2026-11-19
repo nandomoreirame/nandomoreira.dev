@@ -323,8 +323,7 @@ export const SALES_COPY = {
     },
     services: {
       title: 'Mais serviços',
-      lead: 'Escolha pelo problema que você quer resolver. Cada serviço tem um trabalho meu como prova.',
-      caseLabel: 'Ver o trabalho que prova',
+      lead: 'Escolha pelo problema que você quer resolver. As provas ficam na seção abaixo.',
       detailLabel: 'Entender em detalhes',
       quote: 'Pedir orçamento deste serviço',
     },

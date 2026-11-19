@@ -2,7 +2,6 @@
 import { Icon } from 'astro-icon/components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../ui/Button.astro';
-import FloatingActions from '../sales/FloatingActions.astro';
 import HeroArt from '../sales/HeroArt.astro';
 import FaqList from '../sales/FaqList.astro';
 import SectionIntro from '../sales/SectionIntro.astro';
@@ -32,7 +31,7 @@ const link =
 ---
 
 <BaseLayout title={`${hub.title}${TITLE_SEPARATOR}Fernando Moreira`} description={hub.description} locale={locale} bleed>
-  <section id="topo" aria-labelledby="hero-title" class="border-b border-border">
+  <section aria-labelledby="hero-title" class="border-b border-border">
     <div class="mx-auto grid w-full max-w-page items-center gap-xl px-lg py-2xl lg:grid-cols-2 lg:py-3xl">
       <div class="flex flex-col gap-lg">
         <p class="font-mono text-micro uppercase tracking-eyebrow text-primary">{hub.hero.eyebrow}</p>
@@ -70,9 +69,7 @@ const link =
     <div class="mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl">
       <SectionIntro id="servicos-title" title={hub.services.title} lead={hub.services.lead} />
       <ul class="grid gap-md md:grid-cols-2">
-        {others.map(service => {
-          const proof = caseOf(service.caseSlug);
-          return (
+        {others.map(service => (
             <li id={serviceAnchor(service.slug)} class="scroll-mt-2xl flex flex-col gap-md rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
               <Icon name={service.icon} class="size-6 text-primary" aria-hidden="true" />
               <h3 class="text-h3 font-semibold text-foreground">{service.title}</h3>
@@ -84,15 +81,11 @@ const link =
                 ))}
               </ul>
               <div class="mt-auto flex flex-col gap-sm pt-sm">
-                {proof && (
-                  <a href={proof.href} class={link}>{hub.services.caseLabel}: {proof.title}</a>
-                )}
                 {service.href && <a href={service.href} class={link}>{hub.services.detailLabel}</a>}
                 <Button variant="secondary" command="show-modal" commandfor="quote-dialog" quoteService={service.service}>{hub.services.quote}</Button>
               </div>
             </li>
-          );
-        })}
+        ))}
       </ul>
     </div>
   </section>
@@ -133,5 +126,4 @@ const link =
       <div><Button arrow command="show-modal" commandfor="quote-dialog">{ctaButton}</Button></div>
     </div>
   </section>
-  <FloatingActions locale={locale} />
 </BaseLayout>

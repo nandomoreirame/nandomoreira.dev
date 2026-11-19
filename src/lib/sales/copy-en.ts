@@ -300,8 +300,7 @@ export const SALES_COPY_EN: SalesCopy = {
     },
     services: {
       title: 'More services',
-      lead: 'Choose by the problem you want solved. Each service has a piece of my work as proof.',
-      caseLabel: 'See the work that proves it',
+      lead: 'Choose by the problem you want solved. The proofs are in the section below.',
       detailLabel: 'Explore the details',
       quote: 'Request a quote for this service',
     },
