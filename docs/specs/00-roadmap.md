@@ -90,6 +90,7 @@ Permanecem no PRD e entram depois do lançamento, sem sprint alocada neste roadm
 | `i18n-foundation` | F15 | P1 | 2026-10 |
 | `i18n-content` | F15 | P1 | 2026-10 |
 | `i18n-sales` | F15 | P1 | em implementação (2026-11-13) |
+| `services-pages` | — | P1 | implementação local concluída, revisão independente pendente |
 | `interactive-demos` | F13 | P2 | v2.0 |
 
 ## Riscos que atravessam o roadmap
