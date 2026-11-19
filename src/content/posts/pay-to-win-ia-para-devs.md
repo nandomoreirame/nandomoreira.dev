@@ -1,6 +1,6 @@
 ---
 slug: pay-to-win-ia-para-devs
-title: "Pay-to-win na IA para devs: entrar é de graça, continuar relevante não é"
+title: "Pay-to-win na bolha da IA: entrar é de graça, continuar relevante não é"
 summary: "Em 2016 quem começava com web estudava e trabalhava quase de graça. Em 2026 o plano free existe, mas o mercado cobra o plano pro pra você continuar relevante."
 date: "2026-11-19"
 markers:
@@ -65,6 +65,12 @@ A adoção de IA é quase universal. No [Stack Overflow Developer Survey 2026](h
 
 Quem formulou isso melhor foi o Mustafa Orhun Kose, num [post no LinkedIn](https://www.linkedin.com/posts/cengineer13_software-development-has-become-a-pay-to-win-activity-7518917855778672640-ZmtG) que abre com "Software development has become a pay-to-win game". Ele separa pagar por uma IDE melhor de pagar pelo que parece ser capacidade de engenharia adicional: um dev pode rodar vários agentes e iterar o dia todo, o outro administra tokens ou espera o limite resetar.
 
+O post, como ele publicou:
+
+![Print do post de Mustafa Orhun Kose no LinkedIn, intitulado "Software development has become a pay-to-win game", em inglês, que contrasta pagar por uma IDE melhor com pagar por capacidade extra de engenharia e termina dizendo que dois devs de habilidade parecida podem ter tetos de produtividade bem diferentes, só pelo que podem pagar.](../../assets/posts/2026/pay-to-win-linkedin-mustafa.webp)
+
+*Post de [Mustafa Orhun Kose, no LinkedIn](https://www.linkedin.com/posts/cengineer13_software-development-has-become-a-pay-to-win-activity-7518917855778672640-ZmtG).*
+
 Pra quem está começando, isso tem uma consequência prática. Pra mostrar e manter experiência, você precisa saber usar os modelos de ponta e os fluxos com agentes que as empresas cobram, e esses modelos e limites só vêm nos planos pagos. Falo isso vivendo o mercado como programador sênior: a grande maioria das vagas exige isso pra você sair na frente dos outros candidatos, e quem concorre com você já está pagando. **Ninguém te obriga a pagar pra entrar. O mercado te obriga a pagar pra continuar relevante.**
 
 Eu não sou o único a ver assim. Um usuário do Hacker News conta que tem colegas talentosos [só com o Copilot grátis](https://news.ycombinator.com/item?id=47666817), que "provavelmente serão filtrados em favor de colegas ricos com assinaturas de US$ 200/mês". Na mesma discussão, quem respondeu lembrou que estudante costuma ter acesso pela universidade, e que US$ 2.000 por mês ainda é mais barato que uma faculdade.
@@ -112,6 +118,8 @@ O [Fabio Akita](https://www.akitaonrails.com) é um dev brasileiro que usa isso 
 
 Ele confirma a conta do subsídio. Na tabela do [post de 05/04/2026](https://www.akitaonrails.com/2026/04/05/testando-llms-open-source-e-comerciais-quem-consegue-bater-o-claude-opus/), pra quem usa pesado, "o Max 20x a $200/mês sai mais barato que pagar Opus por token no OpenRouter (~$450/mês)". E ele alterna entre o Claude Code e o Codex "porque os planos têm limites e eu trabalho muitas horas seguidas" ([24/05/2026](https://www.akitaonrails.com/2026/05/24/dicas-e-toolkit-de-ia-do-akita-ai-jail-ai-memory-ai-usagebar/)). Na mesma tabela, o degrau de entrada é o do meu argumento: um modelo grátis mas com limite de uso, e, no degrau pago, o "Pro a $20/mês cobre uso leve".
 
+Ele fala disso ao vivo também. Na [palestra de 28/05/2026, "Minha Experiência com Agile Vibe Coding"](https://www.youtube.com/watch?v=U3bZavG8qQY&t=2358s), ele conta o uso intenso de IA e batiza o método: "agora eu chamo isso de agile vibe coding", feito de teste, checagem, monitoramento, revisão e de jogar fora o código que não funciona. Muito do que está neste post aparece lá e nos artigos dele: o subsídio ("Gaste todos os tokens aproveitando agora que ele tá hiper subsidiado e tá hiper barato"), os US$ 2.000 que ele diz serem baratos, somando o Claude Max 20x e o ElevenLabs num projeto de tradução, e o mercado que já tinha estourado com os layoffs de 2022.
+
 Ele discorda de parte da tese, e eu precisei aceitar três desses pontos acima:
 
 - Sobre agentes em paralelo, em [25/04/2026](https://www.akitaonrails.com/2026/04/25/llm-benchmarks-vale-a-pena-misturar-2-modelos/): "gastar fim de semana montando orquestração de cinco agentes em paralelo pra economizar $30/mês de token, antes de você ter validado se o produto que você tá construindo presta" é teatro.
@@ -122,7 +130,7 @@ Ele também mexe no argumento de 2016 contra 2026. Pro iniciante, [escreveu em 1
 
 O custo é o ponto em que eu concordo com ele. Em [25/04/2026](https://www.akitaonrails.com/2026/04/25/llm-benchmarks-vale-a-pena-misturar-2-modelos/) ele escreveu: "Assinaturas de $20-200/mês são triviais comparadas com qualquer outro custo de aprendizado profissional. Gasta-se mais com cursos online ruins ou fim de semana de balada." Ele fala como dev sênior, aposentado e em dólar, sem citar câmbio, IOF nem salário, e por isso a conta em reais da seção anterior importa pra base. Mas a frase dele reforça o meu ponto. Se US$ 20 a 200 por mês é trivial, pagar uma recorrência mensal virou obrigação do programador pra trabalhar e estudar o hype da IA. Quem não paga fica pra trás, e o mercado, na maioria das vagas, exige isso pra você sair na frente de quem paga. O trivial de hoje é o obrigatório.
 
-## O que eu pago e o que ainda não sei
+## O que eu pago hoje
 
 Este mês a minha conta de IA fechou em cerca de R$ 509 mais US$ 25 em créditos do JEVI (TypeSafe.ai), que contratei agora e uso por créditos. O Claude Pro sai R$ 110,00. O X Premium, que inclui Grok, Cursor e Grok Bot, está em R$ 77,45 com desconto até 4/12/2026. O OpenCode Go Plus custou US$ 40, que viraram R$ 224,53 no recibo (dólar a R$ 5,6131). O Google AI Pro Family sai R$ 96,99: a conta família é compartilhada com a minha esposa, mas a fatura inteira é minha, todo mês. Fora da conta recorrente, em outubro comprei R$ 90,00 de uso extra pré-pago do Claude.
 
@@ -130,8 +138,12 @@ Em cada projeto, os agentes que ficaram ativos este mês foram o Claude Code, o 
 
 Em dezembro a conta recorrente cai pra R$ 361,89: o Claude Pro (R$ 110,00), o X Premium a R$ 154,90 e o Google AI Pro Family (R$ 96,99), já sem o OpenCode. Os créditos do JEVI ficam fora dessa conta, porque ainda não sei se continuo com ele.
 
+## Conclusão
+
 Quando bato o limite de 5 horas ou o semanal dos meus agentes, eu fico ocioso. Saio da frente do terminal e vou ler um pouco, assistir a um vídeo, escutar um podcast ou fazer coisas que humanos fazem: comer ou cuidar dos meus hobbies. É o racionamento do degrau de cima aparecendo na minha rotina.
 
-Se o subsídio acabasse, eu ainda não sei o que faria. Não bolei uma estratégia pra isso, e esse é o meu ponto: quando ficar ainda mais caro, só vai ficar na frente quem tem condições de pagar ou o privilégio de trabalhar numa empresa que paga a IA pro dev trabalhar e estudar. O resto fica pra trás.
+Eu não sou o único olhando pro preço. No vídeo [A conta da IA chegou. E quem paga é o dev do futuro](https://www.youtube.com/watch?v=SW93RhgeFHo&t=572s), de 19/11/2026, a Karol Attekita explica que, pra conta fechar pra cadeia inteira (a ferramenta, o modelo e a infraestrutura), a IA deveria custar muito mais pra quem consome na ponta, e que isso não está acontecendo. Pra chegar na margem, segundo ela, as empresas "vão ter que aumentar o preço e a conta vai pesar não só pras empresas de tecnologia, mas pro desenvolvedor também". Ela lembra ainda que quem ficou dependente da ferramenta estaria disposto a pagar qualquer preço pra continuar usando.
+
+Se o subsídio acabasse, eu não sei o que faria. Não bolei uma estratégia pra isso, e esse é o meu ponto: quando ficar ainda mais caro, só vai ficar na frente quem tem condições de pagar ou o privilégio de trabalhar numa empresa que paga a IA pro dev trabalhar e estudar. O resto fica pra trás.
 
 `429 Too Many Requests`
