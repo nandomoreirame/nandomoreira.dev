@@ -13,7 +13,7 @@ describe('live bar and back-to-top in English', () => {
       request: new Request('https://nandomoreira.dev/en'),
     });
 
-    expect(html).not.toMatch(/data-live-bar[^>]*\bhidden\b/);
+    expect(html).not.toMatch(/data-live-bar[^>]*\s+hidden(?=\s|=|>)/);
     expect(html).toContain('AVAILABLE: I’m available for new projects');
     expect(html).toContain('WEBSITES AND STORES: Websites, landing pages and online stores with a timeline in the proposal');
     expect(html).not.toMatch(/online store live in 5 business days/i);

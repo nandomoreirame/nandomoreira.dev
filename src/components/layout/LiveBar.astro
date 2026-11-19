@@ -21,7 +21,7 @@ const items = [
 <div data-live-bar data-reader-hide class="overflow-hidden border-b border-border bg-surface">
   <div class="live-bar-track flex w-max">
     {Array.from({ length: 6 }, (_, index) => index > 0).map(copy => (
-      <div class:list={['live-bar-group flex shrink-0 items-center gap-md pr-md', copy && 'motion-reduce:hidden']} aria-hidden={copy ? 'true' : undefined}>
+      <div class:list={['live-bar-group flex shrink-0 items-center gap-md pr-md', copy && 'live-bar-copy motion-reduce:hidden']} aria-hidden={copy ? 'true' : undefined}>
         {items.map(({ text, badge, href }, index) => (
           <>
             {index > 0 && <span aria-hidden="true" class="font-mono text-caption text-primary">//</span>}
@@ -29,7 +29,7 @@ const items = [
               href={href}
               tabindex={copy ? '-1' : undefined}
               aria-label={copy ? undefined : `${badge}: ${text}`}
-              class="group inline-flex min-h-11 items-center gap-sm whitespace-nowrap text-caption leading-none motion-reduce:whitespace-normal text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+              class="live-bar-item group inline-flex min-h-11 items-center gap-sm whitespace-nowrap text-caption leading-none motion-reduce:whitespace-normal text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
             >
               <span aria-hidden="true" class="contents">
                 <span class="inline-flex shrink-0 items-center rounded-sm border border-primary/50 px-sm py-0.5 font-mono text-micro leading-none tracking-wide text-primary uppercase"><span class="relative top-px">{badge}</span></span>
@@ -43,3 +43,33 @@ const items = [
     ))}
   </div>
 </div>
+
+<style>
+  .live-bar-track:focus-within {
+    animation: none;
+  }
+
+  @media (width < 48rem) {
+    .live-bar-track {
+      width: 100%;
+      animation: none;
+    }
+
+    .live-bar-group {
+      width: 100%;
+      flex-wrap: wrap;
+      column-gap: var(--spacing-sm);
+      row-gap: 0;
+      padding-inline: var(--spacing-sm);
+    }
+
+    .live-bar-copy,
+    .live-bar-group > span {
+      display: none;
+    }
+
+    .live-bar-item {
+      white-space: normal;
+    }
+  }
+</style>
