@@ -9,10 +9,29 @@ describe('buildRobotsTxt', () => {
     expect(output()).toContain(`User-agent: ${agent}`);
   });
 
-  it('names the main answer-engine crawlers', () => {
-    for (const agent of ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) {
-      expect(ANSWER_ENGINE_CRAWLERS).toContain(agent);
-    }
+  it('names the answer-engine crawlers in a stable order', () => {
+    expect(ANSWER_ENGINE_CRAWLERS).toEqual([
+      'GPTBot',
+      'OAI-SearchBot',
+      'ChatGPT-User',
+      'ClaudeBot',
+      'Claude-User',
+      'Claude-SearchBot',
+      'PerplexityBot',
+      'Perplexity-User',
+      'Google-Extended',
+      'Applebot-Extended',
+      'CCBot',
+    ]);
+  });
+
+  it('emits explicit allow blocks in that order', () => {
+    const named = output()
+      .split('\n')
+      .filter(line => line.startsWith('User-agent: ') && line !== 'User-agent: *')
+      .map(line => line.slice('User-agent: '.length));
+
+    expect(named).toEqual([...ANSWER_ENGINE_CRAWLERS]);
   });
 
   it('points at the sitemap with an absolute url', () => {
