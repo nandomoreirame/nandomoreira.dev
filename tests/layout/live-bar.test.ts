@@ -9,13 +9,15 @@ const render = async () =>
   });
 
 describe('LiveBar', () => {
-  it('keeps the sales CTAs in markup but hides the strip for now', async () => {
+  it('shows the live bar with the audit offer first', async () => {
     const html = await render();
-    expect(html).toMatch(/data-live-bar[^>]*\bhidden\b/);
+    expect(html).not.toMatch(/data-live-bar[^>]*\bhidden\b/);
     expect(html).toContain('aria-hidden="true"');
     expect(html).toContain('DISPONÍVEL: estou disponível para novos projetos');
-    expect(html).toContain('SITES E LOJAS: Seu site ou sua loja no ar em 5 úteis');
-    expect(html).toContain('AUDITORIA: Auditoria e correção de apps feitas com IA');
+    expect(html).toContain('SITES E LOJAS: Sites, landings e lojas virtuais com prazo definido na proposta');
+    expect(html).not.toMatch(/loja no ar em 5 úteis/i);
+    expect(html.indexOf('href="/servicos/auditoria-apps-ia"')).toBeLessThan(html.indexOf('href="/contato"'));
+    expect(html).toContain('AUDITORIA: Diagnóstico de segurança e qualidade de apps feitos com IA');
     expect(html).toContain('<span aria-hidden="true" class="font-mono text-caption text-primary">//</span>');
     for (const href of ['/contato', '/servicos', '/servicos/auditoria-apps-ia']) {
       expect(html).toContain(`href="${href}"`);
