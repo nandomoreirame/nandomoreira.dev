@@ -1,1 +1,2 @@
 {"round": 1, "implementer": "grok", "reviewer": "agy", "identities": ["src/components/sales/StageStepper.astro:36", "src/components/sales/ProofStack.astro:29", "src/components/sales/ProofStack.astro:82", "src/components/sales/ProofStack.astro:35", "tests/design-system/no-client-js.build-test.ts:22"], "open_count": 5}
+{"round": 2, "implementer": "grok", "reviewer": "agy", "identities": [], "open_count": 0}

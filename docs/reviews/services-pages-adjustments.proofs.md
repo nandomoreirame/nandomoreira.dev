@@ -1,6 +1,6 @@
 # Proofs: services-pages-adjustments
 
-- **Commit:** b4bc077995c37f706495c72542e1ef64ea54477b
+- **Commit:** 08d91964476c804b485581a45dfcf54ac4043409
 - **Tree:** clean
 - **Result:** PASS
 
@@ -42,44 +42,44 @@
 ### run unit (exit 0)
 
 ```text
- ✓ tests/catalog/live-host.test.ts > liveHost > keeps any other subdomain 0ms
- ✓ tests/catalog/live-host.test.ts > liveHost > returns undefined for no URL or an invalid one 0ms
- ✓ tests/catalog/not-found.test.ts > 404 handling > ships a 404 page 6ms
- ✓ tests/catalog/not-found.test.ts > 404 handling > keeps the page out of the index 1ms
- ✓ tests/catalog/not-found.test.ts > 404 handling > sends visitors back to the catalogue instead of a dead end 0ms
- ✓ tests/sales/labels-outcome.test.ts > SERVICE_LABELS > labels every service in pt-BR 9ms
- ✓ tests/sales/labels-outcome.test.ts > SERVICE_LABELS > offers the options in the schema order 1ms
- ✓ tests/sales/labels-outcome.test.ts > isService > accepts a known service slug 1ms
- ✓ tests/sales/labels-outcome.test.ts > isService > rejects "toString" 1ms
- ✓ tests/sales/labels-outcome.test.ts > isService > rejects "constructor" 0ms
- ✓ tests/sales/labels-outcome.test.ts > isService > rejects "" 0ms
- ✓ tests/sales/labels-outcome.test.ts > isService > rejects undefined 0ms
- ✓ tests/sales/labels-outcome.test.ts > isService > rejects 42 0ms
- ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > maps ok to role status 1ms
- ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > maps invalido to role alert 0ms
- ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > maps limite to role alert 0ms
- ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > maps erro to role alert 0ms
- ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > points to WhatsApp when the form fails 1ms
- ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > names the contact rule when the form is invalid 0ms
- ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > shows nothing for unknown value "toString" 0ms
- ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > shows nothing for unknown value null 0ms
- ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > shows nothing for unknown value "" 0ms
- ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > shows nothing for unknown value "xyz" 0ms
- ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > shows nothing for unknown value "OK" 0ms
- ✓ tests/sales/middleware.test.ts > middleware wiring for the retired sales host > asks salesRouting what to do with each request 2ms
- ✓ tests/sales/middleware.test.ts > middleware wiring for the retired sales host > answers a permanent redirect for the old address 0ms
- ✓ tests/sales/middleware.test.ts > middleware wiring for the retired sales host > no longer rewrites through next() 0ms
- ✓ tests/sales/ssr-routes.test.ts > sales routes render on demand > has its own page for /servicos, rendered on the server 2ms
- ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/bragstack to the portfolio, with its markdown too 4ms
+ ✓ tests/sales/assets.test.ts > sales assets > public/servicos/fernando.webp is a real WebP under 300 KB 3ms
+ ✓ tests/sales/services-adjustments-css.test.ts > stepper styles > keeps stepper panels open without scripting and removes motion when reduced 8ms
+ ✓ tests/sales/services-adjustments-css.test.ts > stepper styles > ties the active stage look to aria-expanded instead of the first index 2ms
+ ✓ tests/sales/services-adjustments-css.test.ts > proof stack styles > stacks proof cards with sticky only without reduced motion 2ms
+ ✓ tests/sales/services-adjustments-css.test.ts > proof stack styles > keeps proof cards on theme surface tokens without 11px micro labels 1ms
+ ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/bragstack to the portfolio, with its markdown too 11ms
  ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/croonos to the portfolio, with its markdown too 1ms
  ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/mousai to the portfolio, with its markdown too 1ms
- ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/portfoliosnap to the portfolio, with its markdown too 0ms
+ ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/portfoliosnap to the portfolio, with its markdown too 1ms
+ ✓ tests/sales/proof.test.ts > TESTIMONIALS > keeps the two real testimonials word for word 7ms
+ ✓ tests/sales/proof.test.ts > MORE_WORK > lists only client work, each with a real image 6ms
+ ✓ tests/sales/proof.test.ts > MORE_WORK > ships no image for a work that left the gallery 1ms
+ ✓ tests/sales/proof.test.ts > MORE_WORK > links nothing: the gallery is a sample, not a list of live sites 0ms
+ ✓ tests/sales/proof.test.ts > MORE_WORK > has a full-size image for the lightbox of each work 1ms
+ ✓ tests/sales/proof.test.ts > MORE_WORK > never shows a template, a theme or a personal project as client work 1ms
+ ✓ tests/sales/proof.test.ts > MORE_WORK > carries no year and no invented figure 2ms
+ ✓ tests/sales/proof.test.ts > SERVICES_QUOTE > is a verbatim excerpt of a real testimonial, with its author 1ms
+ ✓ tests/helpers/pt-leftovers.test.ts > ptLeftovers > finds Portuguese words in visible text 4ms
+ ✓ tests/helpers/pt-leftovers.test.ts > ptLeftovers > ignores tags, attributes, scripts, styles and code 1ms
+ ✓ tests/helpers/pt-leftovers.test.ts > ptLeftovers > ignores the allowlisted proper names 0ms
+ ✓ tests/helpers/pt-leftovers.test.ts > ptLeftovers > detects sales detail labels as Portuguese 0ms
+ ✓ tests/helpers/pt-leftovers.test.ts > ptLeftovers > passes clean English 1ms
+ ✓ tests/helpers/pt-leftovers.test.ts > ptMarkerCount > counts repeated markers, not distinct types (REQ-009) 1ms
+ ✓ tests/helpers/pt-leftovers.test.ts > ptMarkerCount > still ignores allowlisted names and non-visible text 0ms
+ ✓ tests/helpers/reviewer-leaks.test.ts > reviewerLeaks > names every built file that carries the reviewer 3ms
  ✓ tests/catalog/catalog-page.test.ts > /projetos > permanently redirects to the portfolio listing 4ms
- ✓ tests/sales/stage-stepper.test.ts > stage stepper > shows one panel and sets aria-expanded on activation 31ms
+ ✓ tests/catalog/live-host.test.ts > liveHost > drops the protocol, www and the path 3ms
+ ✓ tests/catalog/live-host.test.ts > liveHost > keeps any other subdomain 1ms
+ ✓ tests/catalog/live-host.test.ts > liveHost > returns undefined for no URL or an invalid one 2ms
+ ✓ tests/sales/middleware.test.ts > middleware wiring for the retired sales host > asks salesRouting what to do with each request 3ms
+ ✓ tests/sales/middleware.test.ts > middleware wiring for the retired sales host > answers a permanent redirect for the old address 1ms
+ ✓ tests/sales/middleware.test.ts > middleware wiring for the retired sales host > no longer rewrites through next() 1ms
+ ✓ tests/sales/ssr-routes.test.ts > sales routes render on demand > has its own page for /servicos, rendered on the server 4ms
+ ✓ tests/sales/stage-stepper.test.ts > stage stepper > shows one panel and sets aria-expanded on activation 19ms
 
  Test Files  72 passed (72)
-      Tests  502 passed (502)
-   Start at  15:02:39
-   Duration  26.30s (transform 7.49s, setup 0ms, collect 92.84s, tests 22.19s, environment 526ms, prepare 12.12s)
+      Tests  504 passed (504)
+   Start at  15:18:50
+   Duration  37.03s (transform 11.94s, setup 0ms, collect 136.17s, tests 30.48s, environment 423ms, prepare 16.28s)
 
 ```

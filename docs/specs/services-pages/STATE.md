@@ -1,8 +1,8 @@
 # State: services-pages
 
 - **feature:** services-pages
-- **phase:** implement
-- **adjustments_phase:** implement
+- **phase:** none
+- **adjustments_phase:** done
 - **started_at:** 2026-11-19
 - **spec_path:** docs/specs/services-pages/SPEC.md
 - **plan_path:** docs/plans/2026-11-19-services-pages.md
@@ -10,7 +10,7 @@
 - **Implemented by:** grok (adjustments); codex (original plan)
 - **Tasks:** original 10 committed; adjustments 21 implemented.
 - **Notes:** The grill finished on 2026-11-19. The specification records premises P-01 through P-14. Adjustments grill answers are in SPEC Grilling Log rows 15 to 22.
-- **Independent review:** pending.
+- **Independent review:** done (agy). Round 1: 5 findings fixed. Round 2: NONE.
 - **Deployment:** pending.
 
 | Task | Change | Commit |
