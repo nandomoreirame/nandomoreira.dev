@@ -28,6 +28,7 @@ const detailSchema = z.object({
     })
     .optional(),
   proofs: z.array(z.string().regex(/^[a-z0-9-]+$/)).min(1).max(3).optional(),
+  testimonial: z.string().regex(/^[a-z0-9-]+$/).optional(),
   underTheHood: z.array(z.string().min(1)).min(1),
   comparison: z
     .object({

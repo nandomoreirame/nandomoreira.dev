@@ -8,6 +8,7 @@ import type { Locale } from '../i18n/locale';
  * not a list of live sites (sales-landing, REQ-036 to REQ-038).
  */
 export interface Testimonial {
+  slug: string;
   name: string;
   company: string;
   text: string;
@@ -22,11 +23,13 @@ export interface PastWork {
 
 export const TESTIMONIALS: readonly Testimonial[] = [
   {
+    slug: 'atelie-eh-pique',
     name: 'Yara Santiago',
     company: 'Ateliê éh Pique',
     text: 'Meu site para vendas de arquivos digitais ficou lindo! Fernando arrasou no designer! Moderno e funcional, facilitou a navegação dos clientes e maior conversão de vendas! A entrega foi muito rápida, um projeto bem estruturado e funcional!',
   },
   {
+    slug: 'edson-luiz',
     name: 'Edson Luiz',
     company: 'Contador',
     text: 'Trabalho com o Fernando há pelo menos 15 anos. Nesse tempo, ele já desenvolveu vários projetos pra mim e para minhas empresas, e sempre entregou tudo com uma qualidade acima da expectativa. Super recomendo o trabalho do Fernando!',
@@ -98,11 +101,13 @@ export const SERVICES_QUOTE = {
 
 const TESTIMONIALS_EN: readonly Testimonial[] = [
   {
+    slug: 'atelie-eh-pique',
     name: 'Yara Santiago (translated from Portuguese)',
     company: 'Ateliê éh Pique',
     text: 'My digital file store turned out beautiful! Fernando nailed the design! Modern and functional, it made navigation easier for customers and increased sales conversions! Delivery was very fast, a well-structured and functional project!',
   },
   {
+    slug: 'edson-luiz',
     name: 'Edson Luiz (translated from Portuguese)',
     company: 'Accountant',
     text: 'I have worked with Fernando for at least 15 years. In that time, he has developed several projects for me and my companies, always delivering quality above expectations. I highly recommend Fernando’s work!',

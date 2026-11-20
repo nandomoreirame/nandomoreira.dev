@@ -5,19 +5,20 @@ import { testimonialsFor } from '../../lib/sales/proof';
 import { salesLabelsFor } from '../../lib/sales/ui';
 import SectionIntro from './SectionIntro.astro';
 
-const { locale = 'pt-BR', showEyebrow = true } = Astro.props;
+const { locale = 'pt-BR', showEyebrow = true, slug } = Astro.props;
 const t = salesLabelsFor(locale);
-const TESTIMONIALS = testimonialsFor(locale);
+const testimonials = testimonialsFor(locale).filter(item => !slug || item.slug === slug);
+const Wrapper = slug ? 'div' : 'section';
 
-interface Props { locale?: Locale; showEyebrow?: boolean; }
+interface Props { locale?: Locale; showEyebrow?: boolean; slug?: string; }
 ---
 
-<section aria-labelledby="depoimentos-title" class="border-t border-border">
-  <div class="mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl">
-    <SectionIntro id="depoimentos-title" eyebrow={showEyebrow ? t.testimonialsEyebrow : undefined} title={t.testimonialsTitle} />
-    <div class="grid gap-md md:grid-cols-2">
-      {TESTIMONIALS.map((item) => (
-        <figure class="flex flex-col gap-md rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
+<Wrapper aria-labelledby={slug ? undefined : "depoimentos-title"} class={slug ? undefined : "border-t border-border"}>
+  <div class={slug ? undefined : "mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl"}>
+    {!slug && <SectionIntro id="depoimentos-title" eyebrow={showEyebrow ? t.testimonialsEyebrow : undefined} title={t.testimonialsTitle} />}
+    <div class={slug ? "max-w-measure" : "grid gap-md md:grid-cols-2"}>
+      {testimonials.map((item) => (
+        <figure data-testimonial={slug} class="flex flex-col gap-md rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
           <Icon name="lucide:quote" class="size-5 text-primary" aria-hidden="true" />
           <blockquote class="text-lead text-foreground">“{item.text}”</blockquote>
           <figcaption class="mt-auto text-small text-muted-foreground">
@@ -27,4 +28,4 @@ interface Props { locale?: Locale; showEyebrow?: boolean; }
       ))}
     </div>
   </div>
-</section>
+</Wrapper>

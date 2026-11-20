@@ -909,6 +909,195 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
       'Botão de contato direto',
     ],
     caseSlug: 'encantos-brincantes',
+    href: '/servicos/sites-lojas-virtuais',
+    // Draft copy, pending Lex review (D-01)
+    detail: {
+      hero: {
+        title: "Um site que explica o seu trabalho e leva o cliente até você.",
+        lead: "Design aprovado antes do código, rápido no celular, feito para ser encontrado no Google e por agentes de IA, com contato direto.",
+        cta: "Quero conversar sobre meu site"
+      },
+      labels: {
+        included: "O que entra na proposta",
+        excluded: "O que o site não inclui",
+        potentialLead: "A proposta ajuda você a decidir o que o site precisa fazer antes de aprovar o design."
+      },
+      fit: [
+        {
+          title: "Perguntas pelo WhatsApp",
+          text: "O cliente precisa perguntar por mensagem o que poderia encontrar no site."
+        },
+        {
+          title: "Dependência de redes sociais",
+          text: "Seu trabalho só aparece para quem encontra o perfil."
+        },
+        {
+          title: "Vendas por mensagem",
+          text: "Você recebe pedidos e explica os produtos um a um."
+        },
+        {
+          title: "Site lento no celular",
+          text: "O cliente tem dificuldade para abrir e navegar no site atual."
+        }
+      ],
+      included: [
+        {
+          title: "Objetivo e páginas",
+          text: "Definimos o que o site precisa explicar e quais páginas entram."
+        },
+        {
+          title: "Limites do projeto",
+          text: "Combinamos o que fica fora da entrega."
+        },
+        {
+          title: "Conteúdo e acessos",
+          text: "Listamos o material e as contas necessários."
+        },
+        {
+          title: "Prazo e valor",
+          text: "A proposta registra prazo e valor do projeto."
+        }
+      ],
+      workflow: [
+        {
+          title: "Primeira conversa",
+          text: "Você conta o que o cliente precisa encontrar e fazer no site.",
+          icon: "lucide:messages-square",
+          points: [
+            "30 minutos, sem custo."
+          ],
+          summary: "Você sai da conversa sabendo qual é o próximo passo."
+        },
+        {
+          title: "Proposta de escopo",
+          text: "Você recebe a proposta como parte do projeto.",
+          icon: "lucide:clipboard-list",
+          points: [
+            "Proposta de escopo",
+            "Design para aprovação"
+          ],
+          summary: "Definimos as páginas e você aprova o design."
+        },
+        {
+          title: "Design para aprovação",
+          text: "Você aprova o design antes que eu escreva o código.",
+          icon: "lucide:hammer",
+          points: [
+            "Site para celular",
+            "Publicação no seu domínio"
+          ],
+          summary: "Construo o site e publico no seu domínio."
+        },
+        {
+          title: "Construção e publicação",
+          text: "Publico no seu domínio e entrego instruções.",
+          icon: "lucide:check-circle",
+          points: [
+            "Instruções de atualização",
+            "Orientação para usar os acessos"
+          ],
+          summary: "Você recebe instruções para cuidar do conteúdo."
+        }
+      ],
+      stages: [
+        {
+          title: "Escopo e design",
+          text: "Definimos as páginas e você aprova o design.",
+          icon: "lucide:clipboard-list",
+          deliverables: [
+            "Proposta de escopo",
+            "Design para aprovação"
+          ]
+        },
+        {
+          title: "Construção e publicação",
+          text: "Construo o site e publico no seu domínio.",
+          icon: "lucide:hammer",
+          deliverables: [
+            "Site para celular",
+            "Publicação no seu domínio"
+          ]
+        },
+        {
+          title: "Acompanhamento",
+          text: "Você recebe instruções para cuidar do conteúdo.",
+          icon: "lucide:check-circle",
+          deliverables: [
+            "Instruções de atualização",
+            "Orientação para usar os acessos"
+          ]
+        }
+      ],
+      deliverables: [
+        "Design sob medida",
+        "Site preparado para ser encontrado no Google",
+        "Navegação rápida no celular",
+        "Botão de contato direto",
+        "Publicação no seu domínio",
+        "Instruções para atualizar o conteúdo"
+      ],
+      potential: [
+        {
+          title: "Conversa sem custo",
+          text: "Conte como os clientes chegam até você hoje.",
+          icon: "lucide:messages-square"
+        },
+        {
+          title: "Design antes do código",
+          text: "Você aprova o design antes da construção.",
+          icon: "lucide:list-checks"
+        },
+        {
+          title: "Seu domínio",
+          text: "Você recebe o site publicado no seu domínio.",
+          icon: "lucide:handshake"
+        }
+      ],
+      excluded: [
+        {
+          title: "Textos e fotos",
+          text: "Você fornece os textos e as fotos.",
+          icon: "lucide:circle-slash"
+        },
+        {
+          title: "Gestão de redes sociais",
+          text: "A rotina das redes fica com você.",
+          icon: "lucide:circle-slash"
+        },
+        {
+          title: "Anúncios pagos",
+          text: "A gestão de campanhas fica fora do projeto.",
+          icon: "lucide:circle-slash"
+        }
+      ],
+      proofs: [
+        "encantos-brincantes",
+        "atelie-eh-pique",
+        "sudadhara"
+      ],
+      underTheHood: [
+        "Eu converso com você, desenho o site e construo as páginas. Verifico a navegação no celular antes de publicar."
+      ],
+      faq: [
+        {
+          question: "Você faz lojas virtuais?",
+          answer: "Sim. A proposta define o que entra na loja e os acessos necessários."
+        },
+        {
+          question: "Quem aprova o design?",
+          answer: "Você aprova o design antes de eu começar o código."
+        },
+        {
+          question: "Quanto custa e quanto tempo leva?",
+          answer: "A proposta registra o valor fechado e o prazo depois da primeira conversa."
+        },
+        {
+          question: "Posso usar meu domínio?",
+          answer: "Sim. A publicação é feita no seu domínio."
+        }
+      ],
+      testimonial: "atelie-eh-pique"
+    },
   },
 ]);
 

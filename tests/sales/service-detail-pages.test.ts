@@ -95,6 +95,7 @@ const PAGES = [
   ['sistemas-web', 'web-systems', 'web-product'],
   ['ia-dados-automacao', 'ai-data-automation', 'automation'],
   ['governanca-ia', 'ai-governance', 'ai-governance'],
+  ['sites-lojas-virtuais', 'websites-stores', 'website'],
 ] as const;
 
 describe.each(PAGES)('%s detail page', (pt, en, service) => {
@@ -155,4 +156,22 @@ describe.each(PAGES)('%s detail page', (pt, en, service) => {
     expect(Object.keys(enDetail).sort()).toEqual(Object.keys(ptDetail).sort());
     expect(ptLeftovers((await renderDetail(en, 'en')).html)).toEqual([]);
   });
+});
+
+it('shows the store testimonial only on the sites page', async () => {
+  for (const [index, locale] of [[0, 'pt-BR'], [1, 'en']] as const) {
+    for (const page of PAGES) {
+      const { html } = await renderDetail(page[index], locale);
+      if (page[2] === 'website') {
+        const proof = section(html, 'detail-proofs');
+        expect(proof.match(/data-testimonial=/g)).toHaveLength(1);
+        expect(proof).toContain('data-testimonial="atelie-eh-pique"');
+        expect(proof).toContain('Yara Santiago');
+        expect(proof).not.toContain('Edson Luiz');
+      } else {
+        expect(html).not.toContain('data-testimonial');
+      }
+    }
+    expect(await renderAudit(locale)).not.toContain('data-testimonial');
+  }
 });

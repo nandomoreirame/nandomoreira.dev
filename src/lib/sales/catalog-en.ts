@@ -903,5 +903,194 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
     audience: 'Businesses, clinics and professionals who need a professional, trustworthy presence online.',
     receives: ['Custom design', 'Built to be found on Google', 'Fast on mobile', 'Direct contact button'],
     caseSlug: 'encantos-brincantes',
+    href: '/en/services/websites-stores',
+    // Draft copy, pending Lex review (D-01)
+    detail: {
+      hero: {
+        title: "A site that explains your work and helps customers reach you.",
+        lead: "You approve the design before coding. The site is fast on mobile, built to be found by Google and AI agents, and gives customers a direct way to contact you.",
+        cta: "Talk about my site"
+      },
+      labels: {
+        included: "What the proposal covers",
+        excluded: "What the website excludes",
+        potentialLead: "The proposal helps you decide what the site should accomplish before you approve the design."
+      },
+      fit: [
+        {
+          title: "Questions on WhatsApp",
+          text: "Customers have to ask for information they could find on the site."
+        },
+        {
+          title: "Depending on social media",
+          text: "People see your work only if they find your profile."
+        },
+        {
+          title: "Sales by message",
+          text: "You take orders and explain products one at a time."
+        },
+        {
+          title: "Slow site on mobile",
+          text: "Customers struggle to open and navigate your current site."
+        }
+      ],
+      included: [
+        {
+          title: "Goals and pages",
+          text: "We define what the site needs to explain and which pages it needs."
+        },
+        {
+          title: "Project boundaries",
+          text: "We agree on what is outside the delivery."
+        },
+        {
+          title: "Content and access",
+          text: "We list the materials and accounts the project needs."
+        },
+        {
+          title: "Schedule and price",
+          text: "The proposal sets out the schedule and price."
+        }
+      ],
+      workflow: [
+        {
+          title: "First conversation",
+          text: "Tell me what customers need to find on the site and what actions they should take.",
+          icon: "lucide:messages-square",
+          points: [
+            "30 minutes, at no cost."
+          ],
+          summary: "You leave the conversation knowing the next step."
+        },
+        {
+          title: "Scope proposal",
+          text: "You get a scope proposal as part of the project.",
+          icon: "lucide:clipboard-list",
+          points: [
+            "Scope proposal",
+            "Design for approval"
+          ],
+          summary: "We define the pages and you approve the design."
+        },
+        {
+          title: "Design approval",
+          text: "You approve the design before I write code.",
+          icon: "lucide:hammer",
+          points: [
+            "Mobile-friendly site",
+            "Launch on your domain"
+          ],
+          summary: "I build the site and launch it on your domain."
+        },
+        {
+          title: "Build and launch",
+          text: "I launch on your domain and hand over instructions.",
+          icon: "lucide:check-circle",
+          points: [
+            "Update instructions",
+            "Guidance for account access"
+          ],
+          summary: "You get instructions for maintaining the content."
+        }
+      ],
+      stages: [
+        {
+          title: "Scope and design",
+          text: "We define the pages and you approve the design.",
+          icon: "lucide:clipboard-list",
+          deliverables: [
+            "Scope proposal",
+            "Design for approval"
+          ]
+        },
+        {
+          title: "Build and launch",
+          text: "I build the site and launch it on your domain.",
+          icon: "lucide:hammer",
+          deliverables: [
+            "Mobile-friendly site",
+            "Launch on your domain"
+          ]
+        },
+        {
+          title: "Follow-up",
+          text: "You get instructions for maintaining the content.",
+          icon: "lucide:check-circle",
+          deliverables: [
+            "Update instructions",
+            "Guidance for account access"
+          ]
+        }
+      ],
+      deliverables: [
+        "Custom design",
+        "Site built to be found on Google",
+        "Fast mobile navigation",
+        "Direct contact button",
+        "Launch on your domain",
+        "Instructions for updating content"
+      ],
+      potential: [
+        {
+          title: "Free first conversation",
+          text: "Tell me how customers reach you today.",
+          icon: "lucide:messages-square"
+        },
+        {
+          title: "Design before code",
+          text: "You approve the design before the build.",
+          icon: "lucide:list-checks"
+        },
+        {
+          title: "Your domain",
+          text: "I hand over the site running on your domain.",
+          icon: "lucide:handshake"
+        }
+      ],
+      excluded: [
+        {
+          title: "Text and photos",
+          text: "You supply the text and photos.",
+          icon: "lucide:circle-slash"
+        },
+        {
+          title: "Social media management",
+          text: "You manage your social media accounts.",
+          icon: "lucide:circle-slash"
+        },
+        {
+          title: "Paid ads",
+          text: "Campaign management is outside the project scope.",
+          icon: "lucide:circle-slash"
+        }
+      ],
+      proofs: [
+        "encantos-brincantes",
+        "atelie-eh-pique",
+        "sudadhara"
+      ],
+      underTheHood: [
+        "I speak with you, design the site, and build the pages. I check mobile navigation before launch."
+      ],
+      faq: [
+        {
+          question: "Can you build an online store?",
+          answer: "Yes. The proposal defines what the store includes and what access it needs."
+        },
+        {
+          question: "Who approves the design?",
+          answer: "You approve it before I start coding."
+        },
+        {
+          question: "What does it cost and how long does it take?",
+          answer: "The proposal states a fixed price and schedule after our first conversation."
+        },
+        {
+          question: "Can I use my own domain?",
+          answer: "Yes. I launch the site on your domain."
+        }
+      ],
+      testimonial: "atelie-eh-pique"
+    },
   },
 ]);

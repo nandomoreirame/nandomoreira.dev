@@ -5,6 +5,7 @@ import type { SalesService, ServiceDetail } from '../../lib/sales/catalog';
 import { salesCopy } from '../../lib/sales/copy';
 import { proofCardsFor } from '../../lib/sales/proof-cards';
 import ProofStack from './ProofStack.astro';
+import Testimonials from './Testimonials.astro';
 import HeroArt from './HeroArt.astro';
 import IllustrativeSample from './IllustrativeSample.astro';
 import ProcessColumns from './ProcessColumns.astro';
@@ -122,6 +123,7 @@ const groups = [
     <div class={container}>
       <h2 id="detail-proofs" class="font-serif text-h1 text-foreground">{labels.proofs}</h2>
       <ProofStack {proofs} {locale} linkLabel={hub.proofs.viewCase} confidentialLabel={hub.proofs.confidentialLabel} />
+      {detail.testimonial && <Testimonials {locale} slug={detail.testimonial} />}
     </div>
   </section>}
 
