@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import ProcessColumns from '../../src/components/sales/ProcessColumns.astro';
+import ProofStack from '../../src/components/sales/ProofStack.astro';
+import { generateArt } from '../../src/lib/art';
 import { detailFor } from '../../src/lib/sales/catalog';
 import { salesCopy } from '../../src/lib/sales/copy';
 import { count, renderAudit, renderHub, section } from '../helpers/services-pages-render';
@@ -140,5 +142,61 @@ describe('audit section order', () => {
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
     const surface = ids.map(id => /\bbg-surface\b/.test(section(html, id).match(/^<section[^>]*>/)?.[0] ?? ''));
     surface.slice(1).forEach((value, index) => expect(value).not.toBe(surface[index]));
+  });
+});
+
+const proofs = [
+  {
+    slug: 'bragstack',
+    title: 'BragStack',
+    tag: 'Produto web',
+    text: 'Texto um.',
+    href: '/portfolio/bragstack',
+    confidential: false,
+  },
+  {
+    slug: 'financial-normalization',
+    title: 'Normalização de dados financeiros',
+    tag: 'IA, dados e automação',
+    text: 'Texto dois.',
+    href: '/portfolio/financial-normalization',
+    confidential: true,
+  },
+].map(proof => ({ ...proof, art: generateArt({ slug: proof.slug, block: 'professional', aspect: 'card' }) }));
+
+const renderStack = async () =>
+  (await AstroContainer.create()).renderToString(ProofStack, {
+    props: { proofs, linkLabel: 'Ver case ↗', confidentialLabel: 'Confidencial' },
+  });
+
+describe('proof stack', () => {
+  it('renders proof cards with text, art and the case link', async () => {
+    const html = await renderStack();
+    expect(html).toMatch(/<ul[^>]*data-proof-stack/);
+    expect(count(html, /data-proof-card/g)).toBe(proofs.length);
+    for (const proof of proofs) {
+      expect(html).toContain(proof.title);
+      expect(html).toContain(proof.text);
+      expect(html).toContain(proof.tag);
+      expect(html).toContain(`href="${proof.href}"`);
+    }
+    expect(count(html, /<a[^>]*data-proof-link/g)).toBe(proofs.length);
+    expect(html).toContain('Ver case ↗');
+    expect(html).not.toMatch(/>\s*0[1-4]\s*</);
+    expect(html).not.toContain('border-l');
+  });
+
+  it('redacts the confidential proof card and keeps its art decorative', async () => {
+    const html = await renderStack();
+    const cards = html.match(/<li[^>]*data-proof-card[\s\S]*?<\/li>/g) ?? [];
+    expect(cards).toHaveLength(2);
+    expect(cards[0]).not.toContain('data-proof-confidential');
+    expect(cards[1]).toContain('data-proof-confidential');
+    expect(cards[1]).toContain('Confidencial');
+    for (const card of cards) {
+      const art = card.match(/<div[^>]*data-proof-art[^>]*>/)?.[0] ?? '';
+      expect(art).toContain('aria-hidden="true"');
+      expect(card).toContain('<svg');
+    }
   });
 });

@@ -1,0 +1,96 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Proof {
+  slug: string;
+  title: string;
+  tag: string;
+  text: string;
+  href: string;
+  confidential: boolean;
+  art: string;
+}
+
+interface Props {
+  proofs: readonly Proof[];
+  linkLabel: string;
+  confidentialLabel: string;
+}
+
+const { proofs, linkLabel, confidentialLabel } = Astro.props;
+---
+
+<ul data-proof-stack class="flex flex-col gap-xl">
+  {
+    proofs.map((proof, index) => (
+      <li
+        data-proof-card
+        style={`--i: ${index}`}
+        class="grid gap-lg rounded-xl border border-border bg-foreground p-lg text-background md:grid-cols-2 md:items-center"
+      >
+        <div class="order-2 flex flex-col gap-md md:order-1">
+          <div class="flex flex-wrap gap-sm">
+            <span
+              data-proof-pill
+              class="rounded-full border border-background/30 px-sm py-xs font-mono text-micro uppercase tracking-eyebrow text-background"
+            >
+              {proof.tag}
+            </span>
+            {proof.confidential && (
+              <span
+                data-proof-confidential
+                class="inline-flex items-center gap-xs rounded-full border border-background/30 px-sm py-xs font-mono text-micro uppercase tracking-eyebrow text-background"
+              >
+                <Icon name="lucide:lock" class="size-3" aria-hidden="true" />
+                {confidentialLabel}
+              </span>
+            )}
+          </div>
+          <h3 class="font-serif text-h1 font-normal text-pretty text-background">{proof.title}</h3>
+          <p class="max-w-measure text-body text-background/80">{proof.text}</p>
+          <a
+            href={proof.href}
+            data-proof-link
+            class="inline-flex min-h-11 w-fit items-center rounded-full bg-background px-md text-body font-semibold text-foreground hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            {linkLabel}
+          </a>
+        </div>
+        <div
+          data-proof-art
+          aria-hidden="true"
+          class="order-1 overflow-hidden rounded-lg bg-primary/20 p-md md:order-2"
+          set:html={proof.art}
+        />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+    [data-proof-card] {
+      position: sticky;
+      top: calc(var(--proof-stack-top, 5.5rem) + (var(--i) * 1.25rem));
+      margin-bottom: 2rem;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+      [data-proof-card] {
+        scale: calc(1 - (var(--i) * 0.015));
+        transform-origin: center top;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-proof-card] {
+      position: static;
+      transform: none;
+      animation: none;
+      scale: 1;
+    }
+  }
+</style>
