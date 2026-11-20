@@ -205,9 +205,10 @@ const heading = 'mb-md border-b border-border-strong pb-xs font-mono text-captio
     id="cv-dialog"
     open={reopened}
     aria-labelledby="cv-dialog-title"
-    class="fixed inset-0 z-20 m-0 size-full max-h-none max-w-none overflow-y-auto bg-foreground/60 p-md text-foreground backdrop:bg-foreground/60 open:flex open:items-center open:justify-center print:hidden"
+    closedby="any"
+    class="dialog-motion m-auto max-h-dvh w-full max-w-[48ch] overflow-y-auto rounded-lg border border-border-strong bg-background p-0 text-foreground backdrop:bg-foreground/60 print:hidden"
   >
-    <div class="relative w-full max-w-[48ch] rounded-lg border border-border-strong bg-background p-lg">
+    <div class="relative w-full p-lg">
       <form method="dialog" class="absolute top-sm right-sm">
         <button
           type="submit"

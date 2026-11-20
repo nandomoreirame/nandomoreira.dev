@@ -32,8 +32,9 @@ const label = 'mb-xs block font-mono text-small text-muted-foreground';
 <dialog
   id="quote-dialog"
   aria-labelledby="quote-dialog-title"
+  closedby="any"
   open={message ? true : undefined}
-  class="m-auto max-h-dvh w-full max-w-measure overflow-y-auto rounded-lg border border-border-strong bg-surface p-lg text-foreground backdrop:bg-black/60"
+  class="dialog-motion m-auto max-h-dvh w-full max-w-measure overflow-y-auto rounded-lg border border-border-strong bg-surface p-lg text-foreground backdrop:bg-black/60"
 >
   <div class="flex items-start justify-between gap-md">
     <h2 id="quote-dialog-title" class="font-serif text-h2 font-normal text-foreground">{contact.title}</h2>

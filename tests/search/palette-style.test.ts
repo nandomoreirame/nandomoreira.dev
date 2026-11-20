@@ -25,9 +25,10 @@ describe('palette style', () => {
   it('fades and scales in and out with the motion tokens, keeping the exit visible', () => {
     expect(block).toMatch(/\.palette\[open\]\s*\{[^}]*opacity:\s*1/);
     expect(block).toMatch(/@starting-style\s*\{\s*\.palette\[open\]/);
-    expect(block).toMatch(/overlay var\(--duration-base\) allow-discrete/);
-    expect(block).toMatch(/display var\(--duration-base\) allow-discrete/);
-    expect(block).toMatch(/transform var\(--duration-base\) var\(--ease-out\)/);
+    // The timing is shared with every dialog (tests/design-system/dialog-motion.test.ts).
+    expect(block).toMatch(/overlay var\(--dialog-duration\) allow-discrete/);
+    expect(block).toMatch(/display var\(--dialog-duration\) allow-discrete/);
+    expect(block).toMatch(/transform var\(--dialog-duration\) var\(--ease-out\)/);
     expect(block).toMatch(/\.palette::backdrop/);
   });
 

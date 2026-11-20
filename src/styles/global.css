@@ -937,6 +937,78 @@
     right: var(--spacing-md);
   }
 
+  /* Dialog motion, shared by every <dialog> on the site (quote, CV, and the
+     palette timing). Like the shadcn/ui Dialog: the backdrop fades, the panel
+     fades and zooms from 95% to 100%, and the reverse on close. overlay and
+     display are discrete, so allow-discrete keeps the dialog in the top layer
+     until the fade out ends. Pure CSS: no script. */
+  :root {
+    --dialog-scale: 0.95;
+    --dialog-duration: 150ms;
+  }
+
+  .dialog-motion {
+    opacity: 0;
+    transform: scale(var(--dialog-scale));
+    transition:
+      opacity var(--dialog-duration) var(--ease-out),
+      transform var(--dialog-duration) var(--ease-out),
+      overlay var(--dialog-duration) allow-discrete,
+      display var(--dialog-duration) allow-discrete;
+  }
+
+  .dialog-motion[open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .dialog-motion[open] {
+      opacity: 0;
+      transform: scale(var(--dialog-scale));
+    }
+  }
+
+  .dialog-motion::backdrop {
+    opacity: 0;
+    transition:
+      opacity var(--dialog-duration) var(--ease-out),
+      overlay var(--dialog-duration) allow-discrete,
+      display var(--dialog-duration) allow-discrete;
+  }
+
+  .dialog-motion[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .dialog-motion[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* The page behind an open modal does not scroll. */
+  html:has(.dialog-motion:modal) {
+    overflow: hidden;
+  }
+
+  /* A dialog the server renders open (after a form post, before any script)
+     is not modal and has no ::backdrop: keep it centred over a dimmed page. */
+  .dialog-motion[open]:not(:modal) {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    height: fit-content;
+    box-shadow: 0 0 0 100vmax color-mix(in oklab, var(--color-foreground) 60%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dialog-motion,
+    .dialog-motion::backdrop {
+      transition: none;
+    }
+  }
+
   /* Command palette (docs/specs/command-palette, REQ-018). A modal <dialog>:
      overlay and display are discrete, so allow-discrete keeps it in the top
      layer until the fade out ends, like the lightbox. */
@@ -952,12 +1024,12 @@
     box-shadow: var(--shadow-window);
     overflow: hidden;
     opacity: 0;
-    transform: scale(0.97);
+    transform: scale(var(--dialog-scale));
     transition:
-      opacity var(--duration-base) var(--ease-out),
-      transform var(--duration-base) var(--ease-out),
-      overlay var(--duration-base) allow-discrete,
-      display var(--duration-base) allow-discrete;
+      opacity var(--dialog-duration) var(--ease-out),
+      transform var(--dialog-duration) var(--ease-out),
+      overlay var(--dialog-duration) allow-discrete,
+      display var(--dialog-duration) allow-discrete;
   }
 
   .palette[open] {
@@ -968,7 +1040,7 @@
   @starting-style {
     .palette[open] {
       opacity: 0;
-      transform: scale(0.97);
+      transform: scale(var(--dialog-scale));
     }
   }
 
@@ -982,9 +1054,9 @@
     backdrop-filter: blur(var(--blur-sm));
     opacity: 0;
     transition:
-      opacity var(--duration-base) var(--ease-out),
-      overlay var(--duration-base) allow-discrete,
-      display var(--duration-base) allow-discrete;
+      opacity var(--dialog-duration) var(--ease-out),
+      overlay var(--dialog-duration) allow-discrete,
+      display var(--dialog-duration) allow-discrete;
   }
 
   .palette[open]::backdrop {
