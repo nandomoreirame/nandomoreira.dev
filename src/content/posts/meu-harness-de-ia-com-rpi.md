@@ -1,8 +1,8 @@
 ---
 slug: meu-harness-de-ia-com-rpi
-title: "Meu harness de IA com RPI: do Superpowers e do TLC ao Forja 2.0"
-seoTitle: "Meu harness de IA com RPI e o Forja 2.0"
-summary: "Harness é tudo que roda em volta do modelo. O meu saiu de quase um ano de projetos, testes e estudos em cima do Superpowers e do tlc-spec-driven, e agora está virando o Forja 2.0."
+title: "Meu harness de IA com RPI: Spec Driven Development com sensores"
+seoTitle: "Spec Driven Development com IA: meu harness RPI"
+summary: "Spec antes do código virou moda com o Spec Kit, o Kiro e o OpenSpec. O meu RPI faz a mesma coisa, mas com um grill antes da spec e com scripts que reprovam spec, plano e teste afrouxado sem perguntar pro modelo."
 date: "2026-11-01"
 publishedAt: "2026-11-01T18:49:28-03:00"
 art: harness
@@ -12,145 +12,149 @@ markers:
   - agentes
   - claude code
 extras:
-  - "424 specs em 26 repositórios, um harness só"
-  - "Superpowers · tlc-spec-driven · Forja 2.0"
+  - "Grill antes da spec, sensores depois"
+  - "Spec Kit · Kiro · OpenSpec · RPI"
 keyPoints:
-  - "Harness é tudo que não é o modelo: regra, skill, spec, teste, revisão. O meu levou quase um ano de projetos e estudo."
-  - "O plano que deu nome ao meu RPI mandava usar o Superpowers e, na tarefa 3, apagava o próprio Superpowers."
-  - "O Forja 2.0 recomeçou do zero pra levar esse harness pra um app, com as aprovações na mão de quem usa."
+  - "Spec é guia. O que segura o agente são os sensores: scripts que reprovam spec, plano e teste afrouxado sem perguntar pro modelo."
+  - "Teste verde não prova intenção. A spec escreve a decisão antes do código, e o script reprova o agente que afrouxa o teste pra passar."
+  - "A revisão dobrada continua: dois planos de 751 e 1.407 linhas pra uma página de serviços."
 snapshot:
   items:
     - label: "Fases"
-      value: "Research, Plan, Implement"
-    - label: "Specs"
-      value: "424 em 26 repositórios"
+      value: "Research, Grill, Plan, Implement"
+    - label: "Requisito"
+      value: "EARS: WHEN/THEN/SHALL"
+    - label: "Sensores"
+      value: "validadores e portão de teste"
+    - label: "Revisão"
+      value: "CLI que não implementou"
     - label: "Primeira base"
       value: "Superpowers"
-    - label: "Ideias de memória"
-      value: "tlc-spec-driven"
-    - label: "Em construção"
-      value: "Forja 2.0"
+    - label: "Specs"
+      value: "318 em 28 repositórios"
 ---
 
-Hoje são 424 specs em 26 repositórios, entre projetos meus e de cliente, e quase todas passaram pelo mesmo fluxo RPI. Esse fluxo é o meu harness, e levei quase um ano de projetos, testes e estudos pra chegar nele.
+O agente que mais me dá trabalho é o que entrega código passando nos testes e fazendo outra coisa. Às vezes ninguém escreveu o que eu queria, e ele decidiu sozinho no meio da implementação. Às vezes ele mexeu no teste até ficar verde, e o verde deixou de provar o que eu pedi.
 
-## O que é um harness
+O Spec Driven Development (escrever a spec antes do código) resolve a primeira metade, porque a decisão fica escrita antes de o agente começar. **A outra metade fica com os sensores:** scripts que reprovam spec mal escrita, plano sem tarefa pra um requisito e teste afrouxado, sem perguntar nada pro modelo.
 
-A definição que eu uso é a da Birgitta Böckeler, [no site do Martin Fowler](https://martinfowler.com/articles/harness-engineering.html): `Agent = Model + Harness`. Ou seja, harness é tudo no agente que não é o modelo: instrução, ferramenta, permissão, memória, teste e revisão, tudo o que fica entre o que você pede e o que o modelo faz. A palavra quer dizer arreio. O bicho continua forte, mas vai pra onde você aponta.
+## Harness, SDD e RPI falam da mesma coisa
 
-Parte disso já vem pronta, porque o Claude Code é um harness. O que me interessa é o harness externo, o que a gente monta em volta da ferramenta. E ele tem duas metades: guias, que orientam o agente antes de ele agir, e sensores, que observam o resultado e permitem corrigir depois.
+A definição de harness que eu uso é a da Birgitta Böckeler, [no site do Martin Fowler](https://martinfowler.com/articles/harness-engineering.html): `Agent = Model + Harness`. Harness é tudo no agente que não é o modelo, e o que a gente monta em volta da ferramenta tem duas metades: guias, que orientam antes de o agente agir, e sensores, que olham o resultado depois.
 
 | Tipo | Quando age | No meu harness |
 |---|---|---|
-| Guia | Antes do agente agir | `CLAUDE.md` de cada projeto, regras, skills, spec, plano, lições |
-| Sensor | Depois do agente agir | Lint, type-check, testes, build, prova por requisito, validadores, revisor que não implementou |
+| Guia | Antes do agente agir | `CLAUDE.md` de cada projeto, skills, spec, grill, plano, lições |
+| Sensor | Depois do agente agir | Lint, type-check, testes, build, validadores de spec e de plano, prova por requisito, portão de teste enfraquecido, revisor que não implementou |
 
-O RPI (Research, Plan, Implement) é a ordem em que essas peças entram: a pesquisa gera a spec, o plano quebra a spec em tarefas, a implementação executa uma tarefa por vez. Como cada fase funciona eu já contei [no post do fluxo](/fluxo-rpi-claude-code-grok-codex). **Aqui a história é de onde as peças vieram, porque pesquisar antes de codar era minha ordem, mas os primeiros arquivos não foram meus.**
+O SDD é a parte dos guias que ganhou nome. A Böckeler [separa três níveis](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html): spec-first (a spec guia a tarefa), spec-anchored (a spec fica e é mantida junto com a feature) e spec-as-source (só a spec é editada, e ninguém toca no código). O meu é spec-first: cada spec é de uma feature, não um documento vivo do sistema. A spec da página de serviços foi emendada no dia seguinte, com requisitos novos, e é o mais perto de spec-anchored que eu chego.
 
-## O Superpowers foi a minha primeira skill de verdade
+RPI (Research, Plan, Implement) é o nome que a HumanLayer popularizou em 2025, no texto do Dex Horthy sobre [engenharia de contexto pra agentes](https://www.humanlayer.com/blog/advanced-context-engineering): pesquisar, planejar com passos verificáveis e implementar fase por fase, compactando o progresso pra janela de contexto não estourar. Eu cheguei nesse nome por outro caminho (está na seção de origem, mais abaixo), e a ordem já era a minha antes de ter nome.
 
-O [Superpowers](https://github.com/obra/superpowers), do Jesse Vincent, é um conjunto de skills que leva o agente de um brainstorming até o merge, passando por plano, TDD e revisão. Foi o primeiro que eu usei pra valer, em cliente e em projeto meu.
+Ao lado das ferramentas mais conhecidas, o meu fica assim:
 
-O embrião do RPI nasceu em cima dele, em janeiro, quando eu trabalhava na Liquid AI. Montei um framework interno pro time (que no fim virou meu) e, em 27 de janeiro, ele ganhou três comandos: `/liquid:research`, `/liquid:plan` e `/liquid:implement`. Já era Research, Plan e Implement. Só que cada comando apenas chamava uma skill que vinha do Superpowers ou era quase cópia dele. O de pesquisa abria com a mesma descrição do `brainstorming`, "You MUST use this before any creative work", palavra por palavra.
+| | Spec Kit | Kiro | OpenSpec | Meu RPI |
+|---|---|---|---|---|
+| Fases | Constitution, Specify, Plan, Tasks, Implement | Requirements, Design, Tasks | Proposal, Apply, Archive | Research, Grill, Plan, Implement, Review |
+| Requisito | Template livre | User story com EARS | Delta specs | EARS (`WHEN/THEN/SHALL`) com REQ-ID e prioridade |
+| Entrevista antes | Fase de clarify | Opcional | Perguntas na proposta | Grill obrigatório nas features médias e grandes |
+| Sensor determinístico | Checklists | Status por tarefa | CLI de status | Scripts que bloqueiam spec e plano, prova por requisito, portão de teste |
+| Quem revisa | Você | Você | Você | Outra CLI, que não implementou, e você |
 
-Quando, em março, transformei aqueles comandos nas minhas skills `rpi-*`, o Superpowers continuou sendo a base, e essa versão mostra isso sem nenhuma vergonha:
+O [Spec Kit](https://github.com/github/spec-kit) é do GitHub, o [Kiro](https://kiro.dev/docs/specs/) é da AWS e o [OpenSpec](https://github.com/Fission-AI/OpenSpec) foi feito pra projeto que já existe. A diferença do meu está nas duas pontas: o grill antes da spec e os sensores depois.
 
-| Superpowers | Meu RPI em 31 de março |
-|---|---|
-| [`brainstorming`](https://github.com/obra/superpowers/tree/main/skills/brainstorming): pergunta uma coisa por vez | `rpi-research`: "Ask questions one at a time" |
-| [`writing-plans`](https://github.com/obra/superpowers/tree/main/skills/writing-plans): tarefa pequena, pra quem não tem contexto | `rpi-plan`: tarefas de 2 a 5 minutos, "needs zero prior context" |
-| [`subagent-driven-development`](https://github.com/obra/superpowers/tree/main/skills/subagent-driven-development): subagente novo por tarefa, com revisão de spec e de qualidade | `rpi-implementer` e `rpi-reviewer`, com as mesmas duas revisões |
-| `Announce at start`: a skill se anuncia antes de começar | O mesmo "Announce at start", copiado até nisso |
+## O fluxo de hoje
 
-**O melhor do Superpowers é a disciplina:** teste antes do código, causa raiz antes da correção, uma tarefa por vez e revisão depois. Isso eu mantenho até hoje, e a [`systematic-debugging`](https://github.com/obra/superpowers/tree/main/skills/systematic-debugging) e a [`using-git-worktrees`](https://github.com/obra/superpowers/tree/main/skills/using-git-worktrees) continuam instaladas aqui.
+Hoje o RPI é uma skill só, `/rpi`, com subcomandos:
 
-O que me incomodava era o tom de lei. A descrição do `brainstorming` diz "You MUST use this before any creative work", e o texto completa que o processo vale pra todo projeto, "regardless of perceived simplicity", com uma lista de tarefas que você precisa cumprir em ordem. A skill mandava antes de eu pedir, até em coisa pequena, e competia com o meu fluxo. Pra trocar uma cor eu não quero uma reunião de design.
-
-## Em março, skill demais e nenhuma dona do processo
-
-Dois meses depois eu tinha skill pra tudo e nenhuma era dona do processo. Dois fluxos disputavam a mesma feature: o agente escolhia um e, depois de uma compactação (quando a conversa enche e o agente resume o que veio antes), esquecia o que tinha sido decidido.
-
-Eu queria um caminho só, com a minha cara. O primeiro passo nem foi escrever nada: 45 skills sem uso saíram no mesmo commit, 33 só de marketing. E a primeira linha do plano que deu nome ao RPI entrega de onde eu vinha:
-
-```markdown title="docs/plans/2026-03-31-sdd-rpi-restructure.md"
-> **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans
-> to implement this plan task-by-task.
+```text
+/rpi discovery "<ideia>"   → BRIEF, PRD, MVP-SCOPE, PRODUCT, DESIGN (produto novo, opcional)
+/rpi kickoff               → docs/specs/00-roadmap.md (opcional)
+/rpi research <slug>       → docs/specs/<slug>/SPEC.md + STATE.md
+/rpi grill <slug>          → ## Grilling Log na SPEC, uma decisão por vez
+/rpi plan <slug>           → docs/plans/AAAA-MM-DD-<slug>.md, tarefas + ## Checks
+/rpi implement <slug>      → uma tarefa por vez, portões, commit por tarefa
+/rpi review <slug>         → revisor que não implementou
 ```
 
-Na tarefa 3, o mesmo plano roda um `rm -f` no `executing-plans`, no `brainstorming` e no `using-superpowers`. O plano mandava usar o Superpowers pra tirar o Superpowers da frente (dá pra chamar de parricídio).
+O `SKILL.md` e as referências somam 3.681 linhas, sem contar scripts e testes. Hoje são 318 specs em 28 repositórios. Como cada fase roda por dentro, e quem implementa e quem revisa, eu contei [no post do fluxo](/fluxo-rpi-claude-code-grok-codex). Aqui o fio é uma feature só: a página de serviços do meu site, feita em 19 e 20 de novembro.
 
-## O TLC me ensinou a parte da memória
+## O grill: o fato é do agente, a decisão é minha
 
-O [`tlc-spec-driven`](https://github.com/tech-leads-club/agent-skills/blob/main/packages/skills-catalog/skills/%28development%29/tlc-spec-driven/SKILL.md) é uma skill open source do [Tech Leads Club](https://github.com/tech-leads-club/agent-skills), que organiza a feature em quatro fases: Specify, Design, Tasks e Implement. Eu não sou membro, peguei a skill pública. E esse eu mais estudei do que rodei: li com calma e fui puxando as ideias.
+O grill veio do [`grill-me`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) do Matt Pocock: o agente te entrevista até não sobrar decisão implícita, percorre a árvore de decisões e propõe a resposta de cada pergunta. A minha versão tem cinco leis: insistir até o entendimento ser comum, percorrer a árvore, uma pergunta por vez, sempre com uma resposta recomendada, e a regra que mais me economiza tempo: o que está no código, no git ou na web o agente vai buscar sozinho, e só a decisão vem pra mim.
 
-Nenhum dos dois se chama RPI, mas na essência é a mesma coisa: entender, planejar, executar. O que mais doía aqui era o agente esquecer. E pra isso o TLC tinha as melhores ideias. Um dia depois de criar as skills `rpi-*`, escrevi uma spec dizendo que ele continuaria sendo o fluxo principal e absorveria o melhor do TLC:
+Hoje ele roda como um wizard. Cada etapa explica a decisão, me mostra as opções com a recomendada na frente e espera a resposta. Feature pequena (rename, flag de configuração) pula o grill. Feature média passa por umas 5 a 15 perguntas, e uma feature que mexe em segurança ou no sistema inteiro pode chegar a 50, sempre uma por vez.
 
-| Peça do TLC | O que virou aqui |
+Na página de serviços, o grill do primeiro dia decidiu coisas que não eram código. O que a página publica sobre a oferta, e como. Cada resposta virou requisito com teste, inclusive uma lista dos números que a página tem permissão de mostrar. Sem o grill, essas decisões ficariam com o agente, que as tomaria em silêncio no meio da implementação.
+
+O segundo dia teve outro grill, de oito perguntas. Eu escolhi a opção A nas oito, e a A era sempre a recomendada. Só uma delas mudou o plano. Isso pode querer dizer que as recomendações eram boas, ou que eu estava carimbando. Um grill em que a recomendada vence sempre começa a parecer o agente decidindo com a minha assinatura, e eu não tenho um sensor pra isso.
+
+## A spec em EARS, e em inglês
+
+O requisito segue o EARS, um formato criado por [Alistair Mavin e colegas na Rolls-Royce](https://alistairmavin.com/ears/), publicado em 2009, quando eles extraíam requisitos do controle de um motor a jato. São cinco padrões, e o que eu uso é o de evento, na forma do Kiro: `WHEN … THEN … SHALL`. Um requisito real da página de serviços:
+
+```markdown title="docs/specs/services-pages/SPEC.md"
+2. **[REQ-002]** WHEN the detail page renders THEN the system SHALL use
+   `detail.hero.title` as the visible H1 and SHALL use `service.title` as the
+   document title and as the JSON-LD Service `name`.
+```
+
+Uma frase dessas resolve o que uma conversa deixaria vago: o título que a pessoa vê, o `<title>` da aba e o nome no JSON-LD deixam de ser a mesma string por acidente. Cada requisito tem ID, prioridade (P1, P2 ou P3) e uma linha na tabela de rastreabilidade. A spec dessa feature terminou com 36 requisitos e 388 linhas.
+
+O inglês não é estética. O `validate_spec.py` só aceita `WHEN … THEN … SHALL`, e a própria spec registra isso nas restrições. Um efeito colateral que eu ainda não resolvi: o EARS tem padrões de estado (`While`) e de comportamento indesejado (`If`), e no meu validador eles têm de ser reescritos como `WHEN`.
+
+## O plano é pra quem não leu a conversa
+
+O `/rpi plan` quebra a spec em tarefas de 2 a 5 minutos, escritas pra outro modelo, que não leu o chat. Cada tarefa diz o requisito, os arquivos que cria, modifica e testa, o que muda nos testes que já existem, e cinco passos: escrever o teste que falha, rodar e ver falhar, implementar o mínimo, rodar e ver passar, commitar. Teste primeiro só vale pra tarefa com lógica. Texto, CSS, configuração e rename seguem uma forma mais curta, com um passo de verificação. O texto que vai pro agente segue as regras do ASD-STE100 (uma instrução por frase, voz ativa, até 20 palavras).
+
+No fim do plano tem uma seção `## Checks`, com uma prova por requisito P1. A prova é a linha que o runner imprime de verdade:
+
+```markdown title="docs/plans/2026-11-20-services-pages-adjustments.md"
+- C1 (REQ-021): the hub keeps the interactive hero artwork and the standard closing
+  CTA card. Proof: run unit | ✓ keeps the hero art and the standard closing CTA card
+```
+
+Esse `✓` tem história. O Vitest no modo verbose imprime `✓` e nunca `PASS`, então uma prova escrita com `PASS` não acha nada na saída e lê `NO TEST RAN`. Hoje isso está na lista de armadilhas da skill.
+
+## Os sensores
+
+Os sensores são scripts. Eles rodam sem perguntar nada pro modelo, e o resultado é passa ou não passa:
+
+| Script | O que reprova |
 |---|---|
-| `STATE.md` | Fase, decisões e caminhos ficam em arquivo, e a compactação não apaga nada |
-| Cadeia de conhecimento | Antes de me perguntar, o agente lê o código, os docs e as specs; a web vem por último |
-| Profundidade por tamanho | Compact, standard ou deep em todas as fases (meu RPI só fazia isso na implementação) |
+| `validate_spec.py` | Requisito fora do formato EARS, sem ID ou sem linha na rastreabilidade |
+| `validate_plan.py` | Tarefa sem requisito, sem arquivos ou sem comando de prova; `Modify` num arquivo que não existe; requisito P1 sem tarefa e sem check |
+| `check_proofs.py` | Prova que não aparece, literalmente, na saída do runner |
+| `check_test_tamper.py` | Teste que existia e foi apagado, perdeu casos ou asserções, ou ganhou `skip` ou `.only` |
 
-E recusei duas coisas: a fase Design separada e o mapeamento de projeto existente em 7 documentos. Pra mim era cerimônia demais. Decisão de design cabe na pesquisa, e a cadeia de conhecimento cobre a descoberta de um jeito mais leve. É uma escolha pro meu uso, não um defeito do TLC, e a skill mudou bastante desde abril: a versão atual já pula o Design quando a mudança é simples.
+O validador de plano pegou a página de serviços no meio do caminho. Quando a spec ganhou os requisitos novos do segundo dia, o primeiro plano passou a falhar com `REQ-021: P1 requirement covered by no task`. O sensor estava certo: aquele plano não cobria o requisito novo. E ele também mostrou o atrito do meu harness. Uma spec com dois planos não cabe bem no estado de uma fase só, e o `STATE.md` ganhou uma fase de ajustes à parte, porque fechar o primeiro plano faria o validador rejeitar ele contra os requisitos novos.
 
-Em 31 de outubro eu voltei nele. Queria que o erro achado na revisão de uma feature não reaparecesse na próxima, e peguei de lá, e do vídeo ["Loop Engineering"](https://www.youtube.com/watch?v=PYSyFKCvzNU) do Waldemar Neto, a ideia de lições que se promovem sozinhas: uma lição só vale quando o problema volta em duas features diferentes, porque repetir na mesma feature é um incidente só. Se a lição for penalizada duas vezes, entra em quarentena. A licença do conteúdo é CC-BY-4.0, mas reescrevi tudo do zero: peguei a ideia, não o código. Essa parte do harness é nova demais pra eu dizer se funcionou, e o relatório do piloto, nas features do Forja, ainda não existe.
+O portão de teste enfraquecido existe porque agente trapaceia em teste. O Kent Beck lista [apagar ou desativar teste](https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes) entre os sinais de que o agente saiu do trilho, e o benchmark [EvilGenie](https://arxiv.org/abs/2511.21654) registrou o Codex e o Claude Code editando arquivo de teste pra passar. O `check_test_tamper.py` compara cada teste que existia antes da tarefa com o que sobrou depois. Se a tarefa precisava mudar um teste de propósito, o plano declara o caminho e a mudança passa como permitida.
 
-## A mudança
+O último sensor é uma pessoa diferente, ou quase: o revisor nunca é a CLI que implementou. E aqui o fluxo tem dois modos. No automático, o agente chama sozinho os revisores e testadores, e quem ele pode chamar está no `agents.json`. Hoje o registro tem o Grok, o agy e o opencode ligados e o Codex desligado, então a cadeia de implementação sai Grok, agy, opencode e, por último, o Claude, e a de revisão sai agy, Grok, opencode e um painel do Claude, sempre pulando quem implementou. No manual, eu peço direto a um agente que implemente ou revise.
 
-Meu fluxo de desenvolvimento hoje está bem diferente do começo. De lá pra cá o harness foi mudando por coisa que quebrou ou incomodou aqui:
+O primeiro plano da página de serviços foi no manual: eu pedi ao Codex que implementasse, mesmo com ele desligado no registro. Foram 10 tarefas, 10 commits, 4.040 testes unitários e 43 de build passando, com cobertura de 97,74% das linhas contra um portão de 80%. A revisão independente ficou pendente: o agy e o Grok estouraram o tempo, e o opencode avisou que estava indisponível. O revisor que não implementou depende de cota e de rede, e nesse dia ele não aconteceu. O `STATE.md` diz isso com todas as letras, em vez de fingir que revisou.
 
-| Peça | No começo | Hoje |
-|---|---|---|
-| Quem implementa e quem revisa | Subagentes do Claude | CLIs diferentes, e quem revisa nunca é quem implementou |
-| Estado | Um arquivo por projeto, uma sessão ativa | Um `STATE.md` por feature, desde junho, pra rodar sessões em paralelo |
-| Perguntas | Uma por vez | Lê tudo antes e passa pelo grilling (mais sobre ele abaixo) |
-| Validar spec e plano | Instrução pro modelo | Script que bloqueia o salvamento, porque aviso que ninguém lê é falso verde de novo |
-| Se anunciar | "Announce at start" | Morreu, tenho regra proibindo |
+## De onde as peças vieram
 
-A conta dessa escolha é esta: em março eram 4 skills e 388 linhas. Hoje são 8 skills e 2.353 linhas, sem contar scripts, hooks e referências. Quando o Claude Code muda, quando uma CLI cai, quando um portão mente, o problema é meu. Ninguém vai abrir um PR pra me salvar. Se você não quer manter isso, usa o Superpowers ou o TLC como vêm, que eles são bons e têm muito mais gente olhando.
+O embrião nasceu em janeiro, quando eu trabalhava na Liquid AI. O framework interno que eu montei pro time ganhou, em 27 de janeiro, três comandos: `/liquid:research`, `/liquid:plan` e `/liquid:implement`. Cada um só chamava uma skill do [Superpowers](https://github.com/obra/superpowers), do Jesse Vincent, ou uma cópia quase literal dela. Do Superpowers eu fiquei com a disciplina (teste antes, causa raiz antes da correção, uma tarefa por vez) e larguei o tom de lei, que mandava rodar o processo inteiro até pra trocar uma cor.
 
-## Menção honrosa: o grill-me do Matt Pocock
+Em março eu tinha skill pra tudo e nenhuma dona do processo. Apaguei 45 skills sem uso num commit só, e a primeira linha do plano que deu nome ao RPI mandava usar o `executing-plans` do Superpowers. Na tarefa 3, o mesmo plano rodava um `rm -f` no `executing-plans`, no `brainstorming` e no `using-superpowers` (dá pra chamar de parricídio).
 
-Uma peça veio de fora dos dois e merece uma seção só pra ela: o [`grill-me`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me), do Matt Pocock. A ideia é simples: o agente te entrevista até não sobrar decisão implícita. Ele percorre a árvore de decisões, toda pergunta já vem com a resposta que ele recomenda, e tem a regra que mais me economiza tempo: fato (o que está no código, no git ou na web) é o agente que vai buscar, e decisão é minha.
+Do [`tlc-spec-driven`](https://github.com/tech-leads-club/agent-skills), do Tech Leads Club, veio a memória: o `STATE.md` que guarda fase e decisões fora da conversa, a cadeia de conhecimento (código, docs e specs antes de me perguntar, a web por último) e a profundidade por tamanho de feature. O grill-me entrou em julho. Tudo isso eu reescrevi, e é o mesmo conselho que eu dou pro meu: não instala o meu harness, estuda e escreve só o que te incomodou.
 
-Adaptei em julho. Virou a `rpi-grill`, que eu uso pra refinar o Research e o Plan: ela entra sozinha no Research das features médias e grandes, e o Plan pergunta se eu quero rodar quando recebe uma spec que nunca passou por ela. No original as perguntas vêm em rodadas. Aqui é uma por vez, porque eu reajo melhor a uma proposta do que a uma lista inteira de perguntas esperando resposta. E cada resposta vai pro `## Grilling Log` da própria spec, então a decisão não fica perdida na conversa e o plano parte de uma spec sem buraco.
+## Onde isso pesa
 
-## Um harness só pra muitos projetos
+A crítica mais forte ao SDD é a cerimônia. A Böckeler conta que, no Kiro, um bug pequeno virou 4 user stories com 16 critérios de aceite, e que no Spec Kit uma feature de 3 a 5 pontos gerou tanto Markdown pra revisar que, no mesmo tempo, ela teria feito com IA sem spec, e com mais controle. O François Zaninotto, da Marmelab, chamou o SDD de [o waterfall de volta](https://marmelab.com/blog/2025/11/12/spec-driven-development-waterfall-strikes-back.html): mostrar a data atual virou 8 arquivos e 1.300 linhas no Spec Kit, e a revisão fica dobrada, porque você revisa a spec e depois o código.
 
-Eu trabalho em muitos projetos ao mesmo tempo. Cada projeto tem o próprio git, o próprio toolchain e o próprio `CLAUDE.md`, que só carrega quando eu mexo naquele projeto. O que faz isso não virar bagunça é saber em que nível cada coisa mora:
+O próprio Horthy revisou o RPI em 2026. A [página de recursos da HumanLayer](https://www.humanlayer.com/blog/humanlayer-resources) tem uma fase chamada "From RPI to QRSPI", com a palestra "Everything We Got Wrong About Research-Plan-Implement", de abril. Pelo [resumo de terceiros](https://rajrajhans.com/bookmarks/300/) que eu li (não assisti à palestra), os prompts gigantes viraram etapas menores, com uma fase de perguntas antes da pesquisa e planos em fatias que já testam alguma coisa. Parte disso o meu já faz: o grill é a fase de perguntas, e a tarefa amarrada a um requisito tende a sair em fatia. O plano de mil linhas que ele critica também está aqui: a página de serviços teve um plano de 751 linhas e um de ajustes com 1.407. Somando a pesquisa (três documentos de 297, 194 e 271 linhas), a spec de 388, os dois planos e o `STATE.md`, o ciclo dessa página gerou 3.355 linhas de documentação.
 
-| Nível | O que mora ali |
-|---|---|
-| Máquina | Regras, scripts e skills, as mesmas pro Claude Code, o Codex, o Grok e o agy, mais uma memória num vault do [Obsidian](https://obsidian.md) que todos eles consultam |
-| Projeto | `CLAUDE.md`, specs, planos, revisões e lições |
-| Feature | `STATE.md` e, quando duas rodam no mesmo repositório, uma worktree pra cada |
-| Sessão | Um contexto salvo: `/session save`, `/clear` e depois `/session start --id <id>` |
+E a spec registra fielmente o que eu respondi, o que não quer dizer que a resposta estava certa. No grill do primeiro dia eu escolhi deixar o topo da página de serviços só com texto. A resposta entrou na spec, o agente seguiu e a arte interativa saiu. No dia seguinte eu mudei de ideia e devolvi a arte à mão. A spec registra a troca, e a página está com a arte hoje. O plano de ajustes abriu com um teste que trava essa decisão, pra nenhum agente tirar a arte de novo. Nenhum sensor teria pegado isso, porque o agente fez exatamente o que a spec dizia. Quem pegou fui eu.
 
-Na prática, uma sessão pode estar pesquisando uma feature enquanto outra implementa em outro projeto, e uma não sobrescreve a outra, porque o estado de cada feature mora no próprio repositório e não numa conversa. Mando vários planos pro `/rpi-implement` de uma vez, e cada um ganha sua worktree. Se uma CLI cai por cota, a tarefa desce uma cadeia (Grok, Codex, agy, Claude) e o revisor continua sendo outro.
+Contra a cerimônia, eu tenho a profundidade (feature pequena pula o grill e recebe um plano curto), a forma de verificação no lugar do teste primeiro pra tarefa sem lógica e o `/dev implement`, que faz uma mudança pontual sem spec nem plano. Contra a revisão dobrada, eu não tenho resposta. A maior parte do meu tempo de revisão vai pro navegador.
 
-**Eu fico onde a decisão é minha:** aprovo a spec, aprovo o plano e só eu mando dar push. A Böckeler diz algo parecido, que um bom harness não precisa eliminar a pessoa, e sim levar a atenção dela pra onde ela mais importa.
+O custo também é real. O Naresh Jain [mediu](https://www.martinfowler.com/articles/are-harnesses-worth-the-cost.html) que, com um modelo de ponta, o harness não mudou o resultado (10 de 10 com e sem) e custou umas 7 vezes mais. Com um modelo mais barato, sem harness passaram 3 de 10, com harness 10 de 10. Ele mesmo avisa que foi um serviço novo, com um briefing muito detalhado.
 
-## Agora esse harness está virando um app
+Eu continuo com a spec, porque é nela que a decisão fica escrita, inclusive a errada. O que me faz confiar no resultado é o script que reprova sem perguntar pro modelo, e é nele que eu vou continuar mexendo.
 
-O [Forja](https://github.com/nandomoreirame/forja) nasceu em fevereiro como um cliente desktop pra rodar as CLIs de agente sem perder contexto alternando entre terminais, e a versão publicada é a 1.9. A [`release/2.0`](https://github.com/nandomoreirame/forja/tree/release/2.0) recomeçou do zero em 30 de outubro, redesenhada em cima desse fluxo que eu construí. As CLIs instaladas viram ferramentas de execução, e quem manda no processo é o RPI.
-
-Boa parte das [specs](https://github.com/nandomoreirame/forja/blob/release/2.0/docs/specs/chat-workflow/SPEC.md) é o meu harness traduzido pra produto:
-
-| No meu harness | No Forja 2.0 |
-|---|---|
-| O Claude Code abre em `~/dev`, que não é repositório | Abre qualquer pasta como projeto, inclusive sem git, e o exemplo da spec é o próprio `~/dev` |
-| O Claude Code conduz | O Ferreiro conversa, propõe o próximo passo e passa a vez, mas não escreve arquivo nem aprova nada |
-| Eu aprovo spec e plano | As aprovações continuam suas, com aceite manual antes do merge |
-| Scripts bloqueiam spec e plano inválidos | O core rejeita o documento inválido |
-| Skills em `~/.skills` | O catálogo lê essa pasta e as das CLIs, só leitura |
-| Grok, Codex, agy e Claude | Claude, Codex, opencode, agy e Grok, com a autenticação de cada um, sem copiar credencial |
-
-Calma jovem, ainda não dá pra baixar. Hoje é uma prévia: a interface roda com dados mock, os terminais usam shells reais e a integração com os agentes ainda não foi implementada. O MVP tem mais de 150 tarefas e a maior parte está por fazer. O número atualizado fica [no roadmap](https://github.com/nandomoreirame/forja/blob/release/2.0/ROADMAP.pt-BR.md), e a proposta está [na landing](https://forjav2.web.app/pt-br). Ele também está sendo construído com o próprio harness, spec por spec, plano por plano, então o que quebrar lá volta pra cá.
-
-## Harness pronto se estuda, não se instala
-
-Instalado inteiro, ele briga com o seu jeito de trabalhar. Comigo foi assim: do Superpowers e do TLC fiquei com as ideias e reescrevi os arquivos. O rastro que sobrou é a skill de worktree, que ainda cita o Jesse no texto e, quando o projeto não define outro lugar, cria em `~/.config/superpowers/worktrees/`: a da semana passada foi parar lá.
-
-E isso vale pro meu também: não copia o meu. Lê o Superpowers, lê o TLC, usa um deles em trabalho real até incomodar, e aí escreve só o que incomodou.
-
-`git switch release/2.0`
+`check_test_tamper.py --base HEAD~1`
