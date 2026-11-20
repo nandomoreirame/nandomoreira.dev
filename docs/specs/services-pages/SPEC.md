@@ -68,6 +68,9 @@ The first delivery shipped. Fernando then changed the code by hand and asked for
 | A-03 | Navigation order | Services comes before Portfolio in `SiteNav.astro`. This is a manual change in the working tree. No adjustment task changes it. |
 | A-04 | Design references for the adjustments | (1) Avex Vibe to Production: horizontal "ETAPA 01/02/03" cards with an icon, joined by arrows. The active card is dark and opens a detail panel with a description and a two-column deliverables list. (2) Avex AI Compass: four "Etapa 01..04" columns, each with a colored header, an icon, bulleted points with icons, a summary quote at the foot of the card, and arrows between columns. Also its "O que você recebe" two-column list and its "Veja o potencial antes de investir" section with three pillars. (3) Barbara Annitza, new site, section Projetos (`https://www.barbaraannitza.com/#projetos`): a dark rounded card with the text on the left (pills, title, description, white pill button "Ver case ↗") and the art on the right inside a colored rounded panel. The cards stack on scroll with `position: sticky`, and the card behind is slightly smaller and offset. There is no numbering and no side-border highlight. Fernando discarded the old `versao-anterior#cases` reference. |
 | A-05 | Free 30-minute first conversation for every service | Fernando chose grill Q4 option A on 2026-11-20. Every service offers a first conversation of 30 minutes at no cost, not only the audit. The hub first stage says "30 minutos, sem custo" (English: "30 minutes, at no cost"). This extends the 30-minute conversation of P-12 and the audit workflow to the whole catalog. No price or other figure is added. |
+| A-06 | Layout fix after the browser check (direct adjustment, 2026-11-20) | Fernando approved a direct fix, outside a plan. The "Como começa" stage header uses a subtle amber tint (`border-primary/30 bg-primary/10 text-primary`). Each arrow has its own column in `ProcessColumns` and `StageStepper`. The audit page drops the `max-w-page` wrapper on `<article>`: each section is full-bleed with the hub container, the FAQ reuses `FaqList`, the page ends with the standard `ClosingCta` (page `audit`, quote service `ai-app-audit`), and the sticky CTA shows only below `md`. Tests: `tests/sales/services-layout.test.ts`. |
+| A-07 | Proof cases (grill, 2026-11-20) | BragStack and Amnesia are discontinued. The four proof cases are `financial-normalization`, the operations console (Play Manager, Liquid AI, confidential), the AI development framework (Liquid AI, confidential) and `encantos-brincantes`. See Grilling Log rows 23 to 28. |
+| A-08 | Audit scope cards and author photo (direct adjustment, 2026-11-20) | Fernando asked for both after the browser check. "O que o diagnóstico não inclui" shows one card per item (icon, "Fora do escopo" tag, title, one line with the reason and what to do instead), from `detail.excluded` as `{ icon, title, text }`. The reason lines are drafts for Lex to review. "Quem faz o trabalho" shows the existing photo `/servicos/fernando.webp` on the right in a two-column grid from `md`, stacked on mobile, with the `about.photoAlt` text. Covered by `tests/sales/services-layout.test.ts`. |
 
 Where the current sections live: the hub "Como começa" section is `hub.method` in `src/lib/sales/copy.ts` and `copy-en.ts`, rendered by `src/components/pages/ServicesPage.astro` (section `aria-labelledby="metodo-title"`). The hub "Provas de trabalho" section is `hub.proofs`, rendered by the same file (section `aria-labelledby="provas-title"`). The audit page is `src/components/sales/ServiceDetail.astro`, fed by the audit row in `src/lib/sales/catalog.ts` and `catalog-en.ts`.
 
@@ -156,6 +159,16 @@ Where the current sections live: the hub "Como começa" section is `hub.method` 
 
 36. **[REQ-036]** WHEN the new sections render next to each other THEN the system SHALL alternate surface backgrounds as in REQ-019.
 
+### P1 (Proof cases, 2026-11-20)
+
+37. **[REQ-037]** WHEN a visitor reads the hub "Provas de trabalho" section in Portuguese or English THEN the system SHALL show exactly four proof cards in the order of the services they prove (REQ-038): `operations-console`, `financial-normalization`, `ai-dev-framework`, `encantos-brincantes`, and SHALL NOT show `bragstack` or `amnesia-claude-code`.
+38. **[REQ-038]** WHEN services data names a proving case (hub proof cases, `salesCopy().projects`, the catalog `caseSlug` in both locales, the profile `services` in both locales, or the `ServiceCards` icon map) THEN the system SHALL use `operations-console` for "Produtos web", SHALL use `ai-dev-framework` for "Governança de IA", and SHALL NOT reference `bragstack` or `amnesia-claude-code`.
+39. **[REQ-039]** WHEN the portfolio or lab lists or the case pages of `bragstack` and `amnesia-claude-code` render THEN the system SHALL mark both projects with `discontinued: true`, SHALL show the "Descontinuado" badge, SHALL show no live or repository link, and SHALL keep both case URLs answering 200.
+40. **[REQ-040]** WHEN the case pages of `operations-console` and `ai-dev-framework` render in Portuguese or English THEN the system SHALL render each as a confidential case in the `professional` block (`confidential: true`, no `liveUrl`, no `repoUrl`, generated art), SHALL show the confidential notice, and SHALL read its text only from facts recorded in Fernando's CV or vault.
+41. **[REQ-041]** WHEN the `ai-dev-framework` case or its proof card renders THEN the system SHALL NOT show a percentage or a target figure from the framework README, and SHALL describe the results without numbers.
+42. **[REQ-042]** WHEN the `financial-normalization` case or its proof card renders THEN the system SHALL say "entregue em produção" in Portuguese and "delivered to production" in English, and SHALL NOT say that the service is in production at Liquid AI now.
+43. **[REQ-043]** WHEN the new proof and case copy renders in English THEN the system SHALL show the same fields as in Portuguese with no Portuguese leakage, and the visible text SHALL pass the invented-numbers gate.
+
 ## Edge Cases
 
 - **Invented numbers.** Publishing P-01 inserts `R$` into visible HTML. Tests must allow only the exact approved offer strings, plus the existing payment answers. A typo or a second amount fails the gate. Figures inside the illustrative sample must not reach production HTML and must not appear in default Vitest page renders (`MODE=test`).
@@ -226,6 +239,29 @@ Decisions surfaced and resolved during the grilling pass (pre-build stress test,
 | 20 | Art in the proof cards | Q6 (grill, 2026-11-20) | Option A: `generateArt` for all four cards. | Fernando chose option A. |
 | 21 | Proof card text | Q7 (grill, 2026-11-20) | Option A: new hand-written one-line descriptions and pills in hub copy data. Lex reviews them. | Fernando chose option A. |
 | 22 | The three "Veja o potencial" pillars | Q8 (grill, 2026-11-20) | Option A: audit pillars from P-01 to P-04 and P-12 (free conversation, price and deadline before access, credit toward repair). | Fernando chose option A. |
+| 23 | The four proof cases | A-07 (Fernando, 2026-11-20) | `financial-normalization`, operations console (Play Manager), AI development framework, `encantos-brincantes`. | BragStack and Amnesia are discontinued. Each case proves one service. |
+| 24 | BragStack and Amnesia in the portfolio | A-07 | Both become `discontinued: true` and leave every services reference (copy, catalog `caseSlug`, profile, `ServiceCards`). | Fernando chose to mark them discontinued everywhere. |
+| 25 | `financial-normalization` outcome wording | A-07 | Replace "em produção na Liquid AI" with "entregue em produção" (English: "delivered to production"). | The Liquid AI contract ended in 09/2026. |
+| 26 | Numbers in the AI framework case | A-07 | Use no README target as a number (for example -50% time, -90% bugs, ≥80% coverage, ≥95% plan adherence). | The README states goals, not measurements. |
+| 27 | Source of the Play Manager facts | A-07 | Use only facts from the CV, `LINKEDIN.md`, `apply-answers.md`, `freelance-profiles.md` or the vault. | No invented claims. |
+| 28 | Case pages for the two new cases | A-07 | Each gets a confidential case page in `projects` and `projects-en`, in the pattern of `financial-normalization`. | The proof card needs a case to link to. |
+| 29 | Public title and slug of the two new cases | Q9 (grill, 2026-11-20) | Option A: "Painel de operação de bases" (`operations-console`) and "Framework de desenvolvimento com IA" (`ai-dev-framework`). | Fernando chose option A. |
+| 30 | Authorship wording for the operations console | Q10 (grill, 2026-11-20) | Option A: "Construí". | Fernando chose option A. It is true for every source. |
+| 31 | Paused products in `salesCopy().projects` | Q11 (grill, 2026-11-20) | Option A: remove only `bragstack`; `portfoliosnap` and `mousai` stay. | Default, no explicit answer. Fernando skipped the question, so the recommended option applies. |
+| 32 | Links and highlight on the discontinued cases | Q12 (grill, 2026-11-20) | Option A: `liveUrl: null`, `repoUrl: null` and `featured: false`, as `abracce`. | Fernando chose option A. |
+| 33 | Case dates | Q13 (grill, 2026-11-20) | Option A: `ai-dev-framework` uses `2026-01-29`; `operations-console` uses `2026-04-01`. | Fernando chose option A. |
+
+### Proof cases grill (2026-11-20)
+
+Status: **resolved**. All answers are recorded in Grilling Log rows 29 to 33. Q11 had no explicit answer, so the recommended option A applies by default.
+
+| # | Decision | Options | Recommended | Tasks that depend on it | Answer |
+|---|----------|---------|-------------|-------------------------|--------|
+| Q9 | Public title and slug of the two new cases | A: descriptive titles, "Painel de operação de bases" (`operations-console`) and "Framework de desenvolvimento com IA" (`ai-dev-framework`). B: the internal name "Play Manager" (`play-manager`) and "Liquid Claude Code Framework". C: A for the slug, B for the title. | A | 2, 3, 4, 5 | A (Fernando) |
+| Q10 | Authorship wording for the operations console | A: "Construí" (true for every source). B: "Criei" (CV). C: "Co-criei" (2026-Q2 brag). | A | 2 | A (Fernando) |
+| Q11 | Paused products in `salesCopy().projects` | A: remove only `bragstack` now; `portfoliosnap` and `mousai` stay (the list feeds `ProjectShowcase`, which no page renders today). B: also remove `portfoliosnap` and `mousai`, paused in `BOARD.md`. | A | 6 | A (default, no explicit answer) |
+| Q12 | Links and highlight on the discontinued cases | A: `liveUrl: null`, `repoUrl: null` and `featured: false` (BragStack is featured today), as `abracce`. B: keep the Amnesia repository link, because the code is still public, and keep `featured`. | A | 7 | A (Fernando) |
+| Q13 | Case dates | A: `ai-dev-framework` uses `2026-01-29` (vault README date); `operations-console` uses `2026-04-01` (start of the 2026-Q2 brag period). B: Fernando gives both dates. | A | 2, 3 | A (Fernando) |
 
 ## Constraints
 
@@ -261,6 +297,8 @@ Decisions surfaced and resolved during the grilling pass (pre-build stress test,
 | Per-service stepper content for the four unpublished detail pages | The component accepts the data; the copy waits for REQ-020 |
 | Case-page redesign | The cards only link to the existing case pages |
 | Scroll-driven motion beyond the proof stack | Not requested |
+| Screenshots for the two new confidential cases | Confidential: the cards and pages use generated art only |
+| Removing `bragstack` and `amnesia-claude-code` from test fixtures that only model a project shape (`tests/aeo/*`, `tests/ai-view/pages.test.ts`, `tests/i18n/home-components-en.test.ts`) | Fixtures, not services claims |
 
 ## Test Seams
 
@@ -285,6 +323,7 @@ Decisions surfaced and resolved during the grilling pass (pre-build stress test,
 - **E2E:** none in this plan. After implementation, a human checks the sticky bar, hover on non-link cards, and Noir contrast in the browser.
 - **Adjustments, unit:** Zod and copy tests assert the new optional fields, the hub step fields and the proof case data in both locales.
 - **Adjustments, integration:** container tests render the hub and audit pages and assert section markup, a11y attributes, parity, redaction and the invented-numbers gate. A `happy-dom` test drives the stepper function.
+- **Proof cases, unit and integration:** content-collection and container tests assert the four proof cards, the `caseSlug` values, the discontinued flag, the confidential case pages, the absence of README targets, and the new `financial-normalization` wording in both locales.
 - **Adjustments, human check:** after implementation Fernando checks the stepper, the arrows, and the sticky stack in a browser at 1280, 768 and 390 px, with and without reduced motion. Container tests cannot see sticky or scale.
 
 ## Requirement Traceability
@@ -327,6 +366,13 @@ Decisions surfaced and resolved during the grilling pass (pre-build stress test,
 | REQ-034 | Confidential proof card is redacted and uses generative art | P1 | Pending |
 | REQ-035 | Section order and ids stay; new audit sections in order | P1 | Pending |
 | REQ-036 | New sections alternate surfaces | P2 | Pending |
+| REQ-037 | Hub shows the four new proof cases in order | P1 | Pending |
+| REQ-038 | Services data uses the new proving cases and drops BragStack and Amnesia | P1 | Pending |
+| REQ-039 | BragStack and Amnesia are discontinued in the portfolio and lab | P1 | Pending |
+| REQ-040 | Two new confidential case pages in both locales | P1 | Pending |
+| REQ-041 | No README targets as numbers in the AI framework case | P1 | Pending |
+| REQ-042 | `financial-normalization` says "entregue em produção" | P1 | Pending |
+| REQ-043 | New proof and case copy has English parity and passes the numbers gate | P1 | Pending |
 
 ## Proposed Copy (draft, 2026-11-20)
 

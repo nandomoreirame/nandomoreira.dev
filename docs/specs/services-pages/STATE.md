@@ -7,6 +7,8 @@
 - **spec_path:** docs/specs/services-pages/SPEC.md
 - **plan_path:** docs/plans/2026-11-19-services-pages.md
 - **adjustments_plan_path:** docs/plans/2026-11-20-services-pages-adjustments.md
+- **proof_cases_phase:** plan-complete
+- **proof_cases_plan_path:** docs/plans/2026-11-20-services-proof-cases.md
 - **Implemented by:** grok (adjustments); codex (original plan)
 - **Tasks:** original 10 committed; adjustments 21 implemented.
 - **Notes:** The grill finished on 2026-11-19. The specification records premises P-01 through P-14. Adjustments grill answers are in SPEC Grilling Log rows 15 to 22.
@@ -78,3 +80,23 @@
 | `/en/services/ai-app-audit` | n/a | PASS (Engagement stages, What you get, See the potential) | PASS | n/a | PASS* | n/a | PASS |
 
 \* axe reportou `color-contrast` serious flutuante em cards de symptoms/assessment e `text-muted-foreground` (padrão do design system / tema noir), mais incomplete em eyebrow `opacity-80` do StageStepper e no header de disponibilidade. Sem violation critical. Tratado como achado fora do escopo do plano (token muted preexistente), não como FAIL do UI check. Human check do plano (sticky proofs, reduced motion, 768 px) ainda é do Fernando.
+
+## Layout fix after the browser check (2026-11-20, A-06)
+
+- **Scope:** direct adjustment approved by Fernando, outside a plan. Not committed.
+- **"Como começa":** the stage header uses `border-primary/30 bg-primary/10 text-primary`. Each arrow is its own list item (`ProcessColumns`) or block (`StageStepper`) with `lg:w-12` / `md:w-12`.
+- **Audit page:** `<article>` has no `max-w-page`. Every section is full-bleed with the hub container (`mx-auto max-w-page px-lg py-2xl lg:py-3xl`) and alternating `bg-surface`. The illustrative sample sits inside "O que você recebe". The FAQ uses `FaqList`. The page ends with `ClosingCta page="audit"` (quote service `ai-app-audit`). The sticky CTA shows only below `md`.
+- **Tests:** new `tests/sales/services-layout.test.ts` (9 tests). Changed: `tests/sales/services-adjustments.test.ts` (`lg:flex-row` instead of `lg:grid-cols-4`), `tests/sales/card-hover.test.ts` (stops before the standard closing CTA card), `tests/catalog/closing-cta.test.ts` (the new `audit` entry is a quote card, like `services`).
+- **Verification:** `npm run verify` passed: unit 4,080 tests, build 43 tests, `astro check` 0 errors.
+
+## Scope cards and author photo (2026-11-20, A-08)
+
+- **Scope:** direct adjustment, not committed. The excluded items became icon cards. The "Quem faz o trabalho" section shows the photo on the right.
+- **Copy:** the three reason lines (pt and en) are drafts. Lex review pending.
+
+## Proof cases (2026-11-20)
+
+- **Plan:** `docs/plans/2026-11-20-services-proof-cases.md`, 8 tasks, not started.
+- **Requirements:** REQ-037 to REQ-043 (P1). Decisions in SPEC A-07 and Grilling Log rows 23 to 28.
+- **Grill:** resolved. Q9, Q10, Q12 and Q13: option A (Fernando). Q11: option A by default (no explicit answer). SPEC Grilling Log rows 29 to 33.
+
