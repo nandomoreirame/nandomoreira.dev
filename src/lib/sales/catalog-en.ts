@@ -500,6 +500,195 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
       'Fewer manual errors',
     ],
     caseSlug: 'financial-normalization',
+    href: '/en/services/ai-data-automation',
+    // Draft copy, pending Lex review (D-01)
+    detail: {
+      hero: {
+        title: "Less manual work. More routines that run on their own.",
+        lead: "I map today’s repetitive work, help choose the first routine worth automating, and deliver it running with real data, tests and instructions.",
+        cta: "Talk about automation"
+      },
+      labels: {
+        included: "What the mapping covers",
+        excluded: "What the automation excludes",
+        potentialLead: "Mapping helps you choose the first routine worth automating."
+      },
+      fit: [
+        {
+          title: "Copying between tools",
+          text: "Your team spends hours transferring the same data."
+        },
+        {
+          title: "Files in different formats",
+          text: "Each source needs a manual adjustment."
+        },
+        {
+          title: "Late reports",
+          text: "Preparing the data delays delivery."
+        },
+        {
+          title: "Manual errors",
+          text: "A typing or copying error costs time and money."
+        }
+      ],
+      included: [
+        {
+          title: "Current workflow",
+          text: "I record how the work happens today."
+        },
+        {
+          title: "Integrations",
+          text: "I identify which tools need to exchange data."
+        },
+        {
+          title: "Data risks",
+          text: "I identify where to validate inputs and outputs."
+        },
+        {
+          title: "First automation",
+          text: "We define the scope and price of the first routine."
+        }
+      ],
+      workflow: [
+        {
+          title: "First conversation",
+          text: "Show me the routine that takes the most time.",
+          icon: "lucide:messages-square",
+          points: [
+            "30 minutes, at no cost."
+          ],
+          summary: "You leave the conversation knowing the next step."
+        },
+        {
+          title: "Mapping",
+          text: "We review the workflow and its data sources.",
+          icon: "lucide:clipboard-list",
+          points: [
+            "Current workflow",
+            "Scope of the first routine"
+          ],
+          summary: "We record inputs, outputs and checks."
+        },
+        {
+          title: "First routine",
+          text: "We verify the result with a controlled sample of real data.",
+          icon: "lucide:hammer",
+          points: [
+            "Integrations",
+            "Routine tests"
+          ],
+          summary: "I integrate the tools and verify the data."
+        },
+        {
+          title: "Delivery and follow-up",
+          text: "I deliver the routine with instructions and failure alerts.",
+          icon: "lucide:check-circle",
+          points: [
+            "Operating instructions",
+            "Routine failure alerts"
+          ],
+          summary: "You get instructions and know when to act."
+        }
+      ],
+      stages: [
+        {
+          title: "Mapping",
+          text: "We record inputs, outputs and checks.",
+          icon: "lucide:clipboard-list",
+          deliverables: [
+            "Current workflow",
+            "Scope of the first routine"
+          ]
+        },
+        {
+          title: "First routine",
+          text: "I integrate the tools and verify the data.",
+          icon: "lucide:hammer",
+          deliverables: [
+            "Integrations",
+            "Routine tests"
+          ]
+        },
+        {
+          title: "Follow-up",
+          text: "You get instructions and know when to act.",
+          icon: "lucide:check-circle",
+          deliverables: [
+            "Operating instructions",
+            "Routine failure alerts"
+          ]
+        }
+      ],
+      deliverables: [
+        "Integration between tools",
+        "Data processing and normalization",
+        "Automated reports",
+        "Fewer manual errors",
+        "Routine tests",
+        "Instructions for automatic and manual steps",
+        "Routine failure alerts"
+      ],
+      potential: [
+        {
+          title: "Free first conversation",
+          text: "Show me where work gets stuck.",
+          icon: "lucide:messages-square"
+        },
+        {
+          title: "Automation by routine",
+          text: "Mapping helps you choose where to start.",
+          icon: "lucide:list-checks"
+        },
+        {
+          title: "Data validation",
+          text: "Tests help find failures in the routine.",
+          icon: "lucide:handshake"
+        }
+      ],
+      excluded: [
+        {
+          title: "Full data history",
+          text: "Cleaning the entire history at once is outside the scope.",
+          icon: "lucide:circle-slash"
+        },
+        {
+          title: "Licenses",
+          text: "You handle tool licenses.",
+          icon: "lucide:circle-slash"
+        },
+        {
+          title: "Decisions without review",
+          text: "AI decisions need human review.",
+          icon: "lucide:circle-slash"
+        }
+      ],
+      proofs: [
+        "financial-normalization",
+        "data-insights-platform",
+        "job-radar"
+      ],
+      underTheHood: [
+        "I follow the workflow from data sources to operating instructions. I verify inputs and outputs with tests."
+      ],
+      faq: [
+        {
+          question: "Will I need to replace my tools?",
+          answer: "I start by mapping the tools you already use."
+        },
+        {
+          question: "Can we start with one routine?",
+          answer: "Yes. Mapping helps define that scope."
+        },
+        {
+          question: "How much does it cost?",
+          answer: "The first routine gets a fixed price after mapping."
+        },
+        {
+          question: "How will I find out about failures?",
+          answer: "The handover includes alerts if the routine fails and instructions for responding."
+        }
+      ]
+    },
   },
   {
     slug: 'ai-governance',

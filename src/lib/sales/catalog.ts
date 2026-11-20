@@ -501,6 +501,195 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
       'Menos erros manuais',
     ],
     caseSlug: 'financial-normalization',
+    href: '/servicos/ia-dados-automacao',
+    // Draft copy, pending Lex review (D-01)
+    detail: {
+      hero: {
+        title: "Menos trabalho manual. Mais rotina que roda sozinha.",
+        lead: "Mapeio o trabalho repetitivo de hoje, escolho com você a primeira rotina que vale automatizar e entrego funcionando com dados reais, testes e instruções.",
+        cta: "Quero conversar sobre automação"
+      },
+      labels: {
+        included: "O que entra no mapeamento",
+        excluded: "O que a automação não inclui",
+        potentialLead: "O mapeamento ajuda a escolher a primeira rotina que vale automatizar."
+      },
+      fit: [
+        {
+          title: "Cópia entre ferramentas",
+          text: "A equipe passa horas transferindo os mesmos dados."
+        },
+        {
+          title: "Arquivos em formatos diferentes",
+          text: "Cada fonte exige um ajuste manual."
+        },
+        {
+          title: "Relatórios atrasados",
+          text: "A preparação dos dados atrasa a entrega."
+        },
+        {
+          title: "Erros manuais",
+          text: "Um erro de digitação ou cópia custa tempo e dinheiro."
+        }
+      ],
+      included: [
+        {
+          title: "Fluxo atual",
+          text: "Registro como o trabalho acontece hoje."
+        },
+        {
+          title: "Integrações",
+          text: "Identifico quais ferramentas precisam trocar dados."
+        },
+        {
+          title: "Riscos dos dados",
+          text: "Identifico onde validar o que entra e o que sai."
+        },
+        {
+          title: "Primeira automação",
+          text: "Definimos o recorte e o valor da primeira rotina."
+        }
+      ],
+      workflow: [
+        {
+          title: "Primeira conversa",
+          text: "Você me mostra a rotina que toma mais tempo.",
+          icon: "lucide:messages-square",
+          points: [
+            "30 minutos, sem custo."
+          ],
+          summary: "Você sai da conversa sabendo qual é o próximo passo."
+        },
+        {
+          title: "Mapeamento",
+          text: "Revisamos o fluxo e suas fontes.",
+          icon: "lucide:clipboard-list",
+          points: [
+            "Fluxo atual",
+            "Recorte da primeira rotina"
+          ],
+          summary: "Registramos as entradas, saídas e verificações."
+        },
+        {
+          title: "Primeira rotina",
+          text: "Validamos o resultado em uma amostra controlada de dados reais.",
+          icon: "lucide:hammer",
+          points: [
+            "Integrações",
+            "Testes da rotina"
+          ],
+          summary: "Integro as ferramentas e verifico os dados."
+        },
+        {
+          title: "Entrega e acompanhamento",
+          text: "Entrego a rotina com instruções e aviso de falhas.",
+          icon: "lucide:check-circle",
+          points: [
+            "Instruções de operação",
+            "Avisos quando a rotina falha"
+          ],
+          summary: "Você recebe as instruções e sabe quando agir."
+        }
+      ],
+      stages: [
+        {
+          title: "Mapeamento",
+          text: "Registramos as entradas, saídas e verificações.",
+          icon: "lucide:clipboard-list",
+          deliverables: [
+            "Fluxo atual",
+            "Recorte da primeira rotina"
+          ]
+        },
+        {
+          title: "Primeira rotina",
+          text: "Integro as ferramentas e verifico os dados.",
+          icon: "lucide:hammer",
+          deliverables: [
+            "Integrações",
+            "Testes da rotina"
+          ]
+        },
+        {
+          title: "Acompanhamento",
+          text: "Você recebe as instruções e sabe quando agir.",
+          icon: "lucide:check-circle",
+          deliverables: [
+            "Instruções de operação",
+            "Avisos quando a rotina falha"
+          ]
+        }
+      ],
+      deliverables: [
+        "Integração entre ferramentas",
+        "Tratamento e normalização de dados",
+        "Relatórios automáticos",
+        "Menos erros manuais",
+        "Testes da rotina",
+        "Instruções para as partes automáticas e manuais",
+        "Avisos quando a rotina falha"
+      ],
+      potential: [
+        {
+          title: "Conversa sem custo",
+          text: "Mostre onde o trabalho trava.",
+          icon: "lucide:messages-square"
+        },
+        {
+          title: "Automatização por rotina",
+          text: "O mapeamento ajuda a escolher por onde começar.",
+          icon: "lucide:list-checks"
+        },
+        {
+          title: "Verificação de dados",
+          text: "Testes ajudam a encontrar falhas na rotina.",
+          icon: "lucide:handshake"
+        }
+      ],
+      excluded: [
+        {
+          title: "Histórico completo",
+          text: "A limpeza de todo o histórico de uma vez fica fora do escopo.",
+          icon: "lucide:circle-slash"
+        },
+        {
+          title: "Licenças",
+          text: "As licenças das ferramentas ficam com você.",
+          icon: "lucide:circle-slash"
+        },
+        {
+          title: "Decisões sem revisão",
+          text: "Decisões tomadas por IA exigem revisão humana.",
+          icon: "lucide:circle-slash"
+        }
+      ],
+      proofs: [
+        "financial-normalization",
+        "data-insights-platform",
+        "job-radar"
+      ],
+      underTheHood: [
+        "Eu acompanho o fluxo desde as fontes de dados até as instruções de operação. Verifico as entradas e saídas com testes."
+      ],
+      faq: [
+        {
+          question: "Preciso trocar minhas ferramentas?",
+          answer: "Mapeio primeiro as ferramentas que você já usa."
+        },
+        {
+          question: "Dá para começar por uma rotina?",
+          answer: "Sim. O mapeamento ajuda a definir esse recorte."
+        },
+        {
+          question: "Quanto custa?",
+          answer: "O valor fechado da primeira rotina vem depois do mapeamento."
+        },
+        {
+          question: "Como fico sabendo de falhas?",
+          answer: "A entrega inclui aviso quando a rotina falha e instruções para agir."
+        }
+      ]
+    },
   },
   {
     slug: 'governanca-ia',

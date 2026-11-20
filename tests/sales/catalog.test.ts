@@ -19,8 +19,8 @@ describe('5-service catalog', () => {
       'ai-dev-framework',
       'encantos-brincantes',
     ]);
-    expect(detailSlugs('pt-BR')).toEqual(['auditoria-apps-ia', 'sistemas-web']);
-    expect(detailSlugs('en')).toEqual(['ai-app-audit', 'web-systems']);
+    expect(detailSlugs('pt-BR')).toEqual(['auditoria-apps-ia', 'sistemas-web', 'ia-dados-automacao']);
+    expect(detailSlugs('en')).toEqual(['ai-app-audit', 'web-systems', 'ai-data-automation']);
   });
 
   it('gives every service 3 or 4 items of what the client receives', () => {
