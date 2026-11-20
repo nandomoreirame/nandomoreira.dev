@@ -9,6 +9,7 @@ import {
   TURNSTILE_MARKER,
   PALETTE_MARKER,
   SITE_CONTROLS_MARKER,
+  STAGE_STEPPER_ROUTES,
   executableScripts,
   paletteChunkViolations,
   scriptViolations,
@@ -30,9 +31,8 @@ const SSR_ROUTES = [
   '/sobre/agora',
   '/404',
   '/servicos',
-  '/servicos/auditoria-apps-ia',
   '/en/services',
-  '/en/services/ai-app-audit',
+  ...STAGE_STEPPER_ROUTES,
 ];
 
 const readSrc = (src: string): string => readFileSync(join(CLIENT, src.replace(/^\//, '')), 'utf8');

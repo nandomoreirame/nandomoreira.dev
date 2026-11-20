@@ -476,7 +476,7 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
         },
         {
           question: "How much does it cost?",
-          answer: "The proposal gives you a fixed build price after the design phase."
+          answer: "I give you a fixed price for design after our first conversation. The construction proposal follows design."
         },
         {
           question: "Can we start small?",
@@ -681,7 +681,7 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
         },
         {
           question: "How much does it cost?",
-          answer: "The first routine gets a fixed price after mapping."
+          answer: "I give you a fixed price for mapping after our first conversation. The first routine gets a fixed price after mapping."
         },
         {
           question: "How will I find out about failures?",
@@ -884,7 +884,7 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
         },
         {
           question: "How much does it cost?",
-          answer: "I give you a fixed price after our first conversation."
+          answer: "I give you a fixed price for discovery after our first conversation."
         },
         {
           question: "Does the team help set it up?",

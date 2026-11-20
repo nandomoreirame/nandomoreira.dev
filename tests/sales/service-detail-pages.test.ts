@@ -2,8 +2,9 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import ServiceDetail from '../../src/components/sales/ServiceDetail.astro';
 import { describe, expect, it } from 'vitest';
 import { proofCardsFor } from '../../src/lib/sales/proof-cards';
-import { closingCta } from '../../src/lib/catalog/closing-cta';
-import { detailFor } from '../../src/lib/sales/catalog';
+import { closingCta, serviceClosingCtaPage } from '../../src/lib/catalog/closing-cta';
+import { detailFor, detailSlugs } from '../../src/lib/sales/catalog';
+import { clientPattern, confidentialClientNames } from '../helpers/confidential-clients';
 import { inventedNumbersIn, visibleText } from '../helpers/invented-numbers';
 import { ptLeftovers } from '../helpers/pt-leftovers';
 import { renderAudit, renderDetail, section } from '../helpers/services-pages-render';
@@ -123,7 +124,9 @@ describe.each(PAGES)('%s detail page', (pt, en, service) => {
       expect(hero).toContain('data-parallax-root');
       const { caseSlug, detail } = detailFor(slug, locale)!;
       expect(detail.proofs?.[0]).toBe(caseSlug);
-      expect(section(html, 'detail-proofs').match(/data-proof-card/g)).toHaveLength(detail.proofs?.length ?? 0);
+      const proof = section(html, 'detail-proofs');
+      expect(proof.match(/data-proof-card/g)).toHaveLength(detail.proofs?.length ?? 0);
+      for (const name of confidentialClientNames()) expect(proof).not.toMatch(clientPattern(name));
     }
   });
 
@@ -174,4 +177,42 @@ it('shows the store testimonial only on the sites page', async () => {
     }
     expect(await renderAudit(locale)).not.toContain('data-testimonial');
   }
+});
+
+it('alternates surfaces on the new detail pages', async () => {
+  for (const [pt, en] of PAGES) {
+    for (const [slug, locale] of [[pt, 'pt-BR'], [en, 'en']] as const) {
+      const { html } = await renderDetail(slug, locale);
+      const ids = [
+        'detail-title', 'symptoms', 'assessment', 'audit-process', 'audit-stages', 'audit-receives',
+        'audit-potential', 'audit-excluded', 'detail-proofs', 'audit-about', 'audit-faq-title',
+      ];
+      const surfaces = ids.map(id => {
+        const opening = section(html, id).split('>')[0]!;
+        expect(opening).not.toBe('');
+        return /\bclass="[^"]*\bbg-surface\b/.test(opening);
+      });
+      expect(surfaces).toEqual(ids.map((_, index) => index % 2 === 1));
+    }
+  }
+}, 15000);
+
+it('links from the proof section to the other service details', async () => {
+  for (const [slug, locale] of [['sistemas-web', 'pt-BR'], ['web-systems', 'en']] as const) {
+    const { html } = await renderDetail(slug, locale);
+    const proof = section(html, 'detail-proofs');
+    const nav = proof.match(/<nav aria-labelledby="other-services-title"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    expect(nav).toContain(locale === 'en' ? 'Other services' : 'Outros serviços');
+    for (const other of detailSlugs(locale)) {
+      const href = detailFor(other, locale)!.href;
+      if (other === slug) expect(nav).not.toContain(`href="${href}"`);
+      else expect(nav).toContain(`href="${href}"`);
+    }
+  }
+});
+
+it('selects a closing card only for services with dedicated copy', () => {
+  expect(serviceClosingCtaPage('ai-app-audit')).toBe('audit');
+  expect(serviceClosingCtaPage('web-product')).toBe('web-product');
+  expect(serviceClosingCtaPage('blog')).toBe('services');
 });

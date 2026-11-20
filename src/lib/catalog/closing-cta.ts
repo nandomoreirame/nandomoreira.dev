@@ -2,10 +2,19 @@ import type { SalesService } from '../sales/catalog-schema';
 import type { Locale } from '../i18n/locale';
 import type { CatalogCollection } from './groups';
 
-type ServiceCtaPage = Exclude<SalesService['service'], 'ai-app-audit'>;
+const SERVICE_DETAIL_CTA_PAGES = [
+  'web-product',
+  'automation',
+  'ai-governance',
+  'website',
+] as const satisfies readonly SalesService['service'][];
+type ServiceCtaPage = (typeof SERVICE_DETAIL_CTA_PAGES)[number];
 
 /** Pages that close with a call to action in the page's own context. */
 export type ClosingCtaPage = CatalogCollection | 'sobre' | 'mcp' | 'now' | 'services' | 'audit' | ServiceCtaPage;
+
+export const serviceClosingCtaPage = (service: SalesService['service']): ClosingCtaPage =>
+  service === 'ai-app-audit' ? 'audit' : (SERVICE_DETAIL_CTA_PAGES.find(page => page === service) ?? 'services');
 
 interface ClosingCtaCopy {
   eyebrow: string;

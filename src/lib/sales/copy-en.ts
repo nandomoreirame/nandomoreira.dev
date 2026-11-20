@@ -275,6 +275,7 @@ export const SALES_COPY_EN: SalesCopy = {
     whatsapp: 'I prefer to talk on WhatsApp',
   },
   detail: {
+    otherServices: 'Other services',
     proofs: 'Proof of work',
     sample: {
       title: 'Illustrative report',

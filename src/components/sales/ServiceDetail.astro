@@ -1,7 +1,8 @@
 ---
+import { serviceClosingCtaPage } from '../../lib/catalog/closing-cta';
 import { AI_APP_AUDIT_SERVICE } from '../../lib/audit/offer';
 import type { Locale } from '../../lib/i18n/locale';
-import type { SalesService, ServiceDetail } from '../../lib/sales/catalog';
+import { servicesFor, type SalesService, type ServiceDetail } from '../../lib/sales/catalog';
 import { salesCopy } from '../../lib/sales/copy';
 import { proofCardsFor } from '../../lib/sales/proof-cards';
 import ProofStack from './ProofStack.astro';
@@ -26,6 +27,9 @@ const { locale, service } = Astro.props;
 const { detail } = service;
 const { detail: labels, hub } = salesCopy(locale);
 const proofs = detail.proofs ? await proofCardsFor(detail.proofs, locale) : [];
+const otherServices = proofs.length > 0
+  ? servicesFor(locale).filter(candidate => candidate.slug !== service.slug && candidate.href)
+  : [];
 const isAudit = service.service === AI_APP_AUDIT_SERVICE;
 const container = 'mx-auto flex w-full max-w-page flex-col gap-lg px-lg py-2xl lg:py-3xl';
 const groups = [
@@ -124,6 +128,16 @@ const groups = [
       <h2 id="detail-proofs" class="font-serif text-h1 text-foreground">{labels.proofs}</h2>
       <ProofStack {proofs} {locale} linkLabel={hub.proofs.viewCase} confidentialLabel={hub.proofs.confidentialLabel} />
       {detail.testimonial && <Testimonials {locale} slug={detail.testimonial} />}
+      {otherServices.length > 0 && (
+        <nav aria-labelledby="other-services-title" class="flex flex-col gap-sm">
+          <h3 id="other-services-title" class="text-h3 font-semibold text-foreground">{labels.otherServices}</h3>
+          <ul class="flex flex-wrap gap-sm">
+            {otherServices.map(other => (
+              <li><Button href={other.href} variant="secondary">{other.title}</Button></li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </div>
   </section>}
 
@@ -131,7 +145,7 @@ const groups = [
     <div class={container}><IllustrativeSample {locale} /></div>
   </section>}
 
-  <section aria-labelledby="audit-about" class="border-t border-border">
+  <section aria-labelledby="audit-about" class:list={['border-t border-border', proofs.length > 0 && 'bg-surface']}>
     <div class={container}>
       <div class="grid items-start gap-xl md:grid-cols-[minmax(0,1fr)_16rem] lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div class="flex max-w-measure flex-col gap-md">
@@ -147,7 +161,7 @@ const groups = [
   <FaqList {locale} id="audit-faq" items={detail.faq} title={labels.faq} eyebrow="" />
 
   <div class="mx-auto w-full max-w-page px-lg">
-    <ClosingCta page={service.service === AI_APP_AUDIT_SERVICE ? 'audit' : service.service} {locale} />
+    <ClosingCta page={serviceClosingCtaPage(service.service)} {locale} />
   </div>
 
   <div class="sticky bottom-0 z-10 border-t border-border bg-background px-lg pt-sm md:hidden" data-detail-cta>

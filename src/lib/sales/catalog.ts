@@ -477,7 +477,7 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
         },
         {
           question: "Quanto custa?",
-          answer: "O valor fechado da construção entra na proposta depois do desenho."
+          answer: "O desenho tem valor fechado depois da primeira conversa. O valor da construção entra na proposta depois do desenho."
         },
         {
           question: "Dá para começar pequeno?",
@@ -682,7 +682,7 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
         },
         {
           question: "Quanto custa?",
-          answer: "O valor fechado da primeira rotina vem depois do mapeamento."
+          answer: "O mapeamento tem valor fechado depois da primeira conversa. O valor da primeira rotina vem depois do mapeamento."
         },
         {
           question: "Como fico sabendo de falhas?",
@@ -885,7 +885,7 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
         },
         {
           question: "Quanto custa?",
-          answer: "O valor fechado vem depois da primeira conversa."
+          answer: "O valor fechado da imersão vem depois da primeira conversa."
         },
         {
           question: "O time participa da configuração?",
