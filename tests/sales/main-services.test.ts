@@ -56,15 +56,16 @@ describe('Services hub page', () => {
   it.each([
     ['/servicos', Services],
     ['/en/services', EnglishServices],
-  ] as const)('renders a text-only hero and uses the site corner stack on %s', async (path, page) => {
+  ] as const)('renders the interactive hero art and uses the site corner stack on %s', async (path, page) => {
     const html = await (
       await AstroContainer.create()
     ).renderToString(page, {
       request: new Request(`https://nandomoreira.dev${path}`),
     });
     const hero = html.match(/<section[^>]*aria-labelledby="hero-title"[\s\S]*?<\/section>/)?.[0];
-    expect(hero).not.toContain('data-parallax-root');
-    expect(hero).not.toContain('data-hero-art');
+    expect(hero).toContain('data-parallax-root');
+    expect(hero).toContain('data-hero-art');
+    expect(hero).toContain('data-parallax');
     expect(html).toContain('data-corner-actions');
     expect(html).toContain('data-back-to-top');
     expect(html).not.toContain('bg-whatsapp');

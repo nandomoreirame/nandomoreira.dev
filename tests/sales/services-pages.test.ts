@@ -108,7 +108,8 @@ describe('services hub redesign', () => {
     const html = await htmlOf();
     const hub = salesCopy('pt-BR').hub;
     expect(html).toContain(hub.hero.title);
-    expect(html).not.toMatch(/HeroArt|hero-art|hero-scenery/i);
+    expect(html).toContain('data-parallax-root');
+    expect(html).toContain('data-hero-art');
     const order = [
       'hero-title',
       'destaque-auditoria-title',
