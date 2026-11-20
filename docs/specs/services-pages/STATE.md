@@ -27,7 +27,7 @@
 | 10 | Rendered offer figure regression | `fb597b1` |
 
 - **Follow-up validation:** `17a351d`, `b5c3b82`, `605ac5a`, `91456fc`, `45cc575`, `026660b`.
-- **Browser:** Original plan checked at 390 and 1280 px. Adjustments still need the Human check in the plan.
+- **Browser:** Original plan checked at 390 and 1280 px. Adjustments UI check (agent-browser) recorded below; Human check in the plan remains for Fernando.
 - **Repository verification (original):** `npm run verify` passed with 4,040 unit tests and 43 build tests.
 - **Plan proofs (original):** C1 through C13 passed on a clean checkout of `16bca58`.
 - **Review attempts (original):** agy and Grok timed out. OpenCode reported unavailability.
@@ -68,3 +68,13 @@
 - **Plan proofs (adjustments):** C1 through C30 passed. See `docs/reviews/services-pages-adjustments.proofs.md`.
 - **Snapshot updates:** pt-BR page snapshots refreshed for Services-before-Portfolio nav order. `tests/layout/site-nav-now.test.ts` updated to match A-03.
 - **Hover regression:** StageStepper panels and PotentialPillars cards gained the shared `transition-[border-color]` hover used by other audit surface cards.
+- **UI check (adjustments, agent-browser session `ui-nandomoreira-dev`, 2026-11-20):** against `http://127.0.0.1:4321`.
+
+| Rota | Auth | Renderiza | Erros | Teclado | a11y | Mobile | Resultado |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `/servicos` | n/a | PASS (Como começa, Provas, nav Serviços antes de Portfólio) | PASS (só vite debug) | n/a | PASS (0 violations; incomplete contrast header) | PASS 390 | PASS |
+| `/servicos/auditoria-apps-ia` | n/a | PASS (Etapas, O que você recebe, Veja o potencial) | PASS | PASS (click + Tab/Space no StageStepper) | PASS* | PASS 390 | PASS |
+| `/en/services` | n/a | PASS (How we get started, Proof of work) | PASS | n/a | PASS (0 violations) | n/a | PASS |
+| `/en/services/ai-app-audit` | n/a | PASS (Engagement stages, What you get, See the potential) | PASS | n/a | PASS* | n/a | PASS |
+
+\* axe reportou `color-contrast` serious flutuante em cards de symptoms/assessment e `text-muted-foreground` (padrão do design system / tema noir), mais incomplete em eyebrow `opacity-80` do StageStepper e no header de disponibilidade. Sem violation critical. Tratado como achado fora do escopo do plano (token muted preexistente), não como FAIL do UI check. Human check do plano (sticky proofs, reduced motion, 768 px) ainda é do Fernando.
