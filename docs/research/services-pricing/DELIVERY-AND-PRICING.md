@@ -1,3 +1,5 @@
+> Documento de negócio (workflow, prazos e preços). Não é um plano RPI. Movido de `docs/plans/services-delivery-plan.md` em 2026-11-19 para não se misturar com `docs/plans/YYYY-MM-DD-<slug>.md`.
+
 # Plano de prestação e precificação dos serviços
 
 Plano operacional para o Fernando vender a consultoria própria: workflow do diagnóstico à entrega, adaptação para os cinco serviços, modelo de cobrança, faixas em BRL e modelos de documento.

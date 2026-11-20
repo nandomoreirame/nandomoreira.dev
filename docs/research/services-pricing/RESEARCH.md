@@ -1,6 +1,6 @@
 # Pesquisa: processo, cobrança e preço dos serviços de consultoria
 
-Base para o plano em `docs/plans/services-delivery-plan.md`. Serve para o Fernando precificar e descrever o workflow da auditoria de apps feitos com IA e, em seguida, dos demais serviços.
+Base para o plano em `docs/research/services-pricing/DELIVERY-AND-PRICING.md`. Serve para o Fernando precificar e descrever o workflow da auditoria de apps feitos com IA e, em seguida, dos demais serviços.
 
 - **Projeto:** `~/dev/projects/nandomoreira.dev`
 - **Data da coleta:** 19 de novembro de 2026, America/Sao_Paulo
