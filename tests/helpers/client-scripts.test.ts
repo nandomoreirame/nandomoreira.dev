@@ -7,6 +7,9 @@ import {
   TURNSTILE_MARKER,
   PALETTE_BUDGET_BYTES,
   PALETTE_MARKER,
+  STAGE_STEPPER_BUDGET_BYTES,
+  STAGE_STEPPER_MARKER,
+  STAGE_STEPPER_ROUTES,
   executableScripts,
   paletteChunkViolations,
   scriptViolations,
@@ -162,5 +165,23 @@ describe('theme boot exception (theme-modes, REQ-010)', () => {
     const bloated = `${THEME_BOOT_SCRIPT}/*${randomBytes(THEME_BOOT_BUDGET_BYTES * 2).toString('base64')}*/`;
     const [violation] = scriptViolations([{ route: '/', scripts: [bloated] }]);
     expect(violation).toMatch(/^\/: theme boot is \d+ B gzip, budget 512$/);
+  });
+});
+
+describe('stage stepper script exception', () => {
+  const body = `document.querySelectorAll('[${STAGE_STEPPER_MARKER}]').forEach(root => root.addEventListener('click', () => {}));`;
+
+  it('allows the stage stepper script on the audit pages within budget', () => {
+    const pages = [...STAGE_STEPPER_ROUTES].map(route => ({ route, scripts: [body] }));
+    expect(pages).toHaveLength(2);
+    expect(scriptViolations(pages)).toEqual([]);
+    expect(STAGE_STEPPER_BUDGET_BYTES).toBe(512);
+  });
+
+  it('rejects the stage stepper script on other routes and over budget', () => {
+    expect(scriptViolations([{ route: '/servicos', scripts: [body] }])).toHaveLength(1);
+    const bloated = `${body};${randomBytes(1200).toString('hex')}`;
+    const [route] = [...STAGE_STEPPER_ROUTES];
+    expect(scriptViolations([{ route, scripts: [bloated] }])).toHaveLength(1);
   });
 });

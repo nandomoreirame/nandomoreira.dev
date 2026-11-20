@@ -64,6 +64,16 @@ export const scriptViolations = (pages: PageScripts[]): string[] =>
           ? [`${route}: audio preview is ${size} B gzip, budget ${NOW_PREVIEW_BUDGET_BYTES}`]
           : [];
       }
+      // Seventh named exception (services-pages REQ-027): stage stepper on audit pages only.
+      if (script.includes(STAGE_STEPPER_MARKER)) {
+        if (!STAGE_STEPPER_ROUTES.has(route)) {
+          return [`${route}: stage stepper outside the audit detail pages`];
+        }
+        const size = gzipSync(script).length;
+        return size > STAGE_STEPPER_BUDGET_BYTES
+          ? [`${route}: stage stepper is ${size} B gzip, budget ${STAGE_STEPPER_BUDGET_BYTES}`]
+          : [];
+      }
       if (!script.includes(SITE_CONTROLS_MARKER)) return [`${route}: script outside the allowlist`];
       // The controls cover the whole site since 2026-10-08: any page may carry it.
       const problems: string[] = [];
@@ -87,6 +97,11 @@ export const TURNSTILE_BUDGET_BYTES = 512;
 /** Third named exception (docs/specs/command-palette, D1): an on-demand chunk, never a page script. */
 export const PALETTE_MARKER = 'data-command-palette';
 export const PALETTE_BUDGET_BYTES = 4096;
+
+/** Seventh named exception (docs/specs/services-pages, REQ-027): stage stepper on audit pages. */
+export const STAGE_STEPPER_MARKER = 'data-stage-stepper';
+export const STAGE_STEPPER_BUDGET_BYTES = 512;
+export const STAGE_STEPPER_ROUTES = new Set(['/servicos/auditoria-apps-ia', '/en/services/ai-app-audit']);
 
 export const paletteChunkViolations = (chunks: Array<{ file: string; body: string }>): string[] =>
   chunks
