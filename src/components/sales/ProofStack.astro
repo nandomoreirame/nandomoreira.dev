@@ -26,32 +26,32 @@ const { proofs, linkLabel, confidentialLabel } = Astro.props;
       <li
         data-proof-card
         style={`--i: ${index}`}
-        class="grid gap-lg rounded-xl border border-border bg-foreground p-lg text-background md:grid-cols-2 md:items-center"
+        class="grid gap-lg rounded-xl border border-border bg-surface-elevated p-lg text-foreground md:grid-cols-2 md:items-center"
       >
         <div class="order-2 flex flex-col gap-md md:order-1">
           <div class="flex flex-wrap gap-sm">
             <span
               data-proof-pill
-              class="rounded-full border border-background/30 px-sm py-xs font-mono text-micro uppercase tracking-eyebrow text-background"
+              class="rounded-full border border-border px-sm py-xs font-mono text-caption uppercase tracking-eyebrow text-muted-foreground"
             >
               {proof.tag}
             </span>
             {proof.confidential && (
               <span
                 data-proof-confidential
-                class="inline-flex items-center gap-xs rounded-full border border-background/30 px-sm py-xs font-mono text-micro uppercase tracking-eyebrow text-background"
+                class="inline-flex items-center gap-xs rounded-full border border-border px-sm py-xs font-mono text-caption uppercase tracking-eyebrow text-muted-foreground"
               >
                 <Icon name="lucide:lock" class="size-3" aria-hidden="true" />
                 {confidentialLabel}
               </span>
             )}
           </div>
-          <h3 class="font-serif text-h1 font-normal text-pretty text-background">{proof.title}</h3>
-          <p class="max-w-measure text-body text-background/80">{proof.text}</p>
+          <h3 class="font-serif text-h1 font-normal text-pretty text-foreground">{proof.title}</h3>
+          <p class="max-w-measure text-body text-muted-foreground">{proof.text}</p>
           <a
             href={proof.href}
             data-proof-link
-            class="inline-flex min-h-11 w-fit items-center rounded-full bg-background px-md text-body font-semibold text-foreground hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            class="inline-flex min-h-11 w-fit items-center rounded-full bg-foreground px-md text-body font-semibold text-background hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             {linkLabel}
           </a>
@@ -59,7 +59,7 @@ const { proofs, linkLabel, confidentialLabel } = Astro.props;
         <div
           data-proof-art
           aria-hidden="true"
-          class="order-1 overflow-hidden rounded-lg bg-primary/20 p-md md:order-2"
+          class="order-1 overflow-hidden rounded-lg bg-background p-md md:order-2"
           set:html={proof.art}
         />
       </li>
@@ -77,10 +77,24 @@ const { proofs, linkLabel, confidentialLabel } = Astro.props;
   }
 
   @supports (animation-timeline: view()) {
+    @keyframes proof-stack-recede {
+      from {
+        scale: 1;
+        translate: 0 0;
+      }
+
+      to {
+        scale: 0.97;
+        translate: 0 -0.5rem;
+      }
+    }
+
     @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
       [data-proof-card] {
-        scale: calc(1 - (var(--i) * 0.015));
         transform-origin: center top;
+        animation: proof-stack-recede linear both;
+        animation-timeline: view();
+        animation-range: cover 35% cover 85%;
       }
     }
   }

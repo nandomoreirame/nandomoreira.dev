@@ -31,12 +31,7 @@ const panelId = (index: number) => `${idPrefix}-panel-${index}`;
             data-stage-button
             aria-expanded={index === 0 ? 'true' : 'false'}
             aria-controls={panelId(index)}
-            class:list={[
-              'flex min-h-11 w-full flex-col gap-sm rounded-md border px-md py-md text-left transition-[border-color] duration-(--duration-base) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
-              index === 0
-                ? 'border-primary bg-foreground text-background'
-                : 'border-border bg-surface text-foreground hover:border-border-strong',
-            ]}
+            class="flex min-h-11 w-full flex-col gap-sm rounded-md border border-border bg-surface px-md py-md text-left text-foreground transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-expanded:border-primary aria-expanded:bg-foreground aria-expanded:text-background aria-expanded:hover:border-primary"
           >
             <span class="flex items-center justify-between gap-sm">
               <span class="font-mono text-small uppercase tracking-eyebrow opacity-80">{labelFor(index)}</span>
