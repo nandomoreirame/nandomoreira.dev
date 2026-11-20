@@ -16,10 +16,18 @@ const stageStep = item.extend({
 
 const detailSchema = z.object({
   hero: z.object({ title: z.string().min(1), lead: z.string().min(1), cta: z.string().min(1) }),
-  anatomy: z.array(item.extend({ note: z.string().min(1) })).length(4),
+  anatomy: z.array(item.extend({ note: z.string().min(1) })).length(4).optional(),
   fit: z.array(item).length(4),
   included: z.array(item).min(1),
-  addons: z.array(item).min(1),
+  addons: z.array(item).min(1).optional(),
+  labels: z
+    .object({
+      included: z.string().min(1),
+      excluded: z.string().min(1),
+      potentialLead: z.string().min(1),
+    })
+    .optional(),
+  proofs: z.array(z.string().regex(/^[a-z0-9-]+$/)).min(1).max(3).optional(),
   underTheHood: z.array(z.string().min(1)).min(1),
   comparison: z
     .object({
