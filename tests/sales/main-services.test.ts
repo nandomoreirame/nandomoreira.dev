@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import EnglishServices from '../../src/pages/en/services/index.astro';
 import Services from '../../src/pages/servicos/index.astro';
 import { inventedNumbersIn, visibleText } from '../helpers/invented-numbers';
+import { servicesFor } from '../../src/lib/sales/catalog';
+import { renderHub } from '../helpers/services-pages-render';
 import { ptLeftovers } from '../helpers/pt-leftovers';
 
 const ORDER = [
@@ -107,4 +109,14 @@ describe('Services hub page', () => {
     });
     expect(html).toMatch(/<dialog[^>]*id="quote-dialog"[^>]*open/);
   });
+});
+
+it('links every hub card to its detail page', async () => {
+  for (const locale of ['pt-BR', 'en'] as const) {
+    const html = await renderHub(locale);
+    for (const service of servicesFor(locale)) {
+      expect(service.href).toBeTruthy();
+      expect(html).toContain(`href="${service.href}"`);
+    }
+  }
 });
