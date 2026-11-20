@@ -69,6 +69,11 @@ describe('buildAiIndex', () => {
       'https://nandomoreira.dev/sobre/agora',
       'https://nandomoreira.dev/releases',
       'https://nandomoreira.dev/releases/17',
+      'https://nandomoreira.dev/en/services/ai-app-audit',
+      'https://nandomoreira.dev/en/services/web-systems',
+      'https://nandomoreira.dev/en/services/ai-data-automation',
+      'https://nandomoreira.dev/en/services/ai-governance',
+      'https://nandomoreira.dev/en/services/websites-stores',
     ]);
   });
 

@@ -1,4 +1,9 @@
 import { expect, it } from 'vitest';
+import { buildAgentsMd } from '../../src/lib/aeo/agents-md';
+import { buildAiIndex } from '../../src/lib/aeo/ai-index';
+import { buildLlmsFullTxt } from '../../src/lib/aeo/llms-full-txt';
+import { buildLlmsTxt } from '../../src/lib/aeo/llms-txt';
+import { getProfile } from '../../src/lib/content';
 import { sitemapEntries } from '../../src/lib/aeo/sitemap';
 import { staticCounterpart } from '../../src/lib/i18n/routes';
 import { ogPages } from '../../src/lib/og/pages';
@@ -67,3 +72,16 @@ it('emits Service and FAQPage JSON-LD on detail pages', async () => {
     }
   }
 }, 15000);
+
+it('lists the detail pages in the machine indexes', async () => {
+  const site = new URL('https://nandomoreira.dev');
+  const input = { site, profile: await getProfile('en'), projects: [] };
+  const textIndexes = [buildLlmsTxt(input), buildLlmsFullTxt(input), buildAgentsMd(input)];
+  const jsonIndex = buildAiIndex(input);
+  for (const slug of detailSlugs('en')) {
+    const { title, summary, href } = detailFor(slug, 'en')!;
+    const url = new URL(href!, site).href;
+    for (const index of textIndexes) expect(index).toContain(`[${title}](${url}): ${summary}`);
+    expect(jsonIndex.entries).toContainEqual({ type: 'page', title, summary, url });
+  }
+});

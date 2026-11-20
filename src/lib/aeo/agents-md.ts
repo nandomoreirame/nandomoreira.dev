@@ -4,6 +4,7 @@ import { BUDGETS, INTERESTS, SERVICES } from '../hire/schema';
 import type { Locale } from '../i18n/locale';
 import { casePath } from '../i18n/paths';
 import { MCP_TOOLS } from '../mcp/catalog';
+import { serviceIndexLinks } from './service-index';
 import { absoluteUrl } from './urls';
 
 type LocalizedProject = Project & { locale?: Locale };
@@ -36,6 +37,8 @@ export const buildAgentsMd = ({ site, profile, projects = [] }: Input): string =
       : `/portfolio/${service.caseSlug}`;
     lines.push(`- **${service.title}** — ${service.description} Proof: ${absoluteUrl(site, proofPath)}`);
   }
+
+  lines.push('', '## Service detail pages', '', ...serviceIndexLinks(site));
 
   lines.push(
     '',

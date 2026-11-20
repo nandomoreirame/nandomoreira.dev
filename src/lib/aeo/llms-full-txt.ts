@@ -5,6 +5,7 @@ import { collectionOfBlock } from '../catalog/groups';
 import { casePath, postPath } from '../i18n/paths';
 import type { Locale } from '../i18n/locale';
 import { formatMachineRoute, MACHINE_ROUTES } from './llms-txt';
+import { serviceIndexLinks } from './service-index';
 import { absoluteUrl } from './urls';
 
 type LocalizedProject = Project & { locale?: Locale };
@@ -74,6 +75,8 @@ export const buildLlmsFullTxt = ({ site, profile, projects, posts = [] }: Input)
     lines.push(`- **${service.title}**: ${singleLine(service.description)}`);
     lines.push(`  Proof: ${caseUrl}`);
   }
+
+  lines.push('', '## Service detail pages', '', ...serviceIndexLinks(site));
 
   lines.push('', '## Work history', '');
 

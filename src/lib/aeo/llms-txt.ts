@@ -3,6 +3,7 @@ import type { Profile } from '../../content/schemas/profile';
 import type { Project } from '../../content/schemas/project';
 import { casePath, postPath } from '../i18n/paths';
 import type { Locale } from '../i18n/locale';
+import { serviceIndexLinks } from './service-index';
 import { absoluteUrl } from './urls';
 
 type LocalizedProject = Project & { locale?: Locale };
@@ -45,7 +46,7 @@ const itemPostUrl = (site: URL, post: LocalizedPost): string =>
 
 /** Format follows the llms.txt convention: H1, blockquote summary, H2 sections. */
 export const buildLlmsTxt = ({ site, profile, projects, posts = [] }: Input): string => {
-  const lines: string[] = [`# ${profile.name}`, '', `> ${profile.headline}. ${profile.bio}`, '', '## Projects', ''];
+  const lines: string[] = [`# ${profile.name}`, '', `> ${profile.headline}. ${profile.bio}`, '', '## Services', '', ...serviceIndexLinks(site), '', '## Projects', ''];
 
   for (const project of projects) {
     lines.push(`- [${project.title}](${projectUrl(site, project)}): ${project.summary}`);

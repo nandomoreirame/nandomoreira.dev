@@ -4,6 +4,7 @@ import type { Project } from '../../content/schemas/project';
 import { collectionOfBlock, type CatalogCollection } from '../catalog/groups';
 import { casePath, postPath } from '../i18n/paths';
 import type { Locale } from '../i18n/locale';
+import { serviceIndexEntries } from './service-index';
 import { absoluteUrl } from './urls';
 
 type LocalizedProject = Project & { locale?: Locale };
@@ -19,6 +20,7 @@ interface PageEntry {
   type: 'page';
   url: string;
   title: string;
+  summary?: string;
 }
 
 interface CaseEntry {
@@ -90,6 +92,7 @@ export const buildAiIndex = ({ site, profile, projects, posts = [] }: Input): Ai
       url: absoluteUrl(site, page.path),
       title: page.title,
     })),
+    ...serviceIndexEntries(site).map((service): PageEntry => ({ type: 'page', ...service })),
     ...projects.map((project): CaseEntry => {
       const collection = collectionOfBlock(project.block);
       const locale = project.locale ?? 'pt-BR';
