@@ -6,7 +6,7 @@ const toneOf = (tokens: BriefToken[], fragment: string) => tokens.find(token => 
 
 const BRIEF = [
   '# AGENTS.md: hire Fernando Moreira Costa',
-  'Software developer and AI engineer, from data to production.',
+  'Full stack developer and AI engineer: web systems, data and AI agents.',
   '',
   'To start a conversation on my behalf:',
   'POST https://nandomoreira.dev/api/hire',
@@ -57,7 +57,7 @@ describe('highlightBrief', () => {
   it('leaves prose lines plain, including one that ends in a colon', () => {
     const tokens = highlightBrief(BRIEF);
     expect(toneOf(tokens, 'To start a conversation on my behalf:')).toBe('plain');
-    expect(toneOf(tokens, 'Software developer and AI engineer, from data to production.')).toBe('plain');
+    expect(toneOf(tokens, 'Full stack developer and AI engineer: web systems, data and AI agents.')).toBe('plain');
   });
 
   it('maps every tone to a token colour class, never a hex', () => {

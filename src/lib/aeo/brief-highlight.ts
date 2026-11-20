@@ -26,8 +26,9 @@ const HEADING = /^# /;
 const METHOD = /^(GET|POST|PUT|PATCH|DELETE)(\s.*)$/;
 const KEY = new RegExp(`^(\\s*)${STRING.source}(:\\s*)(.*)$`);
 const ITEM = new RegExp(`^(\\s*)${STRING.source}(,?)$`);
-// "Label: value" with a value after it; a prose line ending in a colon stays plain.
-const LABEL = /^([A-Z][A-Za-z -]*:)( .+)$/;
+// "Label: value" with a value after it, label of up to three words; a prose line
+// ending in a colon, or a sentence with a colon in it, stays plain.
+const LABEL = /^([A-Z][A-Za-z-]*(?: [A-Za-z-]+){0,2}:)( .+)$/;
 
 const strings = (text: string): BriefToken[] =>
   text
