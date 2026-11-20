@@ -7,7 +7,7 @@ import { routeFor } from '../../lib/i18n/routes';
 import StatusDot from './StatusDot.astro';
 
 /** The availability box shared by /contato and /now: status eyebrow, then the detail.
-    While I take work, the whole box links to /contato with an invitation headline. */
+    While I take work, the whole box links to /servicos with an invitation headline. */
 interface Props {
   status: Availability['status'];
   detail: string;
@@ -24,7 +24,7 @@ const linked = status !== 'closed';
 const Tag = linked ? 'a' : 'div';
 const label = availabilityLabel(status, locale);
 const cta = availabilityCta(locale);
-const href = routeFor('/contato', locale);
+const href = routeFor('/servicos', locale);
 // no-underline! and text-foreground! beat the [&_a] rules of a Prose parent (/now).
 const interactive =
   'group no-underline! text-foreground! transition-[border-color,background-color] duration-(--duration-fast) ease-out border-border-strong hover:border-primary hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
