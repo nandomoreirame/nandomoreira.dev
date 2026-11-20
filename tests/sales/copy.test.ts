@@ -98,11 +98,11 @@ describe('SALES_COPY', () => {
     expect(`${SALES_COPY.toolsHeader.title} ${SALES_COPY.toolsHeader.lead}`).not.toMatch(jargon);
   });
 
-  it('shows only the four approved projects', () => {
+  // BragStack left on 2026-11-20 (discontinued, SPEC A-07, Q11 A).
+  it('shows only the three approved projects', () => {
     expect(SALES_COPY.projects.map(project => project.slug)).toEqual([
       'encantos-brincantes',
       'portfoliosnap',
-      'bragstack',
       'mousai',
     ]);
   });

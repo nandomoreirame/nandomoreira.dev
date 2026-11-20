@@ -16,7 +16,6 @@ describe('salesProjects', () => {
     expect(projects.map(project => project.slug)).toEqual([
       'encantos-brincantes',
       'portfoliosnap',
-      'bragstack',
       'mousai',
     ]);
     expect(projects.find(project => project.slug === 'mousai')).toMatchObject({
@@ -29,10 +28,10 @@ describe('salesProjects', () => {
 });
 
 describe('ProjectShowcase', () => {
-  it('shows four projects with real screenshots and alt text', async () => {
+  it('shows three projects with real screenshots and alt text', async () => {
     const html = await render(ProjectShowcase);
     expect(html).toContain('id="projetos"');
-    expect(html.match(/<img/g)).toHaveLength(4);
+    expect(html.match(/<img/g)).toHaveLength(3);
     expect(html).not.toMatch(/<img(?![^>]*alt="[^"]+")/);
   });
 });

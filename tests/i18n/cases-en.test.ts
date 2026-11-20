@@ -8,6 +8,8 @@ import { getAllProjects } from '../../src/lib/content';
 import { clientPattern } from '../helpers/confidential-clients';
 
 const BATCHES: string[] = [
+  'ai-dev-framework',
+  'operations-console',
   'bragstack',
   'croonos',
   'mousai',
@@ -39,7 +41,12 @@ const BATCHES: string[] = [
 ];
 
 /** Professional-batch cases with confidential: true (REQ-017). */
-const CONFIDENTIAL_BATCH = ['data-insights-platform', 'financial-normalization'] as const;
+const CONFIDENTIAL_BATCH = [
+  'data-insights-platform',
+  'financial-normalization',
+  'operations-console',
+  'ai-dev-framework',
+] as const;
 
 const clientNameFromDisk = (slug: string): string | undefined => {
   const source = readFileSync(join('src/content/projects', `${slug}.md`), 'utf8');

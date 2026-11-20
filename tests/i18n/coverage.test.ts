@@ -8,6 +8,8 @@ import { markdownIn } from '../helpers/markdown-pairs';
  */
 const CASES = [
   'abracce',
+  'ai-dev-framework',
+  'operations-console',
   'amnesia-claude-code',
   'atelie-eh-pique',
   'bragstack',
@@ -76,8 +78,9 @@ const POSTS = [
 const translated = (dir: string) => new Set(markdownIn(dir).map(file => file.field('translationOf')));
 
 describe('initial translation coverage (REQ-012)', () => {
-  it('lists 28 cases and the 33 non-archived posts of 2026-11-12', () => {
-    expect(CASES).toHaveLength(28);
+  // 30 since 2026-11-20: the operations console and the AI framework joined (services proof cases).
+  it('lists 30 cases and the 33 non-archived posts of 2026-11-12', () => {
+    expect(CASES).toHaveLength(30);
     expect(POSTS).toHaveLength(33);
   });
 

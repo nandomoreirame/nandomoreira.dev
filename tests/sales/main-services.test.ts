@@ -32,11 +32,11 @@ describe('Services hub page', () => {
     expect(ptHtml).toContain('data-quote-service="web-product"');
     const ptCards = ptHtml.match(/<section id="servicos"[\s\S]*?<\/section>/)?.[0] ?? '';
     expect(ptCards).not.toContain('Ver o trabalho que prova');
-    expect(ptCards).not.toContain('/portfolio/bragstack');
+    expect(ptCards).not.toContain('/portfolio/operations-console');
     const ptProofs = ptHtml.match(/<section[^>]*aria-labelledby="provas-title"[\s\S]*?<\/section>/)?.[0] ?? '';
-    expect(ptProofs).toContain('/portfolio/bragstack');
+    expect(ptProofs).toContain('/portfolio/operations-console');
     expect(ptProofs).toContain('/portfolio/financial-normalization');
-    expect(ptProofs).toContain('/lab/amnesia-claude-code');
+    expect(ptProofs).toContain('/portfolio/ai-dev-framework');
     expect(ptProofs).toContain('/portfolio/encantos-brincantes');
 
     const enHtml = await container.renderToString(EnglishServices, {
@@ -47,9 +47,9 @@ describe('Services hub page', () => {
     const cards = enHtml.match(/<section id="servicos"[\s\S]*?<\/section>/)?.[0] ?? '';
     expect(cards).not.toContain('See the work that proves it');
     expect(cards).not.toContain('Ver o trabalho que prova');
-    expect(cards).not.toContain('/en/portfolio/bragstack');
+    expect(cards).not.toContain('/en/portfolio/operations-console');
     const enProofs = enHtml.match(/<section[^>]*aria-labelledby="provas-title"[\s\S]*?<\/section>/)?.[0] ?? '';
-    expect(enProofs).toContain('/en/portfolio/bragstack');
+    expect(enProofs).toContain('/en/portfolio/operations-console');
     expect(ptLeftovers(enHtml)).toEqual([]);
   });
 

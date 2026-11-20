@@ -97,7 +97,7 @@ services:
       For anyone who needs to take a product off the whiteboard without
       staffing a whole team. Interface, backend, database and infrastructure,
       from opportunity to production, with the test written before the code.
-    caseSlug: bragstack
+    caseSlug: operations-console
   - title: AI and data in production
     description: |
       For anyone with data arriving in different formats and manual process
@@ -109,7 +109,7 @@ services:
       For teams that already use coding agents, but with no standard or
       control. An AI-assisted development flow with mandatory TDD, quality
       gates and executable security guardrails.
-    caseSlug: amnesia-claude-code
+    caseSlug: ai-dev-framework
 availability:
   status: open
   detail: Open to fixed-scope projects and to new senior roles, full-time or contractor.

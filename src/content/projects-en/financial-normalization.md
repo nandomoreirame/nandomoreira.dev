@@ -11,8 +11,8 @@ decisions: |
   rule enters as an adapter and not as a branch in the core. Single-purpose
   Python API, with the frontend in a separate repository.
 outcome: |
-  In production at Liquid AI, over the datasets of more than 20 real
-  estate developers. The interval between receiving a dataset and
+  Delivered to production in the Liquid AI pipeline, over the datasets of
+  more than 20 real estate developers. The interval between receiving a dataset and
   delivering it pre-normalized into the pipeline dropped from about five
   days to up to 30 minutes, and a suite of more than 4,800 test cases
   (unit, integration, regression and parity) protects every transformation

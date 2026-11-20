@@ -197,12 +197,6 @@ export const SALES_COPY = {
       alt: 'Tela do PortfolioSnap com o registro de atividades de uma turma',
     },
     {
-      slug: 'bragstack',
-      kind: 'Aplicativo web com Firebase',
-      text: 'Registro de conquistas profissionais em poucos toques, organizado pela inteligência artificial.',
-      alt: 'Tela inicial do BragStack, aplicativo de registro de conquistas',
-    },
-    {
       slug: 'mousai',
       kind: 'Produto web',
       text: 'Mural de referências visuais para artistas, compartilhado por um código curto.',
@@ -411,9 +405,9 @@ export const SALES_COPY = {
       confidentialLabel: 'Confidencial',
       cases: [
         {
-          slug: 'bragstack',
+          slug: 'operations-console',
           tag: 'Produto web',
-          text: 'Aplicativo para registrar conquistas profissionais em poucos toques, organizado por IA.',
+          text: 'Painel interno que virou a fonte da verdade da operação de bases de clientes.',
         },
         {
           slug: 'financial-normalization',
@@ -421,9 +415,9 @@ export const SALES_COPY = {
           text: 'Serviço que prepara bases financeiras de vários clientes, com testes protegendo cada mudança.',
         },
         {
-          slug: 'amnesia-claude-code',
+          slug: 'ai-dev-framework',
           tag: 'Governança de IA',
-          text: 'Memória persistente e previsível para o Claude Code: o resultado é o mesmo em toda execução.',
+          text: 'Fluxo de desenvolvimento com IA, com teste antes do código e portões de qualidade.',
         },
         {
           slug: 'encantos-brincantes',

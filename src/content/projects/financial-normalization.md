@@ -12,8 +12,8 @@ decisions: |
   incorporadora entrar como adaptador e não como ramificação no núcleo. API
   Python de propósito único, com o frontend em repositório separado.
 outcome: |
-  Em produção na Liquid AI, sobre as bases de mais de 20 incorporadoras. O
-  intervalo entre receber uma base e entregá-la pré-normalizada na pipeline
+  Entregue em produção na esteira da Liquid AI, sobre as bases de mais de 20
+  incorporadoras. O intervalo entre receber uma base e entregá-la pré-normalizada na pipeline
   caiu de cerca de cinco dias para até 30 minutos, e uma suíte de mais de 4.800
   casos de teste (unitários, integração, regressão e paridade) protege cada
   mudança de transformação contra quebra silenciosa. O código e os nomes das

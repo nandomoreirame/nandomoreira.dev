@@ -290,7 +290,7 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
       'Testes automatizados desde o início',
       'Código documentado e seu',
     ],
-    caseSlug: 'bragstack',
+    caseSlug: 'operations-console',
   },
   {
     slug: 'ia-dados-automacao',
@@ -322,7 +322,7 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
       'Memória e contexto compartilhados',
       'Revisão independente antes de entregar',
     ],
-    caseSlug: 'amnesia-claude-code',
+    caseSlug: 'ai-dev-framework',
   },
   {
     slug: 'sites-lojas-virtuais',

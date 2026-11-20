@@ -98,7 +98,7 @@ services:
       Para quem precisa tirar um produto do papel sem montar um time inteiro.
       Interface, backend, banco e infraestrutura, da oportunidade à produção,
       com teste escrito antes do código.
-    caseSlug: bragstack
+    caseSlug: operations-console
   - title: IA e dados em produção
     description: |
       Para quem tem dado chegando em formatos diferentes e processo manual
@@ -110,7 +110,7 @@ services:
       Para times que já usam agentes de código, mas sem padrão nem controle.
       Um fluxo de desenvolvimento assistido por IA com TDD obrigatório,
       portões de qualidade e guard-rails de segurança executáveis.
-    caseSlug: amnesia-claude-code
+    caseSlug: ai-dev-framework
 availability:
   status: open
   detail: Aberto a projetos de escopo fechado e a novas posições sêniores, CLT ou PJ.

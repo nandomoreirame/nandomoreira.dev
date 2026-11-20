@@ -14,9 +14,9 @@ describe('5-service catalog', () => {
     expect(SALES_SERVICES.map(s => s.service)).toEqual(CORE);
     expect(SALES_SERVICES_EN.map(s => s.service)).toEqual(CORE);
     expect(SALES_SERVICES.slice(1).map(s => s.caseSlug)).toEqual([
-      'bragstack',
+      'operations-console',
       'financial-normalization',
-      'amnesia-claude-code',
+      'ai-dev-framework',
       'encantos-brincantes',
     ]);
     expect(detailSlugs('pt-BR')).toEqual(['auditoria-apps-ia']);

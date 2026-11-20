@@ -180,12 +180,6 @@ export const SALES_COPY_EN: SalesCopy = {
       alt: 'PortfolioSnap screen with activity records for a class',
     },
     {
-      slug: 'bragstack',
-      kind: 'Web app with Firebase',
-      text: 'Professional achievements logged in a few taps and organized by AI.',
-      alt: 'BragStack home screen, an achievement logging app',
-    },
-    {
       slug: 'mousai',
       kind: 'Web product',
       text: 'A visual reference board for artists, shared through a short code.',
@@ -382,9 +376,9 @@ export const SALES_COPY_EN: SalesCopy = {
       confidentialLabel: 'Confidential',
       cases: [
         {
-          slug: 'bragstack',
+          slug: 'operations-console',
           tag: 'Web product',
-          text: 'An app for logging professional wins in a few taps, organised by AI.',
+          text: 'Internal console that became the source of truth for client data operations.',
         },
         {
           slug: 'financial-normalization',
@@ -392,9 +386,9 @@ export const SALES_COPY_EN: SalesCopy = {
           text: 'A service that prepares financial datasets for several clients, with tests protecting every change.',
         },
         {
-          slug: 'amnesia-claude-code',
+          slug: 'ai-dev-framework',
           tag: 'AI governance',
-          text: 'Persistent, predictable memory for Claude Code: the same result on every run.',
+          text: 'AI-assisted development flow with tests first and quality gates.',
         },
         {
           slug: 'encantos-brincantes',
