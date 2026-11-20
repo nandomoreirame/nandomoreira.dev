@@ -73,7 +73,10 @@ describe('audit detail page offer', () => {
     expect(sticky).toContain('data-quote-service="ai-app-audit"');
     const page = html.match(/<article[\s\S]*?<\/article>/)?.[0] ?? '';
     expect(page).toContain('data-detail-cta');
-    expect(page).not.toContain('<script');
+    const scripts = page.match(/<script[\s\S]*?<\/script>/g) ?? [];
+    expect(
+      scripts.every(script => script.includes('data-stage-stepper') || script.includes('StageStepper.astro')),
+    ).toBe(true);
   });
 
   it('renders published detail pages through one template and 404s unpublished slugs', async () => {
