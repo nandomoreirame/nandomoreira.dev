@@ -12,18 +12,20 @@ export const renderHub = async (locale: Locale = 'pt-BR'): Promise<string> =>
     ),
   });
 
-export const renderAudit = async (locale: Locale = 'pt-BR'): Promise<string> => {
+export const renderDetail = async (slug: string, locale: Locale = 'pt-BR') => {
   const en = locale === 'en';
+  const base = en ? '/en/services' : '/servicos';
   const response = await (
     await AstroContainer.create()
   ).renderToResponse(en ? EnDetail : Detail, {
-    params: { slug: en ? 'ai-app-audit' : 'auditoria-apps-ia' },
-    request: new Request(
-      en ? 'https://nandomoreira.dev/en/services/ai-app-audit' : 'https://nandomoreira.dev/servicos/auditoria-apps-ia',
-    ),
+    params: { slug },
+    request: new Request(`https://nandomoreira.dev${base}/${slug}`),
   });
-  return response.text();
+  return { status: response.status, html: await response.text() };
 };
+
+export const renderAudit = async (locale: Locale = 'pt-BR'): Promise<string> =>
+  (await renderDetail(locale === 'en' ? 'ai-app-audit' : 'auditoria-apps-ia', locale)).html;
 
 export const section = (html: string, labelledBy: string): string =>
   html.match(new RegExp(`<section[^>]*aria-labelledby="${labelledBy}"[\\s\\S]*?</section>`))?.[0] ?? '';

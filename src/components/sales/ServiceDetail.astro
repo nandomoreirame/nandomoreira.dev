@@ -25,7 +25,7 @@ const isAudit = service.service === AI_APP_AUDIT_SERVICE;
 const container = 'mx-auto flex w-full max-w-page flex-col gap-lg px-lg py-2xl lg:py-3xl';
 const groups = [
   { id: 'symptoms', heading: labels.fit, items: detail.fit, surface: true },
-  { id: 'assessment', heading: labels.included, items: detail.included, surface: false },
+  { id: 'assessment', heading: detail.labels?.included ?? labels.included, items: detail.included, surface: false },
 ];
 ---
 
@@ -86,14 +86,14 @@ const groups = [
     <PotentialPillars
       id="audit-potential"
       title={labels.potential.title}
-      lead={labels.potential.lead}
+      lead={detail.labels?.potentialLead ?? labels.potential.lead}
       pillars={detail.potential}
     />
   )}
 
   {detail.excluded && <section aria-labelledby="audit-excluded" class="border-t border-border bg-surface">
     <div class={container}>
-      <h2 id="audit-excluded" class="font-serif text-h1 text-foreground">{labels.excluded}</h2>
+      <h2 id="audit-excluded" class="font-serif text-h1 text-foreground">{detail.labels?.excluded ?? labels.excluded}</h2>
       <ul class="grid gap-lg md:grid-cols-3">
         {detail.excluded.map(item => (
           <li data-excluded-item class="flex flex-col gap-sm rounded-md border border-border bg-background p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">

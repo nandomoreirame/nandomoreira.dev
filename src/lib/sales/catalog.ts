@@ -24,6 +24,11 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
     ],
     href: '/servicos/auditoria-apps-ia',
     detail: {
+      labels: {
+        included: 'O que eu verifico no diagnóstico',
+        excluded: 'O que o diagnóstico não inclui',
+        potentialLead: 'O diagnóstico existe para você decidir com informação, antes de contratar qualquer correção.',
+      },
       hero: {
         title: 'O app funciona. Isso ainda não diz se ele está seguro.',
         lead: 'Eu reviso login, dados, chaves, pagamentos e publicação. Você recebe um diagnóstico escrito, uma conversa de apresentação e uma proposta de correção, se quiser seguir.',

@@ -126,7 +126,7 @@ describe('audit potential section', () => {
     const { detail } = detailFor('auditoria-apps-ia')!;
     const labels = salesCopy('pt-BR').detail;
     expect(block).toContain(labels.potential.title);
-    expect(block).toContain(labels.potential.lead);
+    expect(block).toContain(detail.labels!.potentialLead);
     expect(count(block, /data-pillar/g)).toBe(3);
     for (const pillar of detail.potential!) {
       expect(block).toContain(pillar.title);

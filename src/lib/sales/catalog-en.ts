@@ -20,6 +20,11 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
     ],
     href: '/en/services/ai-app-audit',
     detail: {
+      labels: {
+        included: 'What I assess',
+        excluded: 'What the assessment excludes',
+        potentialLead: 'The assessment exists so you decide with information, before you hire any repair.',
+      },
       hero: {
         title: 'The app works. That alone doesn’t tell you whether it’s secure.',
         lead: 'I review sign-in, data, credentials, payments and deployment. You get a written assessment, a walkthrough and a repair proposal if you want to proceed.',
