@@ -9,6 +9,9 @@ import StageStepper from './StageStepper.astro';
 import DeliverablesList from './DeliverablesList.astro';
 import PotentialPillars from './PotentialPillars.astro';
 import Button from '../ui/Button.astro';
+import FaqList from './FaqList.astro';
+import ClosingCta from '../catalog/ClosingCta.astro';
+import { Icon } from 'astro-icon/components';
 
 interface Props {
   locale: Locale;
@@ -18,99 +21,120 @@ interface Props {
 const { locale, service } = Astro.props;
 const { detail } = service;
 const labels = salesCopy(locale).detail;
+const isAudit = service.service === AI_APP_AUDIT_SERVICE;
+const container = 'mx-auto flex w-full max-w-page flex-col gap-lg px-lg py-2xl lg:py-3xl';
 const groups = [
-  { id: 'symptoms', heading: labels.fit, items: detail.fit },
-  { id: 'assessment', heading: labels.included, items: detail.included },
+  { id: 'symptoms', heading: labels.fit, items: detail.fit, surface: true },
+  { id: 'assessment', heading: labels.included, items: detail.included, surface: false },
 ];
 ---
 
-<article class="mx-auto max-w-page">
-  <section aria-labelledby="detail-title" class="flex flex-col gap-lg px-lg py-2xl lg:py-3xl">
-    <h1 id="detail-title" class="max-w-narrow font-serif text-display text-pretty text-foreground">{detail.hero.title}</h1>
-    <p class="text-lead text-muted-foreground">{detail.hero.lead}</p>
-    {detail.offerFacts && <dl class="grid gap-md border-y border-border py-lg md:grid-cols-3">
-      {detail.offerFacts.map(({ label, value }) => (
-        <div>
-          <dt class="font-semibold text-foreground">{label}</dt>
-          <dd class="mt-xs text-body text-muted-foreground">{value}</dd>
-        </div>
-      ))}
-    </dl>}
-    <div><Button arrow command="show-modal" commandfor="quote-dialog" quoteService={service.service}>{detail.hero.cta}</Button></div>
+<article>
+  <section aria-labelledby="detail-title">
+    <div class={container}>
+      <h1 id="detail-title" class="max-w-narrow font-serif text-display text-pretty text-foreground">{detail.hero.title}</h1>
+      <p class="max-w-measure text-lead text-muted-foreground">{detail.hero.lead}</p>
+      {detail.offerFacts && <dl class="grid gap-md border-y border-border py-lg md:grid-cols-3">
+        {detail.offerFacts.map(({ label, value }) => (
+          <div>
+            <dt class="font-semibold text-foreground">{label}</dt>
+            <dd class="mt-xs text-body text-muted-foreground">{value}</dd>
+          </div>
+        ))}
+      </dl>}
+      <div><Button arrow command="show-modal" commandfor="quote-dialog" quoteService={service.service}>{detail.hero.cta}</Button></div>
+    </div>
   </section>
 
-    {groups.map(({ id, heading, items }) => (
-      <section aria-labelledby={id} class="border-t border-border px-lg py-xl">
+  {groups.map(({ id, heading, items, surface }) => (
+    <section aria-labelledby={id} class:list={['border-t border-border', surface && 'bg-surface']}>
+      <div class={container}>
         <h2 id={id} class="font-serif text-h1 text-foreground">{heading}</h2>
-        <ul class="mt-lg grid gap-lg sm:grid-cols-2">
+        <ul class="grid gap-lg sm:grid-cols-2">
           {items.map(({ title, text }) => (
-            <li class="rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
+            <li class:list={['rounded-md border border-border p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong', surface ? 'bg-background' : 'bg-surface']}>
               <h3 class="text-h3 font-semibold text-foreground">{title}</h3>
               <p class="mt-xs text-body text-muted-foreground">{text}</p>
             </li>
           ))}
         </ul>
-      </section>
-    ))}
+      </div>
+    </section>
+  ))}
 
-    {detail.workflow && <section aria-labelledby="audit-process" class="border-t border-border bg-surface px-lg py-xl">
+  {detail.workflow && <section aria-labelledby="audit-process" class="border-t border-border bg-surface">
+    <div class={container}>
       <h2 id="audit-process" class="font-serif text-h1 text-foreground">{labels.workflow}</h2>
-      <div class="mt-lg">
-        <ProcessColumns steps={detail.workflow} stageLabel={labels.stageLabel} />
-      </div>
-    </section>}
+      <ProcessColumns steps={detail.workflow} stageLabel={labels.stageLabel} />
+    </div>
+  </section>}
 
-    {detail.stages && <section aria-labelledby="audit-stages" class="border-t border-border px-lg py-xl">
+  {detail.stages && <section aria-labelledby="audit-stages" class="border-t border-border">
+    <div class={container}>
       <h2 id="audit-stages" class="font-serif text-h1 text-foreground">{labels.stages}</h2>
-      <div class="mt-lg">
-        <StageStepper stages={detail.stages} stageLabel={labels.stageLabel} idPrefix="audit-stage" />
-      </div>
-    </section>}
+      <StageStepper stages={detail.stages} stageLabel={labels.stageLabel} idPrefix="audit-stage" />
+    </div>
+  </section>}
 
-    {detail.deliverables && (
-      <DeliverablesList id="audit-receives" title={labels.receives} items={detail.deliverables} />
-    )}
+  {detail.deliverables && (
+    <DeliverablesList id="audit-receives" title={labels.receives} items={detail.deliverables}>
+      {isAudit && <IllustrativeSample {locale} />}
+    </DeliverablesList>
+  )}
 
-    {detail.potential && (
-      <PotentialPillars
-        id="audit-potential"
-        title={labels.potential.title}
-        lead={labels.potential.lead}
-        pillars={detail.potential}
-      />
-    )}
+  {detail.potential && (
+    <PotentialPillars
+      id="audit-potential"
+      title={labels.potential.title}
+      lead={labels.potential.lead}
+      pillars={detail.potential}
+    />
+  )}
 
-    {detail.excluded && <section aria-labelledby="audit-excluded" class="border-t border-border bg-surface px-lg py-xl">
+  {detail.excluded && <section aria-labelledby="audit-excluded" class="border-t border-border bg-surface">
+    <div class={container}>
       <h2 id="audit-excluded" class="font-serif text-h1 text-foreground">{labels.excluded}</h2>
-      <ul class="mt-md list-disc space-y-xs pl-lg text-muted-foreground">
-        {detail.excluded.map(text => <li>{text}</li>)}
-      </ul>
-    </section>}
-
-    {service.service === AI_APP_AUDIT_SERVICE && <IllustrativeSample {locale} />}
-
-    <section aria-labelledby="audit-about" class="border-t border-border px-lg py-xl">
-      <h2 id="audit-about" class="font-serif text-h1 text-foreground">{labels.about}</h2>
-      <div class="mt-md flex max-w-measure flex-col gap-md">
-        {detail.underTheHood.map(text => <p class="text-body text-muted-foreground">{text}</p>)}
-        <a class="w-fit text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href={labels.rpiHref}>{labels.rpiLink}</a>
-      </div>
-    </section>
-
-    <section aria-labelledby="audit-faq" class="border-t border-border px-lg py-xl">
-      <h2 id="audit-faq" class="font-serif text-h1 text-foreground">{labels.faq}</h2>
-      <div class="mt-md flex max-w-measure flex-col gap-sm">
-        {detail.faq.map(({ question, answer }) => (
-          <details class="rounded-md border border-border-strong bg-surface">
-            <summary class="min-h-11 cursor-pointer px-md py-sm text-body text-foreground focus-visible:outline-2 focus-visible:outline-primary">{question}</summary>
-            <p class="px-md pb-md text-body text-muted-foreground">{answer}</p>
-          </details>
+      <ul class="grid gap-lg md:grid-cols-3">
+        {detail.excluded.map(item => (
+          <li data-excluded-item class="flex flex-col gap-sm rounded-md border border-border bg-background p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
+            <div class="flex items-center justify-between gap-sm">
+              <Icon name={item.icon} class="size-6 text-muted-foreground" aria-hidden="true" />
+              <span class="inline-flex items-center gap-xs rounded-full border border-border px-sm py-xs font-mono text-micro uppercase tracking-eyebrow text-muted-foreground">
+                <Icon name="lucide:circle-slash" class="size-3" aria-hidden="true" />{labels.excludedTag}
+              </span>
+            </div>
+            <h3 class="text-h3 font-semibold text-foreground">{item.title}</h3>
+            <p class="text-body text-muted-foreground">{item.text}</p>
+          </li>
         ))}
+      </ul>
+    </div>
+  </section>}
+
+  {isAudit && !detail.deliverables && <section aria-label={labels.sample.title} class="border-t border-border">
+    <div class={container}><IllustrativeSample {locale} /></div>
+  </section>}
+
+  <section aria-labelledby="audit-about" class="border-t border-border">
+    <div class={container}>
+      <div class="grid items-start gap-xl md:grid-cols-[minmax(0,1fr)_16rem] lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div class="flex max-w-measure flex-col gap-md">
+          <h2 id="audit-about" class="font-serif text-h1 text-foreground">{labels.about}</h2>
+          {detail.underTheHood.map(text => <p class="text-body text-muted-foreground">{text}</p>)}
+          <a class="w-fit text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href={labels.rpiHref}>{labels.rpiLink}</a>
+        </div>
+        <img data-about-photo src="/servicos/fernando.webp" alt={salesCopy(locale).about.photoAlt} width="480" height="480" loading="lazy" decoding="async" class="aspect-square w-48 rounded-md border border-primary object-cover object-top md:w-full" />
       </div>
-    </section>
+    </div>
+  </section>
 
+  <FaqList {locale} id="audit-faq" items={detail.faq} title={labels.faq} eyebrow="" />
 
-  <div class="sticky bottom-0 z-10 border-t border-border bg-background px-lg pt-sm md:static md:py-lg" data-detail-cta>
+  <div class="mx-auto w-full max-w-page px-lg">
+    <ClosingCta page={isAudit ? 'audit' : 'services'} {locale} />
+  </div>
+
+  <div class="sticky bottom-0 z-10 border-t border-border bg-background px-lg pt-sm md:hidden" data-detail-cta>
     <Button arrow command="show-modal" commandfor="quote-dialog" quoteService={service.service}>{detail.hero.cta}</Button>
   </div>
 </article>

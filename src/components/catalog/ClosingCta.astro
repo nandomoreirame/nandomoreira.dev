@@ -15,7 +15,7 @@ const { page, locale = 'pt-BR' } = Astro.props;
 const copy = closingCta(page, locale);
 const quoteLabel = salesCopy(locale).ctaButton;
 const href = copy.toServices ? routeFor('/servicos', locale) : routeFor('/contato', locale);
-const headingId = page === 'services' ? 'orcamento-heading' : undefined;
+const headingId = page === 'services' || page === 'audit' ? 'orcamento-heading' : undefined;
 ---
 
 <Card as="section" aria-labelledby={headingId} class="my-3xl flex flex-col gap-lg p-xl lg:flex-row lg:items-center lg:justify-between">
@@ -26,7 +26,7 @@ const headingId = page === 'services' ? 'orcamento-heading' : undefined;
   </div>
   <div class="flex flex-col gap-sm sm:flex-row">
     {copy.quoteOnly ? (
-      <Button variant="primary" command="show-modal" commandfor="quote-dialog" arrow>{copy.button}</Button>
+      <Button variant="primary" command="show-modal" commandfor="quote-dialog" quoteService={copy.quoteService} arrow>{copy.button}</Button>
     ) : (
       <Button href={href} variant="primary" arrow>{copy.button}</Button>
     )}

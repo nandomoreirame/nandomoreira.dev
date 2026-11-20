@@ -67,7 +67,7 @@ describe('ServiceDetail offer fields', () => {
         faq: [{ question: 'A correção entra?', answer: 'Não. É contratada à parte.' }],
         workflow: [{ title: 'Conversa', text: '30 minutos, sem custo.' }],
         offerFacts: [{ label: 'A partir de', value: 'R$ 5.900' }],
-        excluded: ['Teste de invasão', 'Correção do código'],
+        excluded: [{ icon: 'lucide:shield-off', title: 'Teste de invasão', text: 'Fora do diagnóstico.' }],
         stages: [
           { title: 'Diagnóstico', text: 'Relatório e apresentação.' },
           { title: 'Correção', text: 'Só do que for aprovado.' },

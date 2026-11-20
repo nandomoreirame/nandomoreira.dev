@@ -81,7 +81,7 @@ describe('closing CTA', () => {
   });
 
   it('gives every other page its own title and a button to /contato', () => {
-    const { sobre: _sameAsPortfolio, portfolio: services, services: _servicesPage, ...others } = CLOSING_CTA;
+    const { sobre: _sameAsPortfolio, portfolio: services, services: _servicesPage, audit: _auditPage, ...others } = CLOSING_CTA;
     const titles = [services, ...Object.values(others)].map(copy => copy.title);
     expect(new Set(titles).size).toBe(titles.length);
     expect(services.text).not.toMatch(/[\u2013\u2014]/);

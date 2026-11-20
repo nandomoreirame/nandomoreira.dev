@@ -189,7 +189,24 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
           summary: 'O relatório é seu, mesmo que outra pessoa faça a correção.',
         },
       ],
-      excluded: ['Teste de invasão', 'Revisão completa de custos de nuvem', 'Correção do código'],
+      // Draft reasons, pending Lex review (A-08).
+      excluded: [
+        {
+          icon: 'lucide:shield-off',
+          title: 'Teste de invasão',
+          text: 'Eu leio o código e a configuração, sem simular ataques. Para isso, contrate uma equipe de segurança.',
+        },
+        {
+          icon: 'lucide:receipt',
+          title: 'Revisão completa de custos de nuvem',
+          text: 'Eu não analiso a fatura inteira da nuvem. Para isso, faça uma revisão dedicada de custos.',
+        },
+        {
+          icon: 'lucide:wrench',
+          title: 'Correção do código',
+          text: 'O diagnóstico entrega o relatório, não as correções. A correção é contratada à parte, e o relatório é seu mesmo que outra pessoa corrija.',
+        },
+      ],
       stages: [
         {
           title: 'Diagnóstico',

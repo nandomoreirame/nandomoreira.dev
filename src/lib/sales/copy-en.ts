@@ -301,6 +301,7 @@ export const SALES_COPY_EN: SalesCopy = {
     },
     stageLabel: 'Step',
     excluded: 'What the assessment excludes',
+    excludedTag: 'Out of scope',
     about: 'Who handles the work',
     faq: 'Frequently asked questions',
     rpiLink: 'Read about my RPI workflow',

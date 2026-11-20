@@ -330,6 +330,7 @@ export const SALES_COPY = {
     },
     stageLabel: 'Etapa',
     excluded: 'O que o diagnóstico não inclui',
+    excludedTag: 'Fora do escopo',
     about: 'Quem faz o trabalho',
     faq: 'Dúvidas frequentes',
     rpiLink: 'Leia sobre meu processo com RPI',

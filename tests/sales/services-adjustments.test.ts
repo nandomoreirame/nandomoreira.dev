@@ -50,7 +50,8 @@ describe('process columns', () => {
 
   it('stacks process columns below lg with decorative connectors', async () => {
     const { html, method } = await renderColumns();
-    expect(html).toContain('lg:grid-cols-4');
+    expect(html).toContain('lg:flex-row');
+    expect(html).not.toContain('lg:grid-cols-4');
     const arrows = html.match(/<[^>]*data-step-arrow[^>]*>/g) ?? [];
     expect(arrows).toHaveLength(method.steps.length - 1);
     for (const arrow of arrows) expect(arrow).toContain('aria-hidden="true"');

@@ -30,7 +30,10 @@ const detailSchema = z.object({
     .optional(),
   workflow: z.array(workflowStep).optional(),
   offerFacts: z.array(z.object({ label: z.string().min(1), value: z.string().min(1) })).optional(),
-  excluded: z.array(z.string().min(1)).optional(),
+  excluded: z
+    .array(z.object({ icon: z.string().min(1), title: z.string().min(1), text: z.string().min(1) }))
+    .min(1)
+    .optional(),
   stages: z.array(stageStep).optional(),
   deliverables: z.array(z.string().min(1)).min(4).optional(),
   potential: z

@@ -10,16 +10,19 @@ interface Props {
 const { id, title, items } = Astro.props;
 ---
 
-<section aria-labelledby={id} class="border-t border-border bg-surface px-lg py-xl">
-  <h2 id={id} class="font-serif text-h1 text-foreground">{title}</h2>
-  <ul data-deliverables class="mt-lg grid gap-sm md:grid-cols-2">
-    {
-      items.map(item => (
-        <li class="flex items-start gap-sm text-body text-foreground">
-          <Icon name="lucide:check" class="mt-xs size-4 shrink-0 text-primary" aria-hidden="true" />
-          <span>{item}</span>
-        </li>
-      ))
-    }
-  </ul>
+<section aria-labelledby={id} class="border-t border-border bg-surface">
+  <div class="mx-auto flex w-full max-w-page flex-col gap-lg px-lg py-2xl lg:py-3xl">
+    <h2 id={id} class="font-serif text-h1 text-foreground">{title}</h2>
+    <ul data-deliverables class="grid gap-sm md:grid-cols-2">
+      {
+        items.map(item => (
+          <li class="flex items-start gap-sm text-body text-foreground">
+            <Icon name="lucide:check" class="mt-xs size-4 shrink-0 text-primary" aria-hidden="true" />
+            <span>{item}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <slot />
+  </div>
 </section>

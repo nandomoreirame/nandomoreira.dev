@@ -20,47 +20,49 @@ const labelFor = (index: number) => `${stageLabel} ${String(index + 1).padStart(
 
 <ol
   data-process-columns
-  class="grid grid-cols-1 gap-xl lg:grid-cols-4 lg:gap-md"
+  class="flex flex-col gap-sm lg:flex-row lg:items-stretch lg:gap-sm"
 >
   {
     steps.map((step, index) => (
-      <li data-process-step class="relative flex flex-col gap-md rounded-md border border-border bg-background">
-        <div class="flex items-center justify-between gap-sm rounded-t-md bg-primary px-md py-sm text-primary-foreground">
-          <span class="font-mono text-small uppercase tracking-eyebrow">{labelFor(index)}</span>
-          {step.icon && <Icon name={step.icon} class="size-5 shrink-0" aria-hidden="true" />}
-        </div>
-        <div class="flex flex-1 flex-col gap-md px-md pb-md">
-          <div class="flex flex-col gap-xs">
-            <h3 class="text-h3 font-semibold text-foreground">{step.title}</h3>
-            {step.text && <p class="text-body text-muted-foreground">{step.text}</p>}
+      <Fragment>
+        <li data-process-step class="flex flex-col gap-md rounded-md border border-border bg-background lg:min-w-0 lg:flex-1">
+          <div data-step-header class="flex items-center justify-between gap-sm rounded-t-md border-b border-primary/30 bg-primary/10 px-md py-sm text-primary">
+            <span class="font-mono text-small uppercase tracking-eyebrow">{labelFor(index)}</span>
+            {step.icon && <Icon name={step.icon} class="size-5 shrink-0" aria-hidden="true" />}
           </div>
-          {step.points && step.points.length > 0 && (
-            <ul class="flex flex-col gap-sm">
-              {step.points.map(point => (
-                <li class="flex items-start gap-sm text-small text-foreground">
-                  <Icon name="lucide:check" class="mt-xs size-4 shrink-0 text-primary" aria-hidden="true" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-          {step.summary && (
-            <blockquote class="mt-auto border-s-2 border-s-primary ps-md font-serif text-body text-muted-foreground">
-              {step.summary}
-            </blockquote>
-          )}
-        </div>
+          <div class="flex flex-1 flex-col gap-md px-md pb-md">
+            <div class="flex flex-col gap-xs">
+              <h3 class="text-h3 font-semibold text-foreground">{step.title}</h3>
+              {step.text && <p class="text-body text-muted-foreground">{step.text}</p>}
+            </div>
+            {step.points && step.points.length > 0 && (
+              <ul class="flex flex-col gap-sm">
+                {step.points.map(point => (
+                  <li class="flex items-start gap-sm text-small text-foreground">
+                    <Icon name="lucide:check" class="mt-xs size-4 shrink-0 text-primary" aria-hidden="true" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {step.summary && (
+              <blockquote class="mt-auto border-s-2 border-s-primary ps-md font-serif text-body text-muted-foreground">
+                {step.summary}
+              </blockquote>
+            )}
+          </div>
+        </li>
         {index < steps.length - 1 && (
-          <span
+          <li
             data-step-arrow
             aria-hidden="true"
-            class="pointer-events-none absolute left-1/2 top-full z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-primary lg:left-full lg:top-1/2 lg:translate-x-0 lg:-translate-y-1/2"
+            class="flex shrink-0 items-center justify-center py-xs text-primary lg:w-12 lg:py-0"
           >
-            <Icon name="lucide:arrow-down" class="size-5 lg:hidden" />
-            <Icon name="lucide:arrow-right" class="size-5 hidden lg:block" />
-          </span>
+            <Icon name="lucide:arrow-down" class="size-6 lg:hidden" />
+            <Icon name="lucide:arrow-right" class="size-6 hidden lg:block" />
+          </li>
         )}
-      </li>
+      </Fragment>
     ))
   }
 </ol>

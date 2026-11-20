@@ -189,7 +189,24 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
           summary: 'The report is yours, even if someone else does the repair.',
         },
       ],
-      excluded: ['Penetration testing', 'A full cloud cost review', 'Code repairs'],
+      // Draft reasons, pending Lex review (A-08).
+      excluded: [
+        {
+          icon: 'lucide:shield-off',
+          title: 'Penetration testing',
+          text: 'I read the code and the configuration, without simulated attacks. For that, hire a security team.',
+        },
+        {
+          icon: 'lucide:receipt',
+          title: 'A full cloud cost review',
+          text: 'Your whole cloud bill stays outside the assessment. For that, get a dedicated cost review.',
+        },
+        {
+          icon: 'lucide:wrench',
+          title: 'Code repairs',
+          text: 'The assessment delivers the report, not the repairs. Repairs are a separate contract, and the report is yours even if someone else does them.',
+        },
+      ],
       stages: [
         {
           title: 'Assessment',

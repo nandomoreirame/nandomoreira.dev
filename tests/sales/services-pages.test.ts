@@ -45,7 +45,7 @@ describe('audit detail page offer', () => {
       expect(html).toContain(stage.title);
     }
     for (const item of pt.detail.excluded ?? []) {
-      expect(html).toContain(item);
+      expect(html).toContain(item.title);
     }
     expect(html).toContain(pt.detail.hero.cta);
     expect(html).toContain('commandfor="quote-dialog"');

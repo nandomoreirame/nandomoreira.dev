@@ -35,7 +35,8 @@ describe('card hover on the sales pages', () => {
       params: { slug: 'auditoria-apps-ia' },
       request: new Request('https://nandomoreira.dev/servicos/auditoria-apps-ia'),
     });
-    const list = cards(html);
+    // The standard closing CTA card (A-02) is static on every page, so the check stops before it.
+    const list = cards(html.slice(0, html.indexOf('aria-labelledby="orcamento-heading"')));
     expect(list.length).toBeGreaterThanOrEqual(6);
     for (const card of list) {
       expect(card, card).toContain('hover:border-border-strong');

@@ -21,35 +21,37 @@ const panelId = (index: number) => `${idPrefix}-panel-${index}`;
 ---
 
 <div data-stage-stepper class="flex flex-col gap-lg">
-  <div class="grid grid-cols-1 gap-md md:grid-cols-[repeat(auto-fit,minmax(0,1fr))] md:items-stretch">
+  <div class="flex flex-col gap-sm md:flex-row md:items-stretch md:gap-sm">
     {
       stages.map((stage, index) => (
-        <div class="relative flex flex-col">
-          <button
-            type="button"
-            id={buttonId(index)}
-            data-stage-button
-            aria-expanded={index === 0 ? 'true' : 'false'}
-            aria-controls={panelId(index)}
-            class="flex min-h-11 w-full flex-col gap-sm rounded-md border border-border bg-surface px-md py-md text-left text-foreground transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            <span class="flex items-center justify-between gap-sm">
-              <span class="font-mono text-small uppercase tracking-eyebrow opacity-80">{labelFor(index)}</span>
-              {stage.icon && <Icon name={stage.icon} class="size-5 shrink-0" aria-hidden="true" />}
-            </span>
-            <span class="text-h3 font-semibold">{stage.title}</span>
-          </button>
+        <Fragment>
+          <div class="flex flex-col md:min-w-0 md:flex-1">
+            <button
+              type="button"
+              id={buttonId(index)}
+              data-stage-button
+              aria-expanded={index === 0 ? 'true' : 'false'}
+              aria-controls={panelId(index)}
+              class="flex min-h-11 w-full flex-1 flex-col gap-sm rounded-md border border-border bg-surface px-md py-md text-left text-foreground transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <span class="flex items-center justify-between gap-sm">
+                <span class="font-mono text-small uppercase tracking-eyebrow opacity-80">{labelFor(index)}</span>
+                {stage.icon && <Icon name={stage.icon} class="size-5 shrink-0" aria-hidden="true" />}
+              </span>
+              <span class="text-h3 font-semibold">{stage.title}</span>
+            </button>
+          </div>
           {index < stages.length - 1 && (
-            <span
+            <div
               data-step-arrow
               aria-hidden="true"
-              class="pointer-events-none absolute left-1/2 top-full z-10 flex -translate-x-1/2 -translate-y-1/2 text-primary md:left-full md:top-1/2 md:translate-x-0 md:-translate-y-1/2"
+              class="pointer-events-none flex shrink-0 items-center justify-center py-xs text-primary md:w-12 md:py-0"
             >
-              <Icon name="lucide:arrow-down" class="size-5 md:hidden" />
-              <Icon name="lucide:arrow-right" class="size-5 hidden md:block" />
-            </span>
+              <Icon name="lucide:arrow-down" class="size-6 md:hidden" />
+              <Icon name="lucide:arrow-right" class="size-6 hidden md:block" />
+            </div>
           )}
-        </div>
+        </Fragment>
       ))
     }
   </div>
