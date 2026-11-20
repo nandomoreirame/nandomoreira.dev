@@ -27,7 +27,8 @@ describe('stepper styles', () => {
   });
 
   it('ties the active stage look to aria-expanded instead of the first index', () => {
-    expect(stepper).toMatch(/aria-expanded:(?:border-primary|bg-foreground)/);
+    expect(stepper).toMatch(/\[data-stage-button\]\[aria-expanded=['"]true['"]\]/);
+    expect(stepper).toMatch(/background-color:\s*var\(--color-foreground\)/);
     expect(stepper).not.toMatch(/index\s*===\s*0\s*\?\s*'border-primary bg-foreground/);
   });
 });

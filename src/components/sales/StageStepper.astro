@@ -31,7 +31,7 @@ const panelId = (index: number) => `${idPrefix}-panel-${index}`;
             data-stage-button
             aria-expanded={index === 0 ? 'true' : 'false'}
             aria-controls={panelId(index)}
-            class="flex min-h-11 w-full flex-col gap-sm rounded-md border border-border bg-surface px-md py-md text-left text-foreground transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-expanded:border-primary aria-expanded:bg-foreground aria-expanded:text-background aria-expanded:hover:border-primary"
+            class="flex min-h-11 w-full flex-col gap-sm rounded-md border border-border bg-surface px-md py-md text-left text-foreground transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <span class="flex items-center justify-between gap-sm">
               <span class="font-mono text-small uppercase tracking-eyebrow opacity-80">{labelFor(index)}</span>
@@ -89,6 +89,16 @@ const panelId = (index: number) => `${idPrefix}-panel-${index}`;
 </script>
 
 <style>
+  [data-stage-button][aria-expanded='true'] {
+    border-color: var(--color-primary);
+    background-color: var(--color-foreground);
+    color: var(--color-background);
+  }
+
+  [data-stage-button][aria-expanded='true']:hover {
+    border-color: var(--color-primary);
+  }
+
   @media (scripting: none) {
     [data-stage-panel][hidden] {
       display: block;
