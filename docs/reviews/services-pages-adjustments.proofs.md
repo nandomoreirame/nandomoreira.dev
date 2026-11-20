@@ -1,8 +1,8 @@
 # Proofs: services-pages-adjustments
 
-- **Commit:** a9e5641c37eab34e5a6478dde99e577327ad3441
-- **Tree:** dirty (src/components/sales/PotentialPillars.astro, src/components/sales/StageStepper.astro, tests/__snapshots__/about.pt.html, tests/__snapshots__/case-forja.pt.html, tests/__snapshots__/contact.pt.html, tests/__snapshots__/home.pt.html, tests/__snapshots__/lab.pt.html, tests/__snapshots__/mcp.pt.html, tests/__snapshots__/now.pt.html, tests/__snapshots__/portfolio.pt.html, tests/__snapshots__/post-fluxo-rpi.pt.html, tests/__snapshots__/posts.pt.html, tests/__snapshots__/privacy.pt.html, tests/__snapshots__/setup.pt.html, tests/layout/site-nav-now.test.ts)
-- **Result:** FAIL
+- **Commit:** 7494d291600504be4977d82c2c26cfa1cb4c3ef8
+- **Tree:** clean
+- **Result:** PASS
 
 | Check | Requirements | Proof | Status |
 | --- | --- | --- | --- |
@@ -42,44 +42,44 @@
 ### run unit (exit 0)
 
 ```text
- ✓ tests/sales/contact.test.ts > isReachableContact > rejects ada@ 2ms
- ✓ tests/sales/contact.test.ts > isReachableContact > rejects ada@example 1ms
- ✓ tests/sales/contact.test.ts > isReachableContact > rejects ada @example.com 0ms
- ✓ tests/sales/contact.test.ts > isReachableContact > rejects     0ms
- ✓ tests/sales/contact.test.ts > isReachableContact > rejects 91234-5678 4ms
- ✓ tests/sales/contact.test.ts > isReachableContact > rejects +55 11 91234-5678 9 0ms
- ✓ tests/sales/contact.test.ts > isReachableContact > rejects 11 9123a-5678 0ms
- ✓ tests/sales/contact.test.ts > isReachableContact > rejects 55119123456789 0ms
- ✓ tests/sales/services-adjustments-css.test.ts > stepper styles > keeps stepper panels open without scripting and removes motion when reduced 8ms
- ✓ tests/sales/services-adjustments-css.test.ts > proof stack styles > stacks proof cards with sticky only without reduced motion 2ms
- ✓ tests/catalog/catalog-page.test.ts > /projetos > permanently redirects to the portfolio listing 6ms
- ✓ tests/sales/approved-offer-texts.test.ts > approved offer texts > allowlists published offer figures and rejects other amounts 5ms
- ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/bragstack to the portfolio, with its markdown too 4ms
- ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/croonos to the portfolio, with its markdown too 1ms
+ ✓ tests/helpers/pt-leftovers.test.ts > ptMarkerCount > still ignores allowlisted names and non-visible text 0ms
+ ✓ tests/catalog/links.test.ts > visibleLinks > shows both links when the project has both 4ms
+ ✓ tests/catalog/links.test.ts > visibleLinks > omits the repo link entirely when the repository is private 3ms
+ ✓ tests/catalog/links.test.ts > visibleLinks > omits the live link when there is no deployed version 1ms
+ ✓ tests/catalog/links.test.ts > visibleLinks > never emits an entry with an empty href, which would render a dead anchor 0ms
+ ✓ tests/catalog/links.test.ts > visibleLinks > treats undefined the same as null 0ms
+ ✓ tests/catalog/links.test.ts > visibleLinks > labels each link with meaningful text, never "clique aqui" 1ms
+ ✓ tests/catalog/links.test.ts > visibleLinks > leads with the running project and follows with the source 1ms
+ ✓ tests/catalog/links.test.ts > visibleLinks > keeps the source link secondary even when it is the only one 1ms
+ ✓ tests/catalog/links.test.ts > visibleLinks > routes case links through /go when a base is given 1ms
+ ✓ tests/catalog/catalog-page.test.ts > /projetos > permanently redirects to the portfolio listing 2ms
+ ✓ tests/catalog/not-found.test.ts > 404 handling > ships a 404 page 2ms
+ ✓ tests/catalog/not-found.test.ts > 404 handling > keeps the page out of the index 1ms
+ ✓ tests/catalog/not-found.test.ts > 404 handling > sends visitors back to the catalogue instead of a dead end 0ms
+ ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/bragstack to the portfolio, with its markdown too 2ms
+ ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/croonos to the portfolio, with its markdown too 0ms
  ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/mousai to the portfolio, with its markdown too 0ms
  ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/portfoliosnap to the portfolio, with its markdown too 0ms
- ✓ tests/catalog/live-host.test.ts > liveHost > drops the protocol, www and the path 2ms
- ✓ tests/catalog/live-host.test.ts > liveHost > keeps any other subdomain 0ms
- ✓ tests/catalog/live-host.test.ts > liveHost > returns undefined for no URL or an invalid one 0ms
- ✓ tests/catalog/not-found.test.ts > 404 handling > ships a 404 page 4ms
- ✓ tests/catalog/not-found.test.ts > 404 handling > keeps the page out of the index 1ms
- ✓ tests/catalog/not-found.test.ts > 404 handling > sends visitors back to the catalogue instead of a dead end 1ms
- ✓ tests/sales/i18n-slugs.test.ts > English sales slugs > maps the five services once in both directions 5ms
- ✓ tests/sales/i18n-slugs.test.ts > English sales slugs > rejects unknown slug nope 0ms
+ ✓ tests/sales/i18n-slugs.test.ts > English sales slugs > maps the five services once in both directions 7ms
+ ✓ tests/sales/i18n-slugs.test.ts > English sales slugs > rejects unknown slug nope 1ms
  ✓ tests/sales/i18n-slugs.test.ts > English sales slugs > rejects unknown slug __proto__ 0ms
  ✓ tests/sales/i18n-slugs.test.ts > English sales slugs > rejects unknown slug constructor 0ms
  ✓ tests/sales/i18n-slugs.test.ts > English sales slugs > rejects unknown slug toString 0ms
  ✓ tests/sales/i18n-slugs.test.ts > English sales slugs > rejects unknown slug  0ms
- ✓ tests/helpers/reviewer-leaks.test.ts > reviewerLeaks > names every built file that carries the reviewer 3ms
- ✓ tests/sales/ssr-routes.test.ts > sales routes render on demand > has its own page for /servicos, rendered on the server 3ms
- ✓ tests/sales/middleware.test.ts > middleware wiring for the retired sales host > asks salesRouting what to do with each request 3ms
+ ✓ tests/sales/middleware.test.ts > middleware wiring for the retired sales host > asks salesRouting what to do with each request 7ms
  ✓ tests/sales/middleware.test.ts > middleware wiring for the retired sales host > answers a permanent redirect for the old address 1ms
  ✓ tests/sales/middleware.test.ts > middleware wiring for the retired sales host > no longer rewrites through next() 1ms
- ✓ tests/sales/stage-stepper.test.ts > stage stepper > shows one panel and sets aria-expanded on activation 19ms
+ ✓ tests/catalog/live-host.test.ts > liveHost > drops the protocol, www and the path 10ms
+ ✓ tests/catalog/live-host.test.ts > liveHost > keeps any other subdomain 1ms
+ ✓ tests/catalog/live-host.test.ts > liveHost > returns undefined for no URL or an invalid one 1ms
+ ✓ tests/sales/approved-offer-texts.test.ts > approved offer texts > allowlists published offer figures and rejects other amounts 9ms
+ ✓ tests/sales/ssr-routes.test.ts > sales routes render on demand > has its own page for /servicos, rendered on the server 4ms
+ ✓ tests/helpers/reviewer-leaks.test.ts > reviewerLeaks > names every built file that carries the reviewer 5ms
+ ✓ tests/sales/stage-stepper.test.ts > stage stepper > shows one panel and sets aria-expanded on activation 18ms
 
  Test Files  72 passed (72)
       Tests  502 passed (502)
-   Start at  14:59:01
-   Duration  26.81s (transform 8.72s, setup 0ms, collect 94.50s, tests 23.24s, environment 398ms, prepare 12.50s)
+   Start at  14:59:56
+   Duration  25.83s (transform 7.66s, setup 0ms, collect 91.57s, tests 23.65s, environment 402ms, prepare 11.40s)
 
 ```
