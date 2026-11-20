@@ -294,6 +294,12 @@ export const SALES_COPY_EN: SalesCopy = {
     included: 'What I assess',
     workflow: 'How it works',
     stages: 'Engagement stages',
+    receives: 'What you get',
+    potential: {
+      title: 'See the potential before you invest',
+      lead: 'The assessment exists so you decide with information, before you hire any repair.',
+    },
+    stageLabel: 'Step',
     excluded: 'What the assessment excludes',
     about: 'Who handles the work',
     faq: 'Frequently asked questions',

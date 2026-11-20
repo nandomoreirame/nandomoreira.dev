@@ -323,6 +323,12 @@ export const SALES_COPY = {
     included: 'O que eu verifico no diagnóstico',
     workflow: 'Como vai funcionar',
     stages: 'Etapas do trabalho',
+    receives: 'O que você recebe',
+    potential: {
+      title: 'Veja o potencial antes de investir',
+      lead: 'O diagnóstico existe para você decidir com informação, antes de contratar qualquer correção.',
+    },
+    stageLabel: 'Etapa',
     excluded: 'O que o diagnóstico não inclui',
     about: 'Quem faz o trabalho',
     faq: 'Dúvidas frequentes',

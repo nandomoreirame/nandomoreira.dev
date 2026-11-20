@@ -197,3 +197,19 @@ describe('hub method flow', () => {
     }
   });
 });
+
+describe('detail section labels', () => {
+  it('labels the receives and potential sections in both locales', () => {
+    const pt = salesCopy('pt-BR').detail;
+    const en = salesCopy('en').detail;
+    expect(pt.receives).toBe('O que você recebe');
+    expect(pt.potential.title).toBe('Veja o potencial antes de investir');
+    expect(pt.potential.lead.length).toBeGreaterThan(0);
+    expect(pt.stageLabel).toBe('Etapa');
+    expect(en.receives).toBe('What you get');
+    expect(en.potential.title).toBe('See the potential before you invest');
+    expect(en.stageLabel).toBe('Step');
+    expect(Object.keys(en).sort()).toEqual(Object.keys(pt).sort());
+    expect(Object.keys(en.potential).sort()).toEqual(Object.keys(pt.potential).sort());
+  });
+});
