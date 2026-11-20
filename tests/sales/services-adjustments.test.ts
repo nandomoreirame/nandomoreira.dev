@@ -70,3 +70,32 @@ describe('audit process section', () => {
     expect(workflow).not.toContain('border-l border-primary pl-md');
   });
 });
+
+describe('stage stepper markup', () => {
+  it('renders the stage stepper with an open first stage and linked panels', async () => {
+    const html = await renderAudit();
+    const root = section(html, 'audit-stages');
+    const stages = detailFor('auditoria-apps-ia')!.detail.stages!;
+    expect(root).toContain('data-stage-stepper');
+    const buttons = root.match(/<button[^>]*data-stage-button[^>]*>/g) ?? [];
+    const panels = root.match(/<div[^>]*data-stage-panel[^>]*>/g) ?? [];
+    expect(buttons).toHaveLength(stages.length);
+    expect(panels).toHaveLength(stages.length);
+    buttons.forEach((button, index) => {
+      expect(button).toContain(`aria-expanded="${index === 0}"`);
+      const controls = button.match(/aria-controls="([^"]+)"/)?.[1];
+      expect(controls).toBeTruthy();
+      expect(panels[index]).toContain(`id="${controls}"`);
+      expect(panels[index]).toContain('role="region"');
+      expect(panels[index]).toContain('aria-labelledby=');
+      expect(/\shidden(?=[\s>=])/.test(panels[index])).toBe(index > 0);
+    });
+    stages.forEach((stage, index) => {
+      expect(root).toContain(`Etapa ${String(index + 1).padStart(2, '0')}`);
+      expect(root).toContain(stage.title);
+      for (const item of stage.deliverables!) expect(root).toContain(item);
+    });
+    expect(count(root, /<ul[^>]*data-stage-deliverables/g)).toBe(stages.length);
+    expect(count(root, /data-step-arrow/g)).toBe(stages.length - 1);
+  });
+});

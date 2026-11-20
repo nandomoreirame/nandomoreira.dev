@@ -1,0 +1,125 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Stage {
+  title: string;
+  text: string;
+  icon?: string;
+  deliverables?: readonly string[];
+}
+
+interface Props {
+  stages: readonly Stage[];
+  stageLabel: string;
+  idPrefix: string;
+}
+
+const { stages, stageLabel, idPrefix } = Astro.props;
+const labelFor = (index: number) => `${stageLabel} ${String(index + 1).padStart(2, '0')}`;
+const buttonId = (index: number) => `${idPrefix}-btn-${index}`;
+const panelId = (index: number) => `${idPrefix}-panel-${index}`;
+---
+
+<div data-stage-stepper class="flex flex-col gap-lg">
+  <div class="grid grid-cols-1 gap-md md:grid-cols-[repeat(auto-fit,minmax(0,1fr))] md:items-stretch">
+    {
+      stages.map((stage, index) => (
+        <div class="relative flex flex-col">
+          <button
+            type="button"
+            id={buttonId(index)}
+            data-stage-button
+            aria-expanded={index === 0 ? 'true' : 'false'}
+            aria-controls={panelId(index)}
+            class:list={[
+              'flex min-h-11 w-full flex-col gap-sm rounded-md border px-md py-md text-left transition-[background-color,border-color,color] duration-(--duration-base) ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+              index === 0
+                ? 'border-primary bg-foreground text-background'
+                : 'border-border bg-surface text-foreground hover:border-border-strong',
+            ]}
+          >
+            <span class="flex items-center justify-between gap-sm">
+              <span class="font-mono text-small uppercase tracking-eyebrow opacity-80">{labelFor(index)}</span>
+              {stage.icon && <Icon name={stage.icon} class="size-5 shrink-0" aria-hidden="true" />}
+            </span>
+            <span class="text-h3 font-semibold">{stage.title}</span>
+          </button>
+          {index < stages.length - 1 && (
+            <span
+              data-step-arrow
+              aria-hidden="true"
+              class="pointer-events-none absolute left-1/2 top-full z-10 flex -translate-x-1/2 -translate-y-1/2 text-primary md:left-full md:top-1/2 md:translate-x-0 md:-translate-y-1/2"
+            >
+              <Icon name="lucide:arrow-down" class="size-5 md:hidden" />
+              <Icon name="lucide:arrow-right" class="size-5 hidden md:block" />
+            </span>
+          )}
+        </div>
+      ))
+    }
+  </div>
+
+  {
+    stages.map((stage, index) => (
+      <div
+        id={panelId(index)}
+        role="region"
+        data-stage-panel
+        aria-labelledby={buttonId(index)}
+        hidden={index > 0 ? true : undefined}
+        class="rounded-md border border-border bg-surface p-lg"
+      >
+        <p class="max-w-measure text-body text-muted-foreground">{stage.text}</p>
+        {stage.deliverables && stage.deliverables.length > 0 && (
+          <ul data-stage-deliverables class="mt-lg grid gap-sm md:grid-cols-2">
+            {stage.deliverables.map(item => (
+              <li class="flex items-start gap-sm text-small text-foreground">
+                <Icon name="lucide:check" class="mt-xs size-4 shrink-0 text-primary" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  import { bindStageStepper } from '../../lib/sales/stage-stepper';
+
+  document.querySelectorAll('[data-stage-stepper]').forEach(root => {
+    bindStageStepper(root);
+  });
+</script>
+
+<style>
+  @media (scripting: none) {
+    [data-stage-panel][hidden] {
+      display: block;
+    }
+
+    [data-stage-button] {
+      pointer-events: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-stage-button],
+    [data-stage-panel] {
+      transition:
+        background-color var(--duration-base) ease-out,
+        border-color var(--duration-base) ease-out,
+        color var(--duration-base) ease-out,
+        opacity var(--duration-base) ease-out;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-stage-button],
+    [data-stage-panel] {
+      transition: none;
+      animation: none;
+    }
+  }
+</style>

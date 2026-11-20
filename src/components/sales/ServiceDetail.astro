@@ -5,6 +5,7 @@ import type { SalesService, ServiceDetail } from '../../lib/sales/catalog';
 import { salesCopy } from '../../lib/sales/copy';
 import IllustrativeSample from './IllustrativeSample.astro';
 import ProcessColumns from './ProcessColumns.astro';
+import StageStepper from './StageStepper.astro';
 import Button from '../ui/Button.astro';
 
 interface Props {
@@ -59,11 +60,9 @@ const groups = [
 
     {detail.stages && <section aria-labelledby="audit-stages" class="border-t border-border px-lg py-xl">
       <h2 id="audit-stages" class="font-serif text-h1 text-foreground">{labels.stages}</h2>
-      <ol class="mt-lg grid gap-lg md:grid-cols-3">
-        {detail.stages.map(({ title, text }) => (
-          <li><h3 class="text-h3 font-semibold text-foreground">{title}</h3><p class="text-body text-muted-foreground">{text}</p></li>
-        ))}
-      </ol>
+      <div class="mt-lg">
+        <StageStepper stages={detail.stages} stageLabel={labels.stageLabel} idPrefix="audit-stage" />
+      </div>
     </section>}
 
     {detail.excluded && <section aria-labelledby="audit-excluded" class="border-t border-border bg-surface px-lg py-xl">
