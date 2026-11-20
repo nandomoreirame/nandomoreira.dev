@@ -62,7 +62,7 @@
 | 18 | ProofStack sticky styles | `043d47c` |
 | 19 | Hub ProcessColumns and ProofStack wiring | `a9e5641` |
 | 20 | English parity and numbers gate | with 19 |
-| 21 | Full verify, snapshots and hover regression | pending this commit |
+| 21 | Full verify, snapshots and hover regression | `ee731c7` |
 
 - **Repository verification (adjustments):** `npm run verify` passed. Unit suite 4,069 tests. Build suite 43 tests.
 - **Plan proofs (adjustments):** C1 through C30 passed. See `docs/reviews/services-pages-adjustments.proofs.md`.
