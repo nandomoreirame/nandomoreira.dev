@@ -101,15 +101,25 @@ const serviceProjects = projects.map((project) => ({
     </div>
 
     <ul class="mt-xl grid gap-md sm:grid-cols-2">
-      <Card as="li">
-        <h2 class="font-serif text-h2">
-          <a href={routeFor('/setup', locale)} class="text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{nav.setup}</a>
+      <Card as="li" interactive class="relative">
+        <h2 class="font-serif text-h2 text-primary">
+          <a
+            href={routeFor('/setup', locale)}
+            class="after:absolute after:inset-0 after:rounded-md focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary"
+          >
+            {nav.setup}
+          </a>
         </h2>
         <p class="mt-xs text-body text-muted-foreground">{setupPage.description}</p>
       </Card>
-      <Card as="li">
-        <h2 class="font-serif text-h2">
-          <a href={routeFor('/now', locale)} class="text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{nav.now}</a>
+      <Card as="li" interactive class="relative">
+        <h2 class="font-serif text-h2 text-primary">
+          <a
+            href={routeFor('/now', locale)}
+            class="after:absolute after:inset-0 after:rounded-md focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary"
+          >
+            {nav.now}
+          </a>
         </h2>
         <p class="mt-xs text-body text-muted-foreground">{nowPage.description}</p>
       </Card>

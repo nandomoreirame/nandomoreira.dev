@@ -32,9 +32,17 @@ describe('AboutPage', () => {
     ['pt-BR', '/setup', '/now'],
     ['en', '/en/setup', '/en/now'],
   ])('links to Setup and Now within the %s article', async (locale, setup, now) => {
-    const main = (await render(locale)).match(/<main[\s\S]*?<\/main>/)?.[0];
+    const main = (await render(locale)).match(/<main[\s\S]*?<\/main>/)?.[0] ?? '';
     expect(main).toContain(`href="${setup}"`);
     expect(main).toContain(`href="${now}"`);
+    const cards = main.match(/<li[^>]*class="[^"]*hover:border-border-strong[^"]*"[\s\S]*?<\/li>/g) ?? [];
+    expect(cards.length).toBeGreaterThanOrEqual(2);
+    for (const href of [setup, now]) {
+      const card = cards.find(entry => entry.includes(`href="${href}"`));
+      expect(card, href).toBeTruthy();
+      expect(card).toContain('after:absolute after:inset-0');
+      expect(card).not.toMatch(new RegExp(`href="${href}"[^>]*underline`));
+    }
   });
 
   it('formats periods in English', async () => {
