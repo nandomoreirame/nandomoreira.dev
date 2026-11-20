@@ -1,5 +1,7 @@
 import { gzipSync } from 'node:zlib';
 import { GISCUS_LOADER_MARKER } from '../../src/lib/posts/giscus-loader';
+import { detailSlugs } from '../../src/lib/sales/catalog';
+import { SALES_BASE, SALES_BASE_EN } from '../../src/lib/sales/host';
 import { THEME_BOOT_BUDGET_BYTES, THEME_BOOT_MARKER } from '../../src/lib/theme/boot';
 
 export interface PageScripts {
@@ -98,10 +100,13 @@ export const TURNSTILE_BUDGET_BYTES = 512;
 export const PALETTE_MARKER = 'data-command-palette';
 export const PALETTE_BUDGET_BYTES = 4096;
 
-/** Seventh named exception (docs/specs/services-pages, REQ-027): stage stepper on audit pages. */
+/** Seventh named exception (docs/specs/services-pages, REQ-027): stage stepper on published service details (service-detail-pages, REQ-112). */
 export const STAGE_STEPPER_MARKER = 'data-stage-stepper';
 export const STAGE_STEPPER_BUDGET_BYTES = 512;
-export const STAGE_STEPPER_ROUTES = new Set(['/servicos/auditoria-apps-ia', '/en/services/ai-app-audit']);
+export const STAGE_STEPPER_ROUTES = new Set([
+  ...detailSlugs('pt-BR').map(slug => `${SALES_BASE}/${slug}`),
+  ...detailSlugs('en').map(slug => `${SALES_BASE_EN}/${slug}`),
+]);
 
 export const paletteChunkViolations = (chunks: Array<{ file: string; body: string }>): string[] =>
   chunks

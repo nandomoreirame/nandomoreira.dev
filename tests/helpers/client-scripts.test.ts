@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { detailSlugs } from '../../src/lib/sales/catalog';
 import { THEME_BOOT_BUDGET_BYTES, THEME_BOOT_SCRIPT } from '../../src/lib/theme/boot';
 import {
   GISCUS_BUDGET_BYTES,
@@ -171,9 +172,12 @@ describe('theme boot exception (theme-modes, REQ-010)', () => {
 describe('stage stepper script exception', () => {
   const body = `document.querySelectorAll('[${STAGE_STEPPER_MARKER}]').forEach(root => root.addEventListener('click', () => {}));`;
 
-  it('allows the stage stepper script on the audit pages within budget', () => {
+  it('allows the stage stepper script on detail pages within budget', () => {
     const pages = [...STAGE_STEPPER_ROUTES].map(route => ({ route, scripts: [body] }));
-    expect(pages).toHaveLength(2);
+    expect(pages.map(({ route }) => route)).toEqual(expect.arrayContaining([
+      '/servicos/auditoria-apps-ia', '/en/services/ai-app-audit',
+      '/servicos/fixture-service', '/en/services/fixture-service',
+    ]));
     expect(scriptViolations(pages)).toEqual([]);
     expect(STAGE_STEPPER_BUDGET_BYTES).toBe(512);
   });
@@ -184,4 +188,20 @@ describe('stage stepper script exception', () => {
     const [route] = [...STAGE_STEPPER_ROUTES];
     expect(scriptViolations([{ route, scripts: [bloated] }])).toHaveLength(1);
   });
+});
+
+vi.mock(import('../../src/lib/sales/catalog'), async importOriginal => {
+  const { detailSlugs: publishedSlugs, ...catalog } = await importOriginal();
+  const detailSlugs: typeof publishedSlugs = locale => [...publishedSlugs(locale), 'fixture-service'];
+  return { ...catalog, detailSlugs };
+});
+
+it('allows the stage stepper on every published detail route', () => {
+  for (const slug of detailSlugs('pt-BR')) {
+    expect(STAGE_STEPPER_ROUTES.has(`/servicos/${slug}`)).toBe(true);
+  }
+  for (const slug of detailSlugs('en')) {
+    expect(STAGE_STEPPER_ROUTES.has(`/en/services/${slug}`)).toBe(true);
+  }
+  expect(STAGE_STEPPER_BUDGET_BYTES).toBe(512);
 });
