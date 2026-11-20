@@ -5,6 +5,7 @@ import type { SalesService, ServiceDetail } from '../../lib/sales/catalog';
 import { salesCopy } from '../../lib/sales/copy';
 import { proofCardsFor } from '../../lib/sales/proof-cards';
 import ProofStack from './ProofStack.astro';
+import HeroArt from './HeroArt.astro';
 import IllustrativeSample from './IllustrativeSample.astro';
 import ProcessColumns from './ProcessColumns.astro';
 import StageStepper from './StageStepper.astro';
@@ -34,18 +35,21 @@ const groups = [
 
 <article>
   <section aria-labelledby="detail-title">
-    <div class={container}>
-      <h1 id="detail-title" class="max-w-narrow font-serif text-display text-pretty text-foreground">{detail.hero.title}</h1>
-      <p class="max-w-measure text-lead text-muted-foreground">{detail.hero.lead}</p>
-      {detail.offerFacts && <dl class="grid gap-md border-y border-border py-lg md:grid-cols-3">
-        {detail.offerFacts.map(({ label, value }) => (
-          <div>
-            <dt class="font-semibold text-foreground">{label}</dt>
-            <dd class="mt-xs text-body text-muted-foreground">{value}</dd>
-          </div>
-        ))}
-      </dl>}
-      <div><Button arrow command="show-modal" commandfor="quote-dialog" quoteService={service.service}>{detail.hero.cta}</Button></div>
+    <div class="mx-auto grid w-full max-w-page items-center gap-xl px-lg py-2xl lg:grid-cols-2 lg:py-3xl">
+      <div class="flex flex-col gap-lg">
+        <h1 id="detail-title" class="max-w-narrow font-serif text-display text-pretty text-foreground">{detail.hero.title}</h1>
+        <p class="max-w-measure text-lead text-muted-foreground">{detail.hero.lead}</p>
+        {detail.offerFacts && <dl class="grid gap-md border-y border-border py-lg md:grid-cols-3">
+          {detail.offerFacts.map(({ label, value }) => (
+            <div>
+              <dt class="font-semibold text-foreground">{label}</dt>
+              <dd class="mt-xs text-body text-muted-foreground">{value}</dd>
+            </div>
+          ))}
+        </dl>}
+        <div><Button arrow command="show-modal" commandfor="quote-dialog" quoteService={service.service}>{detail.hero.cta}</Button></div>
+      </div>
+      <HeroArt {locale} />
     </div>
   </section>
 

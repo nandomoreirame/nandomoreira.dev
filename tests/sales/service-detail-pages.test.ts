@@ -69,3 +69,11 @@ it('renders the proof section from detail proofs', async () => {
   expect(proofs).toContain('Confidencial');
   expect(proofs).not.toMatch(/bragstack|amnesia-claude-code/i);
 });
+
+it('shows the hero art on every detail page', async () => {
+  for (const locale of ['pt-BR', 'en'] as const) {
+    const hero = section(await renderAudit(locale), 'detail-title');
+    expect(hero).toContain('data-hero-art');
+    expect(hero).toContain('data-parallax-root');
+  }
+});
