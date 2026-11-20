@@ -277,10 +277,10 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
     },
   },
   {
-    slug: 'web-products',
+    slug: 'web-systems',
     service: 'web-product',
     icon: 'lucide:layout-dashboard',
-    title: 'Web products',
+    title: 'Web systems',
     summary: 'A system with login, sign-up and securely stored data, built as a real product and not as a prototype.',
     audience: 'Founders and teams with a platform or digital service to get off the ground.',
     receives: [
@@ -327,10 +327,10 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
     slug: 'websites-stores',
     service: 'website',
     icon: 'lucide:app-window',
-    title: 'Websites and online stores',
+    title: 'Websites, blogs and online stores',
     summary:
-      'Your business website, landing page, blog or online store, fast on mobile, built to be found on Google and with a direct way to reach you.',
-    audience: 'Businesses, clinics and professionals who need a trustworthy presence online.',
+      'Your business website, landing page, blog or online store, fast on mobile, built to be found on Google or by AI agents, and with a direct way to reach you.',
+    audience: 'Businesses, clinics and professionals who need a professional, trustworthy presence online.',
     receives: ['Custom design', 'Built to be found on Google', 'Fast on mobile', 'Direct contact button'],
     caseSlug: 'encantos-brincantes',
   },

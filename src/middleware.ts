@@ -1,6 +1,7 @@
 import { defineMiddleware } from 'astro:middleware';
 import { measureRequest } from './lib/analytics/measure';
 import { recorder } from './lib/analytics/runtime';
+import { aboutPageRedirect } from './lib/i18n/about-redirects';
 import { handleListingView } from './lib/posts/listing-view';
 import { salesRouting } from './lib/sales/host';
 import { robotsTagFor } from './lib/seo/backend-host';
@@ -21,7 +22,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return new Response(null, { status: 301, headers: { location: sales.redirect } });
   }
 
-  const response = await next();
+  const response = aboutPageRedirect(context.url) ?? (await next());
 
   await measureRequest(recorder, {
     request: context.request,

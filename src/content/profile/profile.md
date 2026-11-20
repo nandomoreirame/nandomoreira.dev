@@ -2,7 +2,7 @@
 name: Fernando Moreira Costa
 displayName: Fernando Moreira
 wordmark: nandomoreira.dev
-headline: Desenvolvedor de software e engenheiro de IA, do dado à produção
+headline: "Desenvolvedor full stack e engenheiro de IA: sistemas web, dados e agentes"
 bio: |
   Construo software de ponta a ponta há {anos}, da interface ao dado, e hoje
   coloco agentes de IA e produtos com IA em produção. Na Liquid AI, respondi

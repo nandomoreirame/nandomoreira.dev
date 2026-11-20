@@ -14,7 +14,7 @@ const MAX_DESCRIPTION = 200;
 export const homeMeta = (profile: Pick<Profile, 'name' | 'displayName' | 'headline' | 'positioning'>) => {
   const name = displayNameOf(profile);
   const full = `${name}${TITLE_SEPARATOR}${profile.headline}`;
-  const short = `${name}${TITLE_SEPARATOR}${profile.headline.split(',')[0].trim()}`;
+  const short = `${name}${TITLE_SEPARATOR}${profile.headline.split(/[,:]/)[0].trim()}`;
   const title = full.length <= MAX_TITLE ? full : short.length <= MAX_TITLE ? short : name;
 
   const text = profile.positioning.replace(/\s+/g, ' ').trim();

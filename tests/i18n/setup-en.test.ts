@@ -8,7 +8,7 @@ import { ptLeftovers } from '../helpers/pt-leftovers';
 const render = async (locale: string) =>
   (await AstroContainer.create()).renderToString(SetupPage, {
     props: { locale },
-    request: new Request(locale === 'en' ? 'https://nandomoreira.dev/en/setup' : 'https://nandomoreira.dev/setup'),
+    request: new Request(locale === 'en' ? 'https://nandomoreira.dev/en/about/setup' : 'https://nandomoreira.dev/sobre/setup'),
   });
 
 describe('English setup', () => {

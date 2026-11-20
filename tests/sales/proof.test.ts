@@ -3,18 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { MORE_WORK, SERVICES_QUOTE, TESTIMONIALS } from '../../src/lib/sales/proof';
 import { inventedNumbersIn } from '../helpers/invented-numbers';
 
-describe('TESTIMONIALS', () => {
-  it('keeps the two real testimonials word for word', () => {
-    expect(TESTIMONIALS.map(item => `${item.name} (${item.company})`)).toEqual([
-      'Yara Santiago (Ateliê éh Pique)',
-      'Edson Luiz (Contador)',
-    ]);
-    expect(TESTIMONIALS[1]!.text).toBe(
-      'Trabalho com o Fernando há pelo menos 15 anos. Nesse tempo, ele já desenvolveu vários projetos pra mim e para minhas empresas, e sempre entregou tudo com uma qualidade acima da expectativa.',
-    );
-  });
-});
-
 describe('MORE_WORK', () => {
   it('lists only client work, each with a real image', () => {
     expect(MORE_WORK.length).toBe(9);

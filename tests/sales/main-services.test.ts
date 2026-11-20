@@ -82,7 +82,9 @@ describe('Services hub page', () => {
     ).renderToString(page, {
       request: new Request(`https://nandomoreira.dev${path}`),
     });
-    expect(html).toMatch(/<div class="mx-auto w-full max-w-page px-lg"><section class="[^"]*my-3xl/);
+    expect(html).toMatch(
+      /<div class="mx-auto w-full max-w-page px-lg md:px-20 lg:px-40"><section class="[^"]*\bmy-3xl\b[^"]*" aria-labelledby="orcamento-heading">/,
+    );
   });
 
   it.each([

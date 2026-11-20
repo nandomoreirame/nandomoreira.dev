@@ -13,7 +13,6 @@ import {
   NOW_GAMES,
   NOW_REPO_EXCLUDE,
   NOW_TTL,
-  NOW_UPDATED_AT,
   focusFor,
   studyingFor,
   type NowStudy,
@@ -213,14 +212,6 @@ export const createNowLoader = ({
           : arraySection(topResult.value);
 
     const games = gamesSection(gamesResult, fallbackGames, logger);
-    const updatedAt = nowUpdatedAt({
-      base: NOW_UPDATED_AT,
-      trackPlayedAt: recent.state === 'empty' ? [] : recent.items.map(track => track.playedAt),
-      gameDays: games.state === 'ok' ? games.items.recent.map(game => game.lastPlayed) : [],
-      playingNow: games.state === 'ok' && games.items.playingNow !== undefined,
-      commitAt: lastCommit?.committedAt,
-      today: clock(),
-    });
 
     return {
       projects,
@@ -235,7 +226,7 @@ export const createNowLoader = ({
         availability: availabilityDetail.detail,
       },
       studying: studyingFor(locale),
-      updatedAt,
+      updatedAt: nowUpdatedAt(now()),
       contributions: calendar,
       ...(lastCommit ? { lastCommit } : {}),
     };

@@ -31,7 +31,7 @@ snapshot:
       value: Firebase App Hosting
 ---
 
-I opened `stats` in the terminal, hit `r` to refresh every 5 seconds and browsed the site on my phone. `/en/now`, `/en/about`, `/en/contact`, `/en/mcp`: each page showed up on the panel a few seconds later. It was exactly what I wanted to see working, and exactly what should not have appeared, because that phone was marked not to be counted.
+I opened `stats` in the terminal, hit `r` to refresh every 5 seconds and browsed the site on my phone. `/en/about/now`, `/en/about`, `/en/contact`, `/en/mcp`: each page showed up on the panel a few seconds later. It was exactly what I wanted to see working, and exactly what should not have appeared, because that phone was marked not to be counted.
 
 That was the last bug of a full day turning a homemade analytics into something real. This is not a tool comparison or a tutorial on how to build yours. It is what I chose to measure, how it measured, what broke along the way and the panel I use to read all of it.
 
@@ -39,7 +39,7 @@ That was the last bug of a full day turning a homemade analytics into something 
 
 Analytics tools do a lot for a small site. I only wanted the basics: how many people arrive, where they came from, what they read and whether anyone became a contact. And I did not want scripts injected into my site without need.
 
-The site already had a written rule about that. Browser JavaScript only enters by a named exception (today those are the pointer effect, the Copy button and the `/en/now` audio preview), and a test fails the build if any other script shows up. An analytics snippet would be one more exception, and a big one.
+The site already had a written rule about that. Browser JavaScript only enters by a named exception (today those are the pointer effect, the Copy button and the `/en/about/now` audio preview), and a test fails the build if any other script shows up. An analytics snippet would be one more exception, and a big one.
 
 The alternatives did not add up either. A self-hosted Plausible or Umami means more infra and more database to keep for a site that pays for none of that. Google Analytics solves it for free, but then the data of whoever visits the site, including whoever later becomes a client, ends up with a third party, third-party cookie included. **If visitor data is going to be stored, let it stay in my database, under the rule I wrote.**
 

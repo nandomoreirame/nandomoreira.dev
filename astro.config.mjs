@@ -59,10 +59,6 @@ export default defineConfig({
     '/notas/[slug]': '/[slug]',
     // The CV PDF took its career-folder name on 2026-11-14 (full-stack version).
     '/curriculo-fernando-moreira.pdf': '/CV-senior-fullstack-software-engineer-Fernando-Moreira-20261110.pdf',
-    // The Setup page started at the URL of the 2018 post it replaced.
-    '/apps-que-uso': '/setup',
-    // Portuguese alias of /now, the canonical address of the directory.
-    '/agora': '/now',
     // The MCP page moved on 2026-10-08; old links keep working.
     '/conectar': '/mcp',
     // The previous site's only extra route. Nothing replaced it.

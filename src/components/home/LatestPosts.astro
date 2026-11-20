@@ -4,17 +4,15 @@ import type { PostSummary } from '../../lib/content';
 import type { Locale } from '../../lib/i18n/locale';
 import { messagesFor } from '../../lib/i18n/messages';
 import { routeFor } from '../../lib/i18n/routes';
-import PostCard from '../posts/PostCard.astro';
+import RelatedPostCard from '../posts/RelatedPostCard.astro';
 
 interface Props {
   /** The newest current posts, newest first; empty, the section does not render. */
   posts: PostSummary[];
-  /** Site origin, for the markdown view the AI summary links read. */
-  site: string;
   locale?: Locale;
 }
 
-const { posts, site, locale = 'pt-BR' } = Astro.props;
+const { posts, locale = 'pt-BR' } = Astro.props;
 const t = messagesFor(locale).home.latestPosts;
 const postsHref = routeFor('/posts', locale);
 ---
@@ -42,10 +40,10 @@ const postsHref = routeFor('/posts', locale);
         </a>
       </div>
 
-      <ul class="flex list-none flex-col gap-md p-0">
+      <ul class="grid list-none grid-cols-1 gap-md p-0 md:grid-cols-3">
         {posts.map((post) => (
           <li>
-            <PostCard post={post} site={site} locale={locale} />
+            <RelatedPostCard post={post} locale={locale} />
           </li>
         ))}
       </ul>

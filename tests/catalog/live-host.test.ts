@@ -15,5 +15,7 @@ describe('liveHost', () => {
     expect(liveHost(undefined)).toBeUndefined();
     expect(liveHost(null)).toBeUndefined();
     expect(liveHost('not a url')).toBeUndefined();
+    expect(liveHost('ftp://example.com/file')).toBeUndefined();
+    expect(liveHost('javascript:alert(1)')).toBeUndefined();
   });
 });

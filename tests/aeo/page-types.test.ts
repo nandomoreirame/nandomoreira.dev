@@ -30,7 +30,7 @@ describe('webPageLd page types', () => {
   });
 
   it('stays a plain WebPage by default', () => {
-    const ld = webPageLd({ site, path: '/setup', title: 'Setup', description: 'D' });
+    const ld = webPageLd({ site, path: '/sobre/setup', title: 'Setup', description: 'D' });
     expect(ld['@type']).toBe('WebPage');
     expect(ld).not.toHaveProperty('mainEntity');
   });

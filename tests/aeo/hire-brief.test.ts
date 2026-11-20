@@ -16,6 +16,12 @@ describe('buildHireBrief', () => {
     expect(brief()).toMatch(/^# AGENTS\.md: hire Fernando Moreira Costa/);
   });
 
+  it('says what the person does on the line under the heading', () => {
+    expect(brief().split('\n')[1]).toBe(
+      'Full stack developer and AI engineer: web systems, data and AI agents. Based in Brazil, works remotely.',
+    );
+  });
+
   it('gives the exact request to send, with a JSON body that parses', () => {
     const text = brief();
     expect(text).toContain('POST https://nandomoreira.dev/api/hire');

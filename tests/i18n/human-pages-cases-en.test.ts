@@ -18,7 +18,7 @@ const fixtureRepos = JSON.parse(
   readFileSync(new URL('../now/fixtures/github-repos.json', import.meta.url), 'utf8'),
 ) as Array<Record<string, unknown>>;
 
-/** A real case repo so /en/now can prove the localized case link. */
+/** A real case repo so /en/about/now can prove the localized case link. */
 const forjaRepo = {
   name: 'forja',
   html_url: 'https://github.com/nandomoreirame/forja',
@@ -169,7 +169,7 @@ describe('English now page case links', () => {
       await AstroContainer.create()
     ).renderToString(NowPage, {
       props: { locale: 'en' },
-      request: new Request('https://nandomoreira.dev/en/now'),
+      request: new Request('https://nandomoreira.dev/en/about/now'),
     });
     const region = workingRegion(html);
 

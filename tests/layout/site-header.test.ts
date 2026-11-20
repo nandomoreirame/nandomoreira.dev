@@ -80,7 +80,7 @@ describe('SiteHeader', () => {
   it('keeps the menu toggle after the pill on phones', async () => {
     const html = await render({ availability: { status: 'open' } });
     expect(html).toMatch(
-      /<div[^>]*class="[^"]*\bmax-md:order-last\b[^"]*"[^>]*>\s*<button[^>]*popovertarget="site-menu"/,
+      /<div[^>]*class="[^"]*\bmax-xl:order-last\b[^"]*"[^>]*>\s*<button[^>]*popovertarget="site-menu"/,
     );
   });
 
@@ -96,8 +96,8 @@ describe('SiteHeader', () => {
 
   it('keeps the logo and menu together and pushes the controls to the right on desktop', async () => {
     const html = await render({ availability: { status: 'open' } });
-    const controls = html.indexOf('md:ml-auto md:flex md:shrink-0');
-    expect(html.indexOf('contents md:flex md:items-center md:gap-md')).toBeLessThan(html.indexOf('<nav'));
+    const controls = html.indexOf('xl:ml-auto xl:flex xl:shrink-0');
+    expect(html.indexOf('contents xl:flex xl:items-center xl:gap-lg')).toBeLessThan(html.indexOf('<nav'));
     expect(controls).toBeGreaterThan(html.indexOf('<nav'));
     expect(html.indexOf('data-header-availability')).toBeGreaterThan(controls);
   });
@@ -108,7 +108,7 @@ describe('SiteHeader', () => {
 
     expect(row).toMatch(/\bflex\b/);
     expect(row).toMatch(/\bitems-center\b/);
-    expect(row).toContain('max-md:justify-between');
+    expect(row).toContain('max-xl:justify-between');
     expect(row).not.toMatch(/\bflex-col\b/);
     expect(html).toMatch(/aria-label="Abrir menu"/);
   });
@@ -144,20 +144,20 @@ describe('SiteHeader', () => {
 
   it('keeps the language switch in the bar on every width and hides only the theme switch below md', async () => {
     const bar = barOf(await render({ availability: { status: 'open' } }));
-    expect(bar.match(/<button[^>]*data-theme-toggle[^>]*>/)?.[0]).toContain('max-md:hidden');
-    expect(bar.match(/<a[^>]*data-language-switch[^>]*>/)?.[0]).not.toContain('max-md:hidden');
+    expect(bar.match(/<button[^>]*data-theme-toggle[^>]*>/)?.[0]).toContain('max-xl:hidden');
+    expect(bar.match(/<a[^>]*data-language-switch[^>]*>/)?.[0]).not.toContain('max-xl:hidden');
   });
 
-  it('tightens and wraps the row below md instead of pushing anything off screen', async () => {
+  it('tightens and wraps the row below xl instead of pushing anything off screen', async () => {
     const row = (await render()).match(/<header[^>]*>\s*<div class="([^"]*)"/)?.[1] ?? '';
-    expect(row).toContain('max-md:flex-wrap');
+    expect(row).toContain('max-xl:flex-wrap');
     expect(row).toContain('gap-xs');
-    expect(row).toContain('md:gap-md');
+    expect(row).toContain('xl:gap-md');
   });
 
   it.each([
-    ['pt-BR', '/servicos', '/now', '/setup'],
-    ['en', '/en/services', '/en/now', '/en/setup'],
+    ['pt-BR', '/servicos', '/sobre/agora', '/sobre/setup'],
+    ['en', '/en/services', '/en/about/now', '/en/about/setup'],
   ] as const)('links to Services from both %s menus', async (locale, sales, now, setup) => {
     const html = await render({ locale });
     expect(html.split(`href="${sales}"`)).toHaveLength(3);
@@ -241,7 +241,7 @@ describe('SiteHeader compact mobile controls', () => {
     const bar = (await render({ availability: { status: 'open' } })).slice(
       (await render({ availability: { status: 'open' } })).indexOf('</nav></div></div>'),
     );
-    expect(bar.match(/<a[^>]*data-language-switch[^>]*>/)?.[0]).toContain('max-md:pl-sm');
+    expect(bar.match(/<a[^>]*data-language-switch[^>]*>/)?.[0]).toContain('max-xl:pl-sm');
   });
 });
 

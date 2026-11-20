@@ -4,11 +4,11 @@ import { messagesFor } from '../i18n/messages';
 import { setupFor } from './setup-en';
 
 /**
- * The /setup page: what I use every day, in the spirit of a /uses page.
+ * The /sobre/setup page: what I use every day, in the spirit of a /uses page.
  * Replaces the 2018 post of the same address, so the URL keeps working.
  * One source for the page and for its AI view (setupMarkdown).
  */
-export const SETUP_PATH = '/setup';
+export const SETUP_PATH = '/sobre/setup';
 
 /** Bump when the list changes: it is a living document. */
 export const SETUP_UPDATED_AT = '2026-10-19';
@@ -419,7 +419,7 @@ export const SETUP_SECTIONS: SetupSection[] = [
 export const setupMarkdown = ({ site, locale = 'pt-BR' }: { site: URL; locale?: Locale }): string => {
   const { lead, sections } = setupFor(locale);
   const t = messagesFor(locale).setupPage;
-  const path = locale === 'en' ? '/en/setup' : SETUP_PATH;
+  const path = locale === 'en' ? '/en/about/setup' : SETUP_PATH;
   const lines: string[] = [
     '---',
     `title: ${t.title}`,

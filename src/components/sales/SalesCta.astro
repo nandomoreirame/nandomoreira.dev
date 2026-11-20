@@ -23,13 +23,13 @@ const shell = inset ? 'py-xl lg:py-2xl' : 'mx-auto w-full max-w-page px-lg py-xl
 ---
 
 {/* A quote call between the landing sections; it opens the quote dialog. */}
-<section data-sales-cta aria-labelledby={id} class="border-t border-border">
+<section data-sales-cta aria-labelledby={id}>
   <div class={shell}>
-    <div class="flex flex-col gap-lg rounded-lg border border-border-strong bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-primary sm:p-xl lg:flex-row lg:items-center lg:justify-between">
-      <div class="flex flex-col gap-sm">
+    <div class="flex flex-col gap-lg rounded-lg border border-border-strong bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-primary sm:p-xl lg:flex-row lg:items-center">
+      <div class="flex min-w-0 flex-col gap-sm lg:flex-1">
         {showEyebrow && <p class="font-mono text-micro uppercase tracking-eyebrow text-primary">{SALES_COPY.contact.eyebrow}</p>}
         <h2 id={id} class="font-serif text-h1 font-normal text-pretty text-foreground">{copy.title}</h2>
-        <p class="max-w-measure text-body text-muted-foreground">{copy.text}</p>
+        <p class="text-body text-muted-foreground">{copy.text}</p>
       </div>
       <button
         type="button"

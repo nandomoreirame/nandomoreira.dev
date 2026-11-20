@@ -18,6 +18,7 @@ const { name, headline, positioning, locale = 'pt-BR' } = Astro.props;
 const copy = paletteCopy(locale);
 const t = messagesFor(locale).home.hero;
 const aboutHref = routeFor('/sobre', locale);
+const servicesHref = routeFor('/servicos', locale);
 ---
 
 <section id="inicio" class="relative isolate py-2xl lg:pt-hero-top lg:pb-hero-bottom">
@@ -28,29 +29,33 @@ const aboutHref = routeFor('/sobre', locale);
 
     <p class="max-w-[68ch] text-lead text-muted-foreground">{positioning}</p>
 
-    {/* Display comes from global.css ([data-palette-hint]), not a utility:
-        a utility would beat the touch-screen rule that hides the hint. */}
-    <button
-      type="button"
-      hidden
-      data-palette-trigger
-      data-palette-hint
-      aria-haspopup="dialog"
-      aria-keyshortcuts="Control+K Meta+K"
-      aria-label={`${copy.trigger} (${copy.hint.before} Ctrl K ${copy.hint.after})`}
-      class="min-h-11 w-fit items-center gap-xs text-body text-foreground transition-[color] duration-(--duration-fast) ease-out hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-    >
-      {copy.hint.before}
-      <kbd data-palette-mod class="rounded-md border border-border-strong bg-surface px-xs font-mono text-small">Ctrl</kbd>
-      <kbd class="rounded-md border border-border-strong bg-surface px-xs font-mono text-small">K</kbd>
-      {copy.hint.after} <span aria-hidden="true">→</span>
-    </button>
+    <div class="flex flex-wrap items-center gap-md">
+      <Button href={servicesHref} variant="primary" arrow>{t.servicesCta}</Button>
 
-    {/* Touch screens get no keyboard hint, so this takes its place. The
-        wrapper carries the display rule (global.css, next to the hint's): the
-        Button's own inline-flex utility would beat it. */}
-    <div data-hero-about>
-      <Button href={aboutHref} variant="ghost" arrow>{t.aboutCta}</Button>
+      {/* Display comes from global.css ([data-palette-hint]), not a utility:
+          a utility would beat the touch-screen rule that hides the hint. */}
+      <button
+        type="button"
+        hidden
+        data-palette-trigger
+        data-palette-hint
+        aria-haspopup="dialog"
+        aria-keyshortcuts="Control+K Meta+K"
+        aria-label={`${copy.trigger} (${copy.hint.before} Ctrl K ${copy.hint.after})`}
+        class="min-h-11 w-fit items-center gap-xs text-body text-foreground transition-[color] duration-(--duration-fast) ease-out hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        {copy.hint.before}
+        <kbd data-palette-mod class="rounded-md border border-border-strong bg-surface px-xs font-mono text-small">Ctrl</kbd>
+        <kbd class="rounded-md border border-border-strong bg-surface px-xs font-mono text-small">K</kbd>
+        {copy.hint.after} <span aria-hidden="true">→</span>
+      </button>
+
+      {/* Touch screens get no keyboard hint, so this takes its place. The
+          wrapper carries the display rule (global.css, next to the hint's): the
+          Button's own inline-flex utility would beat it. */}
+      <div data-hero-about>
+        <Button href={aboutHref} variant="ghost" arrow>{t.aboutCta}</Button>
+      </div>
     </div>
   </div>
 

@@ -51,25 +51,10 @@ const items = [
 
   @media (width < 48rem) {
     .live-bar-track {
-      width: 100%;
-      animation: none;
-    }
-
-    .live-bar-group {
-      width: 100%;
-      flex-wrap: wrap;
-      column-gap: var(--spacing-sm);
-      row-gap: 0;
-      padding-inline: var(--spacing-sm);
-    }
-
-    .live-bar-copy,
-    .live-bar-group > span {
+      opacity: 0;
+      width: 0;
+      height: 0;
       display: none;
-    }
-
-    .live-bar-item {
-      white-space: normal;
     }
   }
 </style>

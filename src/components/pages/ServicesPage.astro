@@ -1,22 +1,24 @@
 ---
 import { Icon } from 'astro-icon/components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Button from '../ui/Button.astro';
-import IllustrativeSample from '../sales/IllustrativeSample.astro';
-import FaqList from '../sales/FaqList.astro';
-import SectionIntro from '../sales/SectionIntro.astro';
-import Testimonials from '../sales/Testimonials.astro';
-import HeroArt from '../sales/HeroArt.astro';
-import ProcessColumns from '../sales/ProcessColumns.astro';
-import ProofStack from '../sales/ProofStack.astro';
-import ClosingCta from '../catalog/ClosingCta.astro';
-import { collectionOfBlock } from '../../lib/catalog/groups';
 import { generateArt } from '../../lib/art';
+import { collectionOfBlock } from '../../lib/catalog/groups';
 import { getAllProjects } from '../../lib/content';
 import type { Locale } from '../../lib/i18n/locale';
+import { routeFor } from '../../lib/i18n/routes';
+import { terminalPath } from '../../lib/layout/terminal-path';
 import { serviceAnchor, servicesFor } from '../../lib/sales/catalog';
 import { salesCopy } from '../../lib/sales/copy';
 import { TITLE_SEPARATOR } from '../../lib/seo/meta';
+import ClosingCta from '../catalog/ClosingCta.astro';
+import FaqList from '../sales/FaqList.astro';
+import HeroArt from '../sales/HeroArt.astro';
+import IllustrativeSample from '../sales/IllustrativeSample.astro';
+import ProcessColumns from '../sales/ProcessColumns.astro';
+import ProofStack from '../sales/ProofStack.astro';
+import SectionIntro from '../sales/SectionIntro.astro';
+import Testimonials from '../sales/Testimonials.astro';
+import Button from '../ui/Button.astro';
 
 interface Props { locale?: Locale }
 const { locale = 'pt-BR' } = Astro.props;
@@ -48,7 +50,10 @@ const link =
   <section aria-labelledby="hero-title" class="border-b border-border">
     <div class="mx-auto grid w-full max-w-page items-center gap-xl px-lg py-2xl lg:grid-cols-2 lg:py-3xl">
       <div class="flex flex-col gap-lg">
-        <h1 id="hero-title" class="max-w-narrow font-serif text-display font-semibold text-pretty text-foreground">{hub.hero.title}</h1>
+        <header>
+          <p data-page-path class="font-mono text-small text-muted-foreground">{terminalPath(routeFor('/servicos', locale))}</p>
+          <h1 id="hero-title" class="mt-sm max-w-narrow font-serif text-display font-semibold text-pretty text-foreground">{hub.hero.title}</h1>
+        </header>
         <p class="max-w-measure text-body text-muted-foreground">{hub.hero.lead}</p>
         <div class="flex flex-col gap-sm sm:flex-row">
           <Button arrow command="show-modal" commandfor="quote-dialog">{hub.hero.primary}</Button>
@@ -126,7 +131,7 @@ const link =
 
   <FaqList locale={locale} id="duvidas" items={hub.faq} title={salesCopy(locale).faqHeader.title} lead={salesCopy(locale).faqHeader.lead} eyebrow="" />
 
-  <div class="mx-auto w-full max-w-page px-lg">
+  <div class="mx-auto w-full max-w-page px-lg md:px-20 lg:px-40">
     <ClosingCta page="services" locale={locale} />
   </div>
 </BaseLayout>

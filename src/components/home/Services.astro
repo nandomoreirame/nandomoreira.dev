@@ -2,8 +2,6 @@
 import type { Block } from '../../content/blocks';
 import type { Locale } from '../../lib/i18n/locale';
 import { messagesFor } from '../../lib/i18n/messages';
-import { auditOfferFor } from '../../lib/audit/offer';
-import { routeFor } from '../../lib/i18n/routes';
 import SectionHeader from '../ui/SectionHeader.astro';
 import ServiceCards from '../ui/ServiceCards.astro';
 
@@ -15,10 +13,9 @@ interface Props {
 
 const { services, projects, locale = 'pt-BR' } = Astro.props;
 const t = messagesFor(locale).home.services;
-const audit = auditOfferFor(locale);
 ---
 
-<section id="servicos" class="border-t border-border pt-2xl lg:pt-3xl">
+<section id="servicos" class="pt-2xl lg:pt-3xl">
   <SectionHeader
     title={t.title}
     level={2}
@@ -27,12 +24,4 @@ const audit = auditOfferFor(locale);
   />
 
   <ServiceCards services={services} projects={projects} locale={locale} />
-
-  <p class="mt-lg text-small text-muted-foreground">
-    {t.salesLead}{' '}
-    <a href={routeFor('/servicos', locale)} class="text-primary underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{t.salesLink}</a>
-  </p>
-  <p class="mt-sm text-small text-muted-foreground">
-    <a href={routeFor('/servicos/auditoria-apps-ia', locale)} class="text-primary underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{audit.title}</a>
-  </p>
 </section>

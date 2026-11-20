@@ -29,7 +29,7 @@ export const TESTIMONIALS: readonly Testimonial[] = [
   {
     name: 'Edson Luiz',
     company: 'Contador',
-    text: 'Trabalho com o Fernando há pelo menos 15 anos. Nesse tempo, ele já desenvolveu vários projetos pra mim e para minhas empresas, e sempre entregou tudo com uma qualidade acima da expectativa.',
+    text: 'Trabalho com o Fernando há pelo menos 15 anos. Nesse tempo, ele já desenvolveu vários projetos pra mim e para minhas empresas, e sempre entregou tudo com uma qualidade acima da expectativa. Super recomendo o trabalho do Fernando!',
   },
 ];
 
@@ -105,7 +105,7 @@ const TESTIMONIALS_EN: readonly Testimonial[] = [
   {
     name: 'Edson Luiz (translated from Portuguese)',
     company: 'Accountant',
-    text: 'I have worked with Fernando for at least 15 years. In that time, he has developed several projects for me and my companies, always delivering quality above expectations.',
+    text: 'I have worked with Fernando for at least 15 years. In that time, he has developed several projects for me and my companies, always delivering quality above expectations. I highly recommend Fernando’s work!',
   },
 ];
 

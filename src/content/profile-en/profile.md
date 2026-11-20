@@ -2,7 +2,7 @@
 name: Fernando Moreira Costa
 displayName: Fernando Moreira
 wordmark: nandomoreira.dev
-headline: Software developer and AI engineer, from data to production
+headline: "Full stack developer and AI engineer: web systems, data and AI agents"
 bio: |
   I have been building software end to end for {anos}, from the interface to
   the data, and today I ship AI agents and AI products to production. At

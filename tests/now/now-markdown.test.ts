@@ -93,7 +93,7 @@ describe('nowMarkdown', () => {
     expect(foco).not.toContain('Recusando agora');
     expect(foco).toContain('Disponibilidade:');
     expect(markdown).toContain('title: Agora');
-    expect(markdown).toContain('url: https://nandomoreira.dev/now');
+    expect(markdown).toContain('url: https://nandomoreira.dev/sobre/agora');
     expect(markdown).toContain('https://github.com/nandomoreirame/alpha');
     expect(markdown).toContain('https://open.spotify.com/track/t1');
     expect(markdown).toContain('](https://nandomoreira.dev/post-publicado)');

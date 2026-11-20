@@ -181,7 +181,7 @@ describe('buildSitemap lastmod of living pages', () => {
   it('dates the blog by its newest post and the setup by its own date', () => {
     const xml = buildSitemap({ site, projects, posts, setupUpdatedAt: '2026-10-13' });
     expect(xml).toMatch(/<loc>https:\/\/nandomoreira\.dev\/posts<\/loc>\s*<lastmod>2026-10-13<\/lastmod>/);
-    expect(xml).toMatch(/<loc>https:\/\/nandomoreira\.dev\/setup<\/loc>\s*<lastmod>2026-10-13<\/lastmod>/);
+    expect(xml).toMatch(/<loc>https:\/\/nandomoreira\.dev\/sobre\/setup<\/loc>\s*<lastmod>2026-10-13<\/lastmod>/);
     expect(xml).toMatch(
       /<loc>https:\/\/nandomoreira\.dev\/posts\/arquivo\/2017<\/loc>\s*<lastmod>2017-03-01<\/lastmod>/,
     );

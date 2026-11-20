@@ -78,16 +78,16 @@ export const en: Messages = {
   home: {
     hero: {
       aboutCta: 'Learn more about me',
+      servicesCta: 'Explore my services',
     },
     services: {
       title: 'What I build for you',
-      description: 'Each offering with a case that proves it.',
-      salesLead: 'For your business: a site, an online store or a system, explained without jargon.',
-      salesLink: 'See the services',
+      description: 'I build web products, automate data workflows, and help teams use AI safely.',
       proofLink: 'See the case that proves it',
     },
     trajectory: {
       title: 'Trajectory and numbers',
+      introduction: 'From processing incoming data to shipping software, these numbers show what changed in the projects I worked on.',
     },
     latestPosts: {
       title: 'RECENT POSTS',

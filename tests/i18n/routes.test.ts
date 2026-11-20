@@ -14,8 +14,8 @@ describe('STATIC_ROUTES', () => {
       { 'pt-BR': '/servicos/auditoria-apps-ia', en: '/en/services/ai-app-audit' },
       { 'pt-BR': '/curriculo', en: '/en/resume' },
       { 'pt-BR': '/mcp', en: '/en/mcp' },
-      { 'pt-BR': '/setup', en: '/en/setup' },
-      { 'pt-BR': '/now', en: '/en/now' },
+      { 'pt-BR': '/sobre/setup', en: '/en/about/setup' },
+      { 'pt-BR': '/sobre/agora', en: '/en/about/now' },
       { 'pt-BR': '/privacidade', en: '/en/privacy' },
     ]);
   });

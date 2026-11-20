@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { salesCopy } from '../../src/lib/sales/copy';
 import { SALES_SERVICES, serviceAnchor, servicesFor } from '../../src/lib/sales/catalog';
-import { SALES_COPY } from '../../src/lib/sales/copy';
+import { SALES_COPY, salesCopy } from '../../src/lib/sales/copy';
 import { PAYMENT_ANSWER } from '../../src/lib/sales/payment';
 import { inventedNumbersIn, visibleText } from '../helpers/invented-numbers';
 import { ptLeftovers } from '../helpers/pt-leftovers';
@@ -171,7 +170,7 @@ describe('services hub copy data', () => {
   it('reads commercial audit and hub strings from catalog and copy data', () => {
     const pt = salesCopy('pt-BR').hub;
     const en = salesCopy('en').hub;
-    expect(pt.hero.title).toBe('App, site ou automação: eu entrego e deixo com você.');
+    expect(pt.hero.title).toBe('App, site ou automação? Veja o que eu posso fazer por você.');
     expect(pt.hero.lead).toContain('começo pelo diagnóstico');
     expect(pt.hero.title).not.toBe(en.hero.title);
     expect(pt.featured.cta.toLowerCase()).not.toContain('orçamento');
@@ -227,7 +226,7 @@ describe('hub proof cases', () => {
         expect(entry.tag.length).toBeGreaterThan(0);
         expect(entry.text.length).toBeGreaterThan(0);
       }
-      expect(proofs.viewCase).toContain('↗');
+      expect(proofs.viewCase).not.toContain('↗');
       expect(proofs.confidentialLabel.length).toBeGreaterThan(0);
       expect(inventedNumbersIn(JSON.stringify(proofs))).toEqual([]);
     }

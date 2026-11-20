@@ -1,6 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 import LatestPosts from '../../src/components/home/LatestPosts.astro';
+import PostCard from '../../src/components/posts/PostCard.astro';
 import type { PostSummary } from '../../src/lib/content';
 
 const SITE = 'https://nandomoreira.dev';
@@ -19,7 +20,7 @@ const post = (overrides: Partial<PostSummary> = {}): PostSummary => ({
 
 const render = async (props: { posts?: PostSummary[] }) => {
   const container = await AstroContainer.create();
-  return container.renderToString(LatestPosts, { props: { site: SITE, posts: [], ...props } });
+  return container.renderToString(LatestPosts, { props: { posts: [], ...props } });
 };
 
 describe('LatestPosts', () => {
@@ -37,7 +38,8 @@ describe('LatestPosts', () => {
         post({ slug: 'antigo', title: 'Antigo' }),
       ],
     });
-    expect(html.match(/data-latest-post/g)).toHaveLength(3);
+    expect(html).toContain('grid-cols-1 gap-md p-0 md:grid-cols-3');
+    expect(html.match(/data-related-post/g)).toHaveLength(3);
     const order = ['/novo', '/meio', '/antigo'].map(href => html.indexOf(`href="${href}"`));
     expect(order.every(index => index > -1)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
@@ -59,7 +61,7 @@ describe('LatestPosts', () => {
 
   it('shows one card whose title is the only link to the post, stretched over the card', async () => {
     const html = await render({ posts: [post()] });
-    expect(html.match(/data-latest-post/g)).toHaveLength(1);
+    expect(html.match(/data-related-post/g)).toHaveLength(1);
     expect(html.match(/href="\/meu-post"/g)).toHaveLength(1);
 
     const title = html.match(/<h3[^>]*>[\s\S]*?<\/h3>/)?.[0] ?? '';
@@ -79,27 +81,43 @@ describe('LatestPosts', () => {
     expect(html).not.toContain('<script');
   });
 
-  it('puts the short date and the reading time in the meta line', async () => {
+  it('uses the compact grid card with a date, first tag and read cue', async () => {
     const html = await render({ posts: [post()] });
+    expect(html).toContain('<time datetime="2026-10-16">16 out. 2026</time>');
+    expect(html).toContain('#niri');
+    expect(html).not.toContain('#wayland');
+    expect(html).toContain('line-clamp-3');
+    expect(html).toContain('Ler artigo');
+  });
+});
+
+const renderListCard = async (entry: PostSummary) => {
+  const container = await AstroContainer.create();
+  return container.renderToString(PostCard, { props: { post: entry, site: SITE } });
+};
+
+describe('PostCard in the list view', () => {
+  it('puts the short date and the reading time in the meta line', async () => {
+    const html = await renderListCard(post());
     const meta = html.match(/<p[^>]*data-post-meta[^>]*>[\s\S]*?<\/p>/)?.[0] ?? '';
     expect(meta).toContain('<time datetime="2026-10-16">16 out. 2026</time>');
     expect(meta).toContain('6 min de leitura');
   });
 
   it('shows the first extra as a success badge, and nothing without extras', async () => {
-    const withExtras = await render({ posts: [post({ extras: ['5 dias → 30 min', 'Python'] })] });
+    const withExtras = await renderListCard(post({ extras: ['5 dias → 30 min', 'Python'] }));
     const badge = withExtras.match(/<span[^>]*data-badge[^>]*>[\s\S]*?<\/p>/)?.[0] ?? '';
     expect(badge).toContain('5 dias → 30 min');
     expect(badge).toContain('text-success');
     expect(withExtras).not.toContain('Python');
 
-    const without = await render({ posts: [post()] });
+    const without = await renderListCard(post());
     expect(without).not.toContain('data-badge');
     expect(without).not.toMatch(/>\|</);
   });
 
   it('lists up to three markers as hashtags under the summary', async () => {
-    const html = await render({ posts: [post()] });
+    const html = await renderListCard(post());
     expect(html).toContain('Um resumo.');
     expect(html).toContain('#niri');
     expect(html).toContain('#wayland');
@@ -108,14 +126,14 @@ describe('LatestPosts', () => {
   });
 
   it('cues "Ler artigo completo" visually, never as a second tab stop', async () => {
-    const html = await render({ posts: [post()] });
+    const html = await renderListCard(post());
     const cue = html.match(/<span[^>]*data-read-cue[^>]*>/)?.[0] ?? '';
     expect(cue).toContain('aria-hidden="true"');
     expect(html).toContain('Ler artigo completo');
   });
 
   it('puts the quick preview toggle beside the read cue and opens the panel below the row', async () => {
-    const html = await render({ posts: [post({ keyPoints: ['Primeiro ponto.', 'Segundo ponto.'] })] });
+    const html = await renderListCard(post({ keyPoints: ['Primeiro ponto.', 'Segundo ponto.'] }));
     const footer = html.match(/<div[^>]*data-post-footer[^>]*>[\s\S]*<\/article>/)?.[0] ?? '';
 
     const toggle = footer.match(/<input[^>]*data-preview-toggle[^>]*>/)?.[0] ?? '';
@@ -146,7 +164,7 @@ describe('LatestPosts', () => {
   });
 
   it('has no preview when the post has no key points', async () => {
-    const html = await render({ posts: [post()] });
+    const html = await renderListCard(post());
     expect(html).not.toContain('data-preview-toggle');
     expect(html).not.toContain('Preview rápido');
   });

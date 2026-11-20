@@ -12,7 +12,7 @@ describe('Agora navigation', () => {
   it('follows the main menu order with Services before Portfolio', async () => {
     const html = await render({ hasPosts: true });
     const desktop = html.slice(0, html.indexOf('id="site-menu"'));
-    const order = ['/sobre', '/posts', '/servicos', '/portfolio', '/lab', '/mcp', '/contato'].map(path =>
+    const order = ['/sobre', '/servicos', '/posts', '/portfolio', '/lab', '/mcp', '/contato'].map(path =>
       desktop.indexOf(`href="${path}"`),
     );
     expect(order.every(index => index >= 0)).toBe(true);
@@ -20,12 +20,12 @@ describe('Agora navigation', () => {
   });
 
   it('highlights the About section on the Now page', async () => {
-    const html = await render({ current: '/now', section: '/sobre', hasPosts: true });
+    const html = await render({ current: '/sobre/agora', section: '/sobre', hasPosts: true });
     expect(html).toMatch(/<a[^>]*href="\/sobre"[^>]*aria-current="true"/);
   });
 
-  it('redirects /agora to /now from the config, not from a page', () => {
-    expect(readFileSync('astro.config.mjs', 'utf8')).toContain("'/agora': '/now'");
+  it('redirects /agora to /sobre/agora from middleware, not from a page', () => {
+    expect(readFileSync('src/lib/i18n/about-redirects.ts', 'utf8')).toContain("'/agora', '/sobre/agora'");
     expect(existsSync('src/pages/agora.astro')).toBe(false);
   });
 });

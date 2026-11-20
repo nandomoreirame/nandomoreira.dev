@@ -1,14 +1,10 @@
 /**
- * Curated /now copy. One source for the page and for its AI view.
- * Bump NOW_UPDATED_AT when this text changes.
+ * Curated /sobre/agora copy. One source for the page and for its AI view.
  */
 
 import type { Locale } from '../i18n/locale';
 
-export const NOW_PATH = '/now';
-
-/** Bump when the curated text changes. */
-export const NOW_UPDATED_AT = '2026-10-17';
+export const NOW_PATH = '/sobre/agora';
 
 export const NOW_LEAD =
   'No que estou focado neste momento, os projetos e posts em andamento, o que estou estudando e até o que ando ouvindo e jogando.';

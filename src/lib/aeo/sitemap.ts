@@ -9,7 +9,7 @@ interface Input {
   site: URL;
   projects: readonly Project[];
   posts?: readonly Post[];
-  /** Date the /setup page was last revised (SETUP_UPDATED_AT). */
+  /** Date the /sobre/setup page was last revised (SETUP_UPDATED_AT). */
   setupUpdatedAt?: string;
   /** When true, English static routes and translation pairs enter the sitemap. */
   enLive?: boolean;
@@ -61,8 +61,8 @@ export const sitemapEntries = ({
     { path: '/servicos' },
     { path: '/servicos/auditoria-apps-ia' },
     { path: '/mcp' },
-    { path: '/setup', lastmod: setupUpdatedAt },
-    { path: '/now' },
+    { path: '/sobre/setup', lastmod: setupUpdatedAt },
+    { path: '/sobre/agora' },
     { path: '/releases' },
     { path: '/releases/17' },
     { path: '/privacidade' },

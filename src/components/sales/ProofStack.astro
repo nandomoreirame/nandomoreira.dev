@@ -1,5 +1,10 @@
 ---
 import { Icon } from 'astro-icon/components';
+import type { Locale } from '../../lib/i18n/locale';
+import { messagesFor } from '../../lib/i18n/messages';
+import Button from '../ui/Button.astro';
+import StatusDot from '../ui/StatusDot.astro';
+import TechBadge from '../ui/TechBadge.astro';
 
 interface Proof {
   slug: string;
@@ -9,15 +14,25 @@ interface Proof {
   href: string;
   confidential: boolean;
   art: string;
+  details?: {
+    stamp: string;
+    live?: { href: string; label: string };
+    discontinued?: string;
+    tech: readonly string[];
+  };
 }
 
 interface Props {
   proofs: readonly Proof[];
   linkLabel: string;
   confidentialLabel: string;
+  headingLevel?: 2 | 3;
+  locale?: Locale;
 }
 
-const { proofs, linkLabel, confidentialLabel } = Astro.props;
+const { proofs, linkLabel, confidentialLabel, headingLevel = 3, locale = 'pt-BR' } = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+const { opensInNewTab } = messagesFor(locale).posts;
 ---
 
 <ul data-proof-stack class="flex flex-col gap-xl">
@@ -26,9 +41,9 @@ const { proofs, linkLabel, confidentialLabel } = Astro.props;
       <li
         data-proof-card
         style={`--i: ${index}`}
-        class="grid gap-lg rounded-xl border border-border bg-surface-elevated p-lg text-foreground md:grid-cols-2 md:items-center"
+        class="grid grid-cols-1 gap-lg rounded-xl border border-border bg-surface-elevated p-lg text-foreground md:grid-cols-2 md:items-center"
       >
-        <div class="order-2 flex flex-col gap-md md:order-1">
+        <div class="order-2 flex min-w-0 flex-col gap-md md:order-1">
           <div class="flex flex-wrap gap-sm">
             <span
               data-proof-pill
@@ -45,19 +60,59 @@ const { proofs, linkLabel, confidentialLabel } = Astro.props;
                 {confidentialLabel}
               </span>
             )}
+            {proof.details?.discontinued && (
+              <span class="rounded-full border border-border px-sm py-xs font-mono text-caption uppercase tracking-eyebrow text-muted-foreground">
+                {proof.details.discontinued}
+              </span>
+            )}
           </div>
-          <h3 class="font-serif text-h1 font-normal text-pretty text-foreground">{proof.title}</h3>
+          <Heading class="font-serif text-h2 font-normal text-pretty wrap-anywhere text-foreground md:text-h1">{proof.title}</Heading>
+          {proof.details && (
+            <p class="flex flex-wrap items-center gap-sm font-mono text-small text-muted-foreground">
+              {proof.details.stamp}
+              {proof.details.live && (
+                <span data-live class="inline-flex items-center gap-sm text-success">
+                  <StatusDot status="open" />
+                  <a
+                    href={proof.details.live.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={opensInNewTab(proof.details.live.label)}
+                    class="wrap-anywhere underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  >
+                    {proof.details.live.label}
+                  </a>
+                </span>
+              )}
+            </p>
+          )}
           <p class="max-w-measure text-body text-muted-foreground">{proof.text}</p>
-          <a
-            href={proof.href}
-            data-proof-link
-            class="inline-flex min-h-11 w-fit items-center rounded-full bg-foreground px-md text-body font-semibold text-background hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            {linkLabel}
-          </a>
+          {proof.details && proof.details.tech.length > 0 && (
+            <div class="flex flex-wrap gap-xs">
+              {proof.details.tech.map(name => <TechBadge {name} />)}
+            </div>
+          )}
+          <div class="flex flex-wrap items-center gap-sm">
+            <Button href={proof.href} label={`${linkLabel} ${proof.title}`} variant="primary" arrow>
+              {linkLabel}
+            </Button>
+            {proof.details?.live && (
+              <Button
+                href={proof.details.live.href}
+                label={opensInNewTab(`Preview ${proof.title}`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="secondary"
+              >
+                Preview
+                <Icon name="lucide:arrow-up-right" class="size-4 shrink-0" aria-hidden="true" />
+              </Button>
+            )}
+          </div>
         </div>
         <div
           data-proof-art
+          data-art={proof.details ? true : undefined}
           aria-hidden="true"
           class="order-1 overflow-hidden rounded-lg bg-background p-md md:order-2"
           set:html={proof.art}
@@ -71,8 +126,12 @@ const { proofs, linkLabel, confidentialLabel } = Astro.props;
   @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
     [data-proof-card] {
       position: sticky;
-      top: calc(var(--proof-stack-top, 5.5rem) + (var(--i) * 1.25rem));
+      top: calc(var(--proof-stack-top, 5.5rem) + min(var(--i), 4) * 1.25rem);
       margin-bottom: 2rem;
+    }
+
+    [data-proof-card]:focus-within {
+      z-index: 1;
     }
   }
 

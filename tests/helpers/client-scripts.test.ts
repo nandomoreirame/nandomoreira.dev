@@ -73,21 +73,21 @@ describe('scriptViolations', () => {
     expect(scriptViolations([{ route: '/lab', scripts: [loaded] }])).toEqual([]);
   });
 
-  it('accepts the audio preview script on /now and /en/now, beside the shared site controls', () => {
-    expect(scriptViolations([{ route: '/now', scripts: [SITE_CONTROLS, PREVIEW] }])).toEqual([]);
-    expect(scriptViolations([{ route: '/en/now', scripts: [SITE_CONTROLS, PREVIEW] }])).toEqual([]);
+  it('accepts the audio preview script on /sobre/agora and /en/about/now, beside the shared site controls', () => {
+    expect(scriptViolations([{ route: '/sobre/agora', scripts: [SITE_CONTROLS, PREVIEW] }])).toEqual([]);
+    expect(scriptViolations([{ route: '/en/about/now', scripts: [SITE_CONTROLS, PREVIEW] }])).toEqual([]);
   });
 
   it('rejects the audio preview script on any other page', () => {
     expect(scriptViolations([{ route: '/sobre', scripts: [SITE_CONTROLS, PREVIEW] }])).toEqual([
-      '/sobre: audio preview outside /now',
+      '/sobre: audio preview outside /sobre/agora',
     ]);
   });
 
   it('rejects the audio preview above 1 KB gzip', () => {
     const bloated = `${PREVIEW};${randomBytes(3000).toString('hex')}`;
-    const [violation] = scriptViolations([{ route: '/now', scripts: [bloated] }]);
-    expect(violation).toMatch(/^\/now: audio preview is \d+ B gzip, budget 1024$/);
+    const [violation] = scriptViolations([{ route: '/sobre/agora', scripts: [bloated] }]);
+    expect(violation).toMatch(/^\/sobre\/agora: audio preview is \d+ B gzip, budget 1024$/);
   });
 
   it('rejects a script for the static announcement bar', () => {
@@ -121,9 +121,9 @@ describe('scriptViolations', () => {
     ]);
   });
 
-  it('still rejects a third, unnamed script on /now', () => {
-    expect(scriptViolations([{ route: '/now', scripts: [SITE_CONTROLS, PREVIEW, 'console.log(1)'] }])).toEqual([
-      '/now: script outside the allowlist',
+  it('still rejects a third, unnamed script on /sobre/agora', () => {
+    expect(scriptViolations([{ route: '/sobre/agora', scripts: [SITE_CONTROLS, PREVIEW, 'console.log(1)'] }])).toEqual([
+      '/sobre/agora: script outside the allowlist',
     ]);
   });
 });

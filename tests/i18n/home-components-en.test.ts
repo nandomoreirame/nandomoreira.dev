@@ -14,7 +14,6 @@ import { getAllProjects, getProfile } from '../../src/lib/content';
 import type { PostSummary } from '../../src/lib/content';
 import { ptLeftovers } from '../helpers/pt-leftovers';
 
-const SITE = 'https://nandomoreira.dev';
 
 const render = async (component: unknown, props: Record<string, unknown> = {}) =>
   (await AstroContainer.create()).renderToString(component as never, { props });
@@ -114,7 +113,6 @@ describe('home components keep pt-BR HTML (REQ-002)', () => {
   it('LatestPosts', async () => {
     await expect(
       await render(LatestPosts, {
-        site: SITE,
         posts: [
           {
             slug: 'meu-post',
@@ -197,7 +195,6 @@ describe('home components in English (REQ-003, REQ-008)', () => {
   it('LatestPosts', async () => {
     const html = await render(LatestPosts, {
       locale: 'en',
-      site: SITE,
       posts: [post({ keyPoints: ['First point.', 'Second point.'] })],
     });
     expect(ptLeftovers(html)).toEqual([]);

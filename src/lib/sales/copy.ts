@@ -79,7 +79,7 @@ export const SALES_COPY = {
     },
     { label: 'Vendas', quote: 'Quero vender pela internet sem depender do WhatsApp', service: 'sites-lojas-virtuais' },
     { label: 'Autoridade', quote: 'Quero escrever e atrair clientes com conteúdo', service: 'sites-lojas-virtuais' },
-    { label: 'Aplicativo', quote: 'Tenho uma ideia de aplicativo ou sistema', service: 'produtos-web' },
+    { label: 'Aplicativo', quote: 'Tenho uma ideia de aplicativo ou sistema', service: 'sistemas-web' },
     { label: 'Tempo', quote: 'Perco horas com tarefas repetitivas e planilhas', service: 'ia-dados-automacao' },
   ],
   servicesHeader: {
@@ -275,7 +275,7 @@ export const SALES_COPY = {
   ctas: [
     {
       title: 'Já sabe o que precisa?',
-      text: 'Me conta como é o seu negócio e eu digo qual desses caminhos faz mais sentido para você.',
+      text: 'Me conta como funciona seu negócio, o que você quer resolver e o que já tem em andamento. Com esse contexto, eu consigo indicar por onde começar e o que faz sentido incluir no orçamento.',
     },
     {
       title: 'Não precisa entender de tecnologia',
@@ -335,8 +335,8 @@ export const SALES_COPY = {
     description:
       'Auditoria de apps feitas com IA, produtos web, dados e automação, governança de IA, sites e lojas virtuais. Quem atende é quem constrói.',
     hero: {
-      title: 'App, site ou automação: eu entrego e deixo com você.',
-      lead: 'Se o sistema já existe e trava, começo pelo diagnóstico. Se ainda precisa ir ao ar, começo pelo escopo. Em todo caso, quem conversa com você é quem escreve o código.',
+      title: 'App, site ou automação? Veja o que eu posso fazer por você.',
+      lead: 'Se o sistema já existe e não está funcionando como deveria, começo pelo diagnóstico. Se ainda precisa ir ao ar, começo pelo escopo. Em todo caso, quem conversa com você é quem escreve o código.',
       primary: 'Pedir orçamento',
       secondary: 'Ver os serviços',
     },
@@ -381,7 +381,7 @@ export const SALES_COPY = {
           points: [
             'Só os acessos necessários, depois do aceite.',
             'Leitura primeiro, sempre que o trabalho permitir.',
-            'Acessos revogados ao final.',
+            'Acessos serão revogados ao final.',
           ],
           summary: 'Você controla o que eu vejo e por quanto tempo.',
         },
@@ -391,7 +391,7 @@ export const SALES_COPY = {
           points: [
             'O que foi combinado, com testes e documentação.',
             'Código, domínio e contas no seu nome.',
-            'Instruções para quem vier depois.',
+            'Documentação com instruções para quem vier depois.',
           ],
           summary: 'Você continua sozinho, comigo ou com outra pessoa.',
         },
@@ -401,7 +401,7 @@ export const SALES_COPY = {
     proofs: {
       title: 'Provas de trabalho',
       lead: 'Casos reais, com decisões e resultados escritos. Quando houver depoimento, ele aparece aqui.',
-      viewCase: 'Ver case ↗',
+      viewCase: 'Ver case',
       confidentialLabel: 'Confidencial',
       cases: [
         {
@@ -435,7 +435,7 @@ export const SALES_COPY = {
       {
         question: 'Quem faz o trabalho?',
         answer:
-          'Eu, Fernando. Uso agentes de IA como ferramenta, mas cada linha entregue passa por teste e por revisão minha.',
+          'Eu, Fernando Moreira. Uso agentes de IA como ferramenta, mas cada código entregue passa por testes rígidos e por revisão minha.',
       },
       {
         question: 'Como funciona o pagamento?',

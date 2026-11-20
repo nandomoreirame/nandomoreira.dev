@@ -27,7 +27,7 @@ describe('services adjustments', () => {
       expect(hero).toContain('data-parallax-root');
       expect(hero).toContain('data-hero-art');
       expect(html).toMatch(
-        /<div class="mx-auto w-full max-w-page px-lg"><section class="[^"]*my-3xl[^"]*" aria-labelledby="orcamento-heading">/,
+        /<div class="mx-auto w-full max-w-page px-lg md:px-20 lg:px-40"><section class="[^"]*\bmy-3xl\b[^"]*" aria-labelledby="orcamento-heading">/,
       );
       expect(html).toMatch(/<button[^>]*command="show-modal"[^>]*commandfor="quote-dialog"/);
     }
@@ -169,7 +169,7 @@ const proofs = [
 
 const renderStack = async () =>
   (await AstroContainer.create()).renderToString(ProofStack, {
-    props: { proofs, linkLabel: 'Ver case ↗', confidentialLabel: 'Confidencial' },
+    props: { proofs, linkLabel: 'Ver case', confidentialLabel: 'Confidencial' },
   });
 
 describe('proof stack', () => {
@@ -183,8 +183,9 @@ describe('proof stack', () => {
       expect(html).toContain(proof.tag);
       expect(html).toContain(`href="${proof.href}"`);
     }
-    expect(count(html, /<a[^>]*data-proof-link/g)).toBe(proofs.length);
-    expect(html).toContain('Ver case ↗');
+    expect(count(html, /<a\b/g)).toBe(proofs.length);
+    expect(html).toContain('Ver case');
+    expect(count(html, /data-icon="lucide:arrow-right"/g)).toBe(proofs.length);
     expect(html).not.toMatch(/>\s*0[1-4]\s*</);
     expect(html).not.toContain('border-l');
   });

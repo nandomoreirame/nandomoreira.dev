@@ -65,8 +65,8 @@ describe('buildAiIndex', () => {
       'https://nandomoreira.dev/lab',
       'https://nandomoreira.dev/posts',
       'https://nandomoreira.dev/mcp',
-      'https://nandomoreira.dev/setup',
-      'https://nandomoreira.dev/now',
+      'https://nandomoreira.dev/sobre/setup',
+      'https://nandomoreira.dev/sobre/agora',
       'https://nandomoreira.dev/releases',
       'https://nandomoreira.dev/releases/17',
     ]);

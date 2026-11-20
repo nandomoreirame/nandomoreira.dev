@@ -82,16 +82,16 @@ export const ptBR = {
   home: {
     hero: {
       aboutCta: 'Saiba mais sobre mim',
+      servicesCta: 'Conheça meus serviços',
     },
     services: {
       title: 'O que eu faço por você',
-      description: 'Cada frente com um case que a comprova.',
-      salesLead: 'Para o seu negócio: site, loja virtual ou sistema, explicados sem jargão.',
-      salesLink: 'Ver os serviços',
+      description: 'Crio produtos web, automatizo processos com dados e ajudo times a usar IA com segurança.',
       proofLink: 'Ver o case que comprova',
     },
     trajectory: {
       title: 'Trajetória e números',
+      introduction: 'Da entrada dos dados à entrega em produção, estes números mostram o que mudou nos projetos em que trabalhei.',
     },
     latestPosts: {
       title: 'POSTS RECENTES',

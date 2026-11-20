@@ -21,7 +21,7 @@ const withoutFalsePositives = (markdown: string): string =>
 describe('English AI view', () => {
   beforeEach(() => {
     // GitHub repo descriptions are author-written Portuguese; keep this suite
-    // offline so the gate owns curated /now copy and the writing slug, not the API.
+    // offline so the gate owns curated /sobre/agora copy and the writing slug, not the API.
     resetLoadNowForTests();
     vi.stubGlobal(
       'fetch',
@@ -67,7 +67,7 @@ describe('English AI view', () => {
     expect(ptLeftovers(withoutFalsePositives(page!.markdown))).toEqual([]);
   });
 
-  it.each(['en/contact', 'en/portfolio', 'en/lab', 'en/posts', 'en/setup', 'en/now', 'en/privacy', 'en/mcp'])(
+  it.each(['en/contact', 'en/portfolio', 'en/lab', 'en/posts', 'en/about/setup', 'en/about/now', 'en/privacy', 'en/mcp'])(
     '%s has an English markdown mirror',
     async path => {
       const page = await markdownForPathIn(site, path, true);
@@ -75,7 +75,7 @@ describe('English AI view', () => {
       expect(page?.mdPath).toBe(`/${path}.md`);
       const cleaned = withoutFalsePositives(page!.markdown);
       expect(ptLeftovers(cleaned)).toEqual([]);
-      if (path === 'en/now') {
+      if (path === 'en/about/now') {
         // The writing section links the newest published English post, so derive it from the content.
         const latest = (await getCurrentPosts('en')).find(post => post.draft !== true);
         const latestPt = (await getCurrentPosts()).find(post => post.draft !== true);

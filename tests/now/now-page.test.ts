@@ -2,10 +2,10 @@ import { readFileSync } from 'node:fs';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getCurrentPosts, getUpcomingPosts } from '../../src/lib/content';
-import { NOW_STUDYING, NOW_UPDATED_AT } from '../../src/lib/now/now';
+import { NOW_STUDYING } from '../../src/lib/now/now';
 import { withoutQuoteDialog } from '../helpers/without-quote-dialog';
-import NowPage from '../../src/pages/now.astro';
-import SetupPage from '../../src/pages/setup.astro';
+import NowPage from '../../src/pages/sobre/agora.astro';
+import SetupPage from '../../src/pages/sobre/setup.astro';
 
 process.env.SPOTIFY_CLIENT_ID ??= 'cid';
 process.env.SPOTIFY_CLIENT_SECRET ??= 'sec';
@@ -31,7 +31,7 @@ const headings = (html: string): string[] =>
       .trim(),
   );
 
-describe('/now page', () => {
+describe('/sobre/agora page', () => {
   beforeEach(() => {
     fetchImpl.mockReset();
     fetchImpl.mockRejectedValue(new Error('offline'));
@@ -130,6 +130,8 @@ describe('/now page', () => {
   });
 
   it('renders the six sections in order, the update date, and the games fallback', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-10-21T02:59:00Z'));
     const html = await render(NowPage);
     expect(headings(html)).toEqual([
       'Foco',
@@ -142,8 +144,7 @@ describe('/now page', () => {
       'Algo daqui tem a ver com você?',
     ]);
     expect(html).toContain('Atualizada em');
-    // Without Spotify or Xbox in the test, the date is the text's own.
-    expect(html).toContain(`datetime="${NOW_UPDATED_AT}"`);
+    expect(html).toContain('datetime="2026-10-20"');
     const playing = html.split('id="jogando"')[1]?.split('</section>')[0] ?? '';
     expect(playing).toContain('Sem dados no momento.');
   });
@@ -197,7 +198,7 @@ describe('/now page', () => {
     }
   });
 
-  // The audio preview is the one script /now adds (REQ-027); anything else is a regression.
+  // The audio preview is the one script /sobre/agora adds (REQ-027); anything else is a regression.
   // The container renders component scripts by source; the build gate checks their bodies.
   it('adds exactly one script beyond the layout ones, and it is the audio preview', async () => {
     const nowHtml = await render(NowPage);
@@ -209,15 +210,15 @@ describe('/now page', () => {
     expect(extra[0]).toContain('components/now/NowMusic.astro?astro&type=script');
   });
 
-  it('is server rendered and cacheable for five minutes at the edge', () => {
-    const source = readFileSync('src/pages/now.astro', 'utf8');
+  it('is server rendered and revalidates the HTML before serving it from cache', () => {
+    const source = readFileSync('src/pages/sobre/agora.astro', 'utf8');
     expect(source).not.toContain('prerender');
-    expect(source).toContain('s-maxage=300');
+    expect(source).toContain('public, no-cache');
     expect(source).not.toContain('client:');
   });
 });
 
-describe('/now section headings', () => {
+describe('/sobre/agora section headings', () => {
   // Numbered sections take their size from SectionHeader (text-h3). The closing
   // note is an eyebrow, not a seventh section.
   it('styles every section h2 itself, inside or outside Prose', async () => {
@@ -234,7 +235,7 @@ describe('/now section headings', () => {
   });
 });
 
-describe('section index on /now and /setup', () => {
+describe('section index on /sobre/agora and /sobre/setup', () => {
   beforeEach(() => {
     fetchImpl.mockReset();
     fetchImpl.mockRejectedValue(new Error('offline'));
@@ -246,8 +247,8 @@ describe('section index on /now and /setup', () => {
   });
 
   it.each([
-    ['/now', NowPage],
-    ['/setup', SetupPage],
+    ['/sobre/agora', NowPage],
+    ['/sobre/setup', SetupPage],
   ])('%s has the post index card, linking every section, in a sticky side column', async (_route, page) => {
     const html = await render(page);
     const nav = html.match(/<nav[^>]*data-toc[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';

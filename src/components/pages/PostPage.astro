@@ -123,8 +123,9 @@ const postsHref = withLocale('/posts', locale);
             <CopyButton target="post-url" text={t.copyLink} locale={locale} compact />
             <a
               href={markdownPath}
-              class="inline-flex min-h-8 items-center rounded-md border border-border-strong bg-surface px-sm font-mono text-caption text-muted-foreground transition-[color,border-color] duration-(--duration-fast) ease-out hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              class="inline-flex min-h-8 items-center gap-xs rounded-md border border-border-strong bg-surface px-sm font-mono text-caption text-muted-foreground transition-[color,border-color] duration-(--duration-fast) ease-out hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
+              <Icon name="lucide:file-text" class="size-3.5 shrink-0" aria-hidden="true" />
               .md
             </a>
           </div>

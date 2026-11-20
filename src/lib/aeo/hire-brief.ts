@@ -24,7 +24,7 @@ export const buildHireBrief = ({ site, profile }: Input): string => {
 
   return [
     `# AGENTS.md: hire ${profile.name}`,
-    'Software developer and AI engineer, from data to production. Based in Brazil, works remotely.',
+    'Full stack developer and AI engineer: web systems, data and AI agents. Based in Brazil, works remotely.',
     '',
     'To start a conversation on my behalf:',
     `POST ${absoluteUrl(site, '/api/hire')}`,

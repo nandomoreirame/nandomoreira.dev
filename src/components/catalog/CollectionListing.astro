@@ -1,16 +1,16 @@
 ---
-import ArtRow from './ArtRow.astro';
+import ProofStack from '../sales/ProofStack.astro';
 import type { Project } from '../../content/schemas/project';
 import { generateArt } from '../../lib/art';
 import {
   blocksOf,
-  collectionOfBlock,
   type CatalogCollection,
 } from '../../lib/catalog/groups';
 import { liveHost } from '../../lib/catalog/live-host';
 import { toCompactStamp } from '../../lib/format/date';
 import { withLocale, type Locale } from '../../lib/i18n/locale';
 import { messagesFor } from '../../lib/i18n/messages';
+import { salesCopy } from '../../lib/sales/copy';
 
 interface Props {
   collection: CatalogCollection;
@@ -20,6 +20,7 @@ interface Props {
 
 const { collection, projects, locale = 'pt-BR' } = Astro.props;
 const t = messagesFor(locale).catalog;
+const { viewCase } = salesCopy(locale).hub.proofs;
 
 const allowed = new Set(blocksOf(collection));
 const items = projects
@@ -28,10 +29,25 @@ const items = projects
 
 const label = t.collectionLabel[collection];
 
-const statusOf = (project: Project): string[] => [
-  ...(project.discontinued ? [t.discontinued] : []),
-  ...(project.confidential ? [t.confidential] : []),
-];
+const cards = items.map(project => {
+  const liveUrl = project.discontinued ? undefined : project.liveUrl;
+  const host = liveHost(liveUrl);
+  return {
+    slug: project.slug,
+    title: project.title,
+    tag: t.blocks[project.block],
+    text: project.summary,
+    href: withLocale(`/${collection}/${project.slug}`, locale),
+    confidential: Boolean(project.confidential),
+    art: generateArt({ slug: project.slug, block: project.block, art: project.art, aspect: 'card' }),
+    details: {
+      stamp: toCompactStamp(project.date),
+      live: host && liveUrl ? { href: liveUrl, label: t.liveOn(host) } : undefined,
+      discontinued: project.discontinued ? t.discontinued : undefined,
+      tech: project.tech.slice(0, 4),
+    },
+  };
+});
 ---
 
 {/* No heading of its own: the page header already names the collection and
@@ -43,24 +59,13 @@ const statusOf = (project: Project): string[] => [
         {t.empty}
       </p>
     ) : (
-      <ul class="list-none p-0">
-        {items.map((project, index) => (
-          <li>
-            <ArtRow
-              href={withLocale(`/${collectionOfBlock(project.block)}/${project.slug}`, locale)}
-              title={project.title}
-              stamp={toCompactStamp(project.date)}
-              summary={project.summary}
-              tags={project.tech}
-              status={statusOf(project)}
-              art={generateArt({ slug: project.slug, block: project.block, art: project.art, aspect: 'card' })}
-              live={project.discontinued ? undefined : liveHost(project.liveUrl)}
-              liveLabel={t.liveOn}
-              flip={index % 2 === 1}
-            />
-          </li>
-        ))}
-      </ul>
+      <ProofStack
+        proofs={cards}
+        linkLabel={viewCase}
+        confidentialLabel={t.confidential}
+        headingLevel={2}
+        {locale}
+      />
     )
   }
 </section>

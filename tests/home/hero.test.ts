@@ -1,5 +1,4 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import Hero from '../../src/components/home/Hero.astro';
 
@@ -21,16 +20,14 @@ describe('Hero', () => {
     expect(html).not.toContain('data-status-dot');
   });
 
-  it('gives the text 200px above and 120px below on desktop, from spacing tokens', async () => {
+  it('layers the large portrait behind the intro', async () => {
     const html = await render();
     const section = html.match(/<section[^>]*id="inicio"[^>]*>/)?.[0] ?? '';
-    expect(section).toMatch(/\blg:pt-hero-top\b/);
-    expect(section).toMatch(/\blg:pb-hero-bottom\b/);
-    expect(html.match(/<h1\b[^>]*>/)?.[0]).not.toContain('lg:mt-lg');
-
-    const css = readFileSync('src/styles/global.css', 'utf8');
-    expect(css).toContain('--spacing-hero-top: 12.5rem;');
-    expect(css).toContain('--spacing-hero-bottom: 7.5rem;');
+    expect(section).toContain('relative isolate');
+    const portrait = html.match(/<div[^>]*data-portrait[^>]*>/)?.[0] ?? '';
+    expect(portrait).toContain('absolute');
+    expect(portrait).toContain('-z-10');
+    expect(portrait).toContain('lg:scale-130');
   });
 
   it('shows the portrait beside the headline', async () => {
@@ -48,12 +45,11 @@ describe('Hero', () => {
     expect(html).toContain('produtos com IA em produção');
   });
 
-  it('offers no call-to-action buttons: the palette hint, or on touch screens a link to /sobre', async () => {
+  it('offers a primary services link and keeps the secondary navigation available', async () => {
     const html = await render();
     expect(html).not.toContain('href="/mcp"');
     expect(html).not.toContain('href="/contato"');
-    // The one link: the touch-screen call to /sobre, inside its wrapper.
-    expect(html.match(/<a\b/g)).toHaveLength(1);
+    expect(html).toMatch(/<a[^>]*bg-primary[^>]*href="\/servicos"/);
     expect(html).toMatch(/<div[^>]*data-hero-about[^>]*>\s*<a\b[^>]*href="\/sobre"/);
     expect(html).toContain('data-palette-hint');
   });

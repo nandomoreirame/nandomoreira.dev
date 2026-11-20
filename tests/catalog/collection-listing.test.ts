@@ -30,7 +30,7 @@ const render = async (props: Record<string, unknown>) => {
 };
 
 describe('CollectionListing', () => {
-  it('lists a row per case, with its art, title and date, linking to the real route', async () => {
+  it('lists a stacked card per case, with its art, title and date, linking to the real route', async () => {
     const html = await render({
       collection: 'lab',
       projects: [project()],
@@ -40,10 +40,11 @@ describe('CollectionListing', () => {
     expect(html).toContain('Forja');
     expect(html).toContain('01/2026');
     expect(html).toContain('data-motif="orbit"');
-    expect(html).toContain('data-art');
+    expect(html).toContain('data-proof-stack');
+    expect(html).toContain('data-proof-card');
   });
 
-  it('lists the portfolio as rows, with summary, stack and situation beside the art', async () => {
+  it('lists the portfolio as cards, with summary, stack and situation beside the art', async () => {
     const html = await render({
       collection: 'portfolio',
       projects: [
@@ -63,30 +64,29 @@ describe('CollectionListing', () => {
     expect(html).toContain('Plataforma por proximidade geográfica');
     expect(html).toContain('Rust');
     expect(html).toContain('Descontinuado');
-    expect(html).toMatch(/\bsm:grid-cols-5\b/);
+    expect(html).toMatch(/\bmd:grid-cols-2\b/);
   });
 
-  it('lists the lab as rows too, with the summary beside the art', async () => {
+  it('lists the lab as cards, with the summary beside the art', async () => {
     const html = await render({ collection: 'lab', projects: [project({ art: 'panels' })] });
 
     expect(html).toContain('data-motif="panels"');
     expect(html).toContain('Cliente GUI multi-CLI');
     expect(html).toContain('Tauri');
-    expect(html).toMatch(/\bsm:grid-cols-5\b/);
-    expect(html).not.toMatch(/\bsm:grid-cols-2\b/);
+    expect(html).toMatch(/\bmd:grid-cols-2\b/);
   });
 
-  it.each(['portfolio', 'lab'])('alternates the art side in %s: odd items left, even items right', async collection => {
+  it.each(['portfolio', 'lab'])('uses the shared stack in %s with sequential offsets', async collection => {
     const block = collection === 'lab' ? 'ai-tooling' : 'professional';
     const projects = ['2026-03-01', '2026-02-01', '2026-01-01'].map((date, index) =>
       project({ slug: `case-${index}`, title: `Case ${index}`, block, date }),
     );
-    const rows = (await render({ collection, projects })).split(/<li[\s>]/).slice(1);
+    const html = await render({ collection, projects });
+    const cards = html.match(/<li[^>]*data-proof-card[^>]*>/g) ?? [];
 
-    expect(rows).toHaveLength(3);
-    expect(rows[0]).not.toContain('data-flipped');
-    expect(rows[1]).toContain('data-flipped');
-    expect(rows[2]).not.toContain('data-flipped');
+    expect(html).toContain('data-proof-stack');
+    expect(cards).toHaveLength(3);
+    cards.forEach((card, index) => expect(card).toContain(`style="--i: ${index}"`));
   });
 
   it('leaves the pointer field to the layout, which covers the whole page', async () => {
@@ -110,14 +110,15 @@ describe('CollectionListing', () => {
     const html = await render({
       collection: 'portfolio',
       projects: [
-        project({ block: 'professional', slug: 'a', date: '2026-01-01' }),
-        project({ block: 'professional', slug: 'b', date: '2026-02-01' }),
+        project({ block: 'professional', slug: 'a', title: 'Case A', date: '2026-01-01' }),
+        project({ block: 'professional', slug: 'b', title: 'Case B', date: '2026-02-01' }),
       ],
     });
 
     // The page header names and counts the collection (tests/pages/page-headers.test.ts).
     expect(html).toContain('aria-label="Portfólio"');
-    expect(html).not.toMatch(/<h[1-3]/);
+    expect(html).not.toMatch(/<h1/);
+    expect(html).toMatch(/<h2[^>]*>Case A<\/h2>/);
     expect(html).not.toContain('(02)');
   });
 
@@ -158,9 +159,10 @@ describe('CollectionListing', () => {
     expect(html).toContain('Descontinuado');
     expect(html).not.toContain('data-live');
     expect(html).not.toContain('No ar');
+    expect(html).not.toContain('Preview');
   });
 
-  it('shows the live host on a published case that has a liveUrl', async () => {
+  it('links to the live host and preview in new tabs on published cases', async () => {
     const html = await render({
       collection: 'lab',
       projects: [
@@ -172,7 +174,15 @@ describe('CollectionListing', () => {
       ],
     });
 
-    expect(html).toMatch(/<span[^>]*data-live/);
+    const links = [...html.matchAll(/<a[^>]*href="https:\/\/www\.bragstack\.app\/"[^>]*>[\s\S]*?<\/a>/g)];
+    expect(links).toHaveLength(2);
+    for (const [link] of links) {
+      expect(link).toContain('target="_blank"');
+      expect(link).toContain('noopener');
+    }
+    expect(links[0]?.[0]).toContain('hover:underline');
+    expect(links[1]?.[0]).toContain('Preview');
+    expect(links[1]?.[0]).toContain('lucide:arrow-up-right');
     expect(html).toContain('No ar · bragstack.app');
   });
 });

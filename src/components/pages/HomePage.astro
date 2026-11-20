@@ -15,6 +15,7 @@ import { getAllPosts, getAllProjects, getProfile } from '../../lib/content';
 import { homeMeta } from '../../lib/home/meta';
 import { organizationLd } from '../../lib/home/organization-ld';
 import { personLd } from '../../lib/home/person-ld';
+import { messagesFor } from '../../lib/i18n/messages';
 import type { Locale } from '../../lib/i18n/locale';
 import { latestPosts } from '../../lib/posts/latest';
 import { outcomeOf } from '../../lib/newsletter/copy';
@@ -61,12 +62,12 @@ const hireBrief = buildHireBrief({
     positioning={profile.positioning}
     locale={locale}
   />
-  <LatestPosts posts={recentPosts} site={site} locale={locale} />
+  <LatestPosts posts={recentPosts} locale={locale} />
   {/* Quiet submit: the hero keeps the home's one primary CTA. */}
-  <div class="pt-2xl lg:pt-3xl">
+  <div class="pt-lg lg:pt-xl">
     <NewsletterCard outcome={outcome} quiet returnTo="/" locale={locale} />
   </div>
-  <Trajectory stats={profile.trajectory} narrative={profile.positioning} locale={locale} />
+  <Trajectory stats={profile.trajectory} narrative={messagesFor(locale).home.trajectory.introduction} locale={locale} />
   <Services services={profile.services} projects={serviceProjects} locale={locale} />
   <SalesCta
     locale={locale}

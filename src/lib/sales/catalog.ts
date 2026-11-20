@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { CAREER_START_YEAR } from '../format/career-years';
 import type { Locale } from '../i18n/locale';
-import { serviceSchema, type SalesService, type ServiceDetail } from './catalog-schema';
 import { SALES_SERVICES_EN } from './catalog-en';
+import { serviceSchema, type SalesService, type ServiceDetail } from './catalog-schema';
 export { serviceSchema } from './catalog-schema';
 export type { SalesService, ServiceDetail } from './catalog-schema';
 
@@ -277,10 +277,10 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
     },
   },
   {
-    slug: 'produtos-web',
+    slug: 'sistemas-web',
     service: 'web-product',
     icon: 'lucide:layout-dashboard',
-    title: 'Produtos web',
+    title: 'Sistemas web',
     summary:
       'Um sistema com login, cadastro e dados guardados com segurança, construído como produto de verdade e não como protótipo.',
     audience: 'Empreendedores e equipes com uma plataforma ou serviço digital para tirar do papel.',
@@ -328,10 +328,10 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
     slug: 'sites-lojas-virtuais',
     service: 'website',
     icon: 'lucide:app-window',
-    title: 'Sites e lojas virtuais',
+    title: 'Sites, blogs e lojas virtuais',
     summary:
-      'Seu site institucional, landing page, blog ou loja virtual, rápido no celular, feito para ser encontrado no Google e com contato direto.',
-    audience: 'Empresas, clínicas e profissionais que precisam de uma presença online confiável.',
+      'Seu site institucional, landing page, blog ou loja virtual, rápido no celular, feito para ser encontrado no Google ou por agentes de IA e com contato direto.',
+    audience: 'Empresas, clínicas e profissionais que precisam de uma presença online profissional e confiável.',
     receives: [
       'Design sob medida',
       'Feito para ser encontrado no Google',

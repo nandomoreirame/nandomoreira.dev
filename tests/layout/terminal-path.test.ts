@@ -11,6 +11,13 @@ describe('terminalPath', () => {
     expect(terminalPath('/posts/arquivo/2018/')).toBe('~/posts/arquivo/2018');
   });
 
+  it('hides the English locale prefix in display paths', () => {
+    expect(terminalPath('/en/services')).toBe('~/services');
+    expect(terminalPath('/en/about/setup/')).toBe('~/about/setup');
+    expect(terminalPath('/en')).toBe('~/');
+    expect(terminalPath('/engineering')).toBe('~/engineering');
+  });
+
   it('reads the root as ~/', () => {
     expect(terminalPath('/')).toBe('~/');
     expect(terminalPath('')).toBe('~/');

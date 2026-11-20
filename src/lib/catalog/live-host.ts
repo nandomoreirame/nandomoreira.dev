@@ -2,7 +2,9 @@
 export const liveHost = (url: string | null | undefined): string | undefined => {
   if (!url) return undefined;
   try {
-    return new URL(url).hostname.replace(/^www\./, '');
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return undefined;
+    return parsed.hostname.replace(/^www\./, '');
   } catch {
     return undefined;
   }

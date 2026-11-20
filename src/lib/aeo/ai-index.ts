@@ -65,8 +65,8 @@ const PAGES: ReadonlyArray<{ path: string; title: string }> = [
   { path: '/lab', title: 'Lab' },
   { path: '/posts', title: 'Posts' },
   { path: '/mcp', title: 'MCP' },
-  { path: '/setup', title: 'Setup' },
-  { path: '/now', title: 'Now' },
+  { path: '/sobre/setup', title: 'Setup' },
+  { path: '/sobre/agora', title: 'Now' },
   { path: '/releases', title: 'Site versions' },
   { path: '/releases/17', title: 'Releases of version 17' },
 ];

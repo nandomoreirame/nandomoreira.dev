@@ -90,7 +90,7 @@ describe('audit detail page offer', () => {
       'https://nandomoreira.dev/en/services/ai-app-audit',
       'ai-app-audit',
     );
-    const { status: missing } = await render(Detail, 'https://nandomoreira.dev/servicos/produtos-web', 'produtos-web');
+    const { status: missing } = await render(Detail, 'https://nandomoreira.dev/servicos/sistemas-web', 'sistemas-web');
     expect(ok).toBe(200);
     expect(enOk).toBe(200);
     expect(missing).toBe(404);

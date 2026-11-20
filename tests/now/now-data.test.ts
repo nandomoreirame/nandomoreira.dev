@@ -10,7 +10,6 @@ import {
   NOW_STUDYING,
   NOW_STUDYING_EN,
   NOW_TTL,
-  NOW_UPDATED_AT,
   focusFor,
   studyingFor,
 } from '../../src/lib/now/now';
@@ -25,10 +24,8 @@ const curated = [
 ];
 
 describe('now curated data', () => {
-  it('publishes /now with a valid ISO update date', () => {
-    expect(NOW_PATH).toBe('/now');
-    expect(NOW_UPDATED_AT).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(Number.isNaN(Date.parse(NOW_UPDATED_AT))).toBe(false);
+  it('publishes the canonical /sobre/agora path', () => {
+    expect(NOW_PATH).toBe('/sobre/agora');
   });
 
   it('has at least one focus item and no TODO in curated copy', () => {

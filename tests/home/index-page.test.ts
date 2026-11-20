@@ -42,9 +42,9 @@ describe('home page assembly', () => {
     expect(page).not.toContain('<Contact');
   });
 
-  it('feeds LatestPosts the three newest posts and the site origin', () => {
+  it('feeds LatestPosts the three newest posts', () => {
     expect(page).toContain('const recentPosts = latestPosts(allPosts, 3);');
-    expect(page).toContain('<LatestPosts posts={recentPosts} site={site} locale={locale} />');
+    expect(page).toContain('<LatestPosts posts={recentPosts} locale={locale} />');
     expect(page).not.toContain('latestPosts(allPosts, 4)');
   });
 });

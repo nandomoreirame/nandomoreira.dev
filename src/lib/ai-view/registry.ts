@@ -203,7 +203,7 @@ export const markdownForPathIn = async (site: URL, path: string, live: boolean):
     return page(messagesFor(locale).privacyPage.title, humanPath, mdPath, markdown);
   }
 
-  if (lookupKey === 'setup') {
+  if (lookupKey === 'sobre/setup') {
     const markdown = setupMarkdown({ site, locale });
     return page(messagesFor(locale).setupPage.title, humanPath, mdPath, markdown);
   }
@@ -224,7 +224,7 @@ export const markdownForPathIn = async (site: URL, path: string, live: boolean):
     return page('Lançamentos', RELEASES_PATH, `${RELEASES_PATH}.md`, releasesMarkdown({ site, releases }));
   }
 
-  if (lookupKey === 'now') {
+  if (lookupKey === 'sobre/agora') {
     const data = await loadNow(locale);
     const markdown = nowMarkdown({ site, data, locale });
     return page(messagesFor(locale).nowPage.title, humanPath, mdPath, markdown);

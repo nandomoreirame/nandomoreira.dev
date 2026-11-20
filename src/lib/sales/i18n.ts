@@ -3,7 +3,7 @@ import type { Locale } from '../i18n/locale';
 /** Public service names keep the API service identifiers unchanged. */
 export const SALES_SLUGS_EN: Readonly<Record<string, string>> = {
   'auditoria-apps-ia': 'ai-app-audit',
-  'produtos-web': 'web-products',
+  'sistemas-web': 'web-systems',
   'ia-dados-automacao': 'ai-data-automation',
   'governanca-ia': 'ai-governance',
   'sites-lojas-virtuais': 'websites-stores',

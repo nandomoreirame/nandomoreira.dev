@@ -46,8 +46,8 @@ const homeHref = routeFor('/', locale);
   data-site-header
   class="sticky top-0 z-40 border-b border-border transition-[background-color] duration-(--duration-base) ease-out data-scrolled:bg-background/40 data-scrolled:backdrop-blur-lg"
 >
-  <div class="mx-auto flex w-full max-w-frame items-center gap-xs px-md py-sm max-md:flex-wrap max-md:justify-between md:gap-md md:px-lg">
-    <div class="contents md:flex md:items-center md:gap-md xl:gap-lg">
+  <div class="mx-auto flex w-full max-w-frame items-center gap-xs px-md py-sm max-xl:flex-wrap max-xl:justify-between xl:gap-md xl:px-lg">
+    <div class="contents xl:flex xl:items-center xl:gap-lg">
       <Wordmark name={name} accent={accent} href={homeHref} />
 
       <SiteNav current={current} section={section} hasPosts={hasPosts} locale={locale}>
@@ -57,18 +57,18 @@ const homeHref = routeFor('/', locale);
       </SiteNav>
     </div>
 
-    <div class="contents md:ml-auto md:flex md:shrink-0 md:items-center">
+    <div class="contents xl:ml-auto xl:flex xl:shrink-0 xl:items-center">
       {availability && <AvailabilityPill status={availability.status} locale={locale} data-header-availability />}
 
-      {/* The language switch, right of the pill; below md it sits just left of
+      {/* The language switch, right of the pill; below xl it sits just left of
           the menu button. The theme switch moves into the menu there. */}
-      {/* pl-sm below md: the menu icon sits 8px inside its button, so the same
+      {/* pl-sm below xl: the menu icon sits 8px inside its button, so the same
           padding here leaves EN equally spaced from the pill and from the icon. */}
       {/* Match the 12px inset from the edge of the theme button to its icon. */}
-      <LanguageSwitch locale={locale} alternates={alternates} class={availability ? 'max-md:pl-sm md:ml-3' : 'max-md:pl-sm'} />
+      <LanguageSwitch locale={locale} alternates={alternates} class={availability ? 'max-xl:pl-sm xl:ml-3' : 'max-xl:pl-sm'} />
 
       {/* The theme switch (theme-modes, REQ-004), right of the pill. */}
-      <ThemeToggle locale={locale} class="max-md:hidden" />
+      <ThemeToggle locale={locale} class="max-xl:hidden" />
     </div>
   </div>
 </header>

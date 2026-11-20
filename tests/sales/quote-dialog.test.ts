@@ -15,6 +15,10 @@ describe('global QuoteDialog and CTA triggers', () => {
     expect(homeHtml).toContain('commandfor="quote-dialog"');
     expect(homeHtml).not.toMatch(/<dialog[^>]*id="quote-dialog"[^>]*\sopen/);
     expect(homeHtml).toMatch(/action="\/api\/hire\?modal=orcamento&(#38;|amp;)?origem=%2F"/);
+    const dialog = homeHtml.match(/<dialog[^>]*id="quote-dialog"[\s\S]*?<\/dialog>/)?.[0] ?? '';
+    expect(dialog).toContain('Prefiro conversar pelo WhatsApp');
+    expect(dialog.indexOf('Prefiro conversar pelo WhatsApp')).toBeLessThan(dialog.indexOf('<form'));
+
 
     const reopenedHtml = await container.renderToString(AuditPage, {
       request: new Request('https://nandomoreira.dev/servicos/auditoria-apps-ia?orcamento=ok'),

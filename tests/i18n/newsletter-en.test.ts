@@ -11,6 +11,8 @@ describe('newsletter in English', () => {
       new Request(`https://nandomoreira.dev/api/subscribe?origem=${encodeURIComponent(origem)}`);
     expect(subscribeOriginOf(at('/en'))).toBe('/en');
     expect(subscribeOriginOf(at('/en/posts'))).toBe('/en/posts');
+    expect(subscribeOriginOf(at('/en/about/setup'))).toBe('/en/about/setup');
+    expect(subscribeOriginOf(at('/en/setup'))).toBe('/en/about/setup');
     expect(subscribeOriginOf(at('/en/evil'))).toBe('/posts');
     expect(subscribeOriginOf(at('https://evil.example'))).toBe('/posts');
   });

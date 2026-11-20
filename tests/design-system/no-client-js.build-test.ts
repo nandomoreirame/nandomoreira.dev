@@ -27,7 +27,7 @@ const SSR_ROUTES = [
   '/posts/arquivo',
   '/portfolio',
   '/lab',
-  '/now',
+  '/sobre/agora',
   '/404',
   '/servicos',
   '/servicos/auditoria-apps-ia',
@@ -127,8 +127,8 @@ describe('client JavaScript', () => {
     }
   });
 
-  it('ships the audio preview on /now and nowhere else', async () => {
-    const { scripts } = await served('/now');
+  it('ships the audio preview on /sobre/agora and nowhere else', async () => {
+    const { scripts } = await served('/sobre/agora');
     expect(scripts.some(script => script.includes(NOW_PREVIEW_MARKER))).toBe(true);
     const home = await served('/');
     expect(home.scripts.some(script => script.includes(NOW_PREVIEW_MARKER))).toBe(false);

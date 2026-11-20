@@ -26,7 +26,7 @@ export const SALES_COPY_EN: SalesCopy = {
     { label: 'Promotion', quote: 'I need a page to promote an offer or an event', service: 'sites-lojas-virtuais' },
     { label: 'Sales', quote: 'I want to sell online without relying on WhatsApp', service: 'sites-lojas-virtuais' },
     { label: 'Authority', quote: 'I want to write and attract clients with content', service: 'sites-lojas-virtuais' },
-    { label: 'Application', quote: 'I have an idea for an app or system', service: 'produtos-web' },
+    { label: 'Application', quote: 'I have an idea for an app or system', service: 'sistemas-web' },
     { label: 'Time', quote: 'I lose hours on repetitive tasks and spreadsheets', service: 'ia-dados-automacao' },
   ],
   servicesHeader: {
@@ -254,7 +254,7 @@ export const SALES_COPY_EN: SalesCopy = {
   ctas: [
     {
       title: 'Already know what you need?',
-      text: 'Tell me about your business and I will explain which of these paths makes the most sense for you.',
+      text: 'Tell me how your business works, what you want to solve, and what you already have in place. I can then suggest where to start and what makes sense to include in the quote.',
     },
     {
       title: 'You need not understand technology',
@@ -306,8 +306,8 @@ export const SALES_COPY_EN: SalesCopy = {
     description:
       'Audit of AI-built apps, web products, data and automation, AI governance, websites and online stores. The person who answers is the person who builds.',
     hero: {
-      title: 'App, website or automation: I build it and hand it over to you.',
-      lead: 'If your system already exists and keeps breaking, I start with an assessment. If it still needs to go live, I start with scope. Either way, you speak directly with the person writing the code.',
+      title: 'App, website or automation? See how I can help you.',
+      lead: 'If your system already exists and is not working the way it should, I start with an assessment. If it still needs to go live, I start with scope. Either way, you speak directly with the person writing the code.',
       primary: 'I want a quote',
       secondary: 'See the services',
     },
@@ -352,7 +352,7 @@ export const SALES_COPY_EN: SalesCopy = {
           points: [
             'Only the access the work needs, after you accept.',
             'Read-only first, whenever the work allows.',
-            'Access revoked at the end.',
+            'Access will be revoked at the end.',
           ],
           summary: 'You control what I see and for how long.',
         },
@@ -362,7 +362,7 @@ export const SALES_COPY_EN: SalesCopy = {
           points: [
             'What we agreed, with tests and documentation.',
             'Code, domain and accounts in your name.',
-            'Instructions for whoever comes next.',
+            'Documentation with instructions for whoever comes next.',
           ],
           summary: 'You carry on alone, with me or with someone else.',
         },
@@ -372,7 +372,7 @@ export const SALES_COPY_EN: SalesCopy = {
     proofs: {
       title: 'Proof of work',
       lead: 'Real cases, with decisions and outcomes written down. When there is a testimonial, it appears here.',
-      viewCase: 'View case ↗',
+      viewCase: 'View case',
       confidentialLabel: 'Confidential',
       cases: [
         {
@@ -406,7 +406,7 @@ export const SALES_COPY_EN: SalesCopy = {
       {
         question: 'Who does the work?',
         answer:
-          'Me, Fernando. I use AI agents as a tool, but every line delivered goes through tests and my own review.',
+          'Me, Fernando Moreira. I use AI agents as a tool, but every piece of code delivered goes through rigorous tests and my own review.',
       },
       {
         question: 'How does payment work?',

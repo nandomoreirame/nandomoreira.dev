@@ -37,7 +37,6 @@ describe('home list column', () => {
     const html = await container.renderToString(LatestPosts, {
       props: {
         posts: [{ ...post({ slug: 'a', title: 'A', date: '2026-01-01' }), readingMinutes: 1 }],
-        site: 'https://nandomoreira.dev',
       },
     });
     const section = html.match(/<section[^>]*id="blog"[^>]*>/)?.[0] ?? '';

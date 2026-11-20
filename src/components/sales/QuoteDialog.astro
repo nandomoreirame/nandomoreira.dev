@@ -34,7 +34,7 @@ const label = 'mb-xs block font-mono text-small text-muted-foreground';
   aria-labelledby="quote-dialog-title"
   closedby="any"
   open={message ? true : undefined}
-  class="dialog-motion m-auto max-h-dvh w-full max-w-measure overflow-y-auto rounded-lg border border-border-strong bg-surface p-lg text-foreground backdrop:bg-black/60"
+  class="dialog-motion m-auto max-h-dvh w-full max-w-measure overflow-y-auto rounded-lg border-0 bg-surface p-lg text-foreground backdrop:bg-black/60 backdrop:backdrop-blur-sm"
 >
   <div class="flex items-start justify-between gap-md">
     <h2 id="quote-dialog-title" class="font-serif text-h2 font-normal text-foreground">{contact.title}</h2>
@@ -43,9 +43,9 @@ const label = 'mb-xs block font-mono text-small text-muted-foreground';
       command="close"
       commandfor="quote-dialog"
       aria-label={t.close}
-      class="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-border-strong hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      class="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-surface-elevated hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
-      <Icon name="lucide:x" class="size-4" aria-hidden="true" />
+      <Icon name="lucide:x" class="size-5" aria-hidden="true" />
     </button>
   </div>
   <p class="mt-sm text-body text-muted-foreground">{contact.lead}</p>
@@ -54,6 +54,18 @@ const label = 'mb-xs block font-mono text-small text-muted-foreground';
     <p role={message.role} class:list={['mt-md rounded-md border px-md py-sm text-small', sent ? 'border-success text-foreground' : 'border-destructive text-foreground']}>
       {message.text}
     </p>
+  )}
+
+  <a href={salesWhatsappPath(locale)} target="_blank" rel="noopener" class="mt-md inline-flex min-h-11 w-full items-center justify-center gap-sm rounded-md px-lg text-center text-body text-foreground hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+    <Icon name="simple-icons:whatsapp" class="size-4" aria-hidden="true" />{contact.whatsapp}
+  </a>
+
+  {!sent && (
+    <div class="mt-md flex items-center gap-sm text-small text-muted-foreground">
+      <span class="h-px flex-1 bg-border" aria-hidden="true"></span>
+      <span>{locale === 'en' ? 'or' : 'ou'}</span>
+      <span class="h-px flex-1 bg-border" aria-hidden="true"></span>
+    </div>
   )}
 
   {!sent && (
@@ -97,7 +109,4 @@ const label = 'mb-xs block font-mono text-small text-muted-foreground';
     </form>
   )}
 
-  <a href={salesWhatsappPath(locale)} target="_blank" rel="noopener" class="mt-md inline-flex min-h-11 w-fit items-center gap-sm rounded-md border border-border-strong px-lg text-body text-foreground hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-    <Icon name="simple-icons:whatsapp" class="size-4" aria-hidden="true" />{contact.whatsapp}
-  </a>
 </dialog>

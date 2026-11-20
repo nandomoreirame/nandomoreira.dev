@@ -21,7 +21,7 @@ describe('English sales form', () => {
     expect(salesFormOrigin('ai-app-audit', 'en')).toBe('ai-app-audit');
     expect(salesFormOrigin('auditoria-apps-ia', 'pt-BR')).toBe('auditoria-apps-ia');
     expect(salesOriginOf(at('ai-governance'), true)).toBeUndefined();
-    expect(salesOriginOf(at('web-products'), true)).toBeUndefined();
+    expect(salesOriginOf(at('web-systems'), true)).toBeUndefined();
   });
   it('keeps the automatic briefing in Portuguese', () => {
     const payload = salesFormToPayload(

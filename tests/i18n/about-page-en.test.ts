@@ -29,8 +29,8 @@ describe('AboutPage', () => {
   });
 
   it.each([
-    ['pt-BR', '/setup', '/now'],
-    ['en', '/en/setup', '/en/now'],
+    ['pt-BR', '/sobre/setup', '/sobre/agora'],
+    ['en', '/en/about/setup', '/en/about/now'],
   ])('links to Setup and Now within the %s article', async (locale, setup, now) => {
     const main = (await render(locale)).match(/<main[\s\S]*?<\/main>/)?.[0] ?? '';
     expect(main).toContain(`href="${setup}"`);

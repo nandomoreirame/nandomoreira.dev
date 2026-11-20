@@ -1,13 +1,13 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
-import Now from '../../src/pages/now.astro';
+import Now from '../../src/pages/sobre/agora.astro';
 
 const render = async () => {
   const container = await AstroContainer.create();
   return container.renderToString(Now);
 };
 
-describe('/now sections', () => {
+describe('/sobre/agora sections', () => {
   it('numbers the sections in page order', async () => {
     const html = await render();
     const ids = ['foco', 'projetos', 'escrevendo', 'estudando', 'ouvindo', 'jogando'];

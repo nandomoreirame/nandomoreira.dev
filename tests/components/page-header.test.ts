@@ -53,7 +53,7 @@ describe('PageHeader', () => {
     expect(await render(base)).not.toMatch(/border-b/);
   });
 
-  it('puts the update date between the title and the lead, as in the Stitch /now', async () => {
+  it('puts the update date between the title and the lead, as in the Stitch /sobre/agora', async () => {
     const html = await render({ ...base, updatedAt: '2026-10-16' });
     const date = html.indexOf('<time datetime="2026-10-16"');
     expect(date).toBeGreaterThan(html.indexOf('</h1>'));

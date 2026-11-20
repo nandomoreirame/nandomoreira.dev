@@ -58,7 +58,7 @@ CDP_URL="http://127.0.0.1:${CDP_PORT}" node scripts/check-viewport-320.mjs "$BAS
   /lab \
   /sobre \
   /contato \
-  /now \
+  /sobre/agora \
   /privacidade \
   /mcp \
   /sobre/ia \

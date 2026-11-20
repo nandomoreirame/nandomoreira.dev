@@ -7,7 +7,7 @@ import { getProfile } from '../../src/lib/content';
 
 const site = new URL('https://nandomoreira.dev');
 
-describe('/now machine surfaces', () => {
+describe('/sobre/agora machine surfaces', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
   });
@@ -16,31 +16,31 @@ describe('/now machine surfaces', () => {
     vi.unstubAllGlobals();
   });
 
-  it('registers the AI view at /now and /now.md', async () => {
-    const page = await markdownForPath(site, 'now');
+  it('registers the AI view at /sobre/agora and /sobre/agora.md', async () => {
+    const page = await markdownForPath(site, 'sobre/agora');
 
-    expect(page?.humanPath).toBe('/now');
-    expect(page?.mdPath).toBe('/now.md');
+    expect(page?.humanPath).toBe('/sobre/agora');
+    expect(page?.mdPath).toBe('/sobre/agora.md');
     expect(page?.markdown).toContain('title: Agora');
   });
 
-  it('lists /now in the sitemap and in the AI index', async () => {
-    expect(buildSitemap({ site, projects: [] })).toContain('<loc>https://nandomoreira.dev/now</loc>');
+  it('lists /sobre/agora in the sitemap and in the AI index', async () => {
+    expect(buildSitemap({ site, projects: [] })).toContain('<loc>https://nandomoreira.dev/sobre/agora</loc>');
 
     const index = buildAiIndex({ site, profile: await getProfile(), projects: [], posts: [] });
     const pages = index.entries.filter(entry => entry.type === 'page');
 
     expect(pages).toContainEqual({
       type: 'page',
-      url: 'https://nandomoreira.dev/now',
+      url: 'https://nandomoreira.dev/sobre/agora',
       title: 'Now',
     });
   });
 
-  it('keeps /now on the client-js gate and the AEO route checks', () => {
-    expect(readFileSync('tests/design-system/no-client-js.build-test.ts', 'utf8')).toContain("'/now'");
+  it('keeps /sobre/agora on the client-js gate and the AEO route checks', () => {
+    expect(readFileSync('tests/design-system/no-client-js.build-test.ts', 'utf8')).toContain("'/sobre/agora'");
     const script = readFileSync('scripts/verify-aeo-routes.sh', 'utf8');
-    expect(script).toMatch(/check "\/now\.md"\s+"text\/markdown"\s+"title: Agora"/);
-    expect(script).toMatch(/check "\/now\/ia"\s+"text\/html"\s+'name="robots" content="noindex"'/);
+    expect(script).toMatch(/check "\/sobre\/agora\.md"\s+"text\/markdown"\s+"title: Agora"/);
+    expect(script).toMatch(/check "\/sobre\/agora\/ia"\s+"text\/html"\s+'name="robots" content="noindex"'/);
   });
 });

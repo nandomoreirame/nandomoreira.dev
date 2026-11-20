@@ -77,10 +77,10 @@ describe('loadNow GitHub work', () => {
     expect(data.contributions.state).toBe('empty');
   });
 
-  it('dates the page with the last commit when it is the newest thing', async () => {
+  it('keeps the current date when a commit timestamp is in the future', async () => {
     const data = await loader(
       fetchWith({ commits: () => new Response(JSON.stringify(commit('2026-12-01T12:00:00Z'))) }),
     )();
-    expect(data.updatedAt).toBe('2026-12-01');
+    expect(data.updatedAt).toBe('2026-10-11');
   });
 });

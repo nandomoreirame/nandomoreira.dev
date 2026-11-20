@@ -14,12 +14,12 @@ describe('page index in English (REQ-003, REQ-008)', () => {
     expect(pt).toContain('aria-label="Índice"');
   });
 
-  it('/en/setup names the index and its toggle in English, with no Portuguese accessible names', async () => {
+  it('/en/about/setup names the index and its toggle in English, with no Portuguese accessible names', async () => {
     const html = await (
       await AstroContainer.create()
     ).renderToString(SetupPage, {
       props: { locale: 'en' },
-      request: new Request('https://nandomoreira.dev/en/setup'),
+      request: new Request('https://nandomoreira.dev/en/about/setup'),
     });
     expect(html).toContain('aria-label="Table of contents"');
     expect(html).toContain('aria-label="Post table of contents"');

@@ -157,14 +157,14 @@ describe('SiteNav item boxes', () => {
 });
 
 describe('SiteNav mobile hamburger menu', () => {
-  it('opens a full-viewport popover from a hamburger that is hidden from md up', async () => {
+  it('opens a full-viewport popover from a hamburger that is hidden from xl up', async () => {
     const html = await render({ hasPosts: true });
 
     expect(html).toMatch(
       /<button\b[^>]*type="button"[^>]*popovertarget="site-menu"[^>]*aria-label="Abrir menu"|<button\b[^>]*type="button"[^>]*aria-label="Abrir menu"[^>]*popovertarget="site-menu"/,
     );
     const open = html.match(/<button\b[^>]*aria-label="Abrir menu"[^>]*>/)?.[0] ?? '';
-    expect(open).toMatch(/\bmd:hidden\b/);
+    expect(open).toMatch(/\bxl:hidden\b/);
     // 44px tall, 32px wide: above the 24px minimum target (WCAG 2.5.8) and it fits the 320px row.
     expect(open).toMatch(/\bh-11\b/);
     expect(open).toMatch(/\bw-8\b/);
@@ -206,12 +206,12 @@ describe('SiteNav mobile hamburger menu', () => {
     for (const item of items) expect(item).toMatch(/class="[^"]*\bflex-1\b/);
   });
 
-  it('keeps the desktop list hidden on small screens and flex from md up', async () => {
+  it('keeps the desktop list hidden on small screens and flex from xl up', async () => {
     const html = await render();
     const desktopList = html.match(/<nav[^>]*aria-label="Navegação principal"[^>]*>[\s\S]*?<ul([^>]*)>/)?.[1] ?? '';
 
     expect(desktopList).toMatch(/\bhidden\b/);
-    expect(desktopList).toMatch(/\bmd:flex\b/);
+    expect(desktopList).toMatch(/\bxl:flex\b/);
   });
 
   it('lists every item in the mobile menu in the same order as the desktop list', async () => {
@@ -219,7 +219,7 @@ describe('SiteNav mobile hamburger menu', () => {
     const mobileNav = html.match(/<nav[^>]*aria-label="Menu principal \(mobile\)"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
     const hrefs = [...mobileNav.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
 
-    expect(hrefs).toEqual(['/sobre', '/posts', '/servicos', '/portfolio', '/lab', '/mcp', '/contato']);
+    expect(hrefs).toEqual(['/sobre', '/servicos', '/posts', '/portfolio', '/lab', '/mcp', '/contato']);
   });
 
   it('still ships with no client script', async () => {

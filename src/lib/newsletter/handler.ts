@@ -37,13 +37,14 @@ export interface SubscribeDependencies {
  * Pages that carry the card and read `assinatura`. The form names its page in
  * ?origem on the action, so the answer comes back even before the body is read
  * (the rate limit); anything off this list falls back to /posts, so the field
- * is never an open redirect. /setup stayed when English origins landed; /en/setup
- * matches the English setup page that localises returnTo.
+ * is never an open redirect. Keep the legacy Setup origin for cached forms.
  */
-const ORIGINS = new Set(['/', '/posts', '/setup', '/en', '/en/posts', '/en/setup']);
+const ORIGINS = new Set(['/', '/posts', '/sobre/setup', '/en', '/en/posts', '/en/about/setup']);
 
 export const subscribeOriginOf = (request: Request): string => {
   const origem = new URL(request.url).searchParams.get('origem') ?? '';
+  if (origem === '/setup') return '/sobre/setup';
+  if (origem === '/en/setup') return '/en/about/setup';
   return ORIGINS.has(origem) ? origem : '/posts';
 };
 

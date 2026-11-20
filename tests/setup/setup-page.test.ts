@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
-import SetupPage from '../../src/pages/setup.astro';
+import SetupPage from '../../src/pages/sobre/setup.astro';
 import { buildAiIndex } from '../../src/lib/aeo/ai-index';
 import { buildSitemap } from '../../src/lib/aeo/sitemap';
 import { markdownForPath } from '../../src/lib/ai-view/registry';
@@ -12,16 +12,16 @@ const site = new URL('https://nandomoreira.dev');
 
 const render = async () => {
   const container = await AstroContainer.create();
-  return container.renderToString(SetupPage, { request: new Request('https://nandomoreira.dev/setup') });
+  return container.renderToString(SetupPage, { request: new Request('https://nandomoreira.dev/sobre/setup') });
 };
 
 describe('setup data', () => {
-  it('lives at /setup', () => {
-    expect(SETUP_PATH).toBe('/setup');
+  it('lives at /sobre/setup', () => {
+    expect(SETUP_PATH).toBe('/sobre/setup');
   });
 
-  it('sends the old post URL to /setup with a real redirect', () => {
-    expect(readFileSync('astro.config.mjs', 'utf8')).toContain("'/apps-que-uso': '/setup'");
+  it('sends the old post URL to /sobre/setup with a real redirect', () => {
+    expect(readFileSync('src/lib/i18n/about-redirects.ts', 'utf8')).toContain("'/apps-que-uso', '/sobre/setup'");
     expect(existsSync('src/pages/apps-que-uso.astro')).toBe(false);
   });
 
@@ -111,15 +111,15 @@ describe('setup data', () => {
   });
 });
 
-describe('/setup page', () => {
+describe('/sobre/setup page', () => {
   it('replaces the 2018 post', () => {
     expect(existsSync('src/content/posts/apps-que-uso.md')).toBe(false);
   });
 
-  it('opens with the ~/setup path, one h1 and a heading per section', async () => {
+  it('opens with the ~/sobre/setup path, one h1 and a heading per section', async () => {
     const html = await render();
     const main = html.slice(html.indexOf('<main'));
-    expect(main).toContain('~/setup');
+    expect(main).toContain('~/sobre/setup');
     expect(main.match(/<h1/g)).toHaveLength(1);
     for (const section of SETUP_SECTIONS) expect(main).toContain(`id="${section.id}"`);
   });
@@ -142,18 +142,18 @@ describe('/setup page', () => {
     for (const link of links) expect(link).toContain('rel="sponsored nofollow noopener noreferrer"');
   });
 
-  it('closes with the newsletter card, answering back to /setup', async () => {
+  it('closes with the newsletter card, answering back to /sobre/setup', async () => {
     const html = await render();
     const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
     expect(main).toContain('id="novidades"');
-    expect(main).toContain('action="/api/subscribe?origem=%2Fsetup"');
+    expect(main).toContain('action="/api/subscribe?origem=%2Fsobre%2Fsetup"');
     expect(main.indexOf('id="novidades"')).toBeGreaterThan(main.indexOf('id="deixei-de-lado"'));
   });
 
   it('shows the subscription answer when it comes back', async () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(SetupPage, {
-      request: new Request('https://nandomoreira.dev/setup?assinatura=ok'),
+      request: new Request('https://nandomoreira.dev/sobre/setup?assinatura=ok'),
     });
     expect(html).toMatch(/role="status"/);
   });
@@ -184,16 +184,16 @@ describe('Setup across the site', () => {
   });
 
   it('has an AI view with every section', async () => {
-    const page = await markdownForPath(site, '/setup');
-    expect(page?.mdPath).toBe('/setup.md');
+    const page = await markdownForPath(site, '/sobre/setup');
+    expect(page?.mdPath).toBe('/sobre/setup.md');
     for (const section of SETUP_SECTIONS) expect(page?.markdown).toContain(`## ${section.title}`);
     expect(setupMarkdown({ site })).toBe(page?.markdown);
   });
 
   it('is listed in the sitemap and in the AI index', async () => {
-    expect(buildSitemap({ site, projects: [] })).toContain('<loc>https://nandomoreira.dev/setup</loc>');
+    expect(buildSitemap({ site, projects: [] })).toContain('<loc>https://nandomoreira.dev/sobre/setup</loc>');
     const index = buildAiIndex({ site, profile: await getProfile(), projects: [], posts: [] });
-    expect(JSON.stringify(index)).toContain('https://nandomoreira.dev/setup');
+    expect(JSON.stringify(index)).toContain('https://nandomoreira.dev/sobre/setup');
   });
 });
 

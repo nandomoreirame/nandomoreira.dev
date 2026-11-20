@@ -6,7 +6,7 @@ describe('English sales slugs', () => {
   it('maps the five services once in both directions', () => {
     expect(SALES_SLUGS_EN).toEqual({
       'auditoria-apps-ia': 'ai-app-audit',
-      'produtos-web': 'web-products',
+      'sistemas-web': 'web-systems',
       'ia-dados-automacao': 'ai-data-automation',
       'governanca-ia': 'ai-governance',
       'sites-lojas-virtuais': 'websites-stores',

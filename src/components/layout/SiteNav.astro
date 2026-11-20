@@ -19,8 +19,8 @@ const { current, section, hasPosts = false, locale = 'pt-BR' } = Astro.props;
 const t = messagesFor(locale).nav;
 const items = [
   { href: routeFor('/sobre', locale), label: t.about },
-  ...(hasPosts ? [{ href: routeFor('/posts', locale), label: t.blog }] : []),
   { href: routeFor('/servicos', locale), label: salesLabelsFor(locale).services },
+  ...(hasPosts ? [{ href: routeFor('/posts', locale), label: t.blog }] : []),
   { href: routeFor('/portfolio', locale), label: t.portfolio },
   { href: routeFor('/lab', locale), label: t.lab },
   { href: routeFor('/mcp', locale), label: t.mcp },
@@ -29,24 +29,24 @@ const items = [
 
 const linkFocus =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
-// Both buttons exist only below md, where the bar is tight: 32px wide keeps the
+// Both buttons exist only below xl, where the bar is tight: 32px wide keeps the
 // row on one line at 320px; the 44px height keeps the touch target tall.
 const iconButton =
   `inline-flex h-11 w-8 items-center justify-center text-foreground transition-[color] duration-(--duration-fast) ease-out hover:text-primary ${linkFocus}`;
 ---
 
-<div class="flex items-center justify-end max-md:order-last md:flex-1 md:justify-start">
+<div class="flex items-center justify-end max-xl:order-last xl:flex-1 xl:justify-start">
   <button
     type="button"
     popovertarget="site-menu"
     aria-label={t.openMenu}
-    class={`md:hidden ${iconButton}`}
+    class={`xl:hidden ${iconButton}`}
   >
     <Icon name="lucide:menu" aria-hidden="true" class="size-6" />
   </button>
 
-  <nav aria-label={t.mainNavigation} class="hidden w-full md:block md:w-auto">
-    <ul class="hidden items-center gap-xs md:flex lg:gap-sm">
+  <nav aria-label={t.mainNavigation} class="hidden w-full xl:block xl:w-auto">
+    <ul class="hidden items-center gap-xs xl:flex xl:gap-sm">
       {items.map((item, index) => (
         <li class="flex items-center gap-xs lg:gap-sm">
           {/* Decorative separator; screen readers already hear a list. */}
@@ -54,7 +54,7 @@ const iconButton =
           <a
             href={item.href}
             aria-current={navCurrent(item.href, { current, section })}
-            class={`nav-underline inline-flex min-h-11 items-center font-mono text-micro uppercase tracking-wide text-muted-foreground transition-[color] duration-(--duration-fast) ease-out hover:text-foreground ${linkFocus} aria-[current=page]:text-primary aria-[current=true]:text-primary`}
+            class={`nav-underline inline-flex min-h-11 items-center font-mono text-caption uppercase tracking-wide text-muted-foreground transition-[color] duration-(--duration-fast) ease-out hover:text-foreground ${linkFocus} aria-[current=page]:text-primary aria-[current=true]:text-primary`}
           >
             <span class="text-trim-cap">{item.label}</span>
           </a>

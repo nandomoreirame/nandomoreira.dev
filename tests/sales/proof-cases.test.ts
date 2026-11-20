@@ -76,9 +76,7 @@ describe('AI development framework case', () => {
 const hubCases = async (locale: 'pt-BR' | 'en') => {
   const html = await renderHub(locale);
   const proofs = section(html, 'provas-title');
-  return [...proofs.matchAll(/<a[^>]*data-proof-link[^>]*href="([^"]+)"|<a[^>]*href="([^"]+)"[^>]*data-proof-link/g)].map(
-    match => (match[1] ?? match[2])!.split('/').pop(),
-  );
+  return [...proofs.matchAll(/<a[^>]*href="([^"]+)"/g)].map(match => match[1]!.split('/').pop());
 };
 
 const ORDER = ['operations-console', 'financial-normalization', 'ai-dev-framework', 'encantos-brincantes'];

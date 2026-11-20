@@ -1,4 +1,5 @@
 ---
+import { Icon } from 'astro-icon/components';
 import type { Locale } from '../../lib/i18n/locale';
 import { salesCopy } from '../../lib/sales/copy';
 import { showIllustrativeSample } from '../../lib/sales/illustrative-sample';
@@ -16,8 +17,11 @@ const sample = salesCopy(locale).detail.sample;
       <p class="mt-sm max-w-measure text-body text-muted-foreground">{sample.context}</p>
       <dl class="mt-md grid max-w-measure gap-md">
         {sample.entries.map(({ title, text }) => (
-          <div>
-            <dt class="font-semibold text-foreground">{title}</dt>
+          <div class="relative pl-6">
+            <dt class="font-semibold text-foreground">
+              <Icon name="lucide:check" class="absolute left-0 mt-xs size-4 text-primary" aria-hidden="true" />
+              {title}
+            </dt>
             <dd class="mt-xs text-muted-foreground">{text}</dd>
           </div>
         ))}

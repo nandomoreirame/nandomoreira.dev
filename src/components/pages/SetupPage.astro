@@ -108,7 +108,7 @@ const toc = sections.map((section) => ({ depth: 2 as const, slug: section.id, te
       }
     </TocColumns>
 
-    <NewsletterCard outcome={outcome} returnTo="/setup" locale={locale} />
+    <NewsletterCard outcome={outcome} returnTo={locale === 'en' ? '/en/about/setup' : '/sobre/setup'} locale={locale} />
 
     <PostTocToggle locale={locale} />
   </article>

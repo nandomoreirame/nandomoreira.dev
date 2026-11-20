@@ -134,7 +134,7 @@ assert_en_posts_omit_draft_hrefs() {
 }
 
 check_en_published() {
-  for path in /en /en/about /en/contact /en/resume /en/mcp /en/setup /en/now /en/privacy /en/posts /en/portfolio /en/lab; do
+  for path in /en /en/about /en/contact /en/resume /en/mcp /en/about/setup /en/about/now /en/privacy /en/posts /en/portfolio /en/lab; do
     expect_body "$path" '<html lang="en"'
   done
 

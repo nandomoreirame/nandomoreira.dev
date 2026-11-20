@@ -50,7 +50,7 @@ const fetchImpl = vi.fn<(url: string, init?: RequestInit) => Promise<unknown>>(g
 const render = async (locale: string) =>
   (await AstroContainer.create()).renderToString(NowPage, {
     props: { locale },
-    request: new Request(locale === 'en' ? 'https://nandomoreira.dev/en/now' : 'https://nandomoreira.dev/now'),
+    request: new Request(locale === 'en' ? 'https://nandomoreira.dev/en/about/now' : 'https://nandomoreira.dev/sobre/agora'),
   });
 
 describe('NowPage', () => {
@@ -68,6 +68,8 @@ describe('NowPage', () => {
   });
 
   it('keeps the pt-BR now page byte for byte', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-10-17T15:00:00Z'));
     // The dev build inlines absolute script paths; keep the snapshot machine independent.
     const html = (await render('pt-BR')).replaceAll(process.cwd(), '<root>');
     await expect(html).toMatchFileSnapshot('../__snapshots__/now.pt.html');

@@ -1,9 +1,9 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
-import Setup from '../../src/pages/setup.astro';
+import Setup from '../../src/pages/sobre/setup.astro';
 import { SETUP_SECTIONS } from '../../src/lib/setup/setup';
 
-describe('/setup sections', () => {
+describe('/sobre/setup sections', () => {
   it('numbers each section in SETUP_SECTIONS order', async () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(Setup);

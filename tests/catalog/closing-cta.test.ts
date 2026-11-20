@@ -6,7 +6,7 @@ import Lab from '../../src/pages/lab/index.astro';
 import Portfolio from '../../src/pages/portfolio/index.astro';
 import Sobre from '../../src/pages/sobre.astro';
 import Mcp from '../../src/pages/mcp.astro';
-import Now from '../../src/pages/now.astro';
+import Now from '../../src/pages/sobre/agora.astro';
 
 describe('closing CTA', () => {
   it('renders the services page CTA as the standard quote card', async () => {
