@@ -1,5 +1,4 @@
 import type { ArtMotif } from '../../content/motifs';
-import { AI_APP_AUDIT_EN, AI_APP_AUDIT_PT } from '../audit/offer';
 import type { Block } from '../../content/blocks';
 import { collectionOfBlock } from '../catalog/groups';
 import { COLLECTION_COPY, collectionCopy } from '../catalog/collection-copy';
@@ -7,8 +6,10 @@ import { getAllPosts, getAllProjects, getProfile } from '../content';
 import { toLongDate } from '../format/date';
 import { EN_PUBLISHED } from '../i18n/live';
 import { messagesFor } from '../i18n/messages';
-import { withLocale } from '../i18n/locale';
+import { withLocale, type Locale } from '../i18n/locale';
 import { BLOG_COPY, blogCopy } from '../posts/blog-copy';
+import { detailFor, detailSlugs } from '../sales/catalog';
+import { salesPath } from '../sales/host';
 import { salesCopy } from '../sales/copy';
 
 /** What the share card of one page shows. */
@@ -37,6 +38,12 @@ const staticPage = (path: string, title: string, eyebrow: string, art: ArtMotif)
   art: { slug: ogKey(path), art },
 });
 
+const serviceDetailOgPages = (locale: Locale, eyebrow: string): OgPage[] =>
+  detailSlugs(locale).map(slug => {
+    const service = detailFor(slug, locale)!;
+    return staticPage(salesPath(slug, undefined, locale), service.title, eyebrow, 'terminal');
+  });
+
 /**
  * English share cards for static pages, cases and posts. Empty while English
  * is not live so production builds skip the PNGs until the flag flips.
@@ -54,7 +61,7 @@ export const englishOgPages = async (live: boolean = EN_PUBLISHED): Promise<OgPa
     staticPage('/en/lab', collectionCopy('lab', 'en').title, t.nav.lab, 'wireframe'),
     staticPage('/en/about', profile.headline, t.nav.about, 'mosaic'),
     staticPage('/en/contact', contactTitle, t.nav.contact, 'wave'),
-    staticPage('/en/services/ai-app-audit', AI_APP_AUDIT_EN.title, 'Services', 'terminal'),
+    ...serviceDetailOgPages('en', 'Services'),
     staticPage('/en/mcp', t.mcpPage.heading, t.nav.mcp, 'terminal'),
     staticPage('/en/about/setup', t.setupPage.heading, t.nav.setup, 'windows'),
     staticPage('/en/about/now', t.nowPage.heading, t.nav.now, 'timeline'),
@@ -95,7 +102,7 @@ export const ogPages = async (): Promise<OgPage[]> => {
     staticPage('/lab', COLLECTION_COPY.lab.title, 'Lab', 'wireframe'),
     staticPage('/sobre', profile.headline, 'Sobre', 'mosaic'),
     staticPage('/contato', 'Fale comigo sobre um projeto, uma vaga ou uma proposta', 'Contato', 'wave'),
-    staticPage('/servicos/auditoria-apps-ia', AI_APP_AUDIT_PT.title, 'Serviços', 'terminal'),
+    ...serviceDetailOgPages('pt-BR', 'Serviços'),
     staticPage('/mcp', 'Este site fala com Agentes de IA', 'MCP', 'terminal'),
     staticPage('/sobre/setup', 'O que eu uso', 'Setup', 'windows'),
     staticPage('/sobre/agora', 'O que estou fazendo agora', 'Agora', 'timeline'),

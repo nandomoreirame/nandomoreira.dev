@@ -710,7 +710,7 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
     detail: {
       hero: {
         title: "Your team already codes with AI. Now prove the code works.",
-        lead: "I work with your team to define what agents can handle independently, what requires review, and which checks stop a faulty delivery, using specifications and tests.",
+        lead: "With your team, I define what agents handle alone, what needs review, and which checks block faulty work. I use specifications and tests.",
         cta: "Talk about AI governance"
       },
       labels: {

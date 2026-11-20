@@ -1,3 +1,6 @@
+import { detailSlugs } from '../sales/catalog';
+import { salesPath } from '../sales/host';
+import { SALES_SLUGS_EN } from '../sales/i18n';
 import type { Locale } from './locale';
 
 export type RoutePair = Record<Locale, string>;
@@ -16,7 +19,10 @@ export const STATIC_ROUTES: readonly RoutePair[] = [
   { 'pt-BR': '/sobre', en: '/en/about' },
   { 'pt-BR': '/contato', en: '/en/contact' },
   { 'pt-BR': '/servicos', en: '/en/services' },
-  { 'pt-BR': '/servicos/auditoria-apps-ia', en: '/en/services/ai-app-audit' },
+  ...detailSlugs('pt-BR').map(slug => ({
+    'pt-BR': salesPath(slug),
+    en: salesPath(SALES_SLUGS_EN[slug], undefined, 'en'),
+  })),
   { 'pt-BR': '/curriculo', en: '/en/resume' },
   { 'pt-BR': '/mcp', en: '/en/mcp' },
   { 'pt-BR': '/sobre/setup', en: '/en/about/setup' },

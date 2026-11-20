@@ -3,6 +3,8 @@ import type { Project } from '../../content/schemas/project';
 import type { TranslationPair } from '../content';
 import { collectionOfBlock } from '../catalog/groups';
 import { STATIC_ROUTES } from '../i18n/routes';
+import { detailSlugs } from '../sales/catalog';
+import { salesPath } from '../sales/host';
 import { absoluteUrl } from './urls';
 
 interface Input {
@@ -59,7 +61,7 @@ export const sitemapEntries = ({
     { path: '/sobre' },
     { path: '/contato' },
     { path: '/servicos' },
-    { path: '/servicos/auditoria-apps-ia' },
+    ...detailSlugs('pt-BR').map(slug => ({ path: salesPath(slug) })),
     { path: '/mcp' },
     { path: '/sobre/setup', lastmod: setupUpdatedAt },
     { path: '/sobre/agora' },
