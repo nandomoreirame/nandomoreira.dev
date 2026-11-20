@@ -23,7 +23,7 @@ const { id, title, lead, pillars } = Astro.props;
   <ul class="mt-lg grid gap-lg md:grid-cols-3">
     {
       pillars.map(pillar => (
-        <li data-pillar class="flex flex-col gap-sm rounded-md border border-border bg-surface p-lg">
+        <li data-pillar class="flex flex-col gap-sm rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
           <Icon name={pillar.icon} class="size-6 text-primary" aria-hidden="true" />
           <h3 class="text-h3 font-semibold text-foreground">{pillar.title}</h3>
           <p class="text-body text-muted-foreground">{pillar.text}</p>

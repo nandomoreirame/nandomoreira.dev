@@ -9,10 +9,10 @@ const render = async (props: Record<string, unknown> = {}) => {
 };
 
 describe('Agora navigation', () => {
-  it('follows the main menu order with Services after Portfolio', async () => {
+  it('follows the main menu order with Services before Portfolio', async () => {
     const html = await render({ hasPosts: true });
     const desktop = html.slice(0, html.indexOf('id="site-menu"'));
-    const order = ['/sobre', '/posts', '/portfolio', '/servicos', '/lab', '/mcp', '/contato'].map(path =>
+    const order = ['/sobre', '/posts', '/servicos', '/portfolio', '/lab', '/mcp', '/contato'].map(path =>
       desktop.indexOf(`href="${path}"`),
     );
     expect(order.every(index => index >= 0)).toBe(true);

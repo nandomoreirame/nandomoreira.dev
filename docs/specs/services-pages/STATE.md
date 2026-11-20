@@ -2,14 +2,14 @@
 
 - **feature:** services-pages
 - **phase:** implement
-- **adjustments_phase:** plan-complete
+- **adjustments_phase:** implement
 - **started_at:** 2026-11-19
 - **spec_path:** docs/specs/services-pages/SPEC.md
 - **plan_path:** docs/plans/2026-11-19-services-pages.md
 - **adjustments_plan_path:** docs/plans/2026-11-20-services-pages-adjustments.md
-- **Implemented by:** codex
-- **Tasks:** 10 implemented and committed.
-- **Notes:** The grill finished on 2026-11-19. The specification records premises P-01 through P-14.
+- **Implemented by:** grok (adjustments); codex (original plan)
+- **Tasks:** original 10 committed; adjustments 21 implemented.
+- **Notes:** The grill finished on 2026-11-19. The specification records premises P-01 through P-14. Adjustments grill answers are in SPEC Grilling Log rows 15 to 22.
 - **Independent review:** pending.
 - **Deployment:** pending.
 
@@ -27,21 +27,44 @@
 | 10 | Rendered offer figure regression | `fb597b1` |
 
 - **Follow-up validation:** `17a351d`, `b5c3b82`, `605ac5a`, `91456fc`, `45cc575`, `026660b`.
-- **Browser:** All four pages rendered at 390 and 1280 px without horizontal overflow or axe violations. The 320 px Paper audit page also passed. The quote dialog preselected `ai-app-audit`.
-- **Format:** Changed TypeScript files passed Prettier. The repository-wide check still flags unchanged `tests/art/generate.test.ts`.
-- **Repository verification:** `npm run verify` passed. The unit suite passed 4,040 tests. The build suite passed 43 tests.
-- **Coverage:** 97.74% of lines. The gate requires 80%.
-- **Plan proofs:** C1 through C13 passed on a clean checkout of `16bca58`.
-- **Production build:** Four service URLs returned 200 with empty sample slots. Two unpublished detail URLs returned 404.
-- **Review attempts:** agy and Grok timed out. OpenCode reported unavailability.
+- **Browser:** Original plan checked at 390 and 1280 px. Adjustments still need the Human check in the plan.
+- **Repository verification (original):** `npm run verify` passed with 4,040 unit tests and 43 build tests.
+- **Plan proofs (original):** C1 through C13 passed on a clean checkout of `16bca58`.
+- **Review attempts (original):** agy and Grok timed out. OpenCode reported unavailability.
 
 ## Adjustments (2026-11-20)
 
-- **Phase note:** `phase` stays `implement` because the first plan is implemented. A `plan-complete` phase would make `validate_plan.py` reject the first plan against the new REQs. `adjustments_phase` tracks the second plan.
-- **Adjustments plan:** `docs/plans/2026-11-20-services-pages-adjustments.md`, 21 tasks, final.
-- **New requirements:** REQ-021 to REQ-035 (P1, REQ-030 amended for A-05) and REQ-036 (P2). REQ-012 is amended: the hero artwork stays.
-- **Fixed manual decisions:** A-05 free 30-minute first conversation for every service (grill Q4 A). A-01 hero artwork restored (commit `b0271ac`). A-02 standard closing CTA card (working tree, uncommitted). A-03 Services before Portfolio in the nav (working tree, uncommitted).
-- **Grill:** answered on 2026-11-20. Fernando chose option A for Q1 to Q8. `SPEC.md` Grilling Log rows 15 to 22 hold the answers. Q4 A makes the free 30-minute first conversation apply to every service (decision A-05).
-- **Gate:** none. The adjustments plan is ready for `/rpi implement services-pages`.
-- **Validators:** `validate_spec.py` OK. `validate_plan.py --planning` OK.
-- **Commits:** none for the adjustments docs. Fernando has not asked.
+- **Implementer:** grok
+- **REVIEW_BASE:** `05283b7`
+- **Adaptations:** Task 15 section order and surface alternation landed with Tasks 13 and 14. Task 20 English parity landed with Task 19. Task 1 point order puts the free 30-minute figure first to match the plan test. Quote border classes use `border-s` so they do not collide with the retired list style assertion.
+- **Fixed manual decisions:** A-01 hero artwork (`b0271ac`). A-02 closing CTA and A-03 Services-before-Portfolio nav (`ff27cc8`).
+- **New requirements:** REQ-021 to REQ-035 (P1) and REQ-036 (P2).
+
+| Task | Change | Commit |
+| --- | --- | --- |
+| 1 | Characterization helper and CTA lock | `b0b37ba` |
+| 2 | ServiceDetail flow schema fields | `8d9dcff` |
+| 3 | Hub method icons, points and summaries | `9180932` |
+| 4 | Portuguese audit flow catalog data | `0e81464` |
+| 5 | English audit flow catalog data | `09049cf` |
+| 6 | Receives and potential detail labels | `a103610` |
+| 7 | ProcessColumns component | `839871a` |
+| 8 | Audit workflow uses ProcessColumns | `da749dc` |
+| 9 | StageStepper markup and wiring | `670073a` |
+| 10 | Stage stepper script allowlist | `0613e76` |
+| 11 | Stage stepper activation behavior | `24a8084` |
+| 12 | StageStepper no-JS and reduced-motion CSS | `ca06f91` |
+| 13 | Deliverables two-column list | `a1b19a2` |
+| 14 | Potential pillars section | `8e5f2c5` |
+| 15 | Audit section order and surfaces | with 13/14 |
+| 16 | Hub proof case copy | `d498c1a` |
+| 17 | ProofStack component | `70944a7` |
+| 18 | ProofStack sticky styles | `043d47c` |
+| 19 | Hub ProcessColumns and ProofStack wiring | `a9e5641` |
+| 20 | English parity and numbers gate | with 19 |
+| 21 | Full verify, snapshots and hover regression | pending this commit |
+
+- **Repository verification (adjustments):** `npm run verify` passed. Unit suite 4,069 tests. Build suite 43 tests.
+- **Plan proofs (adjustments):** C1 through C30 passed. See `docs/reviews/services-pages-adjustments.proofs.md`.
+- **Snapshot updates:** pt-BR page snapshots refreshed for Services-before-Portfolio nav order. `tests/layout/site-nav-now.test.ts` updated to match A-03.
+- **Hover regression:** StageStepper panels and PotentialPillars cards gained the shared `transition-[border-color]` hover used by other audit surface cards.
