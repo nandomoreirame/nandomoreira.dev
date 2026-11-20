@@ -197,7 +197,7 @@ const postsHref = withLocale('/posts', locale);
           }
         </Prose>
         <AuthorBox locale={locale} />
-        {isCommentsPost(post) && <GiscusComments locale={locale} />}
+        {import.meta.env.PROD && isCommentsPost(post) && <GiscusComments locale={locale} />}
       </div>
     </div>
     {toc.length > 0 && <PostTocToggle locale={locale} />}

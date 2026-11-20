@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { getAllPostEntries } from '../../src/lib/content';
 import { isCommentsPost } from '../../src/lib/posts/giscus-config';
 import PostPage, { getStaticPaths } from '../../src/pages/[slug].astro';
@@ -280,7 +280,13 @@ describe('/[slug] post page', () => {
   it('shows Giscus inside the article after the author box, and before related posts', async () => {
     const entry = (await getAllPostEntries()).find(e => e.data.slug === 'fluxo-rpi-claude-code-grok-codex')!;
     expect(isCommentsPost(entry.data)).toBe(true);
-    const html = await renderEntry(entry);
+    vi.stubEnv('PROD', true);
+    let html: string;
+    try {
+      html = await renderEntry(entry);
+    } finally {
+      vi.unstubAllEnvs();
+    }
     const author = html.indexOf('data-author-box');
     const comments = html.indexOf('data-giscus-comments');
     const articleEnd = html.indexOf('</article>', comments);
@@ -289,6 +295,16 @@ describe('/[slug] post page', () => {
     expect(comments).toBeGreaterThan(author);
     expect(articleEnd).toBeGreaterThan(comments);
     expect(related).toBeGreaterThan(articleEnd);
+  });
+
+  it('omits Giscus in development on a published post', async () => {
+    const entry = (await getAllPostEntries()).find(e => e.data.slug === 'fluxo-rpi-claude-code-grok-codex')!;
+    vi.stubEnv('PROD', false);
+    try {
+      expect(await renderEntry(entry)).not.toContain('data-giscus-comments');
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it('omits Giscus on an archived post and on a draft', async () => {

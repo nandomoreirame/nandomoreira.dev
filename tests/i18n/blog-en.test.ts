@@ -1,5 +1,5 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import PostPage from '../../src/components/pages/PostPage.astro';
 import PostsPage from '../../src/components/pages/PostsPage.astro';
 import { getAllPostEntries } from '../../src/lib/content';
@@ -120,7 +120,10 @@ describe('PostsPage', () => {
 });
 
 describe('PostPage', () => {
+  afterEach(() => vi.unstubAllEnvs());
+
   it('keeps a pt-BR post with cover and index byte for byte', async () => {
+    vi.stubEnv('PROD', true);
     const entries = await getAllPostEntries();
     const entry =
       entries.find(item => item.data.slug === 'fluxo-rpi-claude-code-grok-codex') ??
