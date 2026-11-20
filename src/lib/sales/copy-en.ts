@@ -323,11 +323,48 @@ export const SALES_COPY_EN: SalesCopy = {
     method: {
       title: 'How we get started',
       lead: 'You know what you will get and what it will cost before sharing access.',
+      stageLabel: 'Step',
       steps: [
-        { title: 'Conversation', text: 'Tell me what you need and who uses the system.' },
-        { title: 'Proposal', text: 'I send the scope, timeline, deliverables and cost for you to review.' },
-        { title: 'Access', text: 'Once you accept, we agree on the access needed for the work.' },
-        { title: 'Delivery', text: 'You receive the agreed deliverables and documentation to carry on.' },
+        {
+          title: 'Conversation',
+          icon: 'lucide:message-circle',
+          points: [
+            '30 minutes, at no cost, on the channel you choose.',
+            'You tell me what the system does and what worries you.',
+            'I say whether the work fits and which path makes sense.',
+          ],
+          summary: 'You understand the path before you decide.',
+        },
+        {
+          title: 'Proposal',
+          icon: 'lucide:file-text',
+          points: [
+            'Scope, deadline and deliverables in writing.',
+            'A fixed price before any access.',
+            'A confidentiality agreement, if you ask.',
+          ],
+          summary: 'Nothing starts until you know what you get and what you pay.',
+        },
+        {
+          title: 'Access',
+          icon: 'lucide:key-round',
+          points: [
+            'Only the access the work needs, after you accept.',
+            'Read-only first, whenever the work allows.',
+            'Access revoked at the end.',
+          ],
+          summary: 'You control what I see and for how long.',
+        },
+        {
+          title: 'Delivery',
+          icon: 'lucide:package-check',
+          points: [
+            'What we agreed, with tests and documentation.',
+            'Code, domain and accounts in your name.',
+            'Instructions for whoever comes next.',
+          ],
+          summary: 'You carry on alone, with me or with someone else.',
+        },
       ],
       link: 'Read about my RPI workflow',
     },

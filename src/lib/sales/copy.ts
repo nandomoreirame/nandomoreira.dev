@@ -352,11 +352,48 @@ export const SALES_COPY = {
     method: {
       title: 'Como começa',
       lead: 'Você sabe o que será entregue e quanto vai pagar antes de liberar acesso.',
+      stageLabel: 'Etapa',
       steps: [
-        { title: 'Conversa', text: 'Você me conta o que precisa e quem usa o sistema.' },
-        { title: 'Proposta', text: 'Eu envio escopo, prazo, entregáveis e valor para você decidir.' },
-        { title: 'Acesso', text: 'Depois do aceite, combinamos apenas os acessos necessários.' },
-        { title: 'Entrega', text: 'Você recebe o que foi combinado, com documentação para continuar.' },
+        {
+          title: 'Conversa',
+          icon: 'lucide:message-circle',
+          points: [
+            '30 minutos, sem custo, pelo canal que você escolher.',
+            'Você conta o que o sistema faz e o que preocupa.',
+            'Eu digo se o trabalho cabe e qual caminho faz sentido.',
+          ],
+          summary: 'Você entende o caminho antes de decidir.',
+        },
+        {
+          title: 'Proposta',
+          icon: 'lucide:file-text',
+          points: [
+            'Escopo, prazo e entregáveis por escrito.',
+            'Valor fechado antes de qualquer acesso.',
+            'Acordo de confidencialidade, se você pedir.',
+          ],
+          summary: 'Nada começa sem você saber o que vai receber e quanto vai pagar.',
+        },
+        {
+          title: 'Acesso',
+          icon: 'lucide:key-round',
+          points: [
+            'Só os acessos necessários, depois do aceite.',
+            'Leitura primeiro, sempre que o trabalho permitir.',
+            'Acessos revogados ao final.',
+          ],
+          summary: 'Você controla o que eu vejo e por quanto tempo.',
+        },
+        {
+          title: 'Entrega',
+          icon: 'lucide:package-check',
+          points: [
+            'O que foi combinado, com testes e documentação.',
+            'Código, domínio e contas no seu nome.',
+            'Instruções para quem vier depois.',
+          ],
+          summary: 'Você continua sozinho, comigo ou com outra pessoa.',
+        },
       ],
       link: 'Leia sobre o meu processo com RPI',
     },

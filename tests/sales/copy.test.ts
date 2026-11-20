@@ -180,3 +180,20 @@ describe('services hub copy data', () => {
     expect(en.featured.cta.toLowerCase()).not.toContain('orçamento');
   });
 });
+
+describe('hub method flow', () => {
+  it('gives each hub step an icon, three points and a summary', () => {
+    for (const locale of ['pt-BR', 'en'] as const) {
+      const { method } = salesCopy(locale).hub;
+      expect(method.stageLabel.length).toBeGreaterThan(0);
+      expect(method.steps).toHaveLength(4);
+      for (const step of method.steps) {
+        expect(step.icon).toMatch(/^lucide:/);
+        expect(step.points).toHaveLength(3);
+        expect(step.summary.length).toBeGreaterThan(0);
+      }
+      expect(inventedNumbersIn(JSON.stringify(method))).toEqual([]);
+      expect(method.steps[0].points[0]).toMatch(/30 (minutos|minutes)/);
+    }
+  });
+});
