@@ -5,6 +5,8 @@ import ProofStack from '../../src/components/sales/ProofStack.astro';
 import { generateArt } from '../../src/lib/art';
 import { detailFor } from '../../src/lib/sales/catalog';
 import { salesCopy } from '../../src/lib/sales/copy';
+import { inventedNumbersIn, visibleText } from '../helpers/invented-numbers';
+import { ptLeftovers } from '../helpers/pt-leftovers';
 import { count, renderAudit, renderHub, section } from '../helpers/services-pages-render';
 
 const renderColumns = async () => {
@@ -198,5 +200,59 @@ describe('proof stack', () => {
       expect(art).toContain('aria-hidden="true"');
       expect(card).toContain('<svg');
     }
+  });
+});
+
+describe('hub wiring', () => {
+  it('keeps the hub section order and shows the new method and proof sections', async () => {
+    for (const locale of ['pt-BR', 'en'] as const) {
+      const html = await renderHub(locale);
+      const ids = [
+        'hero-title',
+        'destaque-auditoria-title',
+        'servicos-title',
+        'metodo-title',
+        'provas-title',
+        'depoimentos-title',
+        'duvidas-title',
+        'orcamento-heading',
+      ];
+      const order = ids.map(id => html.indexOf(`id="${id}"`));
+      expect(order.every(index => index >= 0)).toBe(true);
+      expect([...order].sort((a, b) => a - b)).toEqual(order);
+      const method = section(html, 'metodo-title');
+      const { hub } = salesCopy(locale);
+      expect(count(method, /data-process-step/g)).toBe(hub.method.steps.length);
+      expect(method).toContain(hub.method.link);
+      expect(method).not.toContain('border-l border-primary pl-md');
+      const proofs = section(html, 'provas-title');
+      expect(count(proofs, /data-proof-card/g)).toBe(4);
+      expect(proofs).not.toMatch(/inline-flex min-h-11 items-center rounded-md border border-border-strong/);
+      expect(proofs).not.toContain('Liquid');
+      expect(section(html, 'hero-title')).toContain('data-hero-art');
+    }
+  });
+});
+
+describe('new sections in both locales', () => {
+  it('keeps the new sections free of invented numbers and Portuguese leakage', async () => {
+    const pages = [
+      await renderHub('pt-BR'),
+      await renderHub('en'),
+      await renderAudit('pt-BR'),
+      await renderAudit('en'),
+    ];
+    for (const html of pages) expect(inventedNumbersIn(visibleText(html))).toEqual([]);
+    const [, enHub, , enAudit] = pages;
+    expect(ptLeftovers(enHub)).toEqual([]);
+    expect(ptLeftovers(enAudit)).toEqual([]);
+    expect(`${enHub}${enAudit}`).not.toMatch(/Etapa 0\d|O que você recebe|Veja o potencial|Ver case/);
+    const en = detailFor('ai-app-audit', 'en')!.detail;
+    for (const text of [...en.deliverables!, ...en.potential!.map(pillar => pillar.title)]) {
+      expect(enAudit).toContain(text);
+    }
+    const hub = salesCopy('en').hub;
+    for (const entry of hub.proofs.cases) expect(enHub).toContain(entry.text);
+    expect(enHub).toContain(hub.method.steps[0].summary);
   });
 });
