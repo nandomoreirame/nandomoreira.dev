@@ -145,7 +145,7 @@ const groups = [
   <FaqList {locale} id="audit-faq" items={detail.faq} title={labels.faq} eyebrow="" />
 
   <div class="mx-auto w-full max-w-page px-lg">
-    <ClosingCta page={isAudit ? 'audit' : 'services'} {locale} />
+    <ClosingCta page={service.service === AI_APP_AUDIT_SERVICE ? 'audit' : service.service} {locale} />
   </div>
 
   <div class="sticky bottom-0 z-10 border-t border-border bg-background px-lg pt-sm md:hidden" data-detail-cta>

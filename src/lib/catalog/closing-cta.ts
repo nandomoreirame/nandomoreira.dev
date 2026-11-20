@@ -1,8 +1,11 @@
+import type { SalesService } from '../sales/catalog-schema';
 import type { Locale } from '../i18n/locale';
 import type { CatalogCollection } from './groups';
 
+type ServiceCtaPage = Exclude<SalesService['service'], 'ai-app-audit'>;
+
 /** Pages that close with a call to action in the page's own context. */
-export type ClosingCtaPage = CatalogCollection | 'sobre' | 'mcp' | 'now' | 'services' | 'audit';
+export type ClosingCtaPage = CatalogCollection | 'sobre' | 'mcp' | 'now' | 'services' | 'audit' | ServiceCtaPage;
 
 interface ClosingCtaCopy {
   eyebrow: string;
@@ -56,6 +59,39 @@ export const CLOSING_CTA: Record<ClosingCtaPage, ClosingCtaCopy> = {
   sobre: SERVICES_CTA,
   services: SERVICES_PAGE_CTA,
   audit: AUDIT_PAGE_CTA,
+  // Draft copy, pending Lex review (D-01)
+  'web-product': {
+    eyebrow: 'Próximo passo',
+    title: 'Quer tirar seu sistema do papel?',
+    text: 'Na primeira conversa, de 30 minutos e sem custo, você me conta o que o sistema precisa fazer.',
+    button: 'Conversar sobre meu sistema',
+    quoteOnly: true,
+    quoteService: 'web-product',
+  },
+  'automation': {
+    eyebrow: 'Próximo passo',
+    title: 'Qual rotina mais toma tempo da sua equipe?',
+    text: 'Em 30 minutos, sem custo, conversamos sobre o trabalho que vale automatizar primeiro.',
+    button: 'Conversar sobre automação',
+    quoteOnly: true,
+    quoteService: 'automation',
+  },
+  'ai-governance': {
+    eyebrow: 'Próximo passo',
+    title: 'Quer definir como seu time usa agentes de IA?',
+    text: 'Na primeira conversa, de 30 minutos e sem custo, você me conta como o time trabalha hoje.',
+    button: 'Conversar sobre governança de IA',
+    quoteOnly: true,
+    quoteService: 'ai-governance',
+  },
+  'website': {
+    eyebrow: 'Próximo passo',
+    title: 'Vamos conversar sobre seu site ou sua loja?',
+    text: 'Em 30 minutos, sem custo, conversamos sobre o que o site precisa explicar e como os clientes vão chegar até você.',
+    button: 'Conversar sobre meu site',
+    quoteOnly: true,
+    quoteService: 'website',
+  },
   mcp: {
     eyebrow: 'Próximo passo',
     title: 'Quer o seu produto conversando com agentes de IA?',
@@ -106,6 +142,39 @@ const CLOSING_CTA_EN: Record<ClosingCtaPage, ClosingCtaCopy> = {
   sobre: SERVICES_CTA_EN,
   services: SERVICES_PAGE_CTA_EN,
   audit: AUDIT_PAGE_CTA_EN,
+  // Draft copy, pending Lex review (D-01)
+  'web-product': {
+    eyebrow: 'Next step',
+    title: 'Ready to plan your web system?',
+    text: 'In a free 30 minutes of conversation, tell me what your system needs to do.',
+    button: 'Talk about my system',
+    quoteOnly: true,
+    quoteService: 'web-product',
+  },
+  'automation': {
+    eyebrow: 'Next step',
+    title: 'Which routine takes the most time?',
+    text: 'In 30 minutes, at no cost, we discuss which routine is worth automating first.',
+    button: 'Talk about automation',
+    quoteOnly: true,
+    quoteService: 'automation',
+  },
+  'ai-governance': {
+    eyebrow: 'Next step',
+    title: 'Want to define how your team uses AI agents?',
+    text: 'In the first 30 minutes, at no cost, tell me how your team works today.',
+    button: 'Talk about AI governance',
+    quoteOnly: true,
+    quoteService: 'ai-governance',
+  },
+  'website': {
+    eyebrow: 'Next step',
+    title: 'Shall we talk about your website or store?',
+    text: 'In 30 minutes, at no cost, we discuss what your site needs to explain and how customers will reach you.',
+    button: 'Talk about my site',
+    quoteOnly: true,
+    quoteService: 'website',
+  },
   mcp: {
     eyebrow: 'Next step',
     title: 'Want your product talking to AI agents?',

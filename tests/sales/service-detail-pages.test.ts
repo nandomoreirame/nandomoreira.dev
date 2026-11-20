@@ -2,6 +2,7 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import ServiceDetail from '../../src/components/sales/ServiceDetail.astro';
 import { describe, expect, it } from 'vitest';
 import { proofCardsFor } from '../../src/lib/sales/proof-cards';
+import { closingCta } from '../../src/lib/catalog/closing-cta';
 import { detailFor } from '../../src/lib/sales/catalog';
 import { renderAudit, section } from '../helpers/services-pages-render';
 import { serviceSchema } from '../../src/lib/sales/catalog-schema';
@@ -75,5 +76,15 @@ it('shows the hero art on every detail page', async () => {
     const hero = section(await renderAudit(locale), 'detail-title');
     expect(hero).toContain('data-hero-art');
     expect(hero).toContain('data-parallax-root');
+  }
+});
+
+it('gives each service its own closing card', () => {
+  for (const service of ['web-product', 'automation', 'ai-governance', 'website'] as const) {
+    for (const locale of ['pt-BR', 'en'] as const) {
+      const card = closingCta(service, locale);
+      expect(card).toMatchObject({ quoteOnly: true, quoteService: service });
+      expect(card.text).toMatch(locale === 'en' ? /30 minutes/ : /30 minutos/);
+    }
   }
 });
