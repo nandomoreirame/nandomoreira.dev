@@ -21,6 +21,11 @@ describe('SiteNav', () => {
     expect(html).toContain('href="/contato"');
   });
 
+  it('places Services before Portfolio in the main navigation', async () => {
+    const html = await render();
+    expect(html.indexOf('href="/servicos"')).toBeLessThan(html.indexOf('href="/portfolio"'));
+  });
+
   it('shortens the lab label so five items fit the 768px measure', async () => {
     const html = await render();
 
@@ -214,7 +219,7 @@ describe('SiteNav mobile hamburger menu', () => {
     const mobileNav = html.match(/<nav[^>]*aria-label="Menu principal \(mobile\)"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
     const hrefs = [...mobileNav.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
 
-    expect(hrefs).toEqual(['/sobre', '/posts', '/portfolio', '/servicos', '/lab', '/mcp', '/contato']);
+    expect(hrefs).toEqual(['/sobre', '/posts', '/servicos', '/portfolio', '/lab', '/mcp', '/contato']);
   });
 
   it('still ships with no client script', async () => {

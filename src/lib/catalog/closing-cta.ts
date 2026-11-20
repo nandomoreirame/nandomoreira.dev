@@ -2,7 +2,7 @@ import type { Locale } from '../i18n/locale';
 import type { CatalogCollection } from './groups';
 
 /** Pages that close with a call to action in the page's own context. */
-export type ClosingCtaPage = CatalogCollection | 'sobre' | 'mcp' | 'now';
+export type ClosingCtaPage = CatalogCollection | 'sobre' | 'mcp' | 'now' | 'services';
 
 interface ClosingCtaCopy {
   eyebrow: string;
@@ -11,6 +11,8 @@ interface ClosingCtaCopy {
   button: string;
   /** Sends to the sales landing instead of /contato. */
   toServices?: boolean;
+  /** Opens the quote dialog as the only action on the services landing. */
+  quoteOnly?: boolean;
 }
 
 /** The card /portfolio and /sobre share, with the sales landing's own promise. */
@@ -20,6 +22,14 @@ const SERVICES_CTA: ClosingCtaCopy = {
   text: 'Cada serviço diz o que é, para quem serve e o que você recebe. Escolha pelo que você quer resolver e peça seu orçamento.',
   button: 'Ver os serviços',
   toServices: true,
+};
+
+const SERVICES_PAGE_CTA: ClosingCtaCopy = {
+  eyebrow: 'Próximo passo',
+  title: 'Vamos conversar sobre o seu projeto?',
+  text: 'Quem atende é quem constrói, sem intermediário. Você conta o que precisa e eu te digo o caminho mais simples.',
+  button: 'Pedir orçamento',
+  quoteOnly: true,
 };
 
 /** Closing call to action (REQ-007 for the listings); copy approved in the spec, the rest per page. */
@@ -32,6 +42,7 @@ export const CLOSING_CTA: Record<ClosingCtaPage, ClosingCtaCopy> = {
     button: 'Vamos conversar',
   },
   sobre: SERVICES_CTA,
+  services: SERVICES_PAGE_CTA,
   mcp: {
     eyebrow: 'Próximo passo',
     title: 'Quer o seu produto conversando com agentes de IA?',
@@ -54,6 +65,14 @@ const SERVICES_CTA_EN: ClosingCtaCopy = {
   toServices: true,
 };
 
+const SERVICES_PAGE_CTA_EN: ClosingCtaCopy = {
+  eyebrow: 'Next step',
+  title: 'Let’s talk about your project.',
+  text: 'You work directly with the person who builds it. Tell me what you need, and I’ll suggest the simplest path.',
+  button: 'Request a quote',
+  quoteOnly: true,
+};
+
 const CLOSING_CTA_EN: Record<ClosingCtaPage, ClosingCtaCopy> = {
   portfolio: SERVICES_CTA_EN,
   lab: {
@@ -63,6 +82,7 @@ const CLOSING_CTA_EN: Record<ClosingCtaPage, ClosingCtaCopy> = {
     button: "Let's talk",
   },
   sobre: SERVICES_CTA_EN,
+  services: SERVICES_PAGE_CTA_EN,
   mcp: {
     eyebrow: 'Next step',
     title: 'Want your product talking to AI agents?',

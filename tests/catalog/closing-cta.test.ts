@@ -9,6 +9,30 @@ import Mcp from '../../src/pages/mcp.astro';
 import Now from '../../src/pages/now.astro';
 
 describe('closing CTA', () => {
+  it('renders the services page CTA as the standard quote card', async () => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(ClosingCta, { props: { page: 'services' } });
+
+    expect(CLOSING_CTA.services.title).toBe('Vamos conversar sobre o seu projeto?');
+    expect(html).toContain('Próximo passo');
+    expect(html).toContain('Quem atende é quem constrói, sem intermediário.');
+    expect(html).toMatch(
+      /<section class="[^"]*my-3xl[^"]*" aria-labelledby="orcamento-heading">[\s\S]*<h2 id="orcamento-heading"/,
+    );
+    expect(html).toMatch(/<button[^>]*command="show-modal"[^>]*commandfor="quote-dialog"/);
+    expect(html).not.toContain('href="/contato"');
+  });
+
+  it('renders the services page CTA in English', async () => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(ClosingCta, { props: { page: 'services', locale: 'en' } });
+
+    expect(html).toContain('Let’s talk about your project.');
+    expect(html).toContain('Request a quote');
+    expect(html).not.toContain('Vamos conversar');
+    expect(html).toMatch(/command="show-modal"[^>]*commandfor="quote-dialog"/);
+  });
+
   it('carries the approved copy per collection', () => {
     expect(CLOSING_CTA.portfolio.title).toBe('Precisa de um site, loja ou sistema?');
     expect(CLOSING_CTA.lab.title).toBe('Tem um problema parecido no seu fluxo?');
@@ -57,7 +81,7 @@ describe('closing CTA', () => {
   });
 
   it('gives every other page its own title and a button to /contato', () => {
-    const { sobre: _sameAsPortfolio, portfolio: services, ...others } = CLOSING_CTA;
+    const { sobre: _sameAsPortfolio, portfolio: services, services: _servicesPage, ...others } = CLOSING_CTA;
     const titles = [services, ...Object.values(others)].map(copy => copy.title);
     expect(new Set(titles).size).toBe(titles.length);
     expect(services.text).not.toMatch(/[\u2013\u2014]/);

@@ -23,7 +23,7 @@ const groups = [
 <article class="mx-auto max-w-page">
   <section aria-labelledby="detail-title" class="flex flex-col gap-lg px-lg py-2xl lg:py-3xl">
     <h1 id="detail-title" class="max-w-narrow font-serif text-display text-pretty text-foreground">{detail.hero.title}</h1>
-    <p class="max-w-measure text-lead text-muted-foreground">{detail.hero.lead}</p>
+    <p class="text-lead text-muted-foreground">{detail.hero.lead}</p>
     {detail.offerFacts && <dl class="grid gap-md border-y border-border py-lg md:grid-cols-3">
       {detail.offerFacts.map(({ label, value }) => (
         <div>

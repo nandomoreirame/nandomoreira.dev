@@ -15,17 +15,22 @@ const { page, locale = 'pt-BR' } = Astro.props;
 const copy = closingCta(page, locale);
 const quoteLabel = salesCopy(locale).ctaButton;
 const href = copy.toServices ? routeFor('/servicos', locale) : routeFor('/contato', locale);
+const headingId = page === 'services' ? 'orcamento-heading' : undefined;
 ---
 
-<Card as="section" class="my-3xl flex flex-col gap-lg p-xl lg:flex-row lg:items-center lg:justify-between">
+<Card as="section" aria-labelledby={headingId} class="my-3xl flex flex-col gap-lg p-xl lg:flex-row lg:items-center lg:justify-between">
   <div class="flex flex-col gap-sm">
     <p class="font-mono text-small uppercase tracking-eyebrow text-primary">{copy.eyebrow}</p>
-    <h2 class="font-serif text-h1 font-normal tracking-tight text-pretty text-foreground">{copy.title}</h2>
+    <h2 id={headingId} class="font-serif text-h1 font-normal tracking-tight text-pretty text-foreground">{copy.title}</h2>
     <p class="max-w-[60ch] text-body text-muted-foreground">{copy.text}</p>
   </div>
   <div class="flex flex-col gap-sm sm:flex-row">
-    <Button href={href} variant="primary" arrow>{copy.button}</Button>
-    {copy.toServices && (
+    {copy.quoteOnly ? (
+      <Button variant="primary" command="show-modal" commandfor="quote-dialog" arrow>{copy.button}</Button>
+    ) : (
+      <Button href={href} variant="primary" arrow>{copy.button}</Button>
+    )}
+    {copy.toServices && !copy.quoteOnly && (
       <Button variant="secondary" command="show-modal" commandfor="quote-dialog">{quoteLabel}</Button>
     )}
   </div>

@@ -76,6 +76,18 @@ describe('Services hub page', () => {
   it.each([
     ['/servicos', Services],
     ['/en/services', EnglishServices],
+  ] as const)('keeps the final quote card inside the page container on %s', async (path, page) => {
+    const html = await (
+      await AstroContainer.create()
+    ).renderToString(page, {
+      request: new Request(`https://nandomoreira.dev${path}`),
+    });
+    expect(html).toMatch(/<div class="mx-auto w-full max-w-page px-lg"><section class="[^"]*my-3xl/);
+  });
+
+  it.each([
+    ['/servicos', Services],
+    ['/en/services', EnglishServices],
   ] as const)('shows no invented figure on %s', async (path, page) => {
     const html = await (
       await AstroContainer.create()

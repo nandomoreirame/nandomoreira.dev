@@ -7,6 +7,7 @@ import FaqList from '../sales/FaqList.astro';
 import SectionIntro from '../sales/SectionIntro.astro';
 import Testimonials from '../sales/Testimonials.astro';
 import HeroArt from '../sales/HeroArt.astro';
+import ClosingCta from '../catalog/ClosingCta.astro';
 import { collectionOfBlock } from '../../lib/catalog/groups';
 import { getAllProjects } from '../../lib/content';
 import type { Locale } from '../../lib/i18n/locale';
@@ -16,7 +17,7 @@ import { TITLE_SEPARATOR } from '../../lib/seo/meta';
 
 interface Props { locale?: Locale }
 const { locale = 'pt-BR' } = Astro.props;
-const { hub, contact, ctaButton } = salesCopy(locale);
+const { hub } = salesCopy(locale);
 const [audit, ...others] = servicesFor(locale);
 const projects = await getAllProjects(locale);
 const prefix = locale === 'en' ? '/en' : '';
@@ -120,11 +121,7 @@ const link =
 
   <FaqList locale={locale} id="duvidas" items={hub.faq} title={salesCopy(locale).faqHeader.title} lead={salesCopy(locale).faqHeader.lead} eyebrow="" />
 
-  <section aria-labelledby="orcamento-heading" class="border-t border-border">
-    <div class="mx-auto flex w-full max-w-page flex-col gap-lg px-lg py-2xl lg:py-3xl">
-      <h2 id="orcamento-heading" class="font-serif text-h1 font-normal text-foreground">{contact.title}</h2>
-      <p class="max-w-measure text-body text-muted-foreground">{contact.lead}</p>
-      <div><Button arrow command="show-modal" commandfor="quote-dialog">{ctaButton}</Button></div>
-    </div>
-  </section>
+  <div class="mx-auto w-full max-w-page px-lg">
+    <ClosingCta page="services" locale={locale} />
+  </div>
 </BaseLayout>

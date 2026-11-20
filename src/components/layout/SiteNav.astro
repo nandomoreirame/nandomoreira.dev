@@ -20,8 +20,8 @@ const t = messagesFor(locale).nav;
 const items = [
   { href: routeFor('/sobre', locale), label: t.about },
   ...(hasPosts ? [{ href: routeFor('/posts', locale), label: t.blog }] : []),
-  { href: routeFor('/portfolio', locale), label: t.portfolio },
   { href: routeFor('/servicos', locale), label: salesLabelsFor(locale).services },
+  { href: routeFor('/portfolio', locale), label: t.portfolio },
   { href: routeFor('/lab', locale), label: t.lab },
   { href: routeFor('/mcp', locale), label: t.mcp },
   { href: routeFor('/contato', locale), label: t.contact },
