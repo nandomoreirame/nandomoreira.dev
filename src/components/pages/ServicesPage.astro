@@ -1,14 +1,12 @@
 ---
 import { Icon } from 'astro-icon/components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { generateArt } from '../../lib/art';
-import { collectionOfBlock } from '../../lib/catalog/groups';
-import { getAllProjects } from '../../lib/content';
 import type { Locale } from '../../lib/i18n/locale';
 import { routeFor } from '../../lib/i18n/routes';
 import { terminalPath } from '../../lib/layout/terminal-path';
 import { serviceAnchor, servicesFor } from '../../lib/sales/catalog';
 import { salesCopy } from '../../lib/sales/copy';
+import { proofCardsFor } from '../../lib/sales/proof-cards';
 import { TITLE_SEPARATOR } from '../../lib/seo/meta';
 import ClosingCta from '../catalog/ClosingCta.astro';
 import FaqList from '../sales/FaqList.astro';
@@ -24,23 +22,7 @@ interface Props { locale?: Locale }
 const { locale = 'pt-BR' } = Astro.props;
 const { hub } = salesCopy(locale);
 const [audit, ...others] = servicesFor(locale);
-const projects = await getAllProjects(locale);
-const prefix = locale === 'en' ? '/en' : '';
-const proofCards = hub.proofs.cases
-  .map(entry => {
-    const project = projects.find(candidate => candidate.slug === entry.slug);
-    if (!project) return undefined;
-    return {
-      slug: entry.slug,
-      title: project.title,
-      tag: entry.tag,
-      text: entry.text,
-      href: `${prefix}/${collectionOfBlock(project.block)}/${project.slug}`,
-      confidential: Boolean(project.confidential),
-      art: generateArt({ slug: project.slug, block: project.block, art: project.art, aspect: 'card' }),
-    };
-  })
-  .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+const proofCards = await proofCardsFor(hub.proofs.cases.map(({ slug }) => slug), locale, hub.proofs.cases);
 const rpiHref = locale === 'en' ? '/en/ai-harness-with-rpi' : '/meu-harness-de-ia-com-rpi';
 const link =
   'text-primary underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';

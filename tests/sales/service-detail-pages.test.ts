@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { proofCardsFor } from '../../src/lib/sales/proof-cards';
 import { detailFor } from '../../src/lib/sales/catalog';
 import { renderAudit, section } from '../helpers/services-pages-render';
 import { serviceSchema } from '../../src/lib/sales/catalog-schema';
@@ -41,4 +42,11 @@ it('reads offer headings from detail labels', async () => {
     expect(section(html, 'audit-excluded')).toContain(labels!.excluded);
     expect(section(html, 'audit-potential')).toContain(labels!.potentialLead);
   }
+});
+
+it('builds redacted proof cards in the given order', async () => {
+  const cards = await proofCardsFor(['operations-console', 'encantos-brincantes'], 'pt-BR');
+  expect(cards.map(card => card.slug)).toEqual(['operations-console', 'encantos-brincantes']);
+  expect(cards[0].confidential).toBe(true);
+  expect(cards[1].href).toBe('/portfolio/encantos-brincantes');
 });
