@@ -3,6 +3,17 @@ import { SERVICES } from '../hire/schema';
 
 const item = z.object({ title: z.string().min(1), text: z.string().min(1) });
 
+const workflowStep = item.extend({
+  icon: z.string().min(1).optional(),
+  points: z.array(z.string().min(1)).min(1).optional(),
+  summary: z.string().min(1).optional(),
+});
+
+const stageStep = item.extend({
+  icon: z.string().min(1).optional(),
+  deliverables: z.array(z.string().min(1)).min(2).optional(),
+});
+
 const detailSchema = z.object({
   hero: z.object({ title: z.string().min(1), lead: z.string().min(1), cta: z.string().min(1) }),
   anatomy: z.array(item.extend({ note: z.string().min(1) })).length(4),
@@ -17,10 +28,15 @@ const detailSchema = z.object({
       rows: z.array(z.object({ criterion: z.string(), values: z.array(z.string()).length(3) })).min(1),
     })
     .optional(),
-  workflow: z.array(item).optional(),
+  workflow: z.array(workflowStep).optional(),
   offerFacts: z.array(z.object({ label: z.string().min(1), value: z.string().min(1) })).optional(),
   excluded: z.array(z.string().min(1)).optional(),
-  stages: z.array(item).optional(),
+  stages: z.array(stageStep).optional(),
+  deliverables: z.array(z.string().min(1)).min(4).optional(),
+  potential: z
+    .array(z.object({ icon: z.string().min(1), title: z.string().min(1), text: z.string().min(1) }))
+    .length(3)
+    .optional(),
   sampleReportHref: z.string().min(1).optional(),
   faq: z.array(z.object({ question: z.string().min(1), answer: z.string().min(1) })).min(1),
 });

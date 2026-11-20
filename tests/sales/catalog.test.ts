@@ -120,3 +120,66 @@ describe('audit catalog source', () => {
     expect(SALES_SERVICES_EN[0].detail).toBe(en?.detail);
   });
 });
+
+describe('ServiceDetail flow fields', () => {
+  it('accepts icons, points, summaries, deliverables and three potential pillars', () => {
+    const flowItem = { title: 'Título', text: 'Texto' };
+    const baseDetail = {
+      hero: { title: 'H1', lead: 'Lead', cta: 'CTA' },
+      anatomy: Array.from({ length: 4 }, () => ({ ...flowItem, note: 'Nota' })),
+      fit: Array.from({ length: 4 }, () => flowItem),
+      included: [flowItem],
+      addons: [flowItem],
+      underTheHood: ['Método'],
+      faq: [{ question: 'Pergunta', answer: 'Resposta' }],
+    };
+    const service = (extra: Record<string, unknown>) => ({
+      slug: 'auditoria-apps-ia',
+      service: 'ai-app-audit',
+      icon: 'lucide:shield-check',
+      title: 'Título',
+      summary: 'Resumo',
+      audience: 'Público',
+      receives: ['a', 'b', 'c'],
+      detail: { ...baseDetail, ...extra },
+    });
+    const parsed = serviceSchema.parse(
+      service({
+        workflow: [{ ...flowItem, icon: 'lucide:message-circle', points: ['a', 'b'], summary: 'Resumo' }],
+        stages: [{ ...flowItem, icon: 'lucide:scan-search', deliverables: ['a', 'b', 'c', 'd'] }],
+        deliverables: ['a', 'b', 'c', 'd'],
+        potential: [1, 2, 3].map(n => ({ icon: 'lucide:badge-check', title: `T${n}`, text: `x${n}` })),
+      }),
+    );
+    expect(parsed.detail?.workflow?.[0].points).toEqual(['a', 'b']);
+    expect(parsed.detail?.stages?.[0].deliverables).toHaveLength(4);
+    expect(parsed.detail?.deliverables).toHaveLength(4);
+    expect(parsed.detail?.potential).toHaveLength(3);
+  });
+
+  it('rejects two potential pillars and an empty points list', () => {
+    const flowItem = { title: 'Título', text: 'Texto' };
+    const baseDetail = {
+      hero: { title: 'H1', lead: 'Lead', cta: 'CTA' },
+      anatomy: Array.from({ length: 4 }, () => ({ ...flowItem, note: 'Nota' })),
+      fit: Array.from({ length: 4 }, () => flowItem),
+      included: [flowItem],
+      addons: [flowItem],
+      underTheHood: ['Método'],
+      faq: [{ question: 'Pergunta', answer: 'Resposta' }],
+    };
+    const service = (extra: Record<string, unknown>) => ({
+      slug: 'auditoria-apps-ia',
+      service: 'ai-app-audit',
+      icon: 'lucide:shield-check',
+      title: 'Título',
+      summary: 'Resumo',
+      audience: 'Público',
+      receives: ['a', 'b', 'c'],
+      detail: { ...baseDetail, ...extra },
+    });
+    const pillar = { icon: 'lucide:badge-check', title: 'T', text: 'x' };
+    expect(() => serviceSchema.parse(service({ potential: [pillar, pillar] }))).toThrow();
+    expect(() => serviceSchema.parse(service({ workflow: [{ ...flowItem, points: [] }] }))).toThrow();
+  });
+});
