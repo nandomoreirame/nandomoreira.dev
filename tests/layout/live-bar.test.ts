@@ -1,12 +1,30 @@
 import { readFileSync } from 'node:fs';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import LiveBar from '../../src/components/layout/LiveBar.astro';
+import HomePage from '../../src/components/pages/HomePage.astro';
 
 const render = async () =>
   (await AstroContainer.create()).renderToString(LiveBar, {
     request: new Request('https://nandomoreira.dev/'),
   });
+
+describe('live bar visibility in the site layout', () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it.each([
+    [undefined, false],
+    ['false', false],
+    ['true', true],
+  ] as const)('renders with LIVE_BAR_ENABLED=%s only when enabled', async (value, visible) => {
+    vi.stubEnv('LIVE_BAR_ENABLED', value);
+    const html = await (await AstroContainer.create()).renderToString(HomePage, {
+      request: new Request('https://nandomoreira.dev/'),
+    });
+
+    expect(html.includes('data-live-bar')).toBe(visible);
+  });
+});
 
 describe('LiveBar', () => {
   it('shows the live bar with the audit offer first', async () => {

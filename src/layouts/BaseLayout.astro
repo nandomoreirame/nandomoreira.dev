@@ -200,7 +200,7 @@ const rssHref = locale === 'en' ? '/en/rss.xml' : '/rss.xml';
         <slot name="top" />
       ) : (
         <>
-          <LiveBar locale={locale} />
+          {process.env.LIVE_BAR_ENABLED === 'true' && <LiveBar locale={locale} />}
           <SiteHeader
             name={profile.wordmark ?? profile.name}
             accent="moreira"

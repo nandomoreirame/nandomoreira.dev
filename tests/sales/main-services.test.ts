@@ -25,7 +25,7 @@ describe('Services hub page', () => {
     expect(positions.every(p => p >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
     expect(ptHtml.match(/<h1\b/g)).toHaveLength(1);
-    expect(ptHtml).toContain('data-live-bar');
+    expect(ptHtml).not.toContain('data-live-bar');
     expect(ptHtml).toContain('rel="canonical" href="https://nandomoreira.dev/servicos"');
     expect(ptHtml).toContain('href="/servicos/auditoria-apps-ia"');
     expect(ptHtml).toContain('commandfor="quote-dialog"');

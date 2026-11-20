@@ -6,6 +6,13 @@ runConfig:
   memoryMiB: 512
 
 env:
+  # Set to "true" and roll out to enable the top ticker on all public pages.
+  - variable: LIVE_BAR_ENABLED
+    value: "false"
+    availability:
+      - BUILD
+      - RUNTIME
+
   - variable: HOST
     value: "0.0.0.0"
     availability:
