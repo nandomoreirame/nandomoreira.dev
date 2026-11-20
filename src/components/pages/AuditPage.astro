@@ -5,7 +5,7 @@ import { auditOfferFor } from '../../lib/audit/offer';
 import { serialiseJsonLd } from '../../lib/aeo/json-ld';
 import type { Locale } from '../../lib/i18n/locale';
 import type { SalesService, ServiceDetail as Detail } from '../../lib/sales/catalog';
-import { serviceLd } from '../../lib/sales/service-ld';
+import { faqLd, serviceLd } from '../../lib/sales/service-ld';
 import { salesUrl } from '../../lib/sales/host';
 import { TITLE_SEPARATOR } from '../../lib/seo/meta';
 
@@ -22,9 +22,11 @@ const jsonLd = serialiseJsonLd(serviceLd({
   url: salesUrl(service.slug, false, locale),
   locale,
 }));
+const faqJsonLd = serialiseJsonLd(faqLd(detail.faq, locale));
 ---
 
 <BaseLayout title={`${title}${TITLE_SEPARATOR}Fernando Moreira`} description={detail.hero.lead} locale={locale} bleed>
   <script is:inline type="application/ld+json" set:html={jsonLd} />
+  <script is:inline type="application/ld+json" set:html={faqJsonLd} />
   <ServiceDetail {locale} {service} />
 </BaseLayout>

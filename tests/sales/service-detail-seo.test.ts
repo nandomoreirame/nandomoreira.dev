@@ -43,3 +43,27 @@ it('gives each detail page its own head metadata', async () => {
     }
   }
 }, 15000);
+
+it('emits Service and FAQPage JSON-LD on detail pages', async () => {
+  for (const locale of ['pt-BR', 'en'] as const) {
+    for (const slug of detailSlugs(locale)) {
+      const { html } = await renderDetail(slug, locale);
+      const { title, detail, href } = detailFor(slug, locale)!;
+      const blocks = [...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([^<]+)<\/script>/g)]
+        .map(match => JSON.parse(match[1]!));
+      expect(blocks.find(block => block['@type'] === 'Service')).toMatchObject({
+        name: title,
+        url: `https://nandomoreira.dev${href}`,
+        inLanguage: locale,
+      });
+      expect(blocks.find(block => block['@type'] === 'FAQPage')).toMatchObject({
+        inLanguage: locale,
+        mainEntity: detail.faq.map(({ question, answer }) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: { '@type': 'Answer', text: answer },
+        })),
+      });
+    }
+  }
+}, 15000);
