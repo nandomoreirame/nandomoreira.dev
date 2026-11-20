@@ -94,6 +94,7 @@ it('gives each service its own closing card', () => {
 const PAGES = [
   ['sistemas-web', 'web-systems', 'web-product'],
   ['ia-dados-automacao', 'ai-data-automation', 'automation'],
+  ['governanca-ia', 'ai-governance', 'ai-governance'],
 ] as const;
 
 describe.each(PAGES)('%s detail page', (pt, en, service) => {

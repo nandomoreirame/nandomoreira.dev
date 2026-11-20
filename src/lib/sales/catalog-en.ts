@@ -705,6 +705,193 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
       'Independent review before delivery',
     ],
     caseSlug: 'ai-dev-framework',
+    href: '/en/services/ai-governance',
+    // Draft copy, pending Lex review (D-01)
+    detail: {
+      hero: {
+        title: "Your team already codes with AI. Now prove the code works.",
+        lead: "I work with your team to define what agents can handle independently, what requires review, and which checks stop a faulty delivery, using specifications and tests.",
+        cta: "Talk about AI governance"
+      },
+      labels: {
+        included: "What the discovery phase covers",
+        excluded: "What governance excludes",
+        potentialLead: "Discovery helps the team agree on how to review and verify agents’ work."
+      },
+      fit: [
+        {
+          title: "Unreviewed code",
+          text: "An agent delivers changes that nobody has reviewed."
+        },
+        {
+          title: "Weakened tests",
+          text: "An agent changes a test until it passes."
+        },
+        {
+          title: "Different setups across the team",
+          text: "Everyone configures AI differently."
+        },
+        {
+          title: "Deliveries without evidence",
+          text: "The team struggles to show what an agent did."
+        }
+      ],
+      included: [
+        {
+          title: "Current workflow",
+          text: "I review how the team uses AI today."
+        },
+        {
+          title: "Proposed rules",
+          text: "We define limits on autonomy and points for review."
+        },
+        {
+          title: "Tests and evidence",
+          text: "I outline how to verify and record deliveries."
+        },
+        {
+          title: "Team workshop",
+          text: "The team practices the method together."
+        }
+      ],
+      workflow: [
+        {
+          title: "First conversation",
+          text: "Tell me how the team uses AI today.",
+          icon: "lucide:messages-square",
+          points: [
+            "30 minutes, at no cost."
+          ],
+          summary: "You leave the conversation knowing the next step."
+        },
+        {
+          title: "Discovery",
+          text: "We review the workflow and which steps need checks.",
+          icon: "lucide:clipboard-list",
+          points: [
+            "Map of the current workflow",
+            "Proposed rules"
+          ],
+          summary: "We understand the workflow and agree on rules with the team."
+        },
+        {
+          title: "Workshop",
+          text: "The team practices the method.",
+          icon: "lucide:hammer",
+          points: [
+            "Agent rules",
+            "Delivery checks"
+          ],
+          summary: "If commissioned, I add the rules and checks to the repository."
+        },
+        {
+          title: "Delivery",
+          text: "I hand over the method and implement it in the repository if commissioned.",
+          icon: "lucide:check-circle",
+          points: [
+            "Rules document",
+            "Review checklist"
+          ],
+          summary: "The team gets instructions for applying the method."
+        }
+      ],
+      stages: [
+        {
+          title: "Discovery",
+          text: "We understand the workflow and agree on rules with the team.",
+          icon: "lucide:clipboard-list",
+          deliverables: [
+            "Map of the current workflow",
+            "Proposed rules"
+          ]
+        },
+        {
+          title: "Repository rollout",
+          text: "If commissioned, I add the rules and checks to the repository.",
+          icon: "lucide:hammer",
+          deliverables: [
+            "Agent rules",
+            "Delivery checks"
+          ]
+        },
+        {
+          title: "Follow-up",
+          text: "The team gets instructions for applying the method.",
+          icon: "lucide:check-circle",
+          deliverables: [
+            "Rules document",
+            "Review checklist"
+          ]
+        }
+      ],
+      deliverables: [
+        "Workflow with specifications and tests",
+        "Rules and limits for agents",
+        "Shared memory and context",
+        "Independent review before delivery",
+        "Rules document and checklist",
+        "Instructions for proving each delivery"
+      ],
+      potential: [
+        {
+          title: "Free first conversation",
+          text: "Show me where reviews fall short today.",
+          icon: "lucide:messages-square"
+        },
+        {
+          title: "Shared rules",
+          text: "The team agrees on which tasks agents can handle.",
+          icon: "lucide:list-checks"
+        },
+        {
+          title: "Evidence for each delivery",
+          text: "The team records what it checked before delivery.",
+          icon: "lucide:handshake"
+        }
+      ],
+      excluded: [
+        {
+          title: "Tool licenses",
+          text: "Your team handles AI tool licenses.",
+          icon: "lucide:circle-slash"
+        },
+        {
+          title: "Model training",
+          text: "The work covers how the team uses its agents.",
+          icon: "lucide:circle-slash"
+        },
+        {
+          title: "Security audit",
+          text: "A product security audit is a separate service.",
+          icon: "lucide:circle-slash"
+        }
+      ],
+      proofs: [
+        "ai-dev-framework",
+        "forja"
+      ],
+      underTheHood: [
+        "I lead discovery and the workshop. I use specifications, tests and independent review to record how each delivery was verified."
+      ],
+      faq: [
+        {
+          question: "Will we need to switch tools?",
+          answer: "We start with the tools and workflow your team already uses."
+        },
+        {
+          question: "Is rollout included?",
+          answer: "You can commission it after discovery."
+        },
+        {
+          question: "How much does it cost?",
+          answer: "I give you a fixed price after our first conversation."
+        },
+        {
+          question: "Does the team help set it up?",
+          answer: "Yes. The workshop helps the team practice and refine the rules."
+        }
+      ]
+    },
   },
   {
     slug: 'websites-stores',

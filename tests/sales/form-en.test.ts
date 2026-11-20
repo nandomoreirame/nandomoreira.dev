@@ -20,7 +20,7 @@ describe('English sales form', () => {
     expect(salesFormOrigin('ai-governance', 'en')).toBe('ai-governance');
     expect(salesFormOrigin('ai-app-audit', 'en')).toBe('ai-app-audit');
     expect(salesFormOrigin('auditoria-apps-ia', 'pt-BR')).toBe('auditoria-apps-ia');
-    expect(salesOriginOf(at('ai-governance'), true)).toBeUndefined();
+    expect(salesOriginOf(at('ai-governance'), true)).toBe('/en/services/ai-governance');
     expect(salesOriginOf(at('web-systems'), true)).toBe('/en/services/web-systems');
   });
   it('keeps the automatic briefing in Portuguese', () => {

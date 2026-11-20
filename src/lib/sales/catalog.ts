@@ -706,6 +706,193 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
       'Revisão independente antes de entregar',
     ],
     caseSlug: 'ai-dev-framework',
+    href: '/servicos/governanca-ia',
+    // Draft copy, pending Lex review (D-01)
+    detail: {
+      hero: {
+        title: "Seu time já programa com IA. Falta provar que o código está certo.",
+        lead: "Defino com o seu time o que o agente faz sozinho, o que exige revisão e quais verificações barram uma entrega errada, com especificação e testes.",
+        cta: "Quero conversar sobre governança de IA"
+      },
+      labels: {
+        included: "O que entra na imersão",
+        excluded: "O que a governança não inclui",
+        potentialLead: "A imersão ajuda o time a combinar como revisar e verificar o trabalho dos agentes."
+      },
+      fit: [
+        {
+          title: "Código sem revisão",
+          text: "O agente entrega mudanças que ninguém revisou."
+        },
+        {
+          title: "Testes afrouxados",
+          text: "O agente muda o teste até ele passar."
+        },
+        {
+          title: "Uso diferente em cada pessoa",
+          text: "Cada pessoa configura a IA de um jeito."
+        },
+        {
+          title: "Entregas sem evidência",
+          text: "O time tem dificuldade para mostrar o que o agente fez."
+        }
+      ],
+      included: [
+        {
+          title: "Fluxo atual",
+          text: "Reviso como a equipe usa IA hoje."
+        },
+        {
+          title: "Regras propostas",
+          text: "Definimos os limites da autonomia e os pontos de revisão."
+        },
+        {
+          title: "Testes e evidências",
+          text: "Esboço como verificar e registrar as entregas."
+        },
+        {
+          title: "Oficina com o time",
+          text: "O time pratica o método em conjunto."
+        }
+      ],
+      workflow: [
+        {
+          title: "Primeira conversa",
+          text: "Você conta como a equipe usa IA hoje.",
+          icon: "lucide:messages-square",
+          points: [
+            "30 minutos, sem custo."
+          ],
+          summary: "Você sai da conversa sabendo qual é o próximo passo."
+        },
+        {
+          title: "Imersão",
+          text: "Revisamos o fluxo e os pontos de controle.",
+          icon: "lucide:clipboard-list",
+          points: [
+            "Mapa do fluxo atual",
+            "Regras propostas"
+          ],
+          summary: "Entendemos o fluxo e definimos as regras com o time."
+        },
+        {
+          title: "Oficina",
+          text: "O time pratica o método.",
+          icon: "lucide:hammer",
+          points: [
+            "Regras para agentes",
+            "Verificações de entrega"
+          ],
+          summary: "Quando contratada, levo as regras e verificações ao repositório."
+        },
+        {
+          title: "Entrega",
+          text: "Entrego o método e, se contratada, faço a implantação no repositório.",
+          icon: "lucide:check-circle",
+          points: [
+            "Documento de regras",
+            "Checklist de revisão"
+          ],
+          summary: "O time recebe instruções para aplicar o método."
+        }
+      ],
+      stages: [
+        {
+          title: "Imersão",
+          text: "Entendemos o fluxo e definimos as regras com o time.",
+          icon: "lucide:clipboard-list",
+          deliverables: [
+            "Mapa do fluxo atual",
+            "Regras propostas"
+          ]
+        },
+        {
+          title: "Implantação no repositório",
+          text: "Quando contratada, levo as regras e verificações ao repositório.",
+          icon: "lucide:hammer",
+          deliverables: [
+            "Regras para agentes",
+            "Verificações de entrega"
+          ]
+        },
+        {
+          title: "Acompanhamento",
+          text: "O time recebe instruções para aplicar o método.",
+          icon: "lucide:check-circle",
+          deliverables: [
+            "Documento de regras",
+            "Checklist de revisão"
+          ]
+        }
+      ],
+      deliverables: [
+        "Fluxo com especificação e testes",
+        "Regras e limites para os agentes",
+        "Memória e contexto compartilhados",
+        "Revisão independente antes da entrega",
+        "Documento de regras e checklist",
+        "Instruções para provar cada entrega"
+      ],
+      potential: [
+        {
+          title: "Conversa sem custo",
+          text: "Mostre onde a revisão falha hoje.",
+          icon: "lucide:messages-square"
+        },
+        {
+          title: "Regras compartilhadas",
+          text: "A equipe combina o que o agente pode fazer.",
+          icon: "lucide:list-checks"
+        },
+        {
+          title: "Evidência por entrega",
+          text: "O time registra o que verificou antes de entregar.",
+          icon: "lucide:handshake"
+        }
+      ],
+      excluded: [
+        {
+          title: "Licenças de ferramentas",
+          text: "As licenças de IA ficam com sua equipe.",
+          icon: "lucide:circle-slash"
+        },
+        {
+          title: "Treinamento de modelos",
+          text: "O trabalho cobre como a equipe usa seus agentes.",
+          icon: "lucide:circle-slash"
+        },
+        {
+          title: "Auditoria de segurança",
+          text: "A auditoria de segurança do produto é um serviço separado.",
+          icon: "lucide:circle-slash"
+        }
+      ],
+      proofs: [
+        "ai-dev-framework",
+        "forja"
+      ],
+      underTheHood: [
+        "Eu conduzo a imersão e a oficina. Trabalho com especificações, testes e revisão independente para registrar como cada entrega foi verificada."
+      ],
+      faq: [
+        {
+          question: "Precisamos trocar de ferramenta?",
+          answer: "Começamos pelas ferramentas e pelo fluxo que o time já usa."
+        },
+        {
+          question: "A implantação está incluída?",
+          answer: "Ela pode ser contratada depois da imersão."
+        },
+        {
+          question: "Quanto custa?",
+          answer: "O valor fechado vem depois da primeira conversa."
+        },
+        {
+          question: "O time participa da configuração?",
+          answer: "Sim. A oficina ajuda a equipe a praticar e ajustar as regras."
+        }
+      ]
+    },
   },
   {
     slug: 'sites-lojas-virtuais',
