@@ -780,10 +780,10 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
           text: "O time pratica o método.",
           icon: "lucide:hammer",
           points: [
-            "Regras para agentes",
-            "Verificações de entrega"
+            "Prática com as regras propostas",
+            "Exemplos de testes e evidências"
           ],
-          summary: "Quando contratada, levo as regras e verificações ao repositório."
+          summary: "A equipe usa a oficina para ajustar as regras."
         },
         {
           title: "Entrega",
@@ -791,9 +791,10 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
           icon: "lucide:check-circle",
           points: [
             "Documento de regras",
-            "Checklist de revisão"
+            "Checklist de revisão",
+            "Implantação no repositório se contratada"
           ],
-          summary: "O time recebe instruções para aplicar o método."
+          summary: "A equipe recebe instruções para aplicar o método."
         }
       ],
       stages: [
@@ -973,30 +974,31 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
           text: "Você recebe a proposta como parte do projeto.",
           icon: "lucide:clipboard-list",
           points: [
-            "Proposta de escopo",
-            "Design para aprovação"
+            "Páginas e limites do projeto",
+            "Conteúdo e acessos necessários"
           ],
-          summary: "Definimos as páginas e você aprova o design."
+          summary: "A proposta registra o valor e o prazo do que entra no projeto."
         },
         {
           title: "Design para aprovação",
           text: "Você aprova o design antes que eu escreva o código.",
           icon: "lucide:hammer",
           points: [
-            "Site para celular",
-            "Publicação no seu domínio"
+            "Revisão das páginas",
+            "Aprovação antes do código"
           ],
-          summary: "Construo o site e publico no seu domínio."
+          summary: "Você valida o design antes da construção."
         },
         {
           title: "Construção e publicação",
           text: "Publico no seu domínio e entrego instruções.",
           icon: "lucide:check-circle",
           points: [
-            "Instruções de atualização",
-            "Orientação para usar os acessos"
+            "Construção em ambiente de teste",
+            "Publicação no seu domínio",
+            "Instruções de atualização"
           ],
-          summary: "Você recebe instruções para cuidar do conteúdo."
+          summary: "Você recebe o site no seu domínio e sabe como atualizar o conteúdo."
         }
       ],
       stages: [

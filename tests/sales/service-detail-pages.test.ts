@@ -216,3 +216,38 @@ it('selects a closing card only for services with dedicated copy', () => {
   expect(serviceClosingCtaPage('web-product')).toBe('web-product');
   expect(serviceClosingCtaPage('blog')).toBe('services');
 });
+
+it('keeps workflow points aligned with website design and launch', () => {
+  for (const [slug, locale, approval, launch] of [
+    ['sites-lojas-virtuais', 'pt-BR', /aprova/i, /domínio/i],
+    ['websites-stores', 'en', /approv/i, /domain/i],
+  ] as const) {
+    const workflow = detailFor(slug, locale)!.detail.workflow!;
+    expect(workflow[2]?.points?.join(' ')).toMatch(approval);
+    expect(workflow[2]?.points?.join(' ')).not.toMatch(launch);
+    expect(workflow[3]?.points?.join(' ')).toMatch(launch);
+  }
+});
+
+it('keeps workflow points aligned with the governance workshop and handover', () => {
+  for (const [slug, locale, practice, rollout] of [
+    ['governanca-ia', 'pt-BR', /prática/i, /repositório/i],
+    ['ai-governance', 'en', /practice/i, /repository/i],
+  ] as const) {
+    const workflow = detailFor(slug, locale)!.detail.workflow!;
+    expect(workflow[2]?.points?.join(' ')).toMatch(practice);
+    expect(workflow[2]?.points?.join(' ')).not.toMatch(rollout);
+    expect(workflow[3]?.points?.join(' ')).toMatch(rollout);
+  }
+});
+
+it('gives the closing quote card an accessible section name', async () => {
+  for (const [pt, en, service] of PAGES) {
+    for (const [slug, locale] of [[pt, 'pt-BR'], [en, 'en']] as const) {
+      const { html } = await renderDetail(slug, locale);
+      const card = section(html, 'orcamento-heading');
+      expect(card).toContain('id="orcamento-heading"');
+      expect(card).toContain(closingCta(service, locale).title);
+    }
+  }
+}, 15000);

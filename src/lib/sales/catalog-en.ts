@@ -779,10 +779,10 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
           text: "The team practices the method.",
           icon: "lucide:hammer",
           points: [
-            "Agent rules",
-            "Delivery checks"
+            "Practice with the proposed rules",
+            "Examples of tests and evidence"
           ],
-          summary: "If commissioned, I add the rules and checks to the repository."
+          summary: "The team uses the workshop to refine the rules."
         },
         {
           title: "Delivery",
@@ -790,7 +790,8 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
           icon: "lucide:check-circle",
           points: [
             "Rules document",
-            "Review checklist"
+            "Review checklist",
+            "Repository rollout if commissioned"
           ],
           summary: "The team gets instructions for applying the method."
         }
@@ -967,30 +968,31 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
           text: "You get a scope proposal as part of the project.",
           icon: "lucide:clipboard-list",
           points: [
-            "Scope proposal",
-            "Design for approval"
+            "Pages and project scope",
+            "Content and accounts needed"
           ],
-          summary: "We define the pages and you approve the design."
+          summary: "The proposal sets out the price and schedule for the agreed scope."
         },
         {
           title: "Design approval",
           text: "You approve the design before I write code.",
           icon: "lucide:hammer",
           points: [
-            "Mobile-friendly site",
-            "Launch on your domain"
+            "Page review",
+            "Approval before coding"
           ],
-          summary: "I build the site and launch it on your domain."
+          summary: "You sign off on the design before development."
         },
         {
           title: "Build and launch",
           text: "I launch on your domain and hand over instructions.",
           icon: "lucide:check-circle",
           points: [
-            "Update instructions",
-            "Guidance for account access"
+            "Build in a test environment",
+            "Launch on your domain",
+            "Content update instructions"
           ],
-          summary: "You get instructions for maintaining the content."
+          summary: "You get the site on your domain and instructions for updating it."
         }
       ],
       stages: [
