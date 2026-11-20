@@ -1,6 +1,6 @@
 # Proofs: services-pages-adjustments
 
-- **Commit:** 7494d291600504be4977d82c2c26cfa1cb4c3ef8
+- **Commit:** b4bc077995c37f706495c72542e1ef64ea54477b
 - **Tree:** clean
 - **Result:** PASS
 
@@ -42,44 +42,44 @@
 ### run unit (exit 0)
 
 ```text
- ✓ tests/helpers/pt-leftovers.test.ts > ptMarkerCount > still ignores allowlisted names and non-visible text 0ms
- ✓ tests/catalog/links.test.ts > visibleLinks > shows both links when the project has both 4ms
- ✓ tests/catalog/links.test.ts > visibleLinks > omits the repo link entirely when the repository is private 3ms
- ✓ tests/catalog/links.test.ts > visibleLinks > omits the live link when there is no deployed version 1ms
- ✓ tests/catalog/links.test.ts > visibleLinks > never emits an entry with an empty href, which would render a dead anchor 0ms
- ✓ tests/catalog/links.test.ts > visibleLinks > treats undefined the same as null 0ms
- ✓ tests/catalog/links.test.ts > visibleLinks > labels each link with meaningful text, never "clique aqui" 1ms
- ✓ tests/catalog/links.test.ts > visibleLinks > leads with the running project and follows with the source 1ms
- ✓ tests/catalog/links.test.ts > visibleLinks > keeps the source link secondary even when it is the only one 1ms
- ✓ tests/catalog/links.test.ts > visibleLinks > routes case links through /go when a base is given 1ms
- ✓ tests/catalog/catalog-page.test.ts > /projetos > permanently redirects to the portfolio listing 2ms
- ✓ tests/catalog/not-found.test.ts > 404 handling > ships a 404 page 2ms
+ ✓ tests/catalog/live-host.test.ts > liveHost > keeps any other subdomain 0ms
+ ✓ tests/catalog/live-host.test.ts > liveHost > returns undefined for no URL or an invalid one 0ms
+ ✓ tests/catalog/not-found.test.ts > 404 handling > ships a 404 page 6ms
  ✓ tests/catalog/not-found.test.ts > 404 handling > keeps the page out of the index 1ms
  ✓ tests/catalog/not-found.test.ts > 404 handling > sends visitors back to the catalogue instead of a dead end 0ms
- ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/bragstack to the portfolio, with its markdown too 2ms
- ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/croonos to the portfolio, with its markdown too 0ms
- ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/mousai to the portfolio, with its markdown too 0ms
+ ✓ tests/sales/labels-outcome.test.ts > SERVICE_LABELS > labels every service in pt-BR 9ms
+ ✓ tests/sales/labels-outcome.test.ts > SERVICE_LABELS > offers the options in the schema order 1ms
+ ✓ tests/sales/labels-outcome.test.ts > isService > accepts a known service slug 1ms
+ ✓ tests/sales/labels-outcome.test.ts > isService > rejects "toString" 1ms
+ ✓ tests/sales/labels-outcome.test.ts > isService > rejects "constructor" 0ms
+ ✓ tests/sales/labels-outcome.test.ts > isService > rejects "" 0ms
+ ✓ tests/sales/labels-outcome.test.ts > isService > rejects undefined 0ms
+ ✓ tests/sales/labels-outcome.test.ts > isService > rejects 42 0ms
+ ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > maps ok to role status 1ms
+ ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > maps invalido to role alert 0ms
+ ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > maps limite to role alert 0ms
+ ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > maps erro to role alert 0ms
+ ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > points to WhatsApp when the form fails 1ms
+ ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > names the contact rule when the form is invalid 0ms
+ ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > shows nothing for unknown value "toString" 0ms
+ ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > shows nothing for unknown value null 0ms
+ ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > shows nothing for unknown value "" 0ms
+ ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > shows nothing for unknown value "xyz" 0ms
+ ✓ tests/sales/labels-outcome.test.ts > salesOutcomeMessage > shows nothing for unknown value "OK" 0ms
+ ✓ tests/sales/middleware.test.ts > middleware wiring for the retired sales host > asks salesRouting what to do with each request 2ms
+ ✓ tests/sales/middleware.test.ts > middleware wiring for the retired sales host > answers a permanent redirect for the old address 0ms
+ ✓ tests/sales/middleware.test.ts > middleware wiring for the retired sales host > no longer rewrites through next() 0ms
+ ✓ tests/sales/ssr-routes.test.ts > sales routes render on demand > has its own page for /servicos, rendered on the server 2ms
+ ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/bragstack to the portfolio, with its markdown too 4ms
+ ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/croonos to the portfolio, with its markdown too 1ms
+ ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/mousai to the portfolio, with its markdown too 1ms
  ✓ tests/catalog/moved-cases.test.ts > cases moved from the lab to the portfolio > redirects /lab/portfoliosnap to the portfolio, with its markdown too 0ms
- ✓ tests/sales/i18n-slugs.test.ts > English sales slugs > maps the five services once in both directions 7ms
- ✓ tests/sales/i18n-slugs.test.ts > English sales slugs > rejects unknown slug nope 1ms
- ✓ tests/sales/i18n-slugs.test.ts > English sales slugs > rejects unknown slug __proto__ 0ms
- ✓ tests/sales/i18n-slugs.test.ts > English sales slugs > rejects unknown slug constructor 0ms
- ✓ tests/sales/i18n-slugs.test.ts > English sales slugs > rejects unknown slug toString 0ms
- ✓ tests/sales/i18n-slugs.test.ts > English sales slugs > rejects unknown slug  0ms
- ✓ tests/sales/middleware.test.ts > middleware wiring for the retired sales host > asks salesRouting what to do with each request 7ms
- ✓ tests/sales/middleware.test.ts > middleware wiring for the retired sales host > answers a permanent redirect for the old address 1ms
- ✓ tests/sales/middleware.test.ts > middleware wiring for the retired sales host > no longer rewrites through next() 1ms
- ✓ tests/catalog/live-host.test.ts > liveHost > drops the protocol, www and the path 10ms
- ✓ tests/catalog/live-host.test.ts > liveHost > keeps any other subdomain 1ms
- ✓ tests/catalog/live-host.test.ts > liveHost > returns undefined for no URL or an invalid one 1ms
- ✓ tests/sales/approved-offer-texts.test.ts > approved offer texts > allowlists published offer figures and rejects other amounts 9ms
- ✓ tests/sales/ssr-routes.test.ts > sales routes render on demand > has its own page for /servicos, rendered on the server 4ms
- ✓ tests/helpers/reviewer-leaks.test.ts > reviewerLeaks > names every built file that carries the reviewer 5ms
- ✓ tests/sales/stage-stepper.test.ts > stage stepper > shows one panel and sets aria-expanded on activation 18ms
+ ✓ tests/catalog/catalog-page.test.ts > /projetos > permanently redirects to the portfolio listing 4ms
+ ✓ tests/sales/stage-stepper.test.ts > stage stepper > shows one panel and sets aria-expanded on activation 31ms
 
  Test Files  72 passed (72)
       Tests  502 passed (502)
-   Start at  14:59:56
-   Duration  25.83s (transform 7.66s, setup 0ms, collect 91.57s, tests 23.65s, environment 402ms, prepare 11.40s)
+   Start at  15:02:39
+   Duration  26.30s (transform 7.49s, setup 0ms, collect 92.84s, tests 22.19s, environment 526ms, prepare 12.12s)
 
 ```
