@@ -99,3 +99,46 @@ describe('stage stepper markup', () => {
     expect(count(root, /data-step-arrow/g)).toBe(stages.length - 1);
   });
 });
+
+describe('audit deliverables section', () => {
+  it('renders the deliverables as a two-column list', async () => {
+    const html = await renderAudit();
+    const block = section(html, 'audit-receives');
+    const { detail } = detailFor('auditoria-apps-ia')!;
+    expect(block).toContain(salesCopy('pt-BR').detail.receives);
+    const list = block.match(/<ul[^>]*data-deliverables[^>]*>[\s\S]*?<\/ul>/)?.[0] ?? '';
+    expect(list).toContain('md:grid-cols-2');
+    expect(count(list, /<li\b/g)).toBe(detail.deliverables!.length);
+    for (const item of detail.deliverables!) expect(list).toContain(item);
+    expect(count(list, /<svg/g)).toBe(detail.deliverables!.length);
+  });
+});
+
+describe('audit potential section', () => {
+  it('renders three potential pillars', async () => {
+    const html = await renderAudit();
+    const block = section(html, 'audit-potential');
+    const { detail } = detailFor('auditoria-apps-ia')!;
+    const labels = salesCopy('pt-BR').detail;
+    expect(block).toContain(labels.potential.title);
+    expect(block).toContain(labels.potential.lead);
+    expect(count(block, /data-pillar/g)).toBe(3);
+    for (const pillar of detail.potential!) {
+      expect(block).toContain(pillar.title);
+      expect(block).toContain(pillar.text);
+    }
+    expect(count(block, /<svg/g)).toBe(3);
+  });
+});
+
+describe('audit section order', () => {
+  it('places the new audit sections in order and alternates surfaces', async () => {
+    const html = await renderAudit();
+    const ids = ['audit-process', 'audit-stages', 'audit-receives', 'audit-potential', 'audit-excluded'];
+    const positions = ids.map(id => html.indexOf(`aria-labelledby="${id}"`));
+    expect(positions.every(position => position >= 0)).toBe(true);
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+    const surface = ids.map(id => /\bbg-surface\b/.test(section(html, id).match(/^<section[^>]*>/)?.[0] ?? ''));
+    surface.slice(1).forEach((value, index) => expect(value).not.toBe(surface[index]));
+  });
+});

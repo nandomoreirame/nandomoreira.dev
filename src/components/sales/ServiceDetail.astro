@@ -6,6 +6,8 @@ import { salesCopy } from '../../lib/sales/copy';
 import IllustrativeSample from './IllustrativeSample.astro';
 import ProcessColumns from './ProcessColumns.astro';
 import StageStepper from './StageStepper.astro';
+import DeliverablesList from './DeliverablesList.astro';
+import PotentialPillars from './PotentialPillars.astro';
 import Button from '../ui/Button.astro';
 
 interface Props {
@@ -64,6 +66,19 @@ const groups = [
         <StageStepper stages={detail.stages} stageLabel={labels.stageLabel} idPrefix="audit-stage" />
       </div>
     </section>}
+
+    {detail.deliverables && (
+      <DeliverablesList id="audit-receives" title={labels.receives} items={detail.deliverables} />
+    )}
+
+    {detail.potential && (
+      <PotentialPillars
+        id="audit-potential"
+        title={labels.potential.title}
+        lead={labels.potential.lead}
+        pillars={detail.potential}
+      />
+    )}
 
     {detail.excluded && <section aria-labelledby="audit-excluded" class="border-t border-border bg-surface px-lg py-xl">
       <h2 id="audit-excluded" class="font-serif text-h1 text-foreground">{labels.excluded}</h2>
