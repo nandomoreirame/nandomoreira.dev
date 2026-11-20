@@ -1,0 +1,2 @@
+{"round": 1, "implementer": "codex", "reviewer": "grok", "identities": ["src/lib/sales/catalog.ts:982", "src/lib/sales/catalog-en.ts:976", "src/components/catalog/ClosingCta.astro:18"], "open_count": 3}
+{"round": 2, "implementer": "codex", "reviewer": "grok", "identities": [], "open_count": 0}
