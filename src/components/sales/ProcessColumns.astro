@@ -25,7 +25,10 @@ const labelFor = (index: number) => `${stageLabel} ${String(index + 1).padStart(
   {
     steps.map((step, index) => (
       <Fragment>
-        <li data-process-step class="flex flex-col gap-md rounded-md border border-border bg-background lg:min-w-0 lg:flex-1">
+        <li
+          data-process-step
+          class="flex flex-col gap-md rounded-md border border-border bg-background hover:border-primary motion-safe:transition-[border-color] motion-safe:duration-(--duration-base) motion-safe:ease-out lg:min-w-0 lg:flex-1"
+        >
           <div data-step-header class="flex items-center justify-between gap-sm rounded-t-md border-b border-primary/30 bg-primary/10 px-md py-sm text-primary">
             <span class="font-mono text-small uppercase tracking-eyebrow">{labelFor(index)}</span>
             {step.icon && <Icon name={step.icon} class="size-5 shrink-0" aria-hidden="true" />}
