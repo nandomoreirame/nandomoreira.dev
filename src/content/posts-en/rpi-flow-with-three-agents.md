@@ -1,141 +1,150 @@
 ---
 slug: rpi-flow-with-three-agents
 translationOf: fluxo-rpi-claude-code-grok-codex
-title: "RPI flow with three agents: Claude Code plans, Grok implements, Codex reviews"
-seoTitle: "RPI flow: Claude Code plans, Grok implements"
-summary: "Research and plan before any feature, the way I already worked. Claude Code leads, Grok writes, Codex reviews, and the test comes before the code even when that makes the AI slower."
+title: "RPI flow with several agents: one implements, another reviews, and the test comes first"
+seoTitle: "RPI flow: one agent implements, another reviews"
+summary: "Research, grill and plan before any feature, the way I already worked. One CLI writes each task, another one that did not write it reviews, and the test comes before the code when the task has logic."
 markers:
   - claude code
   - rpi
   - agents
 extras:
-  - "3 models, 1 task at a time, test first"
-  - "Claude Code · Grok · Codex"
+  - "1 task at a time, test first, a different reviewer"
+  - "Grok · agy · opencode · Codex · Claude Code"
 keyPoints:
-  - "Research and spec before code: by the time of implementation, no decision is left for the agent to make."
-  - "Grok implements, Codex reviews in a sandbox, and only Claude commits; git writes are blocked by permission."
-  - "Exit 3 means unavailable and swaps the executor; any other failure goes back for a fix, up to two rounds."
+  - "Research, grill and spec before code: by the time of implementation, no decision is left for the agent to make."
+  - "Whoever reviews is never whoever implemented, and Grok has git writes blocked by permission, not by a request in the prompt."
+  - "Exit 3 means unavailable and passes the task to the next CLI in the chain; exit 4 means the CLI wrote to git, and the flow stops."
 snapshot:
   items:
-    - label: Orchestrator
-      value: Claude Code
+    - label: Command
+      value: "/rpi <subcommand>"
     - label: Implements
-      value: Grok
+      value: "1st enabled CLI in the chain"
     - label: Reviews
-      value: Codex
-    - label: Scripts
-      value: shell
+      value: "another CLI, never the same"
+    - label: Registry
+      value: "agents.json"
     - label: Format
       value: markdown
 ---
 
-I have started many projects where research and planning come before any feature. RPI came out of that. There was no single project, and no diff I looked at and thought "now I will invent a method". As a senior engineer, that order was already mine. Passing it to the agent felt natural.
+I have built many projects where research and planning come before any feature. RPI came out of that. There was no single project, and no diff I looked at and thought "now I will invent a method". As a senior dev, that order was already mine, and passing it to the agent felt natural.
 
-The wrong question is which model writes best. In my flow, what changes the result is the order. Claude Code leads and decides. Grok writes the code for each task. Codex reviews the diff. Claude closes the books: commits the reviewed task and, at the end, runs lint, type-check, tests and build over the whole feature.
+The wrong question is which model writes better. In my flow, what changes the result is the order and who checks whom. The CLI I call leads. Another CLI writes the code for each task, a third one, which did not write it, reviews the diff, and the lead commits the reviewed task and runs lint, type-check, tests and build at the end.
 
 This site was built that way. The examples below come from it.
 
 ```bash
-/rpi:research ai-view     # entrevista e escreve a spec
-/rpi:plan ai-view         # transforma a spec em tarefas atômicas
-/rpi:implement ai-view    # executa as tarefas, uma por vez
+/rpi research ai-view     # lê o projeto e escreve a spec
+/rpi grill ai-view        # uma decisão por vez, registrada na spec
+/rpi plan ai-view         # transforma a spec em tarefas atômicas
+/rpi implement ai-view    # executa as tarefas, uma por vez
+/rpi review ai-view       # revisão de quem não implementou
 ```
 
-RPI is Research, Plan and Implement. Separating those phases is not new. What I did was spread each phase across different models, and leave Claude Code in the middle, driving.
+RPI is Research, Plan and Implement, and the idea of separating those phases is not mine: HumanLayer [made the name popular](https://www.humanlayer.com/blog/advanced-context-engineering) in 2025. What I did was spread each phase across different CLIs and put scripts in the middle, checking. Where the pieces came from and how this compares to Spec Kit and Kiro I told [in the harness post](/en/ai-harness-with-rpi).
 
-## The decision is written before the code
+## The decision is written down before the code
 
-Asking to "add an AI view on every page" hides a pile of choices: which route, what happens to a page with no markdown, whether JavaScript comes in, how to copy the content, what goes into the sitemap. If nobody asks, the agent picks, and I find the choice in code review.
+Asking "add an AI view to every page" hides a lot of choices: which route, what happens to a page that has no markdown, whether JavaScript goes in, how to copy the content, what goes into the sitemap. If nobody asks, the agent chooses, and I find out about the choice in code review.
 
 I spend the time **before** any code exists, when changing my mind costs one line of text. By the time of implementation, no decision is left for the agent to make.
 
-## The command I type almost has no content
+## The command I type only picks the route
 
-Each slash command is a short markdown file, and its job is to call the skill:
+When I wrote the first version of this post, each phase was a slash command (`/rpi:research`, `/rpi:plan`, `/rpi:implement`) that called a skill. Today it is a single skill, `/rpi`, and its `SKILL.md` is almost just a routing table:
 
-```markdown
----
-name: rpi:research
-description: "Phase R of RPI - explore requirements and produce a spec"
----
-
-Invoke the `rpi-research` skill and follow it exactly as presented to you.
-
-User's input: $ARGUMENTS
+```markdown title="~/.skills/rpi/SKILL.md"
+Leia apenas a rota indicada nos argumentos. Passe a ela os argumentos restantes.
+Siga as instruções da rota.
 ```
 
-The logic lives in the skills (`rpi-research`, `rpi-plan`, `rpi-implement`). The mechanical steps live in shell scripts. The command only routes. I evolve the process without changing what I type.
+Each subcommand (`research`, `grill`, `plan`, `implement`, `review` and four more) points to a file in `references/`, and the mechanical steps live in scripts. The command only routes, so I evolve the process without changing what I type.
 
 ## The spec comes from questions, not guesses
 
-`/rpi:research` starts by reading. Code, project documents, specs that already exist. It only asks what is written nowhere, one question at a time.
+`/rpi research` starts by reading: code, project documents, specs that already exist. A fact that supports a design decision goes into the spec with `file:line`, and anything with nowhere to anchor is marked as an assumption.
 
-On a medium or large feature a stage I call grilling comes in, adapted from Matt Pocock's `grill-me`. It walks the decision tree, one node at a time, and proposes an answer with the rationale. I react to a proposal instead of thinking from scratch. If the answer is in the code, the agent goes and gets it. If it is my choice, it asks and waits.
+Then comes the grill, adapted from Matt Pocock's [`grill-me`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md). It walks the decision tree, one at a time, and each question already comes with the answer it recommends and the reason. I react to a proposal instead of thinking from scratch. If the answer is in the code, the agent goes and finds it. If it is my choice, it asks and waits. A small feature skips this step, and each answer goes into the spec's `## Grilling Log`.
 
-The result is `docs/specs/<slug>/SPEC.md`. On this site the requirements are in Portuguese, in the form `QUANDO [evento] ENTÃO o sistema DEVE [resposta]`:
+The result is `docs/specs/<slug>/SPEC.md`. Back when I built the AI view, this site's requirements were in Portuguese, in the `QUANDO … ENTÃO … DEVE` format. Today `validate_spec.py` only accepts the English form of EARS, `WHEN … THEN … SHALL`, and rejects any spec that strays from it. A real requirement, from the services page:
 
 ```markdown title="docs/specs/<slug>/SPEC.md"
-1. [REQ-001] QUANDO qualquer página coberta renderiza ENTÃO o sistema DEVE
-   exibir um switcher fixo no canto inferior direito, **Humano | IA**, com
-   "Humano" marcado como atual e "IA" como link para `<página>/ia`.
+2. **[REQ-002]** WHEN the detail page renders THEN the system SHALL use
+   `detail.hero.title` as the visible H1 and SHALL use `service.title` as the
+   document title and as the JSON-LD Service `name`.
 ```
 
-Every requirement has an ID. That ID follows the task, the test and the commit. The spec also records what was left out, so the same discussion does not come back the week after.
+Each requirement has an ID and a priority (P1, P2 or P3). The ID follows the task, the test and the commit. The spec also records what was left out, so the same discussion does not come back the following week.
 
 No spec is saved without my approval.
 
-## The task has to fit in the hand of someone who did not read the chat
+## The task has to fit in the hands of someone who did not read the conversation
 
-`/rpi:plan` breaks the feature into two-to-five-minute tasks. Each one states the requirement, the files, the test that comes first and the command that proves it passed:
+`/rpi plan` breaks the feature into tasks of two to five minutes. The header of one of them, from the services page adjustments plan:
 
-```markdown
-### Task 1: `marked` e `renderMarkdown`
+```markdown title="docs/plans/2026-11-20-services-pages-adjustments.md"
+### Task 1: Lock the manual decisions with a characterization test
 
-**Requirement:** REQ-002 · **Files:** Create `src/lib/ai-view/render.ts`;
-Modify `package.json`; Test `tests/ai-view/render.test.ts`
+**Requirement:** REQ-021
+**Files:**
+- Create: `tests/helpers/services-pages-render.ts`
+- Create: `tests/sales/services-adjustments.test.ts`
 
-- `npm install marked@18.1.0 --save-exact`; rodar `npm audit --omit=dev`.
-- `renderMarkdown(source: string): string` usa `marked.parse(source, { async: false, gfm: true })`.
-- Antes de renderizar, remover um frontmatter YAML inicial, que não é conteúdo.
-- Testes: título vira `<h1>`, lista vira `<ul>`, frontmatter some, link mantém `href`.
+**Test changes:** none
 ```
 
-**An engineer without the chat context has to be able to run the task.** In practice that engineer is another model. It did not read the chat, does not know the project and only gets the text. If the plan depends on something that only lives in my head, it is incomplete.
+After the header come the steps: write the failing test, run it and watch it fail, implement the minimum, run it and watch it pass, commit. That applies to tasks with logic. Copy, CSS, configuration and renames follow a shorter form, with a verification step instead of test first.
 
-Before saving, the plan checks that every file marked "Modify" exists. A wrong path becomes a new file in the wrong place.
+**An engineer without the context of the conversation has to be able to run the task.** In practice that engineer is another model. It did not read the chat, does not know the project and gets only the text. If the plan depends on something that is only in my head, it is incomplete.
 
-## Three models, and me at the terminal
+`validate_plan.py` checks that before saving: every task has a requirement, files and a proof command, every file marked `Modify` exists, every `Create` does not exist yet, and every P1 requirement has a task and a proof in the `## Checks` section. A wrong path turns into a new file in the wrong place, and the script catches it first.
 
-For each task, in sequence:
+## One CLI implements, another reviews
+
+The flow has two modes. In automatic mode, the CLI I call decides on its own who implements, who reviews and who tests, from a chain. The CLIs it can call live in a registry, `agents.json`, which I turn on and off with `/rpi agents`. In manual mode, I ask an agent directly to implement or review, without going through the chain. That is how Codex implemented the first services page plan, even though it was turned off in the registry.
+
+With all of them on, the base order to implement is Grok, Codex, agy, opencode and, last, Claude. To review, agy, Codex, Grok, opencode and a Claude panel. Today's registry:
+
+```json title="~/.skills/rpi/agents.json"
+{
+  "grok": { "enabled": true, "roles": ["implementer", "reviewer"] },
+  "codex": { "enabled": false, "roles": ["implementer", "reviewer"] },
+  "agy": { "enabled": true, "roles": ["implementer", "reviewer"] },
+  "opencode": { "enabled": true, "roles": ["implementer", "reviewer"] }
+}
+```
+
+With Codex turned off, the automatic implementation chain goes Grok, agy, opencode and Claude, and the review chain goes agy, Grok, opencode and the Claude panel, always skipping the CLI that implemented the task:
 
 | Step | Who | How |
 |---|---|---|
-| Implements code and test | Grok | `grok-implement.sh`, headless |
-| Reviews the task diff | Codex | `codex-review.sh`, read-only sandbox |
-| Commits the task and, at the end, validates the feature | Claude Code | commit per task; lint, type-check, tests and build at the end |
+| Implements code and test | The first enabled CLI in the chain | `<cli>-implement.sh`, headless |
+| Reviews the task diff | The first one in the review chain that did not implement | `<cli>-review.sh`, on a copy of the diff |
+| Validates and commits the task | The CLI I called, the lead | `/git commit` per task; lint, type-check, tests and build |
 
-Claude Code stays in the orchestrator role. It reads the task, builds the prompt with the task text, the project context and the TDD rule, and hands it to Grok:
+The lead builds the prompt with the task text, the requirement, the project context, the TDD rule and the ban on writing to git, and hands it to the implementer:
 
 ```bash
 grok-implement.sh --prompt-file /tmp/grok-task-3.md --cwd <projeto>
 ```
 
-When Grok finishes, Claude sends that task's diff to Codex, with the review rules in the text itself, because Codex does not read Claude's skills:
+When it finishes, the diff goes to the reviewer, with the review rules in the text itself, because not every CLI reads my skills:
 
 ```bash
-codex-review.sh --mode panel --cwd <projeto> \
-  --prompt-file /tmp/codex-task-3.md --out /tmp/codex-task-3.rows
+agy-review.sh --cwd <projeto> --prompt-file /tmp/agy-task-3.md --out /tmp/agy-task-3.rows
 ```
 
-Codex returns findings by severity. Critical or high goes back to Grok, at most two rounds. If there is still a problem, the flow stops and calls me. Medium or low continues.
+The reviewer returns findings by severity. Critical or high goes back to the implementer with the evidence. Medium or low moves on. If the task touches a screen, the lead also opens the routes in the browser before the commit, and a failure there sends the task back too.
 
-I follow this closely. I like reading the AI's thoughts straight in the terminal, task by task. I do not wait for the state file to know that something stalled.
+I follow this closely. I like reading the AI's thinking right in the terminal, task by task. I do not wait for the state file to know something got stuck.
 
-Codex finds something almost every time. Usually it is a code fix, a hallucination from the implementer. On this site's [MCP](https://modelcontextprotocol.io) server it found a case neither the implementer nor I had seen: closing the server in a `finally` emptied the response before it went out, and not closing leaked one server per request. The fix was to defer the close until the end of the stream.
+The reviewer finds something almost every time. Usually it is a code fix, a hallucination by the implementer. On this site's [MCP](https://modelcontextprotocol.io) server, Codex, which was reviewing back then, found a case that neither the implementer nor I had seen: closing the server in a `finally` emptied the response before it went out, and not closing it leaked one server per request. The fix was to defer the close to the end of the stream.
 
-## Grok and Codex do not commit
+## Whoever implements does not commit
 
-It is not a request in the prompt, which the model can ignore. Grok's script passes a list of denied commands to the CLI itself:
+It is not a request in the prompt, which the model can ignore. Grok's script passes a list of forbidden commands to the CLI itself:
 
 ```bash
 DENY_RULES=(
@@ -143,32 +152,37 @@ DENY_RULES=(
   "Bash(git push:*)"
   "Bash(git add:*)"
   "Bash(git merge:*)"
+  "Bash(git rebase:*)"
   "Bash(git reset:*)"
   # ...
 )
 ```
 
-Grok can run `git status` and `git diff`. Writes are blocked. Codex runs in a read-only sandbox. Who commits is Claude, after the review. Push only when I ask.
+The other CLIs do not have that list, so their script checks git afterward: if the CLI wrote to the repository, it exits with code 4, and the flow stops so I can look at `git log` and `git status`, without committing anything on top. Reviewers work on a copy of the diff, and Codex, when it reviews, runs in a read-only sandbox. The lead is the one that commits, one task per commit. Push only when I ask.
 
-I learned to block the expensive way. I gave a CLI a list of files to commit and it made five commits: the one I asked for plus four more groups of changes that were dirty in the tree. A scope list does not constrain an agent. Permission does.
+I learned to block it the expensive way. I gave a CLI a list of files to commit and it made five commits: the one I asked for plus four groups of changes that were dirty in the tree. A scope list does not restrict an agent. Permission does. If you run more than one CLI, block git writes in the tool itself, not in the prompt text.
 
-## When one of them falls, I see it right away
+## When one of them goes down, I see it right away
 
-Grok and Codex depend on quota, auth and network. The scripts split the failure by exit code:
+The CLIs depend on quota, authentication and network. The scripts separate failures by exit code:
 
 | Exit | Meaning | What the flow does |
 |---|---|---|
-| `0` | Finished | Continues |
-| `3` | Unavailable: quota, auth, rate limit, network or timeout | Claude takes that step through the end of the feature |
-| other | Ran, but failed | Fix round, up to two times |
+| `0` | Finished | Moves on to review |
+| `2` | Wrong call | Fixes the call |
+| `3` | Unavailable: quota, auth, rate limit, network or timeout | Passes the task to the next CLI in the chain and skips this one until the end |
+| `4` | The CLI wrote to git | Stops everything |
+| other | Ran, but failed | If it changed files, it goes to review; if not, next CLI |
 
-"Grok did not answer" and "Grok wrote wrong code" ask for different reactions. In the first I swap the executor. In the second I send the problem back and ask again.
+"Grok did not answer" and "Grok wrote wrong code" call for different reactions. In the first case I swap the executor. In the second I send the problem back and ask again.
 
-On this site's AI view I noticed right away, because I was at the terminal. Grok did tasks 1 through 6, timed out in the middle of 7, and Claude took over from there. Codex was out of quota, so the review was Claude's too. The feature shipped whole, ten tasks, green suite. Because each task stands on its own, Claude picked up 7 from the point where Grok stopped, without needing the conversation.
+On this site's AI view I noticed right away, because I was in the terminal. Grok did tasks 1 to 6, timed out in the middle of 7, and Claude took over from there. Codex was out of quota, so the review was Claude's too. The feature came out whole, ten tasks, green suite. Because each task stands on its own, Claude picked up task 7 from where Grok stopped, without needing the conversation.
+
+Sometimes no reviewer answers. On the first services page plan, agy and Grok timed out and opencode reported it was unavailable. The independent review was left pending, and `STATE.md` records that instead of pretending it reviewed.
 
 ## Each feature has its own diary
 
-State lives in `docs/specs/<slug>/STATE.md`:
+The state lives in `docs/specs/<slug>/STATE.md`:
 
 ```yaml title="docs/specs/<slug>/STATE.md"
 ---
@@ -181,42 +195,43 @@ plan_path: docs/plans/2026-10-08-ai-view.md
 ---
 ```
 
-There is no global state. I run two sessions at once, in different terminals, one researching while the other implements, without one overwriting the other. Two features in the same repository go to separate worktrees.
+There is no global state. I run two sessions at the same time, in different terminals, one researching while the other implements, without one overwriting the other. Two features in the same repository go to separate worktrees.
 
-That is the file that records who implemented what, what fell over and which evidence showed it was done.
+That file is where I keep who implemented what, what went down and which evidence showed it was done.
 
-## The gate that said PASS without having run
+## The gate that said PASS without running
 
-A gate that reports success without having run is worse than no gate at all.
+A gate that reports success without running is worse than no gate at all.
 
-In an older version, the script ran lint, type-check and build, and did not run the suite. A round closed with `result: PASS` and seven red tests. Compiling is not passing the test. In another, run from the wrong folder, it found no tool at all, skipped everything with a warning and reported `PASS` with zero verification.
+In an old version, the script ran lint, type-check and build, and did not run the suite. One run closed with `result: PASS` and seven red tests. In another, running from the wrong folder, it found no tools at all, skipped everything with a warning and reported `PASS` with zero verification.
 
-Today the gate runs lint, formatting, type-check, the suite and the build. I do not read `PASS` without looking at the lines above. A skipped step is not a green step. The danger, with an agent, is the green nobody questions. The red someone will investigate.
+Today the gate runs lint, formatting, type-check, the suite and the build, and the proof for each P1 requirement is the line the runner actually prints. In Vitest that line starts with `✓`, never with `PASS`, so a proof written with `PASS` reads `NO TEST RAN`. Since 15 November there is one more gate: the task fails if it deletes, skips or loosens a test that already existed. A skipped step is not a green step, and the danger, with agents, is the green nobody questions.
 
 ## Day to day
 
-New feature:
+A new feature:
 
 ```bash
-/rpi:research hire-endpoint
-/rpi:plan hire-endpoint
-/rpi:implement hire-endpoint
+/rpi research hire-endpoint
+/rpi grill hire-endpoint
+/rpi plan hire-endpoint
+/rpi implement hire-endpoint
 ```
 
-You can plan several and implement them all at once:
+You can plan several and implement all of them at once. With two or more slugs, each plan gets its own worktree and branch, and the merge happens in sequence at the end:
 
 ```bash
-/rpi:implement mcp-server hire-endpoint structured-resume --agentic
+/rpi implement mcp-server hire-endpoint structured-resume --agentic
 ```
 
-A small fix that does not deserve a spec goes through `/dev:implement`, the same trio in a single task.
+A small fix, which does not deserve a spec, goes through `/dev implement`, with a quick grill and no plan.
 
-I do not use RPI for everything. Changing a color, fixing a line of copy or tweaking spacing goes straight. The flow starts when there is a decision to make.
+I do not use RPI for everything. Changing a color, fixing some copy or adjusting spacing goes straight through. The flow starts when there is a decision to make.
 
 ## What I keep
 
-I like the way it is. For now I would not change much. I keep tinkering with how I work, and at some point I change one piece or another. Today's design I stand behind.
+I like the way it is. I keep tinkering with how I work, and a lot has changed since the first version of this post: the skill became a single one, the grill got its own step, the requirements moved to English and the CLI chain became a registry I turn on and off. I stand behind today's design.
 
-People have disagreed with me. They said the flow is too rigid, because the test comes before the implementation and the AI takes longer to finish the work. I hold the line. A test is essential on any feature.
+People have disagreed with me. They said the flow is too rigid, because the test comes before the implementation and the AI takes longer to finish the work. I hold my ground. Testing is essential in any feature, and the only concession I made was dropping test first for tasks without logic, like copy and CSS.
 
 `/exit`
