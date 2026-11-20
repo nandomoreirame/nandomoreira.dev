@@ -4,6 +4,7 @@ import type { Locale } from '../../lib/i18n/locale';
 import type { SalesService, ServiceDetail } from '../../lib/sales/catalog';
 import { salesCopy } from '../../lib/sales/copy';
 import IllustrativeSample from './IllustrativeSample.astro';
+import ProcessColumns from './ProcessColumns.astro';
 import Button from '../ui/Button.astro';
 
 interface Props {
@@ -51,14 +52,9 @@ const groups = [
 
     {detail.workflow && <section aria-labelledby="audit-process" class="border-t border-border bg-surface px-lg py-xl">
       <h2 id="audit-process" class="font-serif text-h1 text-foreground">{labels.workflow}</h2>
-      <ol class="mt-lg grid gap-lg sm:grid-cols-2">
-        {detail.workflow.map(({ title, text }) => (
-          <li class="border-l border-primary pl-md">
-            <h3 class="text-h3 font-semibold text-foreground">{title}</h3>
-            <p class="mt-xs text-body text-muted-foreground">{text}</p>
-          </li>
-        ))}
-      </ol>
+      <div class="mt-lg">
+        <ProcessColumns steps={detail.workflow} stageLabel={labels.stageLabel} />
+      </div>
     </section>}
 
     {detail.stages && <section aria-labelledby="audit-stages" class="border-t border-border px-lg py-xl">

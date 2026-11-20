@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import ProcessColumns from '../../src/components/sales/ProcessColumns.astro';
+import { detailFor } from '../../src/lib/sales/catalog';
 import { salesCopy } from '../../src/lib/sales/copy';
-import { count, renderHub, section } from '../helpers/services-pages-render';
+import { count, renderAudit, renderHub, section } from '../helpers/services-pages-render';
 
 const renderColumns = async () => {
   const { method } = salesCopy('pt-BR').hub;
@@ -51,5 +52,21 @@ describe('process columns', () => {
     for (const arrow of arrows) expect(arrow).toContain('aria-hidden="true"');
     expect(html).toContain('hidden lg:block');
     expect(html).toContain('lg:hidden');
+  });
+});
+
+describe('audit process section', () => {
+  it('renders the audit workflow as process columns', async () => {
+    const html = await renderAudit();
+    const workflow = section(html, 'audit-process');
+    const steps = detailFor('auditoria-apps-ia')!.detail.workflow!;
+    expect(workflow).toContain('data-process-columns');
+    expect(count(workflow, /data-process-step/g)).toBe(steps.length);
+    for (const step of steps) {
+      expect(workflow).toContain(step.title);
+      expect(workflow).toContain(step.summary!);
+      for (const point of step.points!) expect(workflow).toContain(point);
+    }
+    expect(workflow).not.toContain('border-l border-primary pl-md');
   });
 });
