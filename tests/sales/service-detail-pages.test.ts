@@ -1,3 +1,5 @@
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import ServiceDetail from '../../src/components/sales/ServiceDetail.astro';
 import { describe, expect, it } from 'vitest';
 import { proofCardsFor } from '../../src/lib/sales/proof-cards';
 import { detailFor } from '../../src/lib/sales/catalog';
@@ -49,4 +51,21 @@ it('builds redacted proof cards in the given order', async () => {
   expect(cards.map(card => card.slug)).toEqual(['operations-console', 'encantos-brincantes']);
   expect(cards[0].confidential).toBe(true);
   expect(cards[1].href).toBe('/portfolio/encantos-brincantes');
+});
+
+it('renders the proof section from detail proofs', async () => {
+  const audit = detailFor('auditoria-apps-ia')!;
+  const html = await (await AstroContainer.create()).renderToString(ServiceDetail, {
+    props: {
+      locale: 'pt-BR',
+      service: {
+        ...audit,
+        detail: { ...audit.detail, proofs: ['operations-console', 'encantos-brincantes'] },
+      },
+    },
+  });
+  const proofs = section(html, 'detail-proofs');
+  expect(proofs.match(/data-proof-card/g)).toHaveLength(2);
+  expect(proofs).toContain('Confidencial');
+  expect(proofs).not.toMatch(/bragstack|amnesia-claude-code/i);
 });

@@ -3,6 +3,8 @@ import { AI_APP_AUDIT_SERVICE } from '../../lib/audit/offer';
 import type { Locale } from '../../lib/i18n/locale';
 import type { SalesService, ServiceDetail } from '../../lib/sales/catalog';
 import { salesCopy } from '../../lib/sales/copy';
+import { proofCardsFor } from '../../lib/sales/proof-cards';
+import ProofStack from './ProofStack.astro';
 import IllustrativeSample from './IllustrativeSample.astro';
 import ProcessColumns from './ProcessColumns.astro';
 import StageStepper from './StageStepper.astro';
@@ -20,7 +22,8 @@ interface Props {
 
 const { locale, service } = Astro.props;
 const { detail } = service;
-const labels = salesCopy(locale).detail;
+const { detail: labels, hub } = salesCopy(locale);
+const proofs = detail.proofs ? await proofCardsFor(detail.proofs, locale) : [];
 const isAudit = service.service === AI_APP_AUDIT_SERVICE;
 const container = 'mx-auto flex w-full max-w-page flex-col gap-lg px-lg py-2xl lg:py-3xl';
 const groups = [
@@ -108,6 +111,13 @@ const groups = [
           </li>
         ))}
       </ul>
+    </div>
+  </section>}
+
+  {proofs.length > 0 && <section aria-labelledby="detail-proofs" class="border-t border-border">
+    <div class={container}>
+      <h2 id="detail-proofs" class="font-serif text-h1 text-foreground">{labels.proofs}</h2>
+      <ProofStack {proofs} {locale} linkLabel={hub.proofs.viewCase} confidentialLabel={hub.proofs.confidentialLabel} />
     </div>
   </section>}
 

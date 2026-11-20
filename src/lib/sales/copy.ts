@@ -298,6 +298,7 @@ export const SALES_COPY = {
   },
   /** Services hub on /servicos (services-hub): the seven sections, in order. */
   detail: {
+    proofs: 'Provas de trabalho',
     sample: {
       title: 'Relatório ilustrativo',
       context: 'Exemplo fictício de um diagnóstico de aplicativo de pedidos.',
