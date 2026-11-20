@@ -7,7 +7,7 @@
 - **spec_path:** docs/specs/services-pages/SPEC.md
 - **plan_path:** docs/plans/2026-11-19-services-pages.md
 - **adjustments_plan_path:** docs/plans/2026-11-20-services-pages-adjustments.md
-- **proof_cases_phase:** plan-complete
+- **proof_cases_phase:** implemented (commit 093b5f8)
 - **proof_cases_plan_path:** docs/plans/2026-11-20-services-proof-cases.md
 - **Implemented by:** grok (adjustments); codex (original plan)
 - **Tasks:** original 10 committed; adjustments 21 implemented.
@@ -96,7 +96,11 @@
 
 ## Proof cases (2026-11-20)
 
-- **Plan:** `docs/plans/2026-11-20-services-proof-cases.md`, 8 tasks, not started.
+- **Plan:** `docs/plans/2026-11-20-services-proof-cases.md`, 8 tasks, implemented and committed by Fernando (`093b5f8`).
+- **Tests:** `tests/sales/proof-cases.test.ts` (9 tests, C1 to C9). Updated for the new slugs: `coverage`, `access-locale`, `cases-en`, `catalog`, `copy`, `main-services` and `sections-proof`. Snapshots refreshed: `home`, `about`, `portfolio`, `lab`, `sales-ProjectShowcase`.
+- **Verification:** `npm run verify` on 2026-11-20 at 16:26 passed: unit 4,111 tests, build 43 tests.
+- **Route check (localhost:4321):** `/servicos` and `/en/services` link the proof cases in the order `operations-console`, `financial-normalization`, `ai-dev-framework`, `encantos-brincantes`. Both new case pages show the confidentiality notice. `/portfolio/bragstack` and `/lab/amnesia-claude-code` return 200 with the discontinued badge and no outbound link.
+- **Copy not in the plan:** the BragStack and Amnesia texts moved to the past tense ("foi descontinuado"). `public/servicos/projetos/bragstack.webp` stays; no page reads it.
 - **Requirements:** REQ-037 to REQ-043 (P1). Decisions in SPEC A-07 and Grilling Log rows 23 to 28.
 - **Grill:** resolved. Q9, Q10, Q12 and Q13: option A (Fernando). Q11: option A by default (no explicit answer). SPEC Grilling Log rows 29 to 33.
 
