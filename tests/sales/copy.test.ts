@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { salesCopy } from '../../src/lib/sales/copy';
-import { SALES_SERVICES, serviceAnchor } from '../../src/lib/sales/catalog';
+import { SALES_SERVICES, serviceAnchor, servicesFor } from '../../src/lib/sales/catalog';
 import { SALES_COPY } from '../../src/lib/sales/copy';
 import { PAYMENT_ANSWER } from '../../src/lib/sales/payment';
 import { inventedNumbersIn, visibleText } from '../helpers/invented-numbers';
+import { ptLeftovers } from '../helpers/pt-leftovers';
 
 describe('invented-number gate', () => {
   it('can fail: it catches every figure the Stitch made up', () => {
@@ -211,5 +212,25 @@ describe('detail section labels', () => {
     expect(en.stageLabel).toBe('Step');
     expect(Object.keys(en).sort()).toEqual(Object.keys(pt).sort());
     expect(Object.keys(en.potential).sort()).toEqual(Object.keys(pt.potential).sort());
+  });
+});
+
+describe('hub proof cases', () => {
+  it('carries one proof case per service case with a pill, a text and a link label', () => {
+    for (const locale of ['pt-BR', 'en'] as const) {
+      const { proofs } = salesCopy(locale).hub;
+      const slugs = servicesFor(locale)
+        .map(service => service.caseSlug)
+        .filter(Boolean);
+      expect(proofs.cases.map(entry => entry.slug)).toEqual(slugs);
+      for (const entry of proofs.cases) {
+        expect(entry.tag.length).toBeGreaterThan(0);
+        expect(entry.text.length).toBeGreaterThan(0);
+      }
+      expect(proofs.viewCase).toContain('↗');
+      expect(proofs.confidentialLabel.length).toBeGreaterThan(0);
+      expect(inventedNumbersIn(JSON.stringify(proofs))).toEqual([]);
+    }
+    expect(ptLeftovers(JSON.stringify(salesCopy('en').hub.proofs))).toEqual([]);
   });
 });

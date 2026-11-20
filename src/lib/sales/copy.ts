@@ -406,6 +406,30 @@ export const SALES_COPY = {
     proofs: {
       title: 'Provas de trabalho',
       lead: 'Casos reais, com decisões e resultados escritos. Quando houver depoimento, ele aparece aqui.',
+      viewCase: 'Ver case ↗',
+      confidentialLabel: 'Confidencial',
+      cases: [
+        {
+          slug: 'bragstack',
+          tag: 'Produto web',
+          text: 'Aplicativo para registrar conquistas profissionais em poucos toques, organizado por IA.',
+        },
+        {
+          slug: 'financial-normalization',
+          tag: 'IA, dados e automação',
+          text: 'Serviço que prepara bases financeiras de vários clientes, com testes protegendo cada mudança.',
+        },
+        {
+          slug: 'amnesia-claude-code',
+          tag: 'Governança de IA',
+          text: 'Memória persistente e previsível para o Claude Code: o resultado é o mesmo em toda execução.',
+        },
+        {
+          slug: 'encantos-brincantes',
+          tag: 'Sites e lojas',
+          text: 'Vitrine online que levou para a web a venda de recursos lúdicos para educação infantil.',
+        },
+      ],
     },
     faq: [
       {

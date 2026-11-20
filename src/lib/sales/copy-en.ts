@@ -377,6 +377,30 @@ export const SALES_COPY_EN: SalesCopy = {
     proofs: {
       title: 'Proof of work',
       lead: 'Real cases, with decisions and outcomes written down. When there is a testimonial, it appears here.',
+      viewCase: 'View case ↗',
+      confidentialLabel: 'Confidential',
+      cases: [
+        {
+          slug: 'bragstack',
+          tag: 'Web product',
+          text: 'An app for logging professional wins in a few taps, organised by AI.',
+        },
+        {
+          slug: 'financial-normalization',
+          tag: 'AI, data and automation',
+          text: 'A service that prepares financial datasets for several clients, with tests protecting every change.',
+        },
+        {
+          slug: 'amnesia-claude-code',
+          tag: 'AI governance',
+          text: 'Persistent, predictable memory for Claude Code: the same result on every run.',
+        },
+        {
+          slug: 'encantos-brincantes',
+          tag: 'Websites and stores',
+          text: 'An online storefront that brought playful early-childhood resources to the web.',
+        },
+      ],
     },
     faq: [
       {
