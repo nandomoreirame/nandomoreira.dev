@@ -296,6 +296,195 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
       'Código documentado e seu',
     ],
     caseSlug: 'operations-console',
+    href: '/servicos/sistemas-web',
+    // Draft copy, pending Lex review (D-01)
+    detail: {
+      hero: {
+        title: "Um sistema com login e dados, feito para durar.",
+        lead: "Começo pelo desenho do que precisa existir na primeira versão. Depois construo em partes, com testes, e entrego o código e as contas no seu nome.",
+        cta: "Quero conversar sobre meu sistema"
+      },
+      labels: {
+        included: "O que entra no desenho",
+        excluded: "O que o projeto não inclui",
+        potentialLead: "O desenho existe para você saber o que vai construir antes de investir na construção."
+      },
+      fit: [
+        {
+          title: "A planilha virou o sistema",
+          text: "O trabalho depende de dados espalhados em planilhas."
+        },
+        {
+          title: "O protótipo precisa de clientes reais",
+          text: "O que funcionava na demonstração precisa aguentar o uso diário."
+        },
+        {
+          title: "Acesso por pessoa",
+          text: "Cada pessoa precisa ver apenas os dados que pode acessar."
+        },
+        {
+          title: "Código difícil de manter",
+          text: "A equipe tem dificuldade para alterar o sistema atual."
+        }
+      ],
+      included: [
+        {
+          title: "Telas e regras",
+          text: "Descrevo as telas e as regras de negócio."
+        },
+        {
+          title: "Dados e permissões",
+          text: "Defino os dados e quem pode acessá-los."
+        },
+        {
+          title: "Primeira versão",
+          text: "Combinamos o que precisa estar pronto primeiro."
+        },
+        {
+          title: "Proposta de construção",
+          text: "Valor e prazo entram na proposta."
+        }
+      ],
+      workflow: [
+        {
+          title: "Primeira conversa",
+          text: "Você me conta o que o sistema precisa fazer.",
+          icon: "lucide:messages-square",
+          points: [
+            "30 minutos, sem custo."
+          ],
+          summary: "Você sai da conversa sabendo qual é o próximo passo."
+        },
+        {
+          title: "Desenho e escopo",
+          text: "Definimos a primeira versão.",
+          icon: "lucide:clipboard-list",
+          points: [
+            "Telas e regras",
+            "Dados e permissões"
+          ],
+          summary: "Definimos o trabalho antes da construção."
+        },
+        {
+          title: "Construção em partes",
+          text: "Você acompanha o trabalho no ambiente de teste.",
+          icon: "lucide:hammer",
+          points: [
+            "Ambiente de teste",
+            "Testes automatizados"
+          ],
+          summary: "Construo e verifico as entregas em partes."
+        },
+        {
+          title: "Publicação e entrega",
+          text: "Entrego código, contas e instruções.",
+          icon: "lucide:check-circle",
+          points: [
+            "Código documentado",
+            "Instruções de operação"
+          ],
+          summary: "Você recebe as instruções para operar o sistema."
+        }
+      ],
+      stages: [
+        {
+          title: "Desenho",
+          text: "Definimos o trabalho antes da construção.",
+          icon: "lucide:clipboard-list",
+          deliverables: [
+            "Telas e regras",
+            "Dados e permissões"
+          ]
+        },
+        {
+          title: "Construção",
+          text: "Construo e verifico as entregas em partes.",
+          icon: "lucide:hammer",
+          deliverables: [
+            "Ambiente de teste",
+            "Testes automatizados"
+          ]
+        },
+        {
+          title: "Acompanhamento",
+          text: "Você recebe as instruções para operar o sistema.",
+          icon: "lucide:check-circle",
+          deliverables: [
+            "Código documentado",
+            "Instruções de operação"
+          ]
+        }
+      ],
+      deliverables: [
+        "Área logada",
+        "Painel administrativo",
+        "Testes automatizados desde o início",
+        "Código documentado",
+        "Ambiente de teste",
+        "Publicação combinada",
+        "Instruções de operação",
+        "Código e contas no seu nome"
+      ],
+      potential: [
+        {
+          title: "Conversa sem custo",
+          text: "Conte o que precisa resolver.",
+          icon: "lucide:messages-square"
+        },
+        {
+          title: "Escopo antes do código",
+          text: "A primeira versão tem limites definidos.",
+          icon: "lucide:list-checks"
+        },
+        {
+          title: "Código no seu nome",
+          text: "A entrega inclui as contas do sistema.",
+          icon: "lucide:handshake"
+        }
+      ],
+      excluded: [
+        {
+          title: "Aplicativo nativo",
+          text: "Apps para lojas de aplicativos ficam fora do escopo.",
+          icon: "lucide:circle-slash"
+        },
+        {
+          title: "Produção de conteúdo",
+          text: "Você fornece os textos e as imagens do produto.",
+          icon: "lucide:circle-slash"
+        },
+        {
+          title: "Operação diária",
+          text: "Sua equipe opera o sistema depois da entrega.",
+          icon: "lucide:circle-slash"
+        }
+      ],
+      proofs: [
+        "operations-console",
+        "seu-atelie-aqui"
+      ],
+      underTheHood: [
+        "Eu conduzo a conversa e construo o sistema. Uso testes e revisão de código para verificar cada entrega."
+      ],
+      faq: [
+        {
+          question: "Preciso ter tudo definido?",
+          answer: "Você pode trazer o problema. O desenho define o recorte da primeira versão."
+        },
+        {
+          question: "O código fica comigo?",
+          answer: "Sim. O código e as contas ficam no seu nome."
+        },
+        {
+          question: "Quanto custa?",
+          answer: "O valor fechado da construção entra na proposta depois do desenho."
+        },
+        {
+          question: "Dá para começar pequeno?",
+          answer: "Sim. Podemos começar pelo fluxo que mais precisa sair da planilha."
+        }
+      ]
+    },
   },
   {
     slug: 'ia-dados-automacao',

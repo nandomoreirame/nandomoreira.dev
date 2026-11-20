@@ -146,7 +146,7 @@ const CLOSING_CTA_EN: Record<ClosingCtaPage, ClosingCtaCopy> = {
   'web-product': {
     eyebrow: 'Next step',
     title: 'Ready to plan your web system?',
-    text: 'In a free 30 minutes of conversation, tell me what your system needs to do.',
+    text: 'In a free 30 minutes of conversation, tell me what your system should handle.',
     button: 'Talk about my system',
     quoteOnly: true,
     quoteService: 'web-product',

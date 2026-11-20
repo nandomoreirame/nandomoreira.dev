@@ -4,7 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { proofCardsFor } from '../../src/lib/sales/proof-cards';
 import { closingCta } from '../../src/lib/catalog/closing-cta';
 import { detailFor } from '../../src/lib/sales/catalog';
-import { renderAudit, section } from '../helpers/services-pages-render';
+import { inventedNumbersIn, visibleText } from '../helpers/invented-numbers';
+import { ptLeftovers } from '../helpers/pt-leftovers';
+import { renderAudit, renderDetail, section } from '../helpers/services-pages-render';
 import { serviceSchema } from '../../src/lib/sales/catalog-schema';
 
 describe('detail schema', () => {
@@ -87,4 +89,68 @@ it('gives each service its own closing card', () => {
       expect(card.text).toMatch(locale === 'en' ? /30 minutes/ : /30 minutos/);
     }
   }
+});
+
+const PAGES = [
+  ['sistemas-web', 'web-systems', 'web-product'],
+] as const;
+
+describe.each(PAGES)('%s detail page', (pt, en, service) => {
+  const variants = [[pt, 'pt-BR'], [en, 'en']] as const;
+
+  it('publishes the four new detail pages in both locales', async () => {
+    for (const [slug, locale] of variants) {
+      expect(detailFor(slug, locale)?.href).toBeTruthy();
+      expect((await renderDetail(slug, locale)).status).toBe(200);
+    }
+  });
+
+  it('renders the detail sections in order', async () => {
+    const order = [
+      'detail-title', 'symptoms', 'assessment', 'audit-process', 'audit-stages', 'audit-receives',
+      'audit-potential', 'audit-excluded', 'detail-proofs', 'audit-about', 'audit-faq-title',
+    ];
+    for (const [slug, locale] of variants) {
+      const { html } = await renderDetail(slug, locale);
+      const positions = order.map(id => html.indexOf(`aria-labelledby="${id}"`));
+      expect(positions.every(position => position >= 0)).toBe(true);
+      expect(positions).toEqual([...positions].sort((a, b) => a - b));
+      const hero = section(html, 'detail-title');
+      expect(hero).toContain('data-hero-art');
+      expect(hero).toContain('data-parallax-root');
+      const { caseSlug, detail } = detailFor(slug, locale)!;
+      expect(detail.proofs?.[0]).toBe(caseSlug);
+      expect(section(html, 'detail-proofs').match(/data-proof-card/g)).toHaveLength(detail.proofs?.length ?? 0);
+    }
+  });
+
+  it('starts every workflow with the free 30-minute conversation', () => {
+    expect(detailFor(pt)?.detail.workflow?.[0]?.points).toContain('30 minutos, sem custo.');
+    expect(detailFor(en, 'en')?.detail.workflow?.[0]?.points).toContain('30 minutes, at no cost.');
+  });
+
+  it('preselects the page service on every quote CTA', async () => {
+    for (const [slug, locale] of variants) {
+      const { html } = await renderDetail(slug, locale);
+      const article = html.match(/<article\b[^>]*>[\s\S]*?<\/article>/)?.[0] ?? '';
+      const ctas = article.match(/<button[^>]*commandfor="quote-dialog"[^>]*>/g) ?? [];
+      expect(ctas).toHaveLength(3);
+      for (const cta of ctas) expect(cta).toContain(`data-quote-service="${service}"`);
+    }
+  });
+
+  it('keeps prices and deadlines off the new pages', async () => {
+    for (const [slug, locale] of variants) {
+      const text = visibleText((await renderDetail(slug, locale)).html);
+      expect(inventedNumbersIn(text)).toEqual([]);
+      expect(text).not.toMatch(/R\$|dias úteis|business days/);
+    }
+  });
+
+  it('keeps the new pages bilingual without Portuguese leakage', async () => {
+    const ptDetail = detailFor(pt)!.detail;
+    const enDetail = detailFor(en, 'en')!.detail;
+    expect(Object.keys(enDetail).sort()).toEqual(Object.keys(ptDetail).sort());
+    expect(ptLeftovers((await renderDetail(en, 'en')).html)).toEqual([]);
+  });
 });

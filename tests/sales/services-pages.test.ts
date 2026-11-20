@@ -90,7 +90,7 @@ describe('audit detail page offer', () => {
       'https://nandomoreira.dev/en/services/ai-app-audit',
       'ai-app-audit',
     );
-    const { status: missing } = await render(Detail, 'https://nandomoreira.dev/servicos/sistemas-web', 'sistemas-web');
+    const { status: missing } = await render(Detail, 'https://nandomoreira.dev/servicos/servico-inexistente', 'servico-inexistente');
     expect(ok).toBe(200);
     expect(enOk).toBe(200);
     expect(missing).toBe(404);
@@ -132,11 +132,13 @@ describe('services hub redesign', () => {
 
   it('links hub service cards only when href is set', async () => {
     const html = await htmlOf();
-    const [audit, ...others] = servicesFor('pt-BR');
-    expect(html).toContain(`href="${audit.href}"`);
-    for (const service of others) {
-      expect(service.href).toBeUndefined();
-      expect(html).not.toMatch(new RegExp(`href="/servicos/${service.slug}"`));
+    for (const service of servicesFor('pt-BR')) {
+      const href = `href="/servicos/${service.slug}"`;
+      if (service.href) {
+        expect(html).toContain(href);
+      } else {
+        expect(html).not.toContain(href);
+      }
     }
     expect(html).not.toMatch(/<a[^>]+id="[^"]*produtos-web/);
   });

@@ -16,12 +16,12 @@ describe('English sales form', () => {
   it.each(['https://evil.example', '/en', '__proto__', 'constructor', 'nope'])('rejects unknown origin %s', origin => {
     expect(salesOriginOf(at(origin), true)).toBeUndefined();
   });
-  it('maps public slugs per locale without enabling unpublished details', () => {
+  it('maps form origins only for published details', () => {
     expect(salesFormOrigin('ai-governance', 'en')).toBe('ai-governance');
     expect(salesFormOrigin('ai-app-audit', 'en')).toBe('ai-app-audit');
     expect(salesFormOrigin('auditoria-apps-ia', 'pt-BR')).toBe('auditoria-apps-ia');
     expect(salesOriginOf(at('ai-governance'), true)).toBeUndefined();
-    expect(salesOriginOf(at('web-systems'), true)).toBeUndefined();
+    expect(salesOriginOf(at('web-systems'), true)).toBe('/en/services/web-systems');
   });
   it('keeps the automatic briefing in Portuguese', () => {
     const payload = salesFormToPayload(

@@ -295,6 +295,195 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
       'Documented code that is yours',
     ],
     caseSlug: 'operations-console',
+    href: '/en/services/web-systems',
+    // Draft copy, pending Lex review (D-01)
+    detail: {
+      hero: {
+        title: "A web system with sign-in and data, built to last.",
+        lead: "I start by planning what the first version needs. Then I build it in parts, with tests, and hand over the code and accounts in your name.",
+        cta: "Talk about my web system"
+      },
+      labels: {
+        included: "What the design covers",
+        excluded: "What the project excludes",
+        potentialLead: "The design helps you understand what you will build before you invest in development."
+      },
+      fit: [
+        {
+          title: "The spreadsheet became the system",
+          text: "Work depends on data scattered across spreadsheets."
+        },
+        {
+          title: "The prototype needs real customers",
+          text: "What worked in a demo needs to hold up in daily use."
+        },
+        {
+          title: "Access by role",
+          text: "Each person needs to see only the data they have access to."
+        },
+        {
+          title: "Code is hard to maintain",
+          text: "The team has trouble changing the existing system."
+        }
+      ],
+      included: [
+        {
+          title: "Screens and rules",
+          text: "I describe the screens and business rules."
+        },
+        {
+          title: "Data and permissions",
+          text: "I define the data and who can access it."
+        },
+        {
+          title: "First version",
+          text: "We agree on what needs to be ready first."
+        },
+        {
+          title: "Build proposal",
+          text: "The proposal includes a price and schedule."
+        }
+      ],
+      workflow: [
+        {
+          title: "First conversation",
+          text: "Tell me what the system should handle.",
+          icon: "lucide:messages-square",
+          points: [
+            "30 minutes, at no cost."
+          ],
+          summary: "You leave the conversation knowing the next step."
+        },
+        {
+          title: "Design and scope",
+          text: "We define the first version.",
+          icon: "lucide:clipboard-list",
+          points: [
+            "Screens and rules",
+            "Data and permissions"
+          ],
+          summary: "We define the work before development."
+        },
+        {
+          title: "Build in parts",
+          text: "You follow progress in a test environment.",
+          icon: "lucide:hammer",
+          points: [
+            "Test environment",
+            "Automated tests"
+          ],
+          summary: "I build and verify the work in parts."
+        },
+        {
+          title: "Launch and handover",
+          text: "I hand over the code, accounts and instructions.",
+          icon: "lucide:check-circle",
+          points: [
+            "Documented code",
+            "Operating instructions"
+          ],
+          summary: "You get instructions for operating the system."
+        }
+      ],
+      stages: [
+        {
+          title: "Design",
+          text: "We define the work before development.",
+          icon: "lucide:clipboard-list",
+          deliverables: [
+            "Screens and rules",
+            "Data and permissions"
+          ]
+        },
+        {
+          title: "Development",
+          text: "I build and verify the work in parts.",
+          icon: "lucide:hammer",
+          deliverables: [
+            "Test environment",
+            "Automated tests"
+          ]
+        },
+        {
+          title: "Follow-up",
+          text: "You get instructions for operating the system.",
+          icon: "lucide:check-circle",
+          deliverables: [
+            "Documented code",
+            "Operating instructions"
+          ]
+        }
+      ],
+      deliverables: [
+        "Signed-in area",
+        "Admin panel",
+        "Automated tests from the start",
+        "Documented code",
+        "Test environment",
+        "Agreed launch plan",
+        "Operating instructions",
+        "Code and accounts in your name"
+      ],
+      potential: [
+        {
+          title: "Free first conversation",
+          text: "Tell me what you need to solve.",
+          icon: "lucide:messages-square"
+        },
+        {
+          title: "Scope before code",
+          text: "The first version has a defined scope.",
+          icon: "lucide:list-checks"
+        },
+        {
+          title: "You own the code",
+          text: "The handover includes the system accounts.",
+          icon: "lucide:handshake"
+        }
+      ],
+      excluded: [
+        {
+          title: "Native app",
+          text: "Apps for mobile app stores are outside the scope.",
+          icon: "lucide:circle-slash"
+        },
+        {
+          title: "Content production",
+          text: "You supply the product text and images.",
+          icon: "lucide:circle-slash"
+        },
+        {
+          title: "Daily operation",
+          text: "Your team operates the system after handover.",
+          icon: "lucide:circle-slash"
+        }
+      ],
+      proofs: [
+        "operations-console",
+        "seu-atelie-aqui"
+      ],
+      underTheHood: [
+        "I lead the conversation and build the system. I use tests and code review to verify each delivery."
+      ],
+      faq: [
+        {
+          question: "How much should I define upfront?",
+          answer: "Bring the problem. The design phase defines the first version."
+        },
+        {
+          question: "Will I own the code?",
+          answer: "Yes. The code and accounts are in your name."
+        },
+        {
+          question: "How much does it cost?",
+          answer: "The proposal gives you a fixed build price after the design phase."
+        },
+        {
+          question: "Can we start small?",
+          answer: "Yes. We can start with the workflow that most needs to move out of the spreadsheet."
+        }
+      ]
+    },
   },
   {
     slug: 'ai-data-automation',
