@@ -6,6 +6,7 @@ import { collectionOfBlock } from '../../src/lib/catalog/groups';
 import { getProject } from '../../src/lib/content';
 import { messagesFor } from '../../src/lib/i18n/messages';
 import { servicesFor } from '../../src/lib/sales/catalog';
+import { proofCardsFor } from '../../src/lib/sales/proof-cards';
 import { inventedNumbersIn, visibleText } from '../helpers/invented-numbers';
 import { ptLeftovers } from '../helpers/pt-leftovers';
 import { renderDetail, renderHub, section } from '../helpers/services-pages-render';
@@ -24,6 +25,16 @@ const renderCase = async (slug: string, locale: 'pt-BR' | 'en') => {
 };
 
 describe('case screenshots', () => {
+  it.each(LOCALES)('uses approved demo thumbnails for confidential cases in %s', async locale => {
+    const cards = await proofCardsFor(['operations-console', 'document-storage', 'ai-dev-framework'], locale);
+    expect(cards.map(card => card.image?.src)).toEqual([
+      '/portfolio/operations-console/board.webp',
+      '/portfolio/document-storage/project-grid.webp',
+      undefined,
+    ]);
+    expect(cards[2]?.art).toContain('<svg');
+  });
+
   it.each([
     ['sites-lojas-virtuais', 'pt-BR'],
     ['websites-stores', 'en'],

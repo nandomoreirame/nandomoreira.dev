@@ -8,9 +8,9 @@ export type CaseVisual =
   | { image?: never; art: string };
 
 export function caseVisual(
-  project: Pick<Project, 'slug' | 'block' | 'art' | 'images' | 'confidential'>,
+  project: Pick<Project, 'slug' | 'block' | 'art' | 'images'>,
 ): CaseVisual {
-  const image = project.confidential ? undefined : project.images?.[0];
+  const image = project.images?.[0];
   if (image) return { image };
 
   return { art: generateArt({ slug: project.slug, block: project.block, art: project.art, aspect: 'card' }) };

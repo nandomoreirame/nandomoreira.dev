@@ -17,4 +17,8 @@ outcome: |
   Delivered to production at Liquid AI as the source of truth for the client
   portfolio, with the history of each stage. It started the migration that
   moves tracking out of Jira. The code and the client names are not public.
+imageAlts:
+  - "Operations board with fictional datasets organized by stage, showing deadlines, priorities, and owners"
+  - "Side panel for a fictional dataset with an overview, document status, and a link to the timeline"
+  - "Fictional dataset detail showing the delivery timeline, summaries, and quick actions"
 ---

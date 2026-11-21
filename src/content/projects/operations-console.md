@@ -25,6 +25,19 @@ tech:
   - TypeScript
 repoUrl: null
 liveUrl: null
+images:
+  - src: /portfolio/operations-console/board.webp
+    alt: "Quadro de operação com bases fictícias distribuídas pelas etapas, com indicadores de prazo, prioridade e responsável"
+    width: 1600
+    height: 828
+  - src: /portfolio/operations-console/dataset-drawer.webp
+    alt: "Painel lateral de uma base fictícia com resumo, situação dos documentos e acesso à linha do tempo"
+    width: 1600
+    height: 828
+  - src: /portfolio/operations-console/delivery-timeline.webp
+    alt: "Detalhe de uma base fictícia com a linha do tempo da entrega, resumos e ações rápidas"
+    width: 1600
+    height: 828
 featured: false
 confidential: true
 date: "2026-04-01"
