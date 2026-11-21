@@ -21,6 +21,11 @@ tech:
   - Google Gemini
 repoUrl: null
 liveUrl: https://www.portfoliosnap.com.br
+images:
+  - src: /servicos/projetos/portfoliosnap.webp
+    alt: "Página inicial do PortfolioSnap com uma prévia do aplicativo para registrar atividades escolares no celular"
+    width: 1200
+    height: 675
 featured: false
 confidential: false
 date: "2025-12-01"

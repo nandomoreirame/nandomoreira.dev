@@ -54,8 +54,8 @@ describe('CaseArticle', () => {
       ],
     });
 
-    // Each image also has a copy inside its lightbox; count the ones on the page.
-    const visible = (html.match(/<img\b[^>]*>/g) ?? []).filter(tag => !tag.includes('lightbox-image'));
+    const visible = (html.match(/<img\b[^>]*>/g) ?? [])
+      .filter(tag => !tag.includes('lightbox-image') && !tag.includes('fetchpriority="high"'));
     expect(visible).toHaveLength(2);
     expect(html).not.toContain('carousel');
     expect(html).not.toContain('client:');
@@ -71,8 +71,8 @@ describe('CaseArticle', () => {
 
   it('fills the container like the art band, keeping the aspect ratio', async () => {
     const img = (await render({ images: [{ src: '/a.png', alt: 'Tela A', width: 700, height: 364 }] })).match(
-      /<img\b[^>]*>/,
-    )?.[0];
+      /<button\b[^>]*popovertarget="case-image-1"[^>]*>\s*(<img\b[^>]*>)/,
+    )?.[1];
 
     expect(img).toMatch(/\bw-full\b/);
     expect(img).toMatch(/\bh-auto\b/);

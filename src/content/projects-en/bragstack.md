@@ -12,4 +12,6 @@ decisions: |
 outcome: |
   It was live at bragstack.app. The product was discontinued and the
   repository is closed, so there is no link to offer.
+imageAlts:
+  - "BragStack landing page with a mobile preview of the achievement log"
 ---

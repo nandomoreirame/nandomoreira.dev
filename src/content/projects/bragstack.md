@@ -21,6 +21,11 @@ tech:
   - IA generativa
 repoUrl: null
 liveUrl: null
+images:
+  - src: /servicos/projetos/bragstack.webp
+    alt: "Página do BragStack com uma prévia do registro de conquistas no celular"
+    width: 1200
+    height: 675
 featured: false
 confidential: false
 discontinued: true

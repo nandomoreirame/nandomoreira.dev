@@ -45,9 +45,13 @@ describe('case images', () => {
     expect(images.length).toBeGreaterThan(0);
   });
 
-  it.each(images)('$src is a WebP under public/ with the declared size', ({ src, block, width, height }) => {
+  it.each(images)('$src is a WebP under public/ with the declared size', ({ file, src, block, width, height }) => {
     expect(block).toBeDefined();
-    expect(src).toMatch(new RegExp('^/' + collectionOfBlock(block!) + '/[a-z0-9-]+/[a-z0-9-]+\.webp$'));
+    const collection = collectionOfBlock(block!);
+    const slug = file.replace(/\.md$/, '');
+    const casePath = new RegExp(`^/${collection}/${slug}/[a-z0-9-]+\\.webp$`);
+    const sharedSalesImages = [`/servicos/projetos/${slug}.webp`, `/servicos/trabalhos/${slug}-ampliada.webp`];
+    if (collection === 'lab' || !sharedSalesImages.includes(src)) expect(src).toMatch(casePath);
     const path = join('public', src);
     expect(existsSync(path)).toBe(true);
     expect(webpSize(readFileSync(path))).toEqual({ width, height });

@@ -20,6 +20,11 @@ tech:
   - PHP
 repoUrl: null
 liveUrl: null
+images:
+  - src: /servicos/trabalhos/atelie-eh-pique-ampliada.webp
+    alt: "Página inicial da loja Ateliê éh Pique, com navegação por categorias de artes digitais para máquinas de corte"
+    width: 1600
+    height: 1049
 featured: false
 confidential: false
 discontinued: true

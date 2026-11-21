@@ -19,6 +19,11 @@ tech:
   - TypeScript
 repoUrl: null
 liveUrl: https://mousai.gallery
+images:
+  - src: /servicos/projetos/mousai.webp
+    alt: "Página inicial do Mousai, com fundo escuro e uma chamada para criar um mood board"
+    width: 1200
+    height: 741
 featured: false
 confidential: false
 date: "2025-11-01"

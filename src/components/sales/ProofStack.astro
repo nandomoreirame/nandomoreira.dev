@@ -1,26 +1,26 @@
 ---
 import { Icon } from 'astro-icon/components';
+import type { CaseVisual } from '../../lib/catalog/case-visual';
 import type { Locale } from '../../lib/i18n/locale';
 import { messagesFor } from '../../lib/i18n/messages';
 import Button from '../ui/Button.astro';
 import StatusDot from '../ui/StatusDot.astro';
 import TechBadge from '../ui/TechBadge.astro';
 
-interface Proof {
+type Proof = CaseVisual & {
   slug: string;
   title: string;
   tag: string;
   text: string;
   href: string;
   confidential: boolean;
-  art: string;
   details?: {
     stamp: string;
     live?: { href: string; label: string };
     discontinued?: string;
     tech: readonly string[];
   };
-}
+};
 
 interface Props {
   proofs: readonly Proof[];
@@ -66,7 +66,12 @@ const { opensInNewTab } = messagesFor(locale).posts;
               </span>
             )}
           </div>
-          <Heading class="font-serif text-h2 font-normal text-pretty wrap-anywhere text-foreground md:text-h1">{proof.title}</Heading>
+          <Heading class="font-serif text-h2 font-normal text-pretty wrap-anywhere text-foreground md:text-h1">
+            <a
+              href={proof.href}
+              class="rounded-sm underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:text-primary focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >{proof.title}</a>
+          </Heading>
           {proof.details && (
             <p class="flex flex-wrap items-center gap-sm font-mono text-small text-muted-foreground">
               {proof.details.stamp}
@@ -110,13 +115,19 @@ const { opensInNewTab } = messagesFor(locale).posts;
             )}
           </div>
         </div>
-        <div
-          data-proof-art
-          data-art
-          aria-hidden="true"
-          class="order-1 overflow-hidden rounded-lg border border-transparent bg-background p-md transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong md:order-2"
-          set:html={proof.art}
-        />
+        <a
+          href={proof.href}
+          aria-label={`${linkLabel} ${proof.title}`}
+          class="order-1 block min-w-0 overflow-hidden rounded-lg border border-border-strong bg-background transition-[border-color] duration-(--duration-base) ease-out hover:border-primary focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:order-2"
+        >
+          {proof.image ? (
+            <div data-proof-art>
+              <img {...proof.image} loading="lazy" decoding="async" class="aspect-video w-full object-cover object-top" />
+            </div>
+          ) : (
+            <div data-proof-art data-art aria-hidden="true" class="p-md" set:html={proof.art} />
+          )}
+        </a>
       </li>
     ))
   }

@@ -13,4 +13,6 @@ decisions: |
 outcome: |
   Live at encantosbrincantes.com.br since late 2025. Closed repository,
   so the evidence is the published site.
+imageAlts:
+  - "Encantos Brincantes storefront with colourful cards for early childhood learning resources"
 ---

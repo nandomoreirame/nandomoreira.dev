@@ -8,7 +8,7 @@ import { messagesFor } from '../../src/lib/i18n/messages';
 import { servicesFor } from '../../src/lib/sales/catalog';
 import { inventedNumbersIn, visibleText } from '../helpers/invented-numbers';
 import { ptLeftovers } from '../helpers/pt-leftovers';
-import { renderHub, section } from '../helpers/services-pages-render';
+import { renderDetail, renderHub, section } from '../helpers/services-pages-render';
 
 const LOCALES = ['pt-BR', 'en'] as const;
 
@@ -22,6 +22,32 @@ const renderCase = async (slug: string, locale: 'pt-BR' | 'en') => {
   });
   return { project, html };
 };
+
+describe('case screenshots', () => {
+  it.each([
+    ['sites-lojas-virtuais', 'pt-BR'],
+    ['websites-stores', 'en'],
+  ] as const)('uses the localized project screenshot on %s and on the case page', async (slug, locale) => {
+    const { project, html: caseHtml } = await renderCase('camilla-saboia', locale);
+    const image = project.images![0]!;
+    const { html: serviceHtml } = await renderDetail(slug, locale);
+    const proofs = section(serviceHtml, 'detail-proofs');
+
+    expect(proofs).toContain(`src="${image.src}"`);
+    expect(proofs).toContain(`alt="${image.alt}"`);
+    const href = locale === 'en' ? '/en/portfolio/camilla-saboia' : '/portfolio/camilla-saboia';
+    expect(proofs).toMatch(new RegExp(`<h3[^>]*>\\s*<a[^>]*href="${href}"[^>]*>Camilla Saboia</a>`));
+    expect(proofs).toMatch(
+      new RegExp(`<a[^>]*href="${href}"[^>]*hover:border-primary[^>]*>[\\s\\S]*?<img[^>]*src="${image.src}"`),
+    );
+    expect(caseHtml.slice(0, caseHtml.indexOf('<h1'))).toContain(`src="${image.src}"`);
+  });
+
+  it('keeps generated art in the service card when there is no screenshot', async () => {
+    const proofs = section(await renderHub(), 'provas-title');
+    expect(proofs).toMatch(/data-proof-art[^>]*aria-hidden="true"[^>]*>\s*<svg/);
+  });
+});
 
 describe('financial-normalization wording', () => {
   it('says the financial service was delivered to production', async () => {
@@ -76,7 +102,7 @@ describe('AI development framework case', () => {
 const hubCases = async (locale: 'pt-BR' | 'en') => {
   const html = await renderHub(locale);
   const proofs = section(html, 'provas-title');
-  return [...proofs.matchAll(/<a[^>]*href="([^"]+)"/g)].map(match => match[1]!.split('/').pop());
+  return [...proofs.matchAll(/<h3[^>]*>\s*<a[^>]*href="([^"]+)"/g)].map(match => match[1]!.split('/').pop());
 };
 
 const ORDER = ['operations-console', 'financial-normalization', 'ai-dev-framework', 'encantos-brincantes'];

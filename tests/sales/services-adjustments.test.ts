@@ -193,7 +193,7 @@ describe('proof stack', () => {
       expect(html).toContain(proof.tag);
       expect(html).toContain(`href="${proof.href}"`);
     }
-    expect(count(html, /<a\b/g)).toBe(proofs.length);
+    expect(count(html, /<a\b/g)).toBe(proofs.length * 3);
     expect(html).toContain('Ver case');
     expect(count(html, /data-icon="lucide:arrow-right"/g)).toBe(proofs.length);
     expect(html).not.toMatch(/>\s*0[1-4]\s*</);

@@ -20,6 +20,11 @@ tech:
   - TypeScript
 repoUrl: null
 liveUrl: https://www.encantosbrincantes.com.br
+images:
+  - src: /servicos/projetos/encantos-brincantes.webp
+    alt: "Vitrine Encantos Brincantes com cartões coloridos de recursos lúdicos para educação infantil"
+    width: 1200
+    height: 1219
 featured: false
 confidential: false
 date: "2025-10-01"

@@ -4,7 +4,7 @@ import type { Project } from '../../content/schemas/project';
 import Prose from '../ui/Prose.astro';
 import TechBadge from '../ui/TechBadge.astro';
 import LinkList from './LinkList.astro';
-import { generateArt } from '../../lib/art';
+import { caseVisual } from '../../lib/catalog/case-visual';
 import { collectionOfBlock } from '../../lib/catalog/groups';
 import type { Locale } from '../../lib/i18n/locale';
 import { messagesFor } from '../../lib/i18n/messages';
@@ -21,15 +21,24 @@ const evidenceIsPrivate =
 // The flag wins over the fields: a URL left behind in the frontmatter must not
 // put a dead link back on the page after the site is gone.
 const isDiscontinued = project.discontinued === true;
-const art = generateArt({ slug: project.slug, block: project.block, art: project.art, aspect: 'banner' });
+const visual = caseVisual(project, 'banner');
 ---
 
 <article class="mt-2xl mb-3xl flex flex-col gap-xl">
+  {visual.image ? (
+    <img
+      {...visual.image}
+      fetchpriority="high"
+      decoding="async"
+      class="aspect-video w-full rounded-md border border-border bg-surface object-contain"
+    />
+  ) : (
     <div
       data-art
       class="art-banner w-full overflow-hidden rounded-md border border-border bg-surface"
-      set:html={art}
+      set:html={visual.art}
     />
+  )}
   <header>
     <p class="font-mono text-small uppercase tracking-eyebrow text-muted-foreground">
       {t.blocks[project.block]}

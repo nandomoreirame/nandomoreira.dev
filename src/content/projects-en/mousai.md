@@ -10,4 +10,6 @@ decisions: |
 outcome: |
   Live at mousai.gallery. Own product in production; the domain is the
   evidence.
+imageAlts:
+  - "Mousai home page with a dark background and a prompt to create a mood board"
 ---

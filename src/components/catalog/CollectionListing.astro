@@ -1,7 +1,7 @@
 ---
 import ProofStack from '../sales/ProofStack.astro';
 import type { Project } from '../../content/schemas/project';
-import { generateArt } from '../../lib/art';
+import { caseVisual } from '../../lib/catalog/case-visual';
 import {
   blocksOf,
   type CatalogCollection,
@@ -39,7 +39,7 @@ const cards = items.map(project => {
     text: project.summary,
     href: withLocale(`/${collection}/${project.slug}`, locale),
     confidential: Boolean(project.confidential),
-    art: generateArt({ slug: project.slug, block: project.block, art: project.art, aspect: 'card' }),
+    ...caseVisual(project, 'card'),
     details: {
       stamp: toCompactStamp(project.date),
       live: host && liveUrl ? { href: liveUrl, label: t.liveOn(host) } : undefined,

@@ -11,4 +11,6 @@ decisions: |
 outcome: |
   Stayed online through 2025. Site and admin were shut down; the
   repository is closed, so there is no link to offer.
+imageAlts:
+  - "Ateliê éh Pique storefront with categories of digital designs for cutting machines"
 ---

@@ -1,4 +1,4 @@
-import { generateArt } from '../art';
+import { caseVisual } from '../catalog/case-visual';
 import { collectionOfBlock } from '../catalog/groups';
 import { getAllProjects } from '../content';
 import { withLocale, type Locale } from '../i18n/locale';
@@ -30,7 +30,7 @@ export async function proofCardsFor(
       text: override?.text ?? project.summary,
       href: withLocale(`/${collectionOfBlock(project.block)}/${slug}`, locale),
       confidential: project.confidential,
-      art: generateArt({ slug, block: project.block, art: project.art, aspect: 'card' }),
+      ...caseVisual(project, 'card'),
     }];
   });
 }

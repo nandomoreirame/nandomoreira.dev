@@ -118,7 +118,7 @@ describe('CollectionListing', () => {
     // The page header names and counts the collection (tests/pages/page-headers.test.ts).
     expect(html).toContain('aria-label="Portfólio"');
     expect(html).not.toMatch(/<h1/);
-    expect(html).toMatch(/<h2[^>]*>Case A<\/h2>/);
+    expect(html).toMatch(/<h2[^>]*>\s*<a[^>]*href="\/portfolio\/a"[^>]*>Case A<\/a>\s*<\/h2>/);
     expect(html).not.toContain('(02)');
   });
 

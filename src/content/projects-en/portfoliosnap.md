@@ -13,4 +13,6 @@ outcome: |
   Live at portfoliosnap.com.br. The .app domain for the same product has a
   broken certificate, so the evidence is portfoliosnap.com.br. Closed
   repository.
+imageAlts:
+  - "PortfolioSnap home page with a mobile preview of the classroom activity app"
 ---

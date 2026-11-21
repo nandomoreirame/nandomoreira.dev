@@ -29,7 +29,7 @@ describe('services hub refresh', () => {
 
   it('lets the case art follow the pointer on the hub', async () => {
     const html = await renderHub('pt-BR');
-    const arts = [...html.matchAll(/<div[^>]*data-proof-art[^>]*>/g)].map(match => match[0]);
+    const arts = [...html.matchAll(/(<div[^>]*data-proof-art[^>]*>)\s*<svg/g)].map(match => match[1]);
     expect(arts.length).toBeGreaterThan(0);
     for (const art of arts) expect(art).toMatch(/\bdata-art\b/);
   });
