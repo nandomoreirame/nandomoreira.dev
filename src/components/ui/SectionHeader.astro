@@ -8,24 +8,35 @@ interface Props {
   /** Shows "01 //" before the title and sets it in the sans, as on the Stitch Setup and Now screens. */
   step?: number;
   id?: string;
+  /** The home title style: a dot and "// " in the primary colour, no rule (as on Latest posts). */
+  accent?: boolean;
 }
 
-const { title, level = 2, count, description, step, id } = Astro.props;
+const { title, level = 2, count, description, step, id, accent = false } = Astro.props;
 const Heading = `h${level}` as 'h2' | 'h3';
 const numbered = typeof step === 'number';
 const headingClass = numbered
   ? 'flex items-baseline gap-sm text-h3 font-medium text-foreground'
-  : 'font-mono text-small uppercase tracking-eyebrow text-muted-foreground';
+  : accent
+    ? 'flex items-center gap-sm font-mono text-small uppercase tracking-eyebrow text-primary'
+    : 'font-mono text-small uppercase tracking-eyebrow text-muted-foreground';
 ---
 
 {/* A numbered title (Setup, Now) sits close to its content; the room goes above it instead (2026-10-19). */}
 <header class={numbered ? 'mb-md' : 'mb-xl'}>
-  <div class="flex items-baseline justify-between border-b border-border pb-sm">
+  <div class:list={['flex items-baseline justify-between', !accent && 'border-b border-border pb-sm']}>
     <Heading id={id} class={headingClass}>
       {numbered && (
         <span aria-hidden="true" class="font-mono text-small text-primary">{String(step).padStart(2, '0')} //</span>
       )}
-      {title}
+      {accent ? (
+        <>
+          <span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-current" />
+          <span><span aria-hidden="true">{'// '}</span>{title}</span>
+        </>
+      ) : (
+        title
+      )}
     </Heading>
     {typeof count === 'number' && (
       <span class="font-mono text-small text-muted-foreground">
