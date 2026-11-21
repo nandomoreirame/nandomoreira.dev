@@ -239,6 +239,7 @@ describe('SiteHeader mobile touch targets', () => {
     const language = html.match(/<a[^>]*data-language-switch[^>]*>/)?.[0] ?? '';
     expect(language).toContain('max-md:w-11');
     expect(language).toContain('max-md:justify-center');
+    expect(language).toContain('lg:ml-0');
   });
 
   it('keeps space between the language switch and menu icon below md', async () => {

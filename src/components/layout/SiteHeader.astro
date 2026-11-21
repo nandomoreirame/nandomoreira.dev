@@ -54,13 +54,13 @@ const homeHref = routeFor('/', locale);
       </SiteNav>
     </div>
 
-    <div data-header-actions class="flex items-center gap-sm max-md:ml-auto md:ml-auto md:shrink-0 md:gap-0">
+    <div data-header-actions class="flex items-center gap-sm max-md:ml-auto md:ml-auto md:shrink-0 md:gap-0 lg:gap-md">
       <ResumePill locale={locale} data-header-resume />
 
       {/* The language switch, right of the resume link; below md joins the right-aligned mobile controls. The theme switch moves into the menu there. */}
       {/* The language link gets a 44px mobile target; the group gap separates it
           from the resume link and menu button. */}
-      <LanguageSwitch locale={locale} alternates={alternates} class="max-md:w-11 max-md:justify-center md:ml-2" />
+      <LanguageSwitch locale={locale} alternates={alternates} class="max-md:w-11 max-md:justify-center md:ml-2 lg:ml-0" />
 
       {/* The theme switch (theme-modes, REQ-004), right of the resume link. */}
       <ThemeToggle locale={locale} class="max-md:hidden" />
