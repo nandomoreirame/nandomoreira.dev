@@ -10,7 +10,6 @@ import Trajectory from '../../src/components/home/Trajectory.astro';
 import AgentBrief from '../../src/components/contact/AgentBrief.astro';
 import AgentBriefWindow from '../../src/components/contact/AgentBriefWindow.astro';
 import type { Project } from '../../src/content/schemas/project';
-import { getAllProjects, getProfile } from '../../src/lib/content';
 import type { PostSummary } from '../../src/lib/content';
 import { ptLeftovers } from '../helpers/pt-leftovers';
 
@@ -91,15 +90,7 @@ describe('home components keep pt-BR HTML (REQ-002)', () => {
   });
 
   it('Services', async () => {
-    const services = [
-      {
-        title: 'Tooling com agentes',
-        description: 'Ferramental interno para times que usam agentes de código.',
-        caseSlug: 'forja',
-      },
-    ];
-    const projects = [{ slug: 'forja', block: 'ai-tooling' as const }];
-    await expect(await render(Services, { services, projects })).toMatchFileSnapshot(
+    await expect(await render(Services, {})).toMatchFileSnapshot(
       '../__snapshots__/home-services.pt.html',
     );
   });
@@ -173,13 +164,7 @@ describe('home components in English (REQ-003, REQ-008)', () => {
   });
 
   it('Services', async () => {
-    const profile = await getProfile('en');
-    const projects = (await getAllProjects()).map(p => ({ slug: p.slug, block: p.block }));
-    const html = await render(Services, {
-      locale: 'en',
-      services: profile.services,
-      projects,
-    });
+    const html = await render(Services, { locale: 'en' });
     expect(ptLeftovers(html)).toEqual([]);
   });
 

@@ -8,6 +8,7 @@ import { collectionOfBlock } from '../../src/lib/catalog/groups';
 import { getAllProjects, getProfile } from '../../src/lib/content';
 import { resetLoadNowForTests } from '../../src/lib/now/load';
 import { ptLeftovers } from '../helpers/pt-leftovers';
+import { servicesFor } from '../../src/lib/sales/catalog';
 
 process.env.SPOTIFY_CLIENT_ID ??= 'cid';
 process.env.SPOTIFY_CLIENT_SECRET ??= 'sec';
@@ -85,7 +86,6 @@ const workingRegion = (html: string): string => {
 
 describe('English human pages load localized cases', () => {
   it.each([
-    ['HomePage', 'src/components/pages/HomePage.astro'],
     ['AboutPage', 'src/components/pages/AboutPage.astro'],
     ['NowPage', 'src/components/pages/NowPage.astro'],
   ] as const)('%s calls getAllProjects(locale) after the overlays landed', (_label, path) => {
@@ -94,12 +94,7 @@ describe('English human pages load localized cases', () => {
     expect(source).not.toMatch(/empty stub|until i18n-content overlays/i);
   });
 
-  it('home proof links use English case paths and no Portuguese case summaries', async () => {
-    const [profile, enProjects, ptProjects] = await Promise.all([
-      getProfile('en'),
-      getAllProjects('en'),
-      getAllProjects(),
-    ]);
+  it('home service links use English detail paths and no Portuguese titles', async () => {
     const html = await (
       await AstroContainer.create()
     ).renderToString(HomePage, {
@@ -108,14 +103,10 @@ describe('English human pages load localized cases', () => {
     });
     const region = servicesRegion(html);
 
-    for (const service of profile.services) {
-      const project = enProjects.find(entry => entry.slug === service.caseSlug);
-      expect(project).toBeDefined();
-      const collection = collectionOfBlock(project!.block);
-      expect(region).toContain(`href="/en/${collection}/${service.caseSlug}"`);
-      const pt = ptProjects.find(entry => entry.slug === service.caseSlug)!;
-      expect(region).not.toContain(pt.summary.slice(0, 48));
-      expect(region).not.toContain(`href="/${collection}/${service.caseSlug}"`);
+    for (const [index, service] of servicesFor('en').entries()) {
+      expect(service.href).toMatch(/^\/en\/services\//);
+      expect(region).toContain(`href="${service.href}"`);
+      expect(region).not.toContain(`href="${servicesFor('pt-BR')[index].href}"`);
     }
 
     expect(ptLeftovers(region)).toEqual([]);

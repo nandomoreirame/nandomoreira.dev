@@ -1,17 +1,14 @@
 ---
-import type { Block } from '../../content/blocks';
 import type { Locale } from '../../lib/i18n/locale';
 import { messagesFor } from '../../lib/i18n/messages';
+import ServiceGrid from '../sales/ServiceGrid.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
-import ServiceCards from '../ui/ServiceCards.astro';
 
 interface Props {
-  services: Array<{ title: string; description: string; caseSlug: string }>;
-  projects: Array<{ slug: string; block: Block }>;
   locale?: Locale;
 }
 
-const { services, projects, locale = 'pt-BR' } = Astro.props;
+const { locale = 'pt-BR' } = Astro.props;
 const t = messagesFor(locale).home.services;
 ---
 
@@ -23,5 +20,5 @@ const t = messagesFor(locale).home.services;
     description={t.description}
   />
 
-  <ServiceCards services={services} projects={projects} locale={locale} />
+  <ServiceGrid {locale} />
 </section>

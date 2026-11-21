@@ -11,7 +11,7 @@ import Trajectory from '../home/Trajectory.astro';
 import SalesCta from '../sales/SalesCta.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { serialiseJsonLd } from '../../lib/aeo/json-ld';
-import { getAllPosts, getAllProjects, getProfile } from '../../lib/content';
+import { getAllPosts, getProfile } from '../../lib/content';
 import { homeMeta } from '../../lib/home/meta';
 import { organizationLd } from '../../lib/home/organization-ld';
 import { personLd } from '../../lib/home/person-ld';
@@ -26,16 +26,7 @@ interface Props {
 
 const { locale = 'pt-BR' } = Astro.props;
 
-const [profile, allProjects, allPosts] = await Promise.all([
-  getProfile(locale),
-  getAllProjects(locale),
-  getAllPosts(locale),
-]);
-
-const serviceProjects = allProjects.map((project) => ({
-  slug: project.slug,
-  block: project.block,
-}));
+const [profile, allPosts] = await Promise.all([getProfile(locale), getAllPosts(locale)]);
 
 const recentPosts = latestPosts(allPosts, 3);
 const outcome = outcomeOf(Astro.url.searchParams.get('assinatura'));
@@ -68,7 +59,7 @@ const hireBrief = buildHireBrief({
     <NewsletterCard outcome={outcome} quiet returnTo="/" locale={locale} />
   </div>
   <Trajectory stats={profile.trajectory} narrative={messagesFor(locale).home.trajectory.introduction} locale={locale} />
-  <Services services={profile.services} projects={serviceProjects} locale={locale} />
+  <Services locale={locale} />
   <SalesCta
     locale={locale}
     index={0}

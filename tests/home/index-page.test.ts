@@ -5,7 +5,6 @@ const page = readFileSync('src/components/pages/HomePage.astro', 'utf8');
 
 describe('home page assembly', () => {
   it('reads through the access layer, never through getCollection', () => {
-    expect(page).toContain('getAllProjects');
     expect(page).toContain('getProfile');
     expect(page).toContain('getAllPosts');
     expect(page).not.toContain('getCollection(');

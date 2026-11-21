@@ -4,13 +4,14 @@ import Services from '../../src/components/home/Services.astro';
 import Contato from '../../src/pages/contato.astro';
 
 describe('entry points to the sales landing', () => {
-  it.each(['pt-BR', 'en'] as const)('keeps sales links out of the %s home service cards section', async locale => {
+  it.each(['pt-BR', 'en'] as const)('links the %s home service cards to the service details', async locale => {
     const html = await (
       await AstroContainer.create()
     ).renderToString(Services, {
-      props: { services: [], projects: [], locale },
+      props: { locale },
     });
-    expect(html).not.toMatch(/href="\/(?:servicos|en\/services)(?:\/|")/);
+    const prefix = locale === 'en' ? '/en/services/' : '/servicos/';
+    expect(html.match(new RegExp(`href="${prefix}[a-z-]+"`, 'g'))).toHaveLength(5);
   });
 
   it('links from /contato', async () => {
