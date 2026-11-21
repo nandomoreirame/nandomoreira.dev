@@ -9,6 +9,10 @@ import { HISTORY_PATH, historyMarkdown, siteVersionTag } from '../history/histor
 import { loadSiteCommits } from '../history/commits';
 import { RELEASES_PATH, liveReleases, releasesMarkdown } from '../releases/releases';
 import { absoluteUrl } from '../aeo/urls';
+import { detailFor, servicesFor } from '../sales/catalog';
+import { salesCopy } from '../sales/copy';
+import { proofCardsFor } from '../sales/proof-cards';
+import { serviceMarkdown, servicesHubMarkdown } from './services';
 import { collectionOfBlock, type CatalogCollection } from '../catalog/groups';
 import {
   getAllProjects,
@@ -97,6 +101,11 @@ const pathsFor = (
     };
   }
 
+  // English service detail: /en/services/<slug>
+  if (/^en\/services\/[^/]+$/.test(key)) {
+    return { lookupKey: key.slice(3), humanPath: `/${key}`, mdPath: `/${key}.md` };
+  }
+
   // English post at /en/<slug>
   if (key.startsWith('en/') && !key.slice(3).includes('/')) {
     const slug = key.slice(3);
@@ -166,6 +175,22 @@ export const markdownForPathIn = async (site: URL, path: string, live: boolean):
     }
     const markdown = buildCaseMarkdown({ site, project, locale });
     return page(project.title, humanPath, mdPath, markdown);
+  }
+
+  if (lookupKey === 'servicos') {
+    const { hub } = salesCopy(locale);
+    const cases = await proofCardsFor(hub.proofs.cases.map(({ slug }) => slug), locale, hub.proofs.cases);
+    const markdown = servicesHubMarkdown({ site, services: servicesFor(locale), cases, locale });
+    return page(hub.title, humanPath, mdPath, markdown);
+  }
+
+  // Service detail: /servicos/<slug> (pt-BR) or /en/services/<slug>
+  // The English route pairs map to the Portuguese key, so the slug comes from
+  // the human path, which is already in the page's own language.
+  if (/^(?:servicos|services)\/[^/]+$/.test(lookupKey)) {
+    const service = detailFor(humanPath.split('/').at(-1)!, locale);
+    if (!service?.href) return undefined;
+    return page(service.title, humanPath, mdPath, serviceMarkdown({ site, service, locale }));
   }
 
   if (lookupKey === 'posts') {

@@ -1,0 +1,14 @@
+---
+import AiViewPage from '../../../components/ai-view/AiViewPage.astro';
+import { requireSite } from '../../../lib/aeo/urls';
+import { markdownForPath } from '../../../lib/ai-view/registry';
+
+// Static, so it wins over the SSR /en/services/[slug] route.
+export const prerender = false;
+
+// The registry is the source of truth for which pages have an AI view.
+const page = await markdownForPath(requireSite(Astro.site ?? new URL('https://nandomoreira.dev')), 'en/services');
+if (!page) return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+---
+
+<AiViewPage {page} />
