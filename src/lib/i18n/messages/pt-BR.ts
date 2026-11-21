@@ -133,6 +133,7 @@ export const ptBR = {
 
   footer: {
     privacy: 'Privacidade',
+    designSystem: 'Design system',
     channels: 'Canais',
     links: 'Links',
     rss: 'RSS',

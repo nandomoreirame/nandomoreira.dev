@@ -129,6 +129,7 @@ export const en: Messages = {
 
   footer: {
     privacy: 'Privacy',
+    designSystem: 'Design system',
     channels: 'Channels',
     links: 'Links',
     rss: 'RSS',

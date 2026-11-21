@@ -23,6 +23,24 @@ describe('SiteFooter', () => {
     expect(html).toContain('Fernando Moreira Costa');
   });
 
+  it.each([
+    ['pt-BR', '/privacidade', '/design-system', 'Privacidade'],
+    ['en', '/en/privacy', '/en/design-system', 'Privacy'],
+  ] as const)(
+    'links the design system between the privacy link and the version (%s)',
+    async (locale, privacy, designSystem, privacyLabel) => {
+      const html = await render({ locale });
+      const link = html.match(new RegExp(`<a[^>]*href="${designSystem}"[^>]*>([^<]*)</a>`));
+      expect(link?.[1]).toBe('Design system');
+      const privacyAt = html.indexOf(`href="${privacy}"`);
+      const designAt = html.indexOf(`href="${designSystem}"`);
+      const versionAt = html.indexOf('v17.812');
+      expect(html.slice(privacyAt)).toContain(privacyLabel);
+      expect(privacyAt).toBeLessThan(designAt);
+      expect(designAt).toBeLessThan(versionAt);
+    },
+  );
+
   it('never credits the theme author', async () => {
     expect(await render()).not.toContain('BracoZS');
   });

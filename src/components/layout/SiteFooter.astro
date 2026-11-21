@@ -20,6 +20,7 @@ const { name, year, contacts, version, locale = 'pt-BR' } = Astro.props;
 const t = messagesFor(locale).footer;
 const rssHref = locale === 'en' ? '/en/rss.xml' : '/rss.xml';
 const privacyHref = routeFor('/privacidade', locale);
+const designSystemHref = routeFor('/design-system', locale);
 
 const LABELS: Record<string, string> = {
   github: 'GitHub',
@@ -51,6 +52,8 @@ const link =
       <span>© {year} {name}.</span>
       <span aria-hidden="true">·</span>
       <a href={privacyHref} class={link}>{t.privacy}</a>
+      <span aria-hidden="true">·</span>
+      <a href={designSystemHref} class={link}>{t.designSystem}</a>
       <span aria-hidden="true">·</span>
       {/* The easter egg: the tag counts every version this site had (/releases/17). */}
       <a href={RELEASES_PATH} class={link} aria-label={t.versionLabel(version.slice(1))}>
