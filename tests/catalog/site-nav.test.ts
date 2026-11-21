@@ -7,6 +7,20 @@ const render = async (props: Record<string, unknown> = {}) => {
   return container.renderToString(SiteNav, { props });
 };
 
+const topLevelItems = (html: string) => {
+  let depth = 0;
+  const items: { tag: string; link: string }[] = [];
+  for (const { 0: tag, index } of html.matchAll(/<\/?li\b[^>]*>/g)) {
+    if (tag.startsWith('</')) {
+      depth--;
+    } else if (depth++ === 0) {
+      const link = html.slice(index + tag.length).match(/<a\b[^>]*>[\s\S]*?<\/a>/)?.[0] ?? '';
+      items.push({ tag, link });
+    }
+  }
+  return items;
+};
+
 describe('SiteNav', () => {
   it('carries the main sections that already exist as routes or anchors', async () => {
     const html = await render();
@@ -93,9 +107,9 @@ describe('SiteNav MCP entry', () => {
 describe('SiteNav label alignment', () => {
   it('trims each label to its capitals, so the letters sit on the row centre', async () => {
     const html = await render({ hasPosts: true });
-    const labels = html.match(/<a[^>]*>[\s\S]*?<\/a>/g) ?? [];
-    expect(labels.length).toBeGreaterThan(0);
-    for (const link of labels) expect(link).toMatch(/<span class="text-trim-cap">[^<]+<\/span>/);
+    const items = topLevelItems(html);
+    expect(items).toHaveLength(14);
+    for (const { link } of items) expect(link).toMatch(/<span\b[^>]*class="text-trim-cap"[^>]*>[^<]+<\/span>/);
   });
 });
 
@@ -141,18 +155,18 @@ describe('SiteNav underline', () => {
     const html = await render({ hasPosts: true });
     const desktop = html.slice(0, html.indexOf('id="site-menu"'));
     const mobile = html.slice(html.indexOf('id="site-menu"'));
-    const desktopLinks = desktop.match(/<a\b[^>]*>/g) ?? [];
-    expect(desktopLinks.length).toBeGreaterThan(0);
-    for (const link of desktopLinks) expect(link).toMatch(/class="[^"]*\bnav-underline\b/);
+    const desktopItems = topLevelItems(desktop);
+    expect(desktopItems).toHaveLength(7);
+    for (const { link } of desktopItems) expect(link).toMatch(/class="[^"]*\bnav-underline\b/);
     expect(mobile).not.toContain('nav-underline');
   });
 });
 
 describe('SiteNav item boxes', () => {
   it('makes each item a flex box, so the inline link adds no descender gap below it', async () => {
-    const items = (await render({ hasPosts: true })).match(/<li[^>]*>/g) ?? [];
-    expect(items.length).toBeGreaterThan(0);
-    for (const item of items) expect(item).toMatch(/class="[^"]*\bflex\b/);
+    const items = topLevelItems(await render({ hasPosts: true }));
+    expect(items).toHaveLength(14);
+    for (const { tag } of items) expect(tag).toMatch(/class="[^"]*\bflex\b/);
   });
 });
 

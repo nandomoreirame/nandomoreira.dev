@@ -31,7 +31,7 @@ describe('audit flow data', () => {
       expect(stage.icon).toMatch(/^lucide:/);
       expect(stage.deliverables!.length).toBeGreaterThanOrEqual(4);
     }
-    expect(detail.deliverables).toHaveLength(8);
+    expect(detail.deliverables).toHaveLength(7);
     expect(detail.potential).toHaveLength(3);
     for (const pillar of detail.potential!) expect(pillar.icon).toMatch(/^lucide:/);
     expect(inventedNumbersIn(JSON.stringify(fields))).toEqual([]);

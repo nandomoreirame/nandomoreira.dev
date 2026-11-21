@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getAllPostEntries } from '../../src/lib/content';
 import PostPage from '../../src/pages/[slug].astro';
 import { GISCUS_MARKER, scriptViolations } from '../helpers/client-scripts';
@@ -13,7 +13,10 @@ const render = async (slug: string) => {
 };
 
 describe('giscus in the initial post HTML', () => {
+  afterEach(() => vi.unstubAllEnvs());
+
   it('puts the loader on a current post and leaves an archived post without it', async () => {
+    vi.stubEnv('PROD', true);
     const current = await render('fluxo-rpi-claude-code-grok-codex');
     const archived = await render('comece-com-gulp');
 
