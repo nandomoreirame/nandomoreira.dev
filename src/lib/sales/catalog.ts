@@ -1607,7 +1607,7 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
       proofs: [
         "encantos-brincantes",
         "atelie-eh-pique",
-        "sudadhara"
+        "camilla-saboia"
       ],
       underTheHood: [
         "Eu converso com você, desenho o site e construo as páginas. Verifico a navegação no celular antes de publicar."

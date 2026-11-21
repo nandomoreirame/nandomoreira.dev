@@ -33,7 +33,6 @@ const CASES = [
   'portfoliosnap',
   'rdo-solo',
   'seu-atelie-aqui',
-  'sudadhara',
   'tumodori',
   'camilla-saboia',
   'terminal-noir',
@@ -78,9 +77,8 @@ const POSTS = [
 const translated = (dir: string) => new Set(markdownIn(dir).map(file => file.field('translationOf')));
 
 describe('initial translation coverage (REQ-012)', () => {
-  // 30 since 2026-11-20: the operations console and the AI framework joined (services proof cases).
-  it('lists 30 cases and the 33 non-archived posts of 2026-11-12', () => {
-    expect(CASES).toHaveLength(30);
+  it('lists 29 published cases and the 33 non-archived posts of 2026-11-12', () => {
+    expect(CASES).toHaveLength(29);
     expect(POSTS).toHaveLength(33);
   });
 

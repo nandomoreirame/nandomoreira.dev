@@ -5,7 +5,9 @@ import { getAllPosts, getAllProjects, translationPairs } from '../../src/lib/con
 describe('access layer by locale', () => {
   it('keeps pt-BR as the default', async () => {
     expect((await getAllPosts()).length).toBeGreaterThan(0);
-    expect((await getAllProjects()).length).toBe(30);
+    const [defaults, portuguese] = await Promise.all([getAllProjects(), getAllProjects('pt-BR')]);
+    expect(defaults.length).toBeGreaterThan(0);
+    expect(defaults).toEqual(portuguese);
   });
 });
 

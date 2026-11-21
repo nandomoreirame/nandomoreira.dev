@@ -1601,7 +1601,7 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
       proofs: [
         "encantos-brincantes",
         "atelie-eh-pique",
-        "sudadhara"
+        "camilla-saboia"
       ],
       underTheHood: [
         "I speak with you, design the site, and build the pages. I check mobile navigation before launch."

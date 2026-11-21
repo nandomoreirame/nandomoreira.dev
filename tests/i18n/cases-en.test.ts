@@ -25,7 +25,6 @@ const BATCHES: string[] = [
   'encantos-brincantes',
   'financial-normalization',
   'seu-atelie-aqui',
-  'sudadhara',
   'coachbot-cli',
   'flipclock-app',
   'flipclock-screensaver-ascii',
