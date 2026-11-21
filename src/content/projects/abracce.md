@@ -18,6 +18,11 @@ tech:
   - React Router
 repoUrl: null
 liveUrl: null
+images:
+  - src: /portfolio/abracce/home.webp
+    alt: "Página inicial da ABRACCE, com apresentação dos atendimentos gratuitos, informações sobre o impacto da organização e chamadas para doação"
+    width: 1440
+    height: 2500
 featured: false
 confidential: false
 discontinued: true

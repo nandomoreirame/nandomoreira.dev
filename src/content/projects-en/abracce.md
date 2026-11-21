@@ -10,4 +10,6 @@ decisions: |
 outcome: |
   Went live in 2025. The domain went offline and the repository is closed,
   so there is no link to offer.
+imageAlts:
+  - "ABRACCE home page showing its free services, the organization's impact, and donation links"
 ---
