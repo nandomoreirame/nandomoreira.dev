@@ -276,7 +276,7 @@ export const SALES_COPY_EN: SalesCopy = {
   },
   detail: {
     otherServices: 'Other services',
-    proofs: 'Proof of work',
+    proofs: 'Cases',
     sample: {
       title: 'Illustrative report',
       context: 'Fictional example of an assessment for an ordering app.',
@@ -302,6 +302,15 @@ export const SALES_COPY_EN: SalesCopy = {
     faq: 'Frequently asked questions',
     rpiLink: 'Read about my RPI workflow',
     rpiHref: '/en/ai-harness-with-rpi',
+    structured: {
+      severity: { critical: 'Critical', high: 'High', medium: 'Medium' },
+      journey: {
+        legend: 'Engagement phases',
+        deliverables: 'What this phase covers',
+      },
+      report: { title: 'Assessment report', areas: 'Readiness by area', findings: 'Findings' },
+      tools: 'Agents in my workflow',
+    },
   },
   hub: {
     title: 'Software engineering and AI services',
@@ -313,15 +322,9 @@ export const SALES_COPY_EN: SalesCopy = {
       primary: 'I want a quote',
       secondary: 'See the services',
     },
-    featured: {
-      cta: 'Request an assessment for my app',
-      detailLabel: 'Explore the audit',
-    },
     services: {
-      title: 'More services',
-      lead: 'Choose by the problem you want solved. The proofs are in the section below.',
-      detailLabel: 'Explore the details',
-      quote: 'Request a quote for this service',
+      title: 'Services',
+      lead: 'Choose by the problem you want solved. The cases are in the section below.',
     },
     method: {
       title: 'How we get started',
@@ -372,7 +375,7 @@ export const SALES_COPY_EN: SalesCopy = {
       link: 'Read about my RPI workflow',
     },
     proofs: {
-      title: 'Proof of work',
+      title: 'Cases',
       lead: 'Real cases, with decisions and outcomes written down. When there is a testimonial, it appears here.',
       viewCase: 'View case',
       confidentialLabel: 'Confidential',

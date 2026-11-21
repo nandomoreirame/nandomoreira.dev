@@ -299,7 +299,7 @@ export const SALES_COPY = {
   /** Services hub on /servicos (services-hub): the seven sections, in order. */
   detail: {
     otherServices: 'Outros serviços',
-    proofs: 'Provas de trabalho',
+    proofs: 'Cases',
     sample: {
       title: 'Relatório ilustrativo',
       context: 'Exemplo fictício de um diagnóstico de aplicativo de pedidos.',
@@ -331,6 +331,15 @@ export const SALES_COPY = {
     faq: 'Dúvidas frequentes',
     rpiLink: 'Leia sobre meu processo com RPI',
     rpiHref: '/meu-harness-de-ia-com-rpi',
+    structured: {
+      severity: { critical: 'Crítico', high: 'Alto', medium: 'Médio' },
+      journey: {
+        legend: 'Fases do trabalho',
+        deliverables: 'O que entra nesta fase',
+      },
+      report: { title: 'Relatório de diagnóstico', areas: 'Prontidão por área', findings: 'Achados' },
+      tools: 'Agentes do meu fluxo',
+    },
   },
   hub: {
     title: 'Serviços de engenharia de software e IA',
@@ -342,15 +351,9 @@ export const SALES_COPY = {
       primary: 'Pedir orçamento',
       secondary: 'Ver os serviços',
     },
-    featured: {
-      cta: 'Pedir o diagnóstico do meu app',
-      detailLabel: 'Conhecer a auditoria',
-    },
     services: {
-      title: 'Mais serviços',
-      lead: 'Escolha pelo problema que você quer resolver. As provas ficam na seção abaixo.',
-      detailLabel: 'Entender em detalhes',
-      quote: 'Pedir orçamento deste serviço',
+      title: 'Serviços',
+      lead: 'Escolha pelo problema que você quer resolver. Os cases ficam na seção abaixo.',
     },
     method: {
       title: 'Como começa',
@@ -401,7 +404,7 @@ export const SALES_COPY = {
       link: 'Leia sobre o meu processo com RPI',
     },
     proofs: {
-      title: 'Provas de trabalho',
+      title: 'Cases',
       lead: 'Casos reais, com decisões e resultados escritos. Quando houver depoimento, ele aparece aqui.',
       viewCase: 'Ver case',
       confidentialLabel: 'Confidencial',

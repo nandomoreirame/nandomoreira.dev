@@ -66,7 +66,6 @@ describe('ServiceDetail offer fields', () => {
         underTheHood: ['Método visível.'],
         faq: [{ question: 'A correção entra?', answer: 'Não. É contratada à parte.' }],
         workflow: [{ title: 'Conversa', text: '30 minutos, sem custo.' }],
-        offerFacts: [{ label: 'A partir de', value: 'R$ 5.900' }],
         excluded: [{ icon: 'lucide:shield-off', title: 'Teste de invasão', text: 'Fora do diagnóstico.' }],
         stages: [
           { title: 'Diagnóstico', text: 'Relatório e apresentação.' },
@@ -113,7 +112,6 @@ describe('audit catalog source', () => {
     expect(pt?.detail.workflow?.length).toBeGreaterThan(0);
     expect(pt?.detail.stages).toHaveLength(3);
     expect(pt?.detail.excluded?.length).toBeGreaterThan(0);
-    expect(pt?.detail.offerFacts?.length).toBeGreaterThan(0);
     expect(auditOfferFor('pt-BR').detail).toEqual(pt?.detail);
     expect(auditOfferFor('en').detail).toEqual(en?.detail);
     expect(SALES_SERVICES[0].detail).toBe(pt?.detail);

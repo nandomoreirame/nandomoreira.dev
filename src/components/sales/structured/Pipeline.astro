@@ -1,0 +1,50 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Track { title: string; steps: readonly string[] }
+interface Props { title: string; lead: string; before: Track; after: Track; /** Section background, set by the page so surfaces alternate. */ surface: boolean }
+
+/** The same task twice: by hand (dashed, a person at every step) and automated. */
+const { title, lead, before, after, surface } = Astro.props;
+const card = surface ? 'bg-background' : 'bg-surface';
+const tracks = [
+  { key: 'before', track: before, icon: 'lucide:user', tone: 'border-dashed border-border-strong text-muted-foreground' },
+  { key: 'after', track: after, icon: 'lucide:workflow', tone: 'border-primary text-foreground shadow-window' },
+] as const;
+---
+
+<section aria-labelledby="pipeline" class:list={['border-t border-border', surface && 'bg-surface']}>
+  <div class="mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl">
+    <div class="flex flex-col gap-md">
+      <h2 id="pipeline" class="max-w-narrow font-serif text-h1 text-pretty text-foreground">{title}</h2>
+      <p class="max-w-measure text-body text-muted-foreground">{lead}</p>
+    </div>
+    {tracks.map(({ key, track, icon, tone }) => (
+      <div class="flex flex-col gap-sm">
+        <h3 class="flex items-center gap-sm font-mono text-small uppercase tracking-eyebrow text-muted-foreground">
+          <Icon name={icon} class:list={['size-4', key === 'after' && 'text-primary']} aria-hidden="true" />{track.title}
+        </h3>
+        <ol class="flex flex-col gap-xs md:flex-row md:items-stretch">
+          {track.steps.map((step, index) => (
+            <>
+              {index > 0 && (
+                <li aria-hidden="true" class:list={['grid place-items-center', key === 'after' ? 'text-primary' : 'text-border-strong']}>
+                  <Icon name="lucide:arrow-down" class="size-4 md:hidden" />
+                  <Icon name="lucide:arrow-right" class="hidden size-4 md:block" />
+                </li>
+              )}
+              <li data-pipeline-step={key} class:list={['flex flex-1 items-center gap-sm rounded-md border  p-md text-small', card, tone]}>
+                {key === 'after' ? (
+                  <Icon name="lucide:circle-check" class="size-4 shrink-0 text-success" aria-hidden="true" />
+                ) : (
+                  <Icon name="lucide:hand" class="size-4 shrink-0" aria-hidden="true" />
+                )}
+                {step}
+              </li>
+            </>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </div>
+</section>

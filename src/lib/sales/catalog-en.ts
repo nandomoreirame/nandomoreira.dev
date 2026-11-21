@@ -25,6 +25,66 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
         excluded: 'What the assessment excludes',
         potentialLead: 'The assessment exists so you decide with information, before you hire any repair.',
       },
+      readiness: {
+        title: 'Working is not the same as production-ready',
+        lead: 'A prototype proves the idea. An app in production has to hold up under users, real data and change.',
+        prototype: {
+          title: 'Prototype built with AI',
+          items: [
+            'Works on the happy path',
+            'Login guards the screen, not the server',
+            'Keys and passwords inside the code',
+            'No tests on the flows that matter',
+            'Manual deploys with no way back',
+            'Errors nobody sees',
+          ],
+        },
+        production: {
+          title: 'Production-ready app',
+          items: [
+            'Also works when something goes wrong',
+            'Permissions checked on the server and in the database',
+            'Secrets out of the code, with restricted access',
+            'Tests on the flows that bring in revenue',
+            'Repeatable deploys, with a way back to the previous version',
+            'Error logs and alerts',
+          ],
+        },
+      },
+      risks: {
+        title: 'Some problems only show up once the app has real users',
+        lead: 'This is what I look for in the assessment, area by area. The severity is what I usually find in apps built with AI.',
+        items: [
+          { icon: 'lucide:shield-alert', title: 'Security', text: 'Login that doesn’t protect the server, and one account seeing another’s data.', severity: 'critical' },
+          { icon: 'lucide:key-round', title: 'Keys and secrets', text: 'API keys and passwords in the code or exposed in the browser.', severity: 'critical' },
+          { icon: 'lucide:database', title: 'Data', text: 'A database with no access rules, no backups or no way to recover.', severity: 'critical' },
+          { icon: 'lucide:credit-card', title: 'Payments', text: 'Charges that don’t match the order and confirmations that get lost.', severity: 'high' },
+          { icon: 'lucide:rocket', title: 'Deploys', text: 'Only one person knows how to deploy, and nobody has tried rolling back.', severity: 'high' },
+          { icon: 'lucide:flask-conical', title: 'Tests', text: 'Core flows without tests, so every change breaks another screen.', severity: 'medium' },
+          { icon: 'lucide:server', title: 'Infrastructure', text: 'Hosting and settings put together in a hurry, with costs that grow without warning.', severity: 'medium' },
+          { icon: 'lucide:activity', title: 'Monitoring', text: 'Errors happen and nobody finds out until a customer complains.', severity: 'medium' },
+        ],
+      },
+      triggers: {
+        title: 'If one of these sounds familiar, it is time for an assessment',
+        items: [
+          'The app works, but I’m afraid to touch it.',
+          'Every change I ask the AI for breaks something else.',
+          'I don’t know whether one customer can see another’s data.',
+          'The API keys are in the code and I don’t know if that’s a problem.',
+          'Only I know how to deploy, and I’ve never tried rolling back.',
+          'I’m about to show it to customers and need to know it holds up.',
+        ],
+      },
+      builtWith: { label: 'For apps built with', tools: ['lovable', 'bolt', 'v0', 'replit', 'cursor', 'claude-code'] },
+      journey: {
+        title: 'The full journey, from assessment to a looked-after app',
+        lead: 'Three phases. At the end of each one, you decide whether to move on to the next.',
+      },
+      process: {
+        title: 'How it starts',
+        lead: 'You know what will be reviewed before you grant any access.',
+      },
       hero: {
         title: 'The app works. That alone doesn’t tell you whether it’s secure.',
         lead: 'I review sign-in, data, credentials, payments and deployment. You get a written assessment, a walkthrough and a repair proposal if you want to proceed.',
@@ -110,7 +170,7 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
         {
           question: 'What should I say about the issue?',
           answer:
-            'Tell me what should happen, what happens today and who is affected. Include the platform if you know it. On the initial call we agree on the assessment scope and fee.',
+            'Tell me what should happen, what happens today and who is affected. Include the platform if you know it. On the initial call we agree on the assessment scope.',
         },
         {
           question: 'Will my app need a rewrite?',
@@ -123,29 +183,9 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
             'Send a description of the problem through the form. We can then arrange read-only access by invitation or through a secure channel. We revoke access at the end.',
         },
         {
-          question: 'Are repairs included in the assessment?',
+          question: 'What happens after the assessment?',
           answer:
-            'The assessment is a paid engagement with its own scope. Once you have the report, you decide which fixes to commission.',
-        },
-        {
-          question: 'Can I apply the assessment fee to repairs?',
-          answer:
-            'The fee is credited on the first invoice if repairs start within 60 days of report delivery. The credit is capped at the invoice total and is not a refund.',
-        },
-      ],
-      offerFacts: [
-        {
-          label: 'Starting at',
-          value: 'R$ 5,900, with the exact fee agreed on the first call before any access is shared.',
-        },
-        {
-          label: 'Typical timeline',
-          value: 'Usually 5 business days after payment and read-only access for a single-repository app.',
-        },
-        {
-          label: 'Repair credit',
-          value:
-            '100% of the fee is credited on the first repair invoice if work starts within 60 days of report delivery.',
+            'You receive the report and decide which repairs to pursue. The assessment does not change the app code.',
         },
       ],
       workflow: [
@@ -155,7 +195,7 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
           icon: 'lucide:message-circle',
           points: [
             '30 minutes, at no cost.',
-            'I say whether it fits, the size and the fee.',
+            'I say whether the assessment fits.',
             'Scope and deadline in writing.',
           ],
           summary: 'You know what is included before you pay.',
@@ -166,7 +206,7 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
           icon: 'lucide:file-text',
           points: [
             'A proposal with the timeline and deliverables.',
-            'Full payment for the assessment before access.',
+            'Work starts after you accept the proposal.',
             'A confidentiality agreement, if you ask.',
           ],
           summary: 'Nothing starts before you accept.',
@@ -236,7 +276,6 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
             'Publishing agreed with you',
             'A prepared rollback path',
             'Evidence of what changed',
-            'Assessment credit if repair starts within 60 days',
           ],
         },
         {
@@ -260,7 +299,6 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
         'A 45 to 60 minute walkthrough.',
         'A separate repair proposal.',
         'A report that is yours to take wherever you want.',
-        'Assessment credit toward the repair within 60 days.',
       ],
       potential: [
         {
@@ -270,13 +308,13 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
         },
         {
           icon: 'lucide:receipt-text',
-          title: 'Price and deadline before access',
-          text: 'You get the price and deadline in writing before I touch your code.',
+          title: 'Scope before access',
+          text: 'We agree on what I will review before I access the code.',
         },
         {
-          icon: 'lucide:badge-check',
-          title: 'Credit toward the repair',
-          text: 'The assessment fee comes off the repair if it starts within 60 days.',
+          icon: 'lucide:file-text',
+          title: 'A report to guide decisions',
+          text: 'You get evidence and priorities to choose the next steps.',
         },
       ],
     },
@@ -298,6 +336,134 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
     href: '/en/services/web-systems',
     // Draft copy, pending Lex review (D-01)
     detail: {
+      readiness: {
+        "title": "A prototype is not a system",
+        "lead": "What impresses in a demo has to hold up day to day, with many people and real data.",
+        "prototype": {
+          "title": "Demo or spreadsheet",
+          "items": [
+            "One person uses it at a time",
+            "Everyone sees everything",
+            "Data scattered across spreadsheets and files",
+            "Changes made straight in production",
+            "Nobody knows what broke or when"
+          ]
+        },
+        "production": {
+          "title": "A system built to last",
+          "items": [
+            "Many people at once, each with their own access",
+            "Role-based permissions, checked on the server",
+            "A database with rules and backups",
+            "A test environment before every release",
+            "Error logs and a history of what changed"
+          ]
+        }
+      },
+      risks: {
+        "title": "What usually stalls a system that grew without a design",
+        "lead": "This is what I settle in the design, before writing the first screen.",
+        "items": [
+          {
+            "icon": "lucide:users",
+            "title": "Access and permissions",
+            "text": "Each person must see only what they are allowed to, and the server has to enforce it.",
+            "severity": "critical"
+          },
+          {
+            "icon": "lucide:database",
+            "title": "Data model",
+            "text": "Improvised tables that duplicate information and stall reports.",
+            "severity": "critical"
+          },
+          {
+            "icon": "lucide:lock-keyhole",
+            "title": "Login and accounts",
+            "text": "Sign-up, password recovery and invitations that must always work.",
+            "severity": "high"
+          },
+          {
+            "icon": "lucide:plug",
+            "title": "Integrations",
+            "text": "Payments, email and other tools that must talk without losing data.",
+            "severity": "high"
+          },
+          {
+            "icon": "lucide:flask-conical",
+            "title": "Tests",
+            "text": "Without tests, every new screen risks breaking the ones that already work.",
+            "severity": "medium"
+          },
+          {
+            "icon": "lucide:file-text",
+            "title": "Documentation",
+            "text": "Whoever comes next must understand the system without depending on me.",
+            "severity": "medium"
+          }
+        ]
+      },
+      journey: {
+        "title": "From design to a live system",
+        "lead": "Three phases. You approve the design before any line of code."
+      },
+      process: {
+        "title": "How it starts",
+        "lead": "You know what will be built, and in which parts, before you approve the build."
+      },
+      triggers: {
+        "title": "If one of these sounds familiar, it is time to design the system",
+        "items": [
+          "The spreadsheet became the company system and nobody can get a formula wrong.",
+          "The prototype won the client over, now it has to hold up under real use.",
+          "Each person should see only their own data.",
+          "Nobody wants to touch the code because nobody knows what will break.",
+          "I want the code and the accounts in my name, not locked to a vendor."
+        ]
+      },
+      architecture: {
+        "title": "How the system is put together",
+        "lead": "Four layers, each with one job. These are the tools I use; the final choice depends on the project.",
+        "layers": [
+          {
+            "title": "Interface",
+            "text": "The screens your team and your customers use, fast on phones and desktops.",
+            "tools": [
+              "nextjs",
+              "astro",
+              "react",
+              "tailwind"
+            ]
+          },
+          {
+            "title": "API and business rules",
+            "text": "Where the rules live: who can change what, and how.",
+            "tools": [
+              "hono",
+              "node",
+              "typescript",
+              "fastapi"
+            ]
+          },
+          {
+            "title": "Data and permissions",
+            "text": "The database, with access rules and backups.",
+            "tools": [
+              "postgres",
+              "supabase",
+              "firebase"
+            ]
+          },
+          {
+            "title": "Deploys and operations",
+            "text": "Test environment, automated deploys and error logs.",
+            "tools": [
+              "gcp",
+              "docker",
+              "github-actions"
+            ]
+          }
+        ]
+      },
       hero: {
         title: "A web system with sign-in and data, built to last.",
         lead: "I start by planning what the first version needs. Then I build it in parts, with tests, and hand over the code and accounts in your name.",
@@ -341,7 +507,7 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
         },
         {
           title: "Build proposal",
-          text: "The proposal includes a price and schedule."
+          text: "The proposal describes what we will build and how we will deliver it."
         }
       ],
       workflow: [
@@ -475,8 +641,8 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
           answer: "Yes. The code and accounts are in your name."
         },
         {
-          question: "How much does it cost?",
-          answer: "I give you a fixed price for design after our first conversation. The construction proposal follows design."
+          question: "Which details get set during design?",
+          answer: "We define the first release, its screens, business rules and data."
         },
         {
           question: "Can we start small?",
@@ -503,6 +669,125 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
     href: '/en/services/ai-data-automation',
     // Draft copy, pending Lex review (D-01)
     detail: {
+      readiness: {
+        "title": "Manual routines don’t scale",
+        "lead": "While someone copies and checks by hand, errors and delays come along.",
+        "prototype": {
+          "title": "Manual routine",
+          "items": [
+            "Someone copies data from one tool to another",
+            "Every file arrives in a different format",
+            "Checks depend on whoever is on duty",
+            "The report goes out when it can",
+            "An error only shows up when someone complains"
+          ]
+        },
+        "production": {
+          "title": "Automated routine",
+          "items": [
+            "The tools exchange data on their own",
+            "Input is standardised before it moves on",
+            "Validation rules stop bad data",
+            "The report goes out on schedule",
+            "An alert arrives when the routine fails"
+          ]
+        }
+      },
+      risks: {
+        "title": "Where an automation usually goes wrong",
+        "lead": "This is what I check before the routine runs on its own.",
+        "items": [
+          {
+            "icon": "lucide:file-warning",
+            "title": "Input data",
+            "text": "Files with swapped columns, broken accents and dates in different formats.",
+            "severity": "critical"
+          },
+          {
+            "icon": "lucide:shield-alert",
+            "title": "Validation",
+            "text": "Without checks, the automation spreads the error faster.",
+            "severity": "critical"
+          },
+          {
+            "icon": "lucide:copy",
+            "title": "Duplicates",
+            "text": "The same row processed twice turns into a wrong charge or wrong stock.",
+            "severity": "high"
+          },
+          {
+            "icon": "lucide:bell-off",
+            "title": "Silent failures",
+            "text": "The routine stops and nobody notices until the report fails to arrive.",
+            "severity": "high"
+          },
+          {
+            "icon": "lucide:key-round",
+            "title": "Tool access",
+            "text": "Integration passwords and keys stored carelessly.",
+            "severity": "medium"
+          },
+          {
+            "icon": "lucide:flask-conical",
+            "title": "Regression tests",
+            "text": "A change in the input format breaks what used to work.",
+            "severity": "medium"
+          }
+        ]
+      },
+      journey: {
+        "title": "From mapping to a routine that runs on its own",
+        "lead": "Three phases. The first routine goes live before anything grows."
+      },
+      process: {
+        "title": "How it starts",
+        "lead": "You know which routine will be automated, and how it will be checked, before you approve."
+      },
+      triggers: {
+        "title": "If one of these sounds familiar, it is time to automate",
+        "items": [
+          "I spend the morning copying data from one spreadsheet to another.",
+          "Every client sends the file in a different format.",
+          "Monday’s report is only ready on Wednesday.",
+          "We have already paid dearly for a typo.",
+          "Only one person knows how to run this process."
+        ]
+      },
+      builtWith: {
+        "label": "Tools I use",
+        "tools": [
+          "python",
+          "polars",
+          "pandas",
+          "fastapi",
+          "postgres",
+          "gcp"
+        ]
+      },
+      pipeline: {
+        "title": "From manual work to an automatic routine",
+        "lead": "The same task, before and after. Every automated step has its own check.",
+        "before": {
+          "title": "Today, by hand",
+          "steps": [
+            "Download the files",
+            "Copy into the spreadsheet",
+            "Fix the formats",
+            "Check row by row",
+            "Build the report"
+          ]
+        },
+        "after": {
+          "title": "Then, automatic",
+          "steps": [
+            "Receive the files",
+            "Standardise the data",
+            "Validate the rules",
+            "Write to the destination",
+            "Send the report"
+          ]
+        }
+      },
       hero: {
         title: "Less manual work. More routines that run on their own.",
         lead: "I map today’s repetitive work, help choose the first routine worth automating, and deliver it running with real data, tests and instructions.",
@@ -546,7 +831,7 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
         },
         {
           title: "First automation",
-          text: "We define the scope and price of the first routine."
+          text: "We define the scope and expected result of the first routine."
         }
       ],
       workflow: [
@@ -680,8 +965,8 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
           answer: "Yes. Mapping helps define that scope."
         },
         {
-          question: "How much does it cost?",
-          answer: "I give you a fixed price for mapping after our first conversation. The first routine gets a fixed price after mapping."
+          question: "Which details get set during mapping?",
+          answer: "We map the data, the tools involved and the first routine to automate."
         },
         {
           question: "How will I find out about failures?",
@@ -708,6 +993,137 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
     href: '/en/services/ai-governance',
     // Draft copy, pending Lex review (D-01)
     detail: {
+      readiness: {
+        "title": "Using AI is not the same as having an AI process",
+        "lead": "Without agreed rules, everyone drives the agent their own way and nobody can prove what shipped.",
+        "prototype": {
+          "title": "AI without rules",
+          "items": [
+            "Everyone configures the agent their own way",
+            "The agent changes the test until it passes",
+            "Large changes land without review",
+            "Nobody knows what the agent read or changed",
+            "Secrets and sensitive data end up in the prompt"
+          ]
+        },
+        "production": {
+          "title": "AI with governance",
+          "items": [
+            "Repository rules apply to every agent",
+            "An existing test is never loosened",
+            "Review is required at the agreed points",
+            "Every delivery carries evidence of what was done",
+            "Secrets kept out of the agents’ reach"
+          ]
+        }
+      },
+      risks: {
+        "title": "What usually goes wrong when a team codes with agents",
+        "lead": "This is what the rules and checks must stop.",
+        "items": [
+          {
+            "icon": "lucide:shield-alert",
+            "title": "Exposed secrets",
+            "text": "Keys and customer data copied into the agent’s context.",
+            "severity": "critical"
+          },
+          {
+            "icon": "lucide:flask-conical",
+            "title": "Loosened tests",
+            "text": "The agent deletes or relaxes a test so the delivery passes.",
+            "severity": "critical"
+          },
+          {
+            "icon": "lucide:git-pull-request",
+            "title": "Unreviewed changes",
+            "text": "Large changes land directly, with nobody reading them.",
+            "severity": "high"
+          },
+          {
+            "icon": "lucide:package",
+            "title": "Unaudited dependencies",
+            "text": "The agent installs libraries nobody has assessed.",
+            "severity": "high"
+          },
+          {
+            "icon": "lucide:users",
+            "title": "Uneven usage",
+            "text": "Everyone has their own way, and the result depends on who asked.",
+            "severity": "medium"
+          },
+          {
+            "icon": "lucide:file-text",
+            "title": "No evidence",
+            "text": "The team cannot show what was checked in each delivery.",
+            "severity": "medium"
+          }
+        ]
+      },
+      journey: {
+        "title": "From immersion to rules in the repository",
+        "lead": "Three phases. The rules are written with the team, not handed down."
+      },
+      process: {
+        "title": "How it starts",
+        "lead": "You know what will be assessed in the team’s workflow before you approve the immersion."
+      },
+      triggers: {
+        "title": "If one of these sounds familiar, it is time to agree on the rules",
+        "items": [
+          "Every developer drives the agent differently.",
+          "The agent made the test pass, but the bug is still there.",
+          "Nobody reviewed that giant pull request.",
+          "I have no idea what the agent read from our code.",
+          "We need to show the client how we guarantee quality."
+        ]
+      },
+      builtWith: {
+        "label": "Works with the agents your team already uses",
+        "tools": [
+          "claude-code",
+          "codex",
+          "cursor",
+          "copilot",
+          "grok",
+          "agy"
+        ]
+      },
+      autonomy: {
+        "title": "What the agent does alone, what needs review and what is blocked",
+        "lead": "An example of how the rules look. In the immersion, the team sets its own limits.",
+        "columns": [
+          {
+            "tone": "auto",
+            "title": "Runs alone",
+            "items": [
+              "Read the code and propose a plan",
+              "Write new tests",
+              "Fix lint and formatting",
+              "Run the test suite"
+            ]
+          },
+          {
+            "tone": "review",
+            "title": "Needs review",
+            "items": [
+              "Change business rules",
+              "Alter the database schema",
+              "Add dependencies",
+              "Touch authentication and permissions"
+            ]
+          },
+          {
+            "tone": "blocked",
+            "title": "Blocked",
+            "items": [
+              "Delete or loosen an existing test",
+              "Read secrets and environment variables",
+              "Deploy to production",
+              "Rewrite git history"
+            ]
+          }
+        ]
+      },
       hero: {
         title: "Your team already codes with AI. Now prove the code works.",
         lead: "With your team, I define what agents handle alone, what needs review, and which checks block faulty work. I use specifications and tests.",
@@ -884,8 +1300,8 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
           answer: "You can commission it after discovery."
         },
         {
-          question: "How much does it cost?",
-          answer: "I give you a fixed price for discovery after our first conversation."
+          question: "What happens during discovery?",
+          answer: "We align on risks, review rules and the checks the team will use."
         },
         {
           question: "Does the team help set it up?",
@@ -907,6 +1323,122 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
     href: '/en/services/websites-stores',
     // Draft copy, pending Lex review (D-01)
     detail: {
+      readiness: {
+        "title": "Having a site is not the same as having one that brings customers",
+        "lead": "A beautiful site nobody finds, or that won’t open on a phone, brings nobody to you.",
+        "prototype": {
+          "title": "A site that just exists",
+          "items": [
+            "Slow to open on a phone",
+            "Missing from Google",
+            "Customers can’t tell what you offer",
+            "Contact hidden in the footer",
+            "Nobody knows how to update the content"
+          ]
+        },
+        "production": {
+          "title": "A site that works for you",
+          "items": [
+            "Opens fast on a phone",
+            "Built to be found on Google and by AI agents",
+            "Explains your work on the first screen",
+            "Direct contact, by WhatsApp or form",
+            "Instructions so you can update it yourself"
+          ]
+        }
+      },
+      risks: {
+        "title": "What usually makes a site lose customers",
+        "lead": "This is what I take care of in the project, from design to launch.",
+        "items": [
+          {
+            "icon": "lucide:gauge",
+            "title": "Mobile speed",
+            "text": "Most people open it on a phone, and a slow page is closed before it loads.",
+            "severity": "critical"
+          },
+          {
+            "icon": "lucide:search",
+            "title": "Google search",
+            "text": "Without the right title, description and structure, the site never shows up for people searching.",
+            "severity": "critical"
+          },
+          {
+            "icon": "lucide:message-circle",
+            "title": "Hard-to-find contact",
+            "text": "If customers have to hunt for a way to reach you, they give up.",
+            "severity": "high"
+          },
+          {
+            "icon": "lucide:layout-template",
+            "title": "Unclear message",
+            "text": "The first screen says neither what you offer nor who it is for.",
+            "severity": "high"
+          },
+          {
+            "icon": "lucide:shield-check",
+            "title": "Domain and security",
+            "text": "A domain in someone else’s name and a site without a certificate scare customers away.",
+            "severity": "medium"
+          },
+          {
+            "icon": "lucide:pencil",
+            "title": "Updates",
+            "text": "Content untouched for years looks like a closed business.",
+            "severity": "medium"
+          }
+        ]
+      },
+      journey: {
+        "title": "From design to a site on your domain",
+        "lead": "Three phases. You approve the design before I write the code."
+      },
+      process: {
+        "title": "How it starts",
+        "lead": "You know which pages are included and how the site will look before you approve."
+      },
+      triggers: {
+        "title": "If one of these sounds familiar, it is time for a new site",
+        "items": [
+          "I explain the same thing to every customer on WhatsApp.",
+          "My work only shows up on Instagram.",
+          "My site takes forever to open on a phone.",
+          "The person who built my site vanished, and the domain is in their name.",
+          "I want to sell online without relying on messages."
+        ]
+      },
+      builtWith: {
+        "label": "Built with",
+        "tools": [
+          "astro",
+          "nextjs",
+          "tailwind",
+          "cloudflare",
+          "search-console"
+        ]
+      },
+      pageAnatomy: {
+        "title": "Anatomy of a page that brings customers",
+        "lead": "Four parts, each with its own job for your business.",
+        "callouts": [
+          {
+            "title": "First screen",
+            "text": "Says what you offer and who it is for, with a visible contact button."
+          },
+          {
+            "title": "Services or products",
+            "text": "Shows what you offer, with photos, descriptions and prices when they make sense."
+          },
+          {
+            "title": "Proof",
+            "text": "Testimonials, past work and clients that build trust with people who don’t know you yet."
+          },
+          {
+            "title": "Direct contact",
+            "text": "WhatsApp, a form and an address, with no hunting required."
+          }
+        ]
+      },
       hero: {
         title: "A site that explains your work and helps customers reach you.",
         lead: "You approve the design before coding. The site is fast on mobile, built to be found by Google and AI agents, and gives customers a direct way to contact you.",
@@ -949,8 +1481,8 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
           text: "We list the materials and accounts the project needs."
         },
         {
-          title: "Schedule and price",
-          text: "The proposal sets out the schedule and price."
+          title: "Scope and stages",
+          text: "The proposal sets out the project scope and stages."
         }
       ],
       workflow: [
@@ -971,7 +1503,7 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
             "Pages and project scope",
             "Content and accounts needed"
           ],
-          summary: "The proposal sets out the price and schedule for the agreed scope."
+          summary: "The proposal sets out the scope and stages for the project."
         },
         {
           title: "Design approval",
@@ -1084,15 +1616,14 @@ export const SALES_SERVICES_EN: readonly SalesService[] = z.array(serviceSchema)
           answer: "You approve it before I start coding."
         },
         {
-          question: "What does it cost and how long does it take?",
-          answer: "The proposal states a fixed price and schedule after our first conversation."
+          question: "How does the project start?",
+          answer: "The first conversation defines the scope and next steps for the site or store."
         },
         {
           question: "Can I use my own domain?",
           answer: "Yes. I launch the site on your domain."
         }
       ],
-      testimonial: "atelie-eh-pique"
     },
   },
 ]);

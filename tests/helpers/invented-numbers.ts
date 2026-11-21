@@ -1,4 +1,3 @@
-import { approvedOfferTexts } from '../../src/lib/sales/approved-offer-texts';
 import { PAYMENT_ANSWER, paymentAnswer } from '../../src/lib/sales/payment';
 
 /** Figures the Stitch screens invented and the sales pages must never show (RISK-004). */
@@ -26,7 +25,7 @@ export const visibleText = (html: string): string =>
  * Real figures Fernando gave, allowed only as these exact texts: a percentage
  * anywhere else on the page still fails (payment terms, 2026-10-21).
  */
-const APPROVED_TEXTS: readonly string[] = [PAYMENT_ANSWER, paymentAnswer('en'), ...approvedOfferTexts()];
+const APPROVED_TEXTS: readonly string[] = [PAYMENT_ANSWER, paymentAnswer('en')];
 
 export const inventedNumbersIn = (text: string): string[] => {
   const checked = APPROVED_TEXTS.reduce((rest, approved) => rest.replaceAll(approved, ' '), text);

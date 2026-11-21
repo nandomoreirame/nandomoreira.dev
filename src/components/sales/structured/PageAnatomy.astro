@@ -1,0 +1,65 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Callout { title: string; text: string }
+interface Props { title: string; lead: string; callouts: readonly Callout[]; /** Section background, set by the page so surfaces alternate. */ surface: boolean }
+
+/**
+ * A page mock with numbered pins and the legend beside it. The mock is
+ * decorative; the legend carries the same information as text.
+ */
+const { title, lead, callouts, surface } = Astro.props;
+const card = surface ? 'bg-background' : 'bg-surface';
+const pin = 'absolute -left-sm grid size-7 place-items-center rounded-full bg-primary font-mono text-micro font-semibold text-primary-foreground shadow-window';
+---
+
+<section aria-labelledby="page-anatomy" class:list={['border-t border-border', surface && 'bg-surface']}>
+  <div class="mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl">
+    <div class="flex flex-col gap-md">
+      <h2 id="page-anatomy" class="max-w-narrow font-serif text-h1 text-pretty text-foreground">{title}</h2>
+      <p class="max-w-measure text-body text-muted-foreground">{lead}</p>
+    </div>
+    <div class="grid items-center gap-xl lg:grid-cols-2">
+      <div aria-hidden="true" class="rounded-md border border-border bg-surface-elevated shadow-window">
+        <div class="flex items-center gap-xs border-b border-border px-md py-sm">
+          <span class="size-2 rounded-full bg-border-strong"></span><span class="size-2 rounded-full bg-border-strong"></span><span class="size-2 rounded-full bg-border-strong"></span>
+        </div>
+        <div class="flex flex-col gap-md p-lg">
+          <div class="relative flex flex-col gap-sm rounded-sm border border-dashed border-primary p-md">
+            <span data-pin="1" class:list={[pin, 'top-md']}>1</span>
+            <span class="ml-md h-3 w-2/3 rounded-sm bg-border-strong"></span>
+            <span class="ml-md h-2 w-1/2 rounded-sm bg-border"></span>
+            <span class="ml-md mt-xs h-5 w-1/4 rounded-sm bg-primary"></span>
+          </div>
+          <div class="relative grid grid-cols-3 gap-sm rounded-sm border border-dashed border-border-strong p-md">
+            <span data-pin="2" class:list={[pin, 'top-md']}>2</span>
+            {[0, 1, 2].map(() => <span class="grid aspect-video place-items-center rounded-sm bg-border"><Icon name="lucide:image" class="size-4 text-border-strong" /></span>)}
+          </div>
+          <div class="relative flex items-center gap-sm rounded-sm border border-dashed border-border-strong p-md">
+            <span data-pin="3" class:list={[pin, 'top-md']}>3</span>
+            <Icon name="lucide:quote" class="ml-md size-4 shrink-0 text-primary" />
+            <span class="h-2 flex-1 rounded-sm bg-border"></span>
+            <span class="size-6 shrink-0 rounded-full bg-border-strong"></span>
+          </div>
+          <div class="relative flex items-center gap-sm rounded-sm border border-dashed border-border-strong p-md">
+            <span data-pin="4" class:list={[pin, 'top-md']}>4</span>
+            <Icon name="lucide:message-circle" class="ml-md size-4 shrink-0 text-primary" />
+            <span class="h-5 flex-1 rounded-sm border border-border-strong"></span>
+            <span class="h-5 w-1/5 rounded-sm bg-primary"></span>
+          </div>
+        </div>
+      </div>
+      <ol class="flex flex-col gap-md">
+        {callouts.map((callout, index) => (
+          <li data-callout={index + 1} class="flex gap-md">
+            <span aria-hidden="true" class="grid size-8 shrink-0 place-items-center rounded-full border border-primary font-mono text-small text-primary">{index + 1}</span>
+            <div class="flex flex-col gap-xs">
+              <h3 class="text-h3 font-semibold text-foreground">{callout.title}</h3>
+              <p class="text-body text-muted-foreground">{callout.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

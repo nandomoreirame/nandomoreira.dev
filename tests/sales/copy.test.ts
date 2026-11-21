@@ -173,11 +173,8 @@ describe('services hub copy data', () => {
     expect(pt.hero.title).toBe('App, site ou automação? Veja o que eu posso fazer por você.');
     expect(pt.hero.lead).toContain('começo pelo diagnóstico');
     expect(pt.hero.title).not.toBe(en.hero.title);
-    expect(pt.featured.cta.toLowerCase()).not.toContain('orçamento');
-    expect(pt.services.quote.toLowerCase()).toContain('orçamento');
     expect(pt.method.steps.length).toBeGreaterThan(0);
     expect(en.hero.title).not.toMatch(/[áéíóúãõçÁÉÍÓÚÃÕÇ]/);
-    expect(en.featured.cta.toLowerCase()).not.toContain('orçamento');
   });
 });
 

@@ -12,12 +12,14 @@ interface Props {
   title: string;
   lead: string;
   pillars: readonly Pillar[];
+  /** Section background; off by default. */
+  surface?: boolean;
 }
 
-const { id, title, lead, pillars } = Astro.props;
+const { id, title, lead, pillars, surface = false } = Astro.props;
 ---
 
-<section aria-labelledby={id} class="border-t border-border">
+<section aria-labelledby={id} class:list={['border-t border-border', surface && 'bg-surface']}>
   <div class="mx-auto flex w-full max-w-page flex-col gap-lg px-lg py-2xl lg:py-3xl">
     <div class="flex flex-col gap-md">
       <h2 id={id} class="font-serif text-h1 text-foreground">{title}</h2>
@@ -26,7 +28,7 @@ const { id, title, lead, pillars } = Astro.props;
     <ul class="grid gap-lg md:grid-cols-3">
       {
         pillars.map(pillar => (
-          <li data-pillar class="flex flex-col gap-sm rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
+          <li data-pillar class:list={['flex flex-col gap-sm rounded-md border border-border p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong', surface ? 'bg-background' : 'bg-surface']}>
             <Icon name={pillar.icon} class="size-6 text-primary" aria-hidden="true" />
             <h3 class="text-h3 font-semibold text-foreground">{pillar.title}</h3>
             <p class="text-body text-muted-foreground">{pillar.text}</p>

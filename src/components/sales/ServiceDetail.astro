@@ -2,12 +2,12 @@
 import { serviceClosingCtaPage } from '../../lib/catalog/closing-cta';
 import { AI_APP_AUDIT_SERVICE } from '../../lib/audit/offer';
 import type { Locale } from '../../lib/i18n/locale';
+import { terminalPath } from '../../lib/layout/terminal-path';
 import { servicesFor, type SalesService, type ServiceDetail } from '../../lib/sales/catalog';
 import { salesCopy } from '../../lib/sales/copy';
 import { proofCardsFor } from '../../lib/sales/proof-cards';
 import ProofStack from './ProofStack.astro';
-import Testimonials from './Testimonials.astro';
-import HeroArt from './HeroArt.astro';
+import ServiceHeroArt from './ServiceHeroArt.astro';
 import IllustrativeSample from './IllustrativeSample.astro';
 import ProcessColumns from './ProcessColumns.astro';
 import StageStepper from './StageStepper.astro';
@@ -17,6 +17,20 @@ import Button from '../ui/Button.astro';
 import FaqList from './FaqList.astro';
 import ClosingCta from '../catalog/ClosingCta.astro';
 import { Icon } from 'astro-icon/components';
+import BuiltWith from './structured/BuiltWith.astro';
+import JourneyTabs from './structured/JourneyTabs.astro';
+import ProcessSteps from './structured/ProcessSteps.astro';
+import Readiness from './structured/Readiness.astro';
+import ReportMock from './structured/ReportMock.astro';
+import RiskGrid from './structured/RiskGrid.astro';
+import Architecture from './structured/Architecture.astro';
+import Autonomy from './structured/Autonomy.astro';
+import PageAnatomy from './structured/PageAnatomy.astro';
+import Pipeline from './structured/Pipeline.astro';
+import ToolChip from './structured/ToolChip.astro';
+import Triggers from './structured/Triggers.astro';
+import { AGENT_TOOLS } from '../../lib/sales/tools';
+import { fillGrid } from '../../lib/layout/fill-grid';
 
 interface Props {
   locale: Locale;
@@ -27,10 +41,34 @@ const { locale, service } = Astro.props;
 const { detail } = service;
 const { detail: labels, hub } = salesCopy(locale);
 const proofs = detail.proofs ? await proofCardsFor(detail.proofs, locale) : [];
-const otherServices = proofs.length > 0
-  ? servicesFor(locale).filter(candidate => candidate.slug !== service.slug && candidate.href)
-  : [];
+const otherServices = servicesFor(locale).filter(candidate => candidate.slug !== service.slug && candidate.href);
 const isAudit = service.service === AI_APP_AUDIT_SERVICE;
+// AVEX model (2026-11-21): a detail with risks gets the structured blocks.
+const structured = Boolean(detail.risks);
+const blocks = labels.structured;
+const exclusive = detail.architecture ?? detail.pipeline ?? detail.autonomy ?? detail.pageAnatomy;
+// Structured pages alternate section surfaces strictly from the hero down
+// (the slim tool strip does not count); the previous layout keeps its fixed
+// surfaces.
+const sequence = [
+  detail.readiness && 'readiness',
+  detail.risks && 'risks',
+  exclusive && 'exclusive',
+  detail.stages && 'journey',
+  detail.workflow && 'process',
+  detail.deliverables && 'receives',
+  detail.potential && 'potential',
+  detail.excluded && 'excluded',
+  proofs.length > 0 && 'proofs',
+  'about',
+  detail.triggers && 'triggers',
+  'faq',
+  'other',
+].filter(Boolean);
+const surface = (id: string, fallback: boolean) => (structured ? sequence.indexOf(id) % 2 === 0 : fallback);
+const cardOn = (onSurface: boolean) => (onSurface ? 'bg-background' : 'bg-surface');
+const excludedSpans = fillGrid(detail.excluded?.length ?? 0, { md: 3 });
+const otherSpans = fillGrid(otherServices.length, { sm: 2, lg: 4 });
 const container = 'mx-auto flex w-full max-w-page flex-col gap-lg px-lg py-2xl lg:py-3xl';
 const groups = [
   { id: 'symptoms', heading: labels.fit, items: detail.fit, surface: true },
@@ -42,23 +80,31 @@ const groups = [
   <section aria-labelledby="detail-title">
     <div class="mx-auto grid w-full max-w-page items-center gap-xl px-lg py-2xl lg:grid-cols-2 lg:py-3xl">
       <div class="flex flex-col gap-lg">
-        <h1 id="detail-title" class="max-w-narrow font-serif text-display text-pretty text-foreground">{detail.hero.title}</h1>
+        <header>
+          {service.href && <p data-page-path class="font-mono text-small text-muted-foreground">{terminalPath(service.href)}</p>}
+          <h1 id="detail-title" class="mt-sm max-w-narrow font-serif text-display text-pretty text-foreground">{detail.hero.title}</h1>
+        </header>
         <p class="max-w-measure text-lead text-muted-foreground">{detail.hero.lead}</p>
-        {detail.offerFacts && <dl class="grid gap-md border-y border-border py-lg md:grid-cols-3">
-          {detail.offerFacts.map(({ label, value }) => (
-            <div>
-              <dt class="font-semibold text-foreground">{label}</dt>
-              <dd class="mt-xs text-body text-muted-foreground">{value}</dd>
-            </div>
-          ))}
-        </dl>}
         <div><Button arrow command="show-modal" commandfor="quote-dialog" quoteService={service.service}>{detail.hero.cta}</Button></div>
       </div>
-      <HeroArt {locale} />
+      <ServiceHeroArt {locale} service={service.service} />
     </div>
   </section>
 
-  {groups.map(({ id, heading, items, surface }) => (
+  {structured && detail.builtWith && <BuiltWith label={detail.builtWith.label} tools={detail.builtWith.tools} />}
+
+  {structured && detail.readiness && (
+    <Readiness title={detail.readiness.title} lead={detail.readiness.lead} prototype={detail.readiness.prototype} production={detail.readiness.production} surface={surface('readiness', false)} />
+  )}
+
+  {detail.risks && <RiskGrid title={detail.risks.title} lead={detail.risks.lead} risks={detail.risks.items} severity={blocks.severity} surface={surface('risks', false)} />}
+
+  {structured && detail.architecture && <Architecture {...detail.architecture} surface={surface('exclusive', false)} />}
+  {structured && detail.pipeline && <Pipeline {...detail.pipeline} surface={surface('exclusive', false)} />}
+  {structured && detail.autonomy && <Autonomy {...detail.autonomy} surface={surface('exclusive', false)} />}
+  {structured && detail.pageAnatomy && <PageAnatomy {...detail.pageAnatomy} surface={surface('exclusive', false)} />}
+
+  {!structured && groups.map(({ id, heading, items, surface }) => (
     <section aria-labelledby={id} class:list={['border-t border-border', surface && 'bg-surface']}>
       <div class={container}>
         <h2 id={id} class="font-serif text-h1 text-foreground">{heading}</h2>
@@ -74,22 +120,41 @@ const groups = [
     </section>
   ))}
 
-  {detail.workflow && <section aria-labelledby="audit-process" class="border-t border-border bg-surface">
+  {!structured && detail.workflow && <section aria-labelledby="audit-process" class="border-t border-border bg-surface">
     <div class={container}>
       <h2 id="audit-process" class="font-serif text-h1 text-foreground">{labels.workflow}</h2>
       <ProcessColumns steps={detail.workflow} stageLabel={labels.stageLabel} />
     </div>
   </section>}
 
-  {detail.stages && <section aria-labelledby="audit-stages" class="border-t border-border">
+  {structured && detail.stages && (
+    <JourneyTabs
+      title={detail.journey?.title ?? labels.stages}
+      lead={detail.journey?.lead ?? ''}
+      legend={blocks.journey.legend}
+      deliverablesLabel={blocks.journey.deliverables}
+      stageLabel={labels.stageLabel}
+      stages={detail.stages}
+      surface={surface('journey', false)}
+    />
+  )}
+
+  {!structured && detail.stages && <section aria-labelledby="audit-stages" class="border-t border-border">
     <div class={container}>
       <h2 id="audit-stages" class="font-serif text-h1 text-foreground">{labels.stages}</h2>
       <StageStepper stages={detail.stages} stageLabel={labels.stageLabel} idPrefix="audit-stage" />
     </div>
   </section>}
 
+  {structured && detail.workflow && (
+    <ProcessSteps title={detail.process?.title ?? labels.workflow} lead={detail.process?.lead ?? ''} steps={detail.workflow} surface={surface('process', false)} />
+  )}
+
   {detail.deliverables && (
-    <DeliverablesList id="audit-receives" title={labels.receives} items={detail.deliverables}>
+    <DeliverablesList id="audit-receives" title={labels.receives} items={detail.deliverables} split={structured && isAudit} surface={surface('receives', true)}>
+      {structured && isAudit && detail.risks && (
+        <ReportMock slot="aside" labels={blocks.report} areas={detail.risks.items.slice(0, 6)} severity={blocks.severity} />
+      )}
       {isAudit && <IllustrativeSample {locale} />}
     </DeliverablesList>
   )}
@@ -100,15 +165,16 @@ const groups = [
       title={labels.potential.title}
       lead={detail.labels?.potentialLead ?? labels.potential.lead}
       pillars={detail.potential}
+      surface={surface('potential', false)}
     />
   )}
 
-  {detail.excluded && <section aria-labelledby="audit-excluded" class="border-t border-border bg-surface">
+  {detail.excluded && <section aria-labelledby="audit-excluded" class:list={['border-t border-border', surface('excluded', true) && 'bg-surface']}>
     <div class={container}>
       <h2 id="audit-excluded" class="font-serif text-h1 text-foreground">{detail.labels?.excluded ?? labels.excluded}</h2>
       <ul class="grid gap-lg md:grid-cols-3">
-        {detail.excluded.map(item => (
-          <li data-excluded-item class="flex flex-col gap-sm rounded-md border border-border bg-background p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
+        {detail.excluded.map((item, index) => (
+          <li data-excluded-item class:list={['flex flex-col gap-sm rounded-md border border-border p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong', cardOn(surface('excluded', true)), excludedSpans[index]]}>
             <div class="flex items-center justify-between gap-sm">
               <Icon name={item.icon} class="size-6 text-muted-foreground" aria-hidden="true" />
               <span class="inline-flex items-center gap-xs rounded-full border border-border px-sm py-xs font-mono text-micro uppercase tracking-eyebrow text-muted-foreground">
@@ -123,21 +189,10 @@ const groups = [
     </div>
   </section>}
 
-  {proofs.length > 0 && <section aria-labelledby="detail-proofs" class="border-t border-border">
+  {proofs.length > 0 && <section aria-labelledby="detail-proofs" class:list={['border-t border-border', surface('proofs', false) && 'bg-surface']}>
     <div class={container}>
       <h2 id="detail-proofs" class="font-serif text-h1 text-foreground">{labels.proofs}</h2>
       <ProofStack {proofs} {locale} linkLabel={hub.proofs.viewCase} confidentialLabel={hub.proofs.confidentialLabel} />
-      {detail.testimonial && <Testimonials {locale} slug={detail.testimonial} />}
-      {otherServices.length > 0 && (
-        <nav aria-labelledby="other-services-title" class="flex flex-col gap-sm">
-          <h3 id="other-services-title" class="text-h3 font-semibold text-foreground">{labels.otherServices}</h3>
-          <ul class="flex flex-wrap gap-sm">
-            {otherServices.map(other => (
-              <li><Button href={other.href} variant="secondary">{other.title}</Button></li>
-            ))}
-          </ul>
-        </nav>
-      )}
     </div>
   </section>}
 
@@ -145,12 +200,18 @@ const groups = [
     <div class={container}><IllustrativeSample {locale} /></div>
   </section>}
 
-  <section aria-labelledby="audit-about" class:list={['border-t border-border', proofs.length > 0 && 'bg-surface']}>
+  <section aria-labelledby="audit-about" class:list={['border-t border-border', surface('about', proofs.length > 0) && 'bg-surface']}>
     <div class={container}>
       <div class="grid items-start gap-xl md:grid-cols-[minmax(0,1fr)_16rem] lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div class="flex max-w-measure flex-col gap-md">
           <h2 id="audit-about" class="font-serif text-h1 text-foreground">{labels.about}</h2>
           {detail.underTheHood.map(text => <p class="text-body text-muted-foreground">{text}</p>)}
+          {structured && (
+            <div class="flex flex-col gap-sm">
+              <h3 class="font-mono text-small uppercase tracking-eyebrow text-muted-foreground">{blocks.tools}</h3>
+              <ul class="flex flex-wrap gap-sm">{AGENT_TOOLS.map(id => <ToolChip {id} />)}</ul>
+            </div>
+          )}
           <a class="w-fit text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href={labels.rpiHref}>{labels.rpiLink}</a>
         </div>
         <img data-about-photo src="/servicos/fernando.webp" alt={salesCopy(locale).about.photoAlt} width="480" height="480" loading="lazy" decoding="async" class="aspect-square w-48 rounded-md border border-primary object-cover object-top md:w-full" />
@@ -158,7 +219,27 @@ const groups = [
     </div>
   </section>
 
-  <FaqList {locale} id="audit-faq" items={detail.faq} title={labels.faq} eyebrow="" />
+  {structured && detail.triggers && <Triggers title={detail.triggers.title} phrases={detail.triggers.items} surface={surface('triggers', false)} />}
+
+  <FaqList {locale} id="audit-faq" items={detail.faq} title={labels.faq} eyebrow="" surface={surface('faq', false)} />
+
+  <section aria-labelledby="other-services" class:list={['border-t border-border', surface('other', true) && 'bg-surface']}>
+    <div class={container}>
+      <h2 id="other-services" class="font-serif text-h1 text-foreground">{labels.otherServices}</h2>
+      <ul class="grid gap-lg sm:grid-cols-2 lg:grid-cols-4">
+        {otherServices.map((other, index) => (
+          <li class={otherSpans[index] || undefined}>
+            <a data-other-service href={other.href} class:list={['group flex h-full flex-col gap-sm rounded-md border border-border p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary', cardOn(surface('other', true))]}>
+              <Icon name={other.icon} class="size-6 text-primary" aria-hidden="true" />
+              <h3 class="text-h3 font-semibold text-foreground">{other.title}</h3>
+              <p class="text-body text-muted-foreground">{other.summary}</p>
+              <Icon name="lucide:arrow-right" class="mt-auto size-5 text-primary transition-transform duration-(--duration-base) ease-out group-hover:translate-x-xs" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
   <div class="mx-auto w-full max-w-page px-lg">
     <ClosingCta page={serviceClosingCtaPage(service.service)} {locale} />

@@ -55,10 +55,10 @@ describe('stage stepper arrows', () => {
 const containerDiv = /^<section[^>]*>\s*<div class="[^"]*\bmx-auto\b[^"]*\bmax-w-page\b[^"]*\bpx-lg\b[^"]*\bpy-2xl\b[^"]*\blg:py-3xl\b/;
 const order = [
   'detail-title',
-  'symptoms',
-  'assessment',
-  'audit-process',
-  'audit-stages',
+  'readiness',
+  'risks',
+  'journey',
+  'process',
   'audit-receives',
   'audit-potential',
   'audit-excluded',

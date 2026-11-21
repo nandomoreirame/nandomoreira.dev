@@ -1,0 +1,41 @@
+---
+import { Icon } from 'astro-icon/components';
+
+type Tone = 'auto' | 'review' | 'blocked';
+interface Column { tone: Tone; title: string; items: readonly string[] }
+interface Props { title: string; lead: string; columns: readonly Column[]; /** Section background, set by the page so surfaces alternate. */ surface: boolean }
+
+/** Agent autonomy as three lanes, from what runs alone to what is blocked. */
+const { title, lead, columns, surface } = Astro.props;
+const card = surface ? 'bg-background' : 'bg-surface';
+const TONE: Record<Tone, { icon: string; text: string; border: string }> = {
+  auto: { icon: 'lucide:circle-check', text: 'text-success', border: 'border-t-success' },
+  review: { icon: 'lucide:eye', text: 'text-warning', border: 'border-t-warning' },
+  blocked: { icon: 'lucide:ban', text: 'text-destructive', border: 'border-t-destructive' },
+};
+---
+
+<section aria-labelledby="autonomy" class:list={['border-t border-border', surface && 'bg-surface']}>
+  <div class="mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl">
+    <div class="flex flex-col gap-md">
+      <h2 id="autonomy" class="max-w-narrow font-serif text-h1 text-pretty text-foreground">{title}</h2>
+      <p class="max-w-measure text-body text-muted-foreground">{lead}</p>
+    </div>
+    <div class="grid gap-md md:grid-cols-3">
+      {columns.map(column => (
+        <div data-autonomy={column.tone} class:list={['flex flex-col gap-md rounded-md border border-t-4 border-border  p-lg', card, TONE[column.tone].border]}>
+          <h3 class:list={['flex items-center gap-sm text-h3 font-semibold', TONE[column.tone].text]}>
+            <Icon name={TONE[column.tone].icon} class="size-5" aria-hidden="true" />{column.title}
+          </h3>
+          <ul class="flex flex-col gap-sm">
+            {column.items.map(item => (
+              <li class="flex items-start gap-sm rounded-sm border border-border p-sm font-mono text-small text-foreground">
+                <Icon name="lucide:terminal" class="mt-xs size-3 shrink-0 text-muted-foreground" aria-hidden="true" />{item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

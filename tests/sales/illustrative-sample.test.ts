@@ -26,7 +26,6 @@ describe('illustrative audit sample', () => {
       })
     ).text();
     expect(audit).toMatch(/data-sample-report/);
-    expect(hub).toMatch(/data-sample-report/);
     expect(audit).not.toMatch(/ilustrativo|illustrative/i);
     expect(hub).not.toMatch(/ilustrativo|illustrative/i);
   });
@@ -37,8 +36,9 @@ it('renders the labeled fictional report in development and staging', async () =
     const container = await AstroContainer.create();
     vi.stubEnv('DEV', true);
     vi.stubEnv('MODE', 'development');
-    const pt = await container.renderToString(Services, {
-      request: new Request('https://nandomoreira.dev/servicos'),
+    const pt = await container.renderToString(Detail, {
+      params: { slug: 'auditoria-apps-ia' },
+      request: new Request('https://nandomoreira.dev/servicos/auditoria-apps-ia'),
     });
     expect(pt).toContain('Relatório ilustrativo');
     vi.stubEnv('DEV', false);

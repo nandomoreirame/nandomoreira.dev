@@ -1,0 +1,49 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Column { title: string; items: readonly string[] }
+interface Props { title: string; lead: string; prototype: Column; production: Column; /** Section background, set by the page so surfaces alternate. */ surface: boolean }
+
+/** Prototype and production side by side, item against item. */
+const { title, lead, prototype, production, surface } = Astro.props;
+const card = surface ? 'bg-background' : 'bg-surface';
+---
+
+<section aria-labelledby="readiness" class:list={['border-t border-border', surface && 'bg-surface']}>
+  <div class="mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl">
+    <div class="flex flex-col gap-md">
+      <h2 id="readiness" class="max-w-narrow font-serif text-h1 text-pretty text-foreground">{title}</h2>
+      <p class="max-w-measure text-lead text-muted-foreground">{lead}</p>
+    </div>
+    <div class="flex flex-col items-stretch gap-lg md:flex-row">
+      <div class={`flex flex-1 flex-col gap-md rounded-md border border-border ${card} p-lg`}>
+        <h3 class="flex items-center gap-sm text-h3 font-semibold text-muted-foreground">
+          <Icon name="lucide:flask-conical" class="size-5" aria-hidden="true" />{prototype.title}
+        </h3>
+        <ul class="flex flex-col gap-sm">
+          {prototype.items.map(item => (
+            <li class="flex items-start gap-sm text-body text-muted-foreground">
+              <Icon name="lucide:circle-x" class="mt-xs size-4 shrink-0 text-destructive" aria-hidden="true" />{item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div aria-hidden="true" class="grid place-items-center text-primary">
+        <Icon name="lucide:arrow-down" class="size-6 md:hidden" />
+        <Icon name="lucide:arrow-right" class="hidden size-6 md:block" />
+      </div>
+      <div class={`flex flex-1 flex-col gap-md rounded-md border border-primary ${card} p-lg shadow-window`}>
+        <h3 class="flex items-center gap-sm text-h3 font-semibold text-foreground">
+          <Icon name="lucide:shield-check" class="size-5 text-primary" aria-hidden="true" />{production.title}
+        </h3>
+        <ul class="flex flex-col gap-sm">
+          {production.items.map(item => (
+            <li class="flex items-start gap-sm text-body text-foreground">
+              <Icon name="lucide:circle-check" class="mt-xs size-4 shrink-0 text-success" aria-hidden="true" />{item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

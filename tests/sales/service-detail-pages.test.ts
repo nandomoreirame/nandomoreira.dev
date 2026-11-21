@@ -9,6 +9,7 @@ import { inventedNumbersIn, visibleText } from '../helpers/invented-numbers';
 import { ptLeftovers } from '../helpers/pt-leftovers';
 import { renderAudit, renderDetail, section } from '../helpers/services-pages-render';
 import { serviceSchema } from '../../src/lib/sales/catalog-schema';
+import { serviceArtFor } from '../../src/lib/sales/service-art';
 
 describe('detail schema', () => {
   it('accepts labels and proofs without anatomy or addons', () => {
@@ -44,7 +45,6 @@ it('reads offer headings from detail labels', async () => {
     const labels = detailFor(slug, locale)?.detail.labels;
     expect(labels).toBeDefined();
     const html = await renderAudit(locale);
-    expect(section(html, 'assessment')).toContain(labels!.included);
     expect(section(html, 'audit-excluded')).toContain(labels!.excluded);
     expect(section(html, 'audit-potential')).toContain(labels!.potentialLead);
   }
@@ -82,6 +82,20 @@ it('shows the hero art on every detail page', async () => {
   }
 });
 
+it('keeps service prices off every published detail page', async () => {
+  const pages = [
+    ['auditoria-apps-ia', 'ai-app-audit'],
+    ...PAGES.map(([pt, en]) => [pt, en]),
+  ];
+
+  for (const [pt, en] of pages) {
+    for (const [slug, locale] of [[pt, 'pt-BR'], [en, 'en']] as const) {
+      const text = visibleText((await renderDetail(slug, locale)).html);
+      expect(text).not.toMatch(/R\$\s?\d|US\$\s?\d|\b\d[\d,.]*\s?(?:BRL|USD)\b/i);
+    }
+  }
+});
+
 it('gives each service its own closing card', () => {
   for (const service of ['web-product', 'automation', 'ai-governance', 'website'] as const) {
     for (const locale of ['pt-BR', 'en'] as const) {
@@ -111,8 +125,8 @@ describe.each(PAGES)('%s detail page', (pt, en, service) => {
 
   it('renders the detail sections in order', async () => {
     const order = [
-      'detail-title', 'symptoms', 'assessment', 'audit-process', 'audit-stages', 'audit-receives',
-      'audit-potential', 'audit-excluded', 'detail-proofs', 'audit-about', 'audit-faq-title',
+      'detail-title', 'readiness', 'risks', 'journey', 'process', 'audit-receives',
+      'audit-potential', 'audit-excluded', 'detail-proofs', 'audit-about', 'triggers', 'audit-faq-title',
     ];
     for (const [slug, locale] of variants) {
       const { html } = await renderDetail(slug, locale);
@@ -161,31 +175,32 @@ describe.each(PAGES)('%s detail page', (pt, en, service) => {
   });
 });
 
-it('shows the store testimonial only on the sites page', async () => {
-  for (const [index, locale] of [[0, 'pt-BR'], [1, 'en']] as const) {
-    for (const page of PAGES) {
-      const { html } = await renderDetail(page[index], locale);
-      if (page[2] === 'website') {
-        const proof = section(html, 'detail-proofs');
-        expect(proof.match(/data-testimonial=/g)).toHaveLength(1);
-        expect(proof).toContain('data-testimonial="atelie-eh-pique"');
-        expect(proof).toContain('Yara Santiago');
-        expect(proof).not.toContain('Edson Luiz');
-      } else {
-        expect(html).not.toContain('data-testimonial');
-      }
+it('keeps testimonials off every detail page', async () => {
+  for (const locale of ['pt-BR', 'en'] as const) {
+    for (const slug of detailSlugs(locale)) {
+      expect(detailFor(slug, locale)!.detail).not.toHaveProperty('testimonial');
+      const text = (await renderDetail(slug, locale)).html;
+      expect(text, slug).not.toContain('data-testimonial');
+      expect(text, slug).not.toContain('Yara Santiago');
     }
-    expect(await renderAudit(locale)).not.toContain('data-testimonial');
   }
-});
+}, 15000);
+
+const EXCLUSIVE_ID = {
+  'web-product': 'architecture',
+  automation: 'pipeline',
+  'ai-governance': 'autonomy',
+  website: 'page-anatomy',
+} as const;
 
 it('alternates surfaces on the new detail pages', async () => {
-  for (const [pt, en] of PAGES) {
+  for (const [pt, en, service] of PAGES) {
     for (const [slug, locale] of [[pt, 'pt-BR'], [en, 'en']] as const) {
       const { html } = await renderDetail(slug, locale);
       const ids = [
-        'detail-title', 'symptoms', 'assessment', 'audit-process', 'audit-stages', 'audit-receives',
-        'audit-potential', 'audit-excluded', 'detail-proofs', 'audit-about', 'audit-faq-title',
+        'detail-title', 'readiness', 'risks', EXCLUSIVE_ID[service as keyof typeof EXCLUSIVE_ID], 'journey', 'process',
+        'audit-receives', 'audit-potential', 'audit-excluded', 'detail-proofs', 'audit-about', 'triggers',
+        'audit-faq-title', 'other-services',
       ];
       const surfaces = ids.map(id => {
         const opening = section(html, id).split('>')[0]!;
@@ -197,19 +212,28 @@ it('alternates surfaces on the new detail pages', async () => {
   }
 }, 15000);
 
-it('links from the proof section to the other service details', async () => {
-  for (const [slug, locale] of [['sistemas-web', 'pt-BR'], ['web-systems', 'en']] as const) {
-    const { html } = await renderDetail(slug, locale);
-    const proof = section(html, 'detail-proofs');
-    const nav = proof.match(/<nav aria-labelledby="other-services-title"[\s\S]*?<\/nav>/)?.[0] ?? '';
-    expect(nav).toContain(locale === 'en' ? 'Other services' : 'Outros serviços');
-    for (const other of detailSlugs(locale)) {
-      const href = detailFor(other, locale)!.href;
-      if (other === slug) expect(nav).not.toContain(`href="${href}"`);
-      else expect(nav).toContain(`href="${href}"`);
+it('lists the other four services between the FAQ and the closing card', async () => {
+  for (const locale of ['pt-BR', 'en'] as const) {
+    for (const slug of detailSlugs(locale)) {
+      const { html } = await renderDetail(slug, locale);
+      const block = section(html, 'other-services');
+      expect(block, slug).toContain(locale === 'en' ? 'Other services' : 'Outros serviços');
+      expect(html.indexOf('id="audit-faq"')).toBeLessThan(html.indexOf('aria-labelledby="other-services"'));
+      const closing = closingCta(serviceClosingCtaPage(detailFor(slug, locale)!.service), locale).title;
+      expect(html.indexOf('aria-labelledby="other-services"')).toBeLessThan(html.lastIndexOf(closing));
+      expect(block.match(/data-other-service/g)).toHaveLength(4);
+      for (const other of detailSlugs(locale)) {
+        const { href, title } = detailFor(other, locale)!;
+        if (other === slug) expect(block).not.toContain(`href="${href}"`);
+        else {
+          expect(block).toContain(`href="${href}"`);
+          expect(block).toContain(title);
+        }
+      }
+      expect(section(html, 'detail-proofs')).not.toContain('other-services');
     }
   }
-});
+}, 15000);
 
 it('selects a closing card only for services with dedicated copy', () => {
   expect(serviceClosingCtaPage('ai-app-audit')).toBe('audit');
@@ -248,6 +272,72 @@ it('gives the closing quote card an accessible section name', async () => {
       const card = section(html, 'orcamento-heading');
       expect(card).toContain('id="orcamento-heading"');
       expect(card).toContain(closingCta(service, locale).title);
+    }
+  }
+}, 15000);
+
+/** The sorted set of composition parts a hero draws, its structural signature. */
+const artParts = (hero: string) =>
+  [...new Set([...hero.matchAll(/data-art-part="([a-z-]+)"/g)].map(match => match[1]))].sort().join(',');
+
+it('draws each service with the hub hero pattern: scenery behind a layered composition', async () => {
+  for (const locale of ['pt-BR', 'en'] as const) {
+    for (const slug of detailSlugs(locale)) {
+      const hero = section((await renderDetail(slug, locale)).html, 'detail-title');
+      const { service } = detailFor(slug, locale)!;
+      const art = serviceArtFor(service, locale);
+      expect(hero).toContain(`data-service-art="${service}"`);
+      expect(hero.indexOf('data-hero-scenery')).toBeGreaterThan(-1);
+      expect(hero.indexOf('data-hero-scenery')).toBeLessThan(hero.indexOf('data-hero-art'));
+      expect(hero).toMatch(/<svg[^>]*data-hero-scenery[^>]*aria-hidden="true"/);
+      for (const hook of ['data-float', 'data-pulse', 'data-packet', 'data-cursor']) {
+        expect(hero, hook).toContain(hook);
+      }
+      expect(hero.match(/data-motif/g)).toHaveLength(art.motifs.length);
+      const art_ = hero.slice(hero.indexOf('data-hero-art'));
+      expect(new Set([...art_.matchAll(/--depth:\s*(-?[\d.]+)/g)].map(match => match[1])).size).toBeGreaterThanOrEqual(3);
+      for (const label of art.labels) expect(visibleText(hero)).toContain(label);
+    }
+  }
+}, 15000);
+
+it('gives every service a composition with its own structure', async () => {
+  const signatures = new Map<string, string>();
+  for (const slug of detailSlugs('pt-BR')) {
+    const hero = section((await renderDetail(slug, 'pt-BR')).html, 'detail-title');
+    const signature = artParts(hero);
+    expect(signature.split(',').length, slug).toBeGreaterThanOrEqual(3);
+    signatures.set(slug, signature);
+  }
+  expect(new Set(signatures.values()).size).toBe(signatures.size);
+  const shared = [...signatures.values()].map(sig => new Set(sig.split(',')));
+  for (const [index, parts] of shared.entries()) {
+    for (const other of shared.slice(index + 1)) {
+      const common = [...parts].filter(part => other.has(part)).length;
+      expect(common / Math.min(parts.size, other.size)).toBeLessThan(0.5);
+    }
+  }
+}, 15000);
+
+it('shows no offer facts block in the detail hero', async () => {
+  for (const locale of ['pt-BR', 'en'] as const) {
+    for (const slug of detailSlugs(locale)) {
+      const { detail } = detailFor(slug, locale)!;
+      expect(detail).not.toHaveProperty('offerFacts');
+      const hero = section((await renderDetail(slug, locale)).html, 'detail-title');
+      expect(hero).not.toContain('<dl');
+      expect(visibleText(hero)).not.toMatch(/Prazo típico|Typical timeline/);
+    }
+  }
+}, 15000);
+
+it('shows the page path as a terminal prompt above the hero title', async () => {
+  for (const [locale, prefix] of [['pt-BR', '~/servicos/'], ['en', '~/services/']] as const) {
+    for (const slug of detailSlugs(locale)) {
+      const hero = section((await renderDetail(slug, locale)).html, 'detail-title');
+      const path = hero.match(/<p[^>]*data-page-path[^>]*>([^<]*)<\/p>/)?.[1];
+      expect(path, slug).toBe(`${prefix}${slug}`);
+      expect(hero.indexOf('data-page-path')).toBeLessThan(hero.indexOf('<h1'));
     }
   }
 }, 15000);

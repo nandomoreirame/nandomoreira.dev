@@ -1,0 +1,87 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Stage { title: string; text: string; icon?: string; deliverables?: readonly string[] }
+interface Props {
+  title: string;
+  lead: string;
+  legend: string;
+  deliverablesLabel: string;
+  stageLabel: string;
+  stages: readonly Stage[];
+  /** Section background, set by the page so surfaces alternate. */
+  surface: boolean;
+}
+
+/**
+ * The engagement phases as tabs with no script: native radios pick the phase
+ * (arrow keys move between them) and CSS shows the matching panel.
+ */
+const { title, lead, legend, deliverablesLabel, stageLabel, stages, surface } = Astro.props;
+const card = surface ? 'bg-background' : 'bg-surface';
+const number = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<section aria-labelledby="journey" class:list={['border-t border-border', surface && 'bg-surface']}>
+  <div class="mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl">
+    <div class="flex flex-col gap-md">
+      <h2 id="journey" class="max-w-narrow font-serif text-h1 text-pretty text-foreground">{title}</h2>
+      <p class="max-w-measure text-body text-muted-foreground">{lead}</p>
+    </div>
+    <div data-journey class="flex flex-col gap-md">
+      <fieldset class="grid gap-sm md:grid-cols-3">
+        <legend class="sr-only">{legend}</legend>
+        {stages.map((stage, index) => (
+          <label class={`journey-tab flex min-h-11 cursor-pointer items-center gap-md rounded-md border border-border ${card} p-md transition-[border-color,background-color] duration-(--duration-base) ease-out hover:border-border-strong`}>
+            <input type="radio" name="journey-phase" value={index} checked={index === 0} class="sr-only" />
+            <span class="grid size-10 shrink-0 place-items-center rounded-md border border-border-strong text-primary">
+              {stage.icon && <Icon name={stage.icon} class="size-5" aria-hidden="true" />}
+            </span>
+            <span class="flex flex-col">
+              <span class="font-mono text-micro uppercase tracking-eyebrow text-muted-foreground">{stageLabel} {number(index)}</span>
+              <span class="text-h3 font-semibold text-foreground">{stage.title}</span>
+            </span>
+          </label>
+        ))}
+      </fieldset>
+      {stages.map((stage, index) => (
+        <div data-journey-panel={index} class={`journey-panel rounded-md border border-border ${card} p-lg`}>
+          <p class="text-lead text-foreground">{stage.text}</p>
+          {stage.deliverables && (
+            <>
+              <h3 class="mt-lg font-mono text-small uppercase tracking-eyebrow text-muted-foreground">{deliverablesLabel}</h3>
+              <ul class="mt-sm grid gap-sm md:grid-cols-2">
+                {stage.deliverables.map(item => (
+                  <li class="flex items-start gap-sm text-body text-foreground">
+                    <Icon name="lucide:check" class="mt-xs size-4 shrink-0 text-primary" aria-hidden="true" />{item}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .journey-panel { display: none; }
+
+  [data-journey]:has(input[value='0']:checked) [data-journey-panel='0'],
+  [data-journey]:has(input[value='1']:checked) [data-journey-panel='1'],
+  [data-journey]:has(input[value='2']:checked) [data-journey-panel='2'],
+  [data-journey]:has(input[value='3']:checked) [data-journey-panel='3'] {
+    display: block;
+  }
+
+  .journey-tab:has(input:checked) {
+    border-color: var(--color-primary);
+    background-color: var(--color-surface-elevated);
+  }
+
+  .journey-tab:has(input:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+</style>

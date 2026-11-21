@@ -1,0 +1,24 @@
+---
+import { Icon } from 'astro-icon/components';
+import { fillGrid } from '../../../lib/layout/fill-grid';
+
+interface Props { title: string; phrases: readonly string[]; /** Section background, set by the page so surfaces alternate. */ surface: boolean }
+
+const { title, phrases, surface } = Astro.props;
+const card = surface ? 'bg-background' : 'bg-surface';
+const spans = fillGrid(phrases.length, { sm: 2, lg: 3 });
+---
+
+<section aria-labelledby="triggers" class:list={['border-t border-border', surface && 'bg-surface']}>
+  <div class="mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl">
+    <h2 id="triggers" class="max-w-narrow font-serif text-h1 text-pretty text-foreground">{title}</h2>
+    <ul class="grid gap-md sm:grid-cols-2 lg:grid-cols-3">
+      {phrases.map((phrase, index) => (
+        <li data-trigger class={`flex flex-col gap-sm rounded-md border border-border ${card} ${spans[index]} p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong`}>
+          <Icon name="lucide:quote" class="size-5 text-primary" aria-hidden="true" />
+          <blockquote class="font-serif text-lead text-foreground">{phrase}</blockquote>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

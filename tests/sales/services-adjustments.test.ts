@@ -8,6 +8,16 @@ import { salesCopy } from '../../src/lib/sales/copy';
 import { inventedNumbersIn, visibleText } from '../helpers/invented-numbers';
 import { ptLeftovers } from '../helpers/pt-leftovers';
 import { count, renderAudit, renderHub, section } from '../helpers/services-pages-render';
+import ServiceDetail from '../../src/components/sales/ServiceDetail.astro';
+
+/** A detail without risks renders the previous layout, which these components still serve. */
+const renderFallback = async () => {
+  const web = detailFor('sistemas-web')!;
+  const { risks: _risks, ...detail } = web.detail;
+  return (await AstroContainer.create()).renderToString(ServiceDetail, {
+    props: { locale: 'pt-BR', service: { ...web, detail } },
+  });
+};
 
 const renderColumns = async () => {
   const { method } = salesCopy('pt-BR').hub;
@@ -60,11 +70,11 @@ describe('process columns', () => {
   });
 });
 
-describe('audit process section', () => {
-  it('renders the audit workflow as process columns', async () => {
-    const html = await renderAudit();
+describe('process columns on a detail page', () => {
+  it('renders the workflow as process columns', async () => {
+    const html = await renderFallback();
     const workflow = section(html, 'audit-process');
-    const steps = detailFor('auditoria-apps-ia')!.detail.workflow!;
+    const steps = detailFor('sistemas-web')!.detail.workflow!;
     expect(workflow).toContain('data-process-columns');
     expect(count(workflow, /data-process-step/g)).toBe(steps.length);
     for (const step of steps) {
@@ -78,9 +88,9 @@ describe('audit process section', () => {
 
 describe('stage stepper markup', () => {
   it('renders the stage stepper with an open first stage and linked panels', async () => {
-    const html = await renderAudit();
+    const html = await renderFallback();
     const root = section(html, 'audit-stages');
-    const stages = detailFor('auditoria-apps-ia')!.detail.stages!;
+    const stages = detailFor('sistemas-web')!.detail.stages!;
     expect(root).toContain('data-stage-stepper');
     const buttons = root.match(/<button[^>]*data-stage-button[^>]*>/g) ?? [];
     const panels = root.match(/<div[^>]*data-stage-panel[^>]*>/g) ?? [];
@@ -105,11 +115,11 @@ describe('stage stepper markup', () => {
   });
 });
 
-describe('audit deliverables section', () => {
+describe('deliverables section on a detail page', () => {
   it('renders the deliverables as a two-column list', async () => {
-    const html = await renderAudit();
+    const html = await renderFallback();
     const block = section(html, 'audit-receives');
-    const { detail } = detailFor('auditoria-apps-ia')!;
+    const { detail } = detailFor('sistemas-web')!;
     expect(block).toContain(salesCopy('pt-BR').detail.receives);
     const list = block.match(/<ul[^>]*data-deliverables[^>]*>[\s\S]*?<\/ul>/)?.[0] ?? '';
     expect(list).toContain('md:grid-cols-2');
@@ -139,7 +149,7 @@ describe('audit potential section', () => {
 describe('audit section order', () => {
   it('places the new audit sections in order and alternates surfaces', async () => {
     const html = await renderAudit();
-    const ids = ['audit-process', 'audit-stages', 'audit-receives', 'audit-potential', 'audit-excluded'];
+    const ids = ['journey', 'process', 'audit-receives', 'audit-potential', 'audit-excluded'];
     const positions = ids.map(id => html.indexOf(`aria-labelledby="${id}"`));
     expect(positions.every(position => position >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
@@ -211,8 +221,7 @@ describe('hub wiring', () => {
       const html = await renderHub(locale);
       const ids = [
         'hero-title',
-        'destaque-auditoria-title',
-        'servicos-title',
+          'servicos-title',
         'metodo-title',
         'provas-title',
         'depoimentos-title',
@@ -225,6 +234,9 @@ describe('hub wiring', () => {
       const method = section(html, 'metodo-title');
       const { hub } = salesCopy(locale);
       expect(count(method, /data-process-step/g)).toBe(hub.method.steps.length);
+      expect(method).not.toContain('data-process-columns');
+      expect(method).toMatch(/<ol[^>]*class="[^"]*md:grid-cols-2/);
+      for (const step of hub.method.steps) expect(method).toContain(step.title);
       expect(method).toContain(hub.method.link);
       expect(method).not.toContain('border-l border-primary pl-md');
       const proofs = section(html, 'provas-title');

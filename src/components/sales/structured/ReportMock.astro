@@ -1,0 +1,49 @@
+---
+import { Icon } from 'astro-icon/components';
+import { SEVERITY_BADGE, type Severity } from './severity';
+
+interface Props {
+  labels: { title: string; areas: string; findings: string };
+  areas: ReadonlyArray<{ title: string; severity: Severity }>;
+  severity: Record<Severity, string>;
+}
+
+/**
+ * Decorative: the shape of the report, not a real one. Area bars are shorter
+ * the worse the usual severity; findings are placeholder lines, no claims.
+ */
+const { labels, areas, severity } = Astro.props;
+const BAR: Record<Severity, string> = {
+  critical: 'w-1/4 bg-destructive',
+  high: 'w-1/2 bg-warning',
+  medium: 'w-3/4 bg-primary',
+};
+const FINDINGS: readonly Severity[] = ['critical', 'high', 'medium'];
+---
+
+<div data-report-mock aria-hidden="true" class="rounded-md border border-border bg-surface-elevated shadow-window">
+  <div class="flex items-center justify-between gap-sm border-b border-border px-lg py-md">
+    <span class="flex items-center gap-sm font-semibold text-foreground"><Icon name="lucide:file-text" class="size-5 text-primary" />{labels.title}</span>
+  </div>
+  <div class="flex flex-col gap-lg p-lg">
+    <div class="flex flex-col gap-sm">
+      <p class="font-mono text-micro uppercase tracking-eyebrow text-muted-foreground">{labels.areas}</p>
+      {areas.map(area => (
+        <div class="grid grid-cols-3 items-center gap-sm">
+          <span class="text-small text-foreground">{area.title}</span>
+          <span class="col-span-2 h-2 rounded-full bg-border"><span class:list={['block h-2 rounded-full', BAR[area.severity]]}></span></span>
+        </div>
+      ))}
+    </div>
+    <div class="flex flex-col gap-sm">
+      <p class="font-mono text-micro uppercase tracking-eyebrow text-muted-foreground">{labels.findings}</p>
+      {FINDINGS.map((level, index) => (
+        <div class="flex items-center gap-sm rounded-sm border border-border bg-background p-sm">
+          <span class:list={['shrink-0 rounded-full border px-sm font-mono text-micro uppercase', SEVERITY_BADGE[level]]}>{severity[level]}</span>
+          <span class:list={['h-1.5 rounded-sm bg-border-strong', ['w-2/3', 'w-1/2', 'w-3/5'][index]]}></span>
+          <span class="ml-auto h-1.5 w-1/6 rounded-sm bg-border font-mono"></span>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

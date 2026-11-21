@@ -29,6 +29,66 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
         excluded: 'O que o diagnóstico não inclui',
         potentialLead: 'O diagnóstico existe para você decidir com informação, antes de contratar qualquer correção.',
       },
+      readiness: {
+        title: 'Funcionar é diferente de estar pronto para produção',
+        lead: 'Um protótipo prova a ideia. Um app em produção precisa aguentar usuários, dados reais e mudanças.',
+        prototype: {
+          title: 'Protótipo feito com IA',
+          items: [
+            'Funciona no caminho principal',
+            'O login confere a tela, não o servidor',
+            'Chaves e senhas dentro do código',
+            'Nenhum teste nos fluxos que importam',
+            'Publicação manual, sem volta',
+            'Erros que ninguém vê',
+          ],
+        },
+        production: {
+          title: 'App pronto para produção',
+          items: [
+            'Funciona também quando algo dá errado',
+            'Permissões conferidas no servidor e no banco',
+            'Segredos fora do código, com acesso restrito',
+            'Testes nos fluxos que geram receita',
+            'Publicação repetível, com volta à versão anterior',
+            'Registros de erro e alertas',
+          ],
+        },
+      },
+      risks: {
+        title: 'Alguns problemas só aparecem quando o app tem usuários de verdade',
+        lead: 'É isso que eu procuro no diagnóstico, área por área. A gravidade é a que costumo encontrar em apps feitos com IA.',
+        items: [
+          { icon: 'lucide:shield-alert', title: 'Segurança', text: 'Login que não protege o servidor e dados de uma conta visíveis para outra.', severity: 'critical' },
+          { icon: 'lucide:key-round', title: 'Chaves e segredos', text: 'Chaves de API e senhas no código ou expostas no navegador.', severity: 'critical' },
+          { icon: 'lucide:database', title: 'Dados', text: 'Banco sem regras de acesso, sem cópia de segurança ou sem forma de recuperar.', severity: 'critical' },
+          { icon: 'lucide:credit-card', title: 'Pagamentos', text: 'Cobranças que não batem com o pedido e confirmações que se perdem.', severity: 'high' },
+          { icon: 'lucide:rocket', title: 'Publicação', text: 'Só uma pessoa sabe publicar, e ninguém testou voltar uma versão.', severity: 'high' },
+          { icon: 'lucide:flask-conical', title: 'Testes', text: 'Fluxos essenciais sem teste, e cada ajuste quebra outra tela.', severity: 'medium' },
+          { icon: 'lucide:server', title: 'Infraestrutura', text: 'Hospedagem e configuração montadas às pressas, com custos que crescem sem aviso.', severity: 'medium' },
+          { icon: 'lucide:activity', title: 'Monitoramento', text: 'Os erros acontecem e ninguém fica sabendo até o cliente reclamar.', severity: 'medium' },
+        ],
+      },
+      triggers: {
+        title: 'Se uma dessas frases soa familiar, é hora de um diagnóstico',
+        items: [
+          'O app funciona, mas tenho medo de mexer.',
+          'Cada ajuste que peço para a IA quebra outra coisa.',
+          'Não sei se um cliente consegue ver os dados de outro.',
+          'As chaves da API estão no código e não sei se isso é um problema.',
+          'Só eu sei publicar, e nunca testei voltar uma versão.',
+          'Vou mostrar para clientes e preciso ter certeza de que aguenta.',
+        ],
+      },
+      builtWith: { label: 'Para apps feitos em', tools: ['lovable', 'bolt', 'v0', 'replit', 'cursor', 'claude-code'] },
+      journey: {
+        title: 'A jornada completa, do diagnóstico ao app acompanhado',
+        lead: 'Três fases. No fim de cada uma, você decide se segue para a próxima.',
+      },
+      process: {
+        title: 'Como começa',
+        lead: 'Você sabe o que será analisado antes de liberar qualquer acesso.',
+      },
       hero: {
         title: 'O app funciona. Isso ainda não diz se ele está seguro.',
         lead: 'Eu reviso login, dados, chaves, pagamentos e publicação. Você recebe um diagnóstico escrito, uma conversa de apresentação e uma proposta de correção, se quiser seguir.',
@@ -114,7 +174,7 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
         {
           question: 'Preciso saber explicar o problema tecnicamente?',
           answer:
-            'Conte o que deveria acontecer, o que acontece hoje e quem é afetado. Diga em qual plataforma o app foi criado, se souber. Na primeira conversa, alinhamos o escopo e o valor do diagnóstico.',
+            'Conte o que deveria acontecer, o que acontece hoje e quem é afetado. Diga em qual plataforma o app foi criado, se souber. Na primeira conversa, alinhamos o escopo do diagnóstico.',
         },
         {
           question: 'Meu app precisa ser refeito?',
@@ -127,29 +187,9 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
             'Pelo formulário, envie apenas uma descrição do problema. Depois combinamos acesso somente de leitura, por convite ou canal seguro. Revogamos o acesso no fim.',
         },
         {
-          question: 'O diagnóstico já inclui a correção?',
+          question: 'O que acontece depois do diagnóstico?',
           answer:
-            'O diagnóstico é um trabalho pago com escopo próprio. Depois de receber o relatório, você decide quais correções quer contratar.',
-        },
-        {
-          question: 'Posso aproveitar o valor na correção?',
-          answer:
-            'O valor pago vira crédito na primeira fatura se a correção começar em até 60 dias da entrega do relatório. O crédito fica limitado ao valor da fatura e não é reembolso.',
-        },
-      ],
-      offerFacts: [
-        {
-          label: 'A partir de',
-          value: 'R$ 5.900, com o valor exato fechado na primeira conversa, antes de qualquer acesso.',
-        },
-        {
-          label: 'Prazo típico',
-          value: 'Em geral 5 dias úteis após o pagamento e o acesso de leitura, para um app com um repositório.',
-        },
-        {
-          label: 'Crédito na correção',
-          value:
-            '100% do valor pago vira crédito na primeira fatura de correção se o trabalho começar em até 60 dias da entrega do relatório.',
+            'Você recebe o relatório e decide quais correções quer seguir. O diagnóstico não altera o código do app.',
         },
       ],
       workflow: [
@@ -157,7 +197,7 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
           title: 'Primeira conversa',
           text: 'Uma conversa curta para eu entender o app e dizer se o diagnóstico cabe.',
           icon: 'lucide:message-circle',
-          points: ['30 minutos, sem custo.', 'Eu digo se cabe, o porte e o valor.', 'Escopo e prazo por escrito.'],
+          points: ['30 minutos, sem custo.', 'Eu digo se o diagnóstico cabe.', 'Escopo e prazo por escrito.'],
           summary: 'Você sabe o que entra antes de pagar.',
         },
         {
@@ -166,7 +206,7 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
           icon: 'lucide:file-text',
           points: [
             'Proposta com prazo e entregáveis.',
-            'Pagamento integral do diagnóstico antes do acesso.',
+            'O trabalho começa depois do aceite da proposta.',
             'Acordo de confidencialidade, se você pedir.',
           ],
           summary: 'Nada começa antes do seu aceite.',
@@ -236,7 +276,6 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
             'Publicação combinada com você',
             'Volta à versão anterior preparada',
             'Evidências do que mudou',
-            'Crédito do diagnóstico, se a correção começar em até 60 dias',
           ],
         },
         {
@@ -260,7 +299,6 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
         'Conversa de apresentação de 45 a 60 minutos.',
         'Proposta separada de correção.',
         'Relatório que é seu, para levar a quem você quiser.',
-        'Crédito do diagnóstico na correção, em até 60 dias.',
       ],
       potential: [
         {
@@ -270,13 +308,13 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
         },
         {
           icon: 'lucide:receipt-text',
-          title: 'Preço e prazo antes do acesso',
-          text: 'Valor e prazo vêm por escrito antes de qualquer acesso ao código.',
+          title: 'Escopo antes do acesso',
+          text: 'O que será analisado fica combinado antes de qualquer acesso ao código.',
         },
         {
-          icon: 'lucide:badge-check',
-          title: 'Crédito na correção',
-          text: 'O valor do diagnóstico abate a correção, se ela começar em até 60 dias.',
+          icon: 'lucide:file-text',
+          title: 'Relatório para decidir',
+          text: 'Você recebe evidências e prioridades para escolher os próximos passos.',
         },
       ],
     },
@@ -299,6 +337,134 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
     href: '/servicos/sistemas-web',
     // Draft copy, pending Lex review (D-01)
     detail: {
+      readiness: {
+        "title": "Um protótipo não é um sistema",
+        "lead": "O que impressiona na demonstração precisa aguentar o dia a dia, com várias pessoas e dados de verdade.",
+        "prototype": {
+          "title": "Demonstração ou planilha",
+          "items": [
+            "Uma pessoa usa por vez",
+            "Todo mundo vê tudo",
+            "Dados soltos em planilhas e arquivos",
+            "Mudanças feitas direto em produção",
+            "Ninguém sabe o que quebrou nem quando"
+          ]
+        },
+        "production": {
+          "title": "Sistema feito para durar",
+          "items": [
+            "Várias pessoas ao mesmo tempo, cada uma com seu acesso",
+            "Permissões por perfil, conferidas no servidor",
+            "Banco de dados com regras e cópias de segurança",
+            "Ambiente de teste antes de publicar",
+            "Registros de erro e histórico do que mudou"
+          ]
+        }
+      },
+      risks: {
+        "title": "O que costuma travar um sistema que cresceu sem desenho",
+        "lead": "É isso que eu resolvo no desenho, antes de escrever a primeira tela.",
+        "items": [
+          {
+            "icon": "lucide:users",
+            "title": "Acesso e permissões",
+            "text": "Cada pessoa precisa ver só o que pode acessar, e isso tem que valer no servidor.",
+            "severity": "critical"
+          },
+          {
+            "icon": "lucide:database",
+            "title": "Modelo de dados",
+            "text": "Tabelas improvisadas que duplicam informação e travam relatórios.",
+            "severity": "critical"
+          },
+          {
+            "icon": "lucide:lock-keyhole",
+            "title": "Login e contas",
+            "text": "Cadastro, recuperação de senha e convites que precisam funcionar sempre.",
+            "severity": "high"
+          },
+          {
+            "icon": "lucide:plug",
+            "title": "Integrações",
+            "text": "Pagamentos, e-mail e outras ferramentas que precisam conversar sem perder dados.",
+            "severity": "high"
+          },
+          {
+            "icon": "lucide:flask-conical",
+            "title": "Testes",
+            "text": "Sem testes, cada nova tela arrisca quebrar as que já existem.",
+            "severity": "medium"
+          },
+          {
+            "icon": "lucide:file-text",
+            "title": "Documentação",
+            "text": "Quem chegar depois precisa entender o sistema sem depender de mim.",
+            "severity": "medium"
+          }
+        ]
+      },
+      journey: {
+        "title": "Do desenho ao sistema no ar",
+        "lead": "Três fases. Você aprova o desenho antes de qualquer linha de código."
+      },
+      process: {
+        "title": "Como começa",
+        "lead": "Você sabe o que vai ser construído, e em quais partes, antes de aprovar a construção."
+      },
+      triggers: {
+        "title": "Se uma dessas frases soa familiar, é hora de desenhar o sistema",
+        "items": [
+          "A planilha virou o sistema da empresa e ninguém pode errar uma fórmula.",
+          "O protótipo convenceu o cliente, agora precisa aguentar o uso de verdade.",
+          "Cada pessoa precisa ver só os próprios dados.",
+          "Ninguém quer mexer no código porque não sabe o que vai quebrar.",
+          "Quero o código e as contas no meu nome, não presos a um fornecedor."
+        ]
+      },
+      architecture: {
+        "title": "Como o sistema é montado",
+        "lead": "Quatro camadas, cada uma com uma responsabilidade. São as ferramentas que uso; a escolha final depende do projeto.",
+        "layers": [
+          {
+            "title": "Interface",
+            "text": "As telas que sua equipe e seus clientes usam, rápidas no celular e no computador.",
+            "tools": [
+              "nextjs",
+              "astro",
+              "react",
+              "tailwind"
+            ]
+          },
+          {
+            "title": "API e regras de negócio",
+            "text": "Onde moram as regras: quem pode fazer o quê e como os dados mudam.",
+            "tools": [
+              "hono",
+              "node",
+              "typescript",
+              "fastapi"
+            ]
+          },
+          {
+            "title": "Dados e permissões",
+            "text": "O banco de dados, com regras de acesso e cópias de segurança.",
+            "tools": [
+              "postgres",
+              "supabase",
+              "firebase"
+            ]
+          },
+          {
+            "title": "Publicação e operação",
+            "text": "Ambiente de teste, publicação automatizada e registros de erro.",
+            "tools": [
+              "gcp",
+              "docker",
+              "github-actions"
+            ]
+          }
+        ]
+      },
       hero: {
         title: "Um sistema com login e dados, feito para durar.",
         lead: "Começo pelo desenho do que precisa existir na primeira versão. Depois construo em partes, com testes, e entrego o código e as contas no seu nome.",
@@ -342,7 +508,7 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
         },
         {
           title: "Proposta de construção",
-          text: "Valor e prazo entram na proposta."
+          text: "A proposta descreve o que será construído e como será entregue."
         }
       ],
       workflow: [
@@ -476,8 +642,8 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
           answer: "Sim. O código e as contas ficam no seu nome."
         },
         {
-          question: "Quanto custa?",
-          answer: "O desenho tem valor fechado depois da primeira conversa. O valor da construção entra na proposta depois do desenho."
+          question: "O que definimos no desenho?",
+          answer: "Definimos o recorte da primeira versão, as telas, as regras e os dados do sistema."
         },
         {
           question: "Dá para começar pequeno?",
@@ -504,6 +670,125 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
     href: '/servicos/ia-dados-automacao',
     // Draft copy, pending Lex review (D-01)
     detail: {
+      readiness: {
+        "title": "Rotina manual não escala",
+        "lead": "Enquanto alguém copia e confere à mão, o erro e o atraso entram junto.",
+        "prototype": {
+          "title": "Rotina manual",
+          "items": [
+            "Alguém copia os dados de uma ferramenta para outra",
+            "Cada arquivo chega num formato",
+            "A conferência depende de quem está de plantão",
+            "O relatório sai quando dá",
+            "Um erro só aparece quando alguém reclama"
+          ]
+        },
+        "production": {
+          "title": "Rotina automatizada",
+          "items": [
+            "As ferramentas trocam dados sozinhas",
+            "A entrada é padronizada antes de seguir",
+            "Regras de validação barram o dado errado",
+            "O relatório sai no horário combinado",
+            "Um aviso chega quando a rotina falha"
+          ]
+        }
+      },
+      risks: {
+        "title": "Onde uma automação costuma dar errado",
+        "lead": "É isso que eu verifico antes de colocar a rotina para rodar sozinha.",
+        "items": [
+          {
+            "icon": "lucide:file-warning",
+            "title": "Dados de entrada",
+            "text": "Arquivos com colunas trocadas, acentos quebrados e datas em formatos diferentes.",
+            "severity": "critical"
+          },
+          {
+            "icon": "lucide:shield-alert",
+            "title": "Validação",
+            "text": "Sem regras de conferência, a automação espalha o erro mais rápido.",
+            "severity": "critical"
+          },
+          {
+            "icon": "lucide:copy",
+            "title": "Duplicidade",
+            "text": "A mesma linha processada duas vezes vira cobrança ou estoque errado.",
+            "severity": "high"
+          },
+          {
+            "icon": "lucide:bell-off",
+            "title": "Falhas silenciosas",
+            "text": "A rotina para e ninguém percebe até o relatório não chegar.",
+            "severity": "high"
+          },
+          {
+            "icon": "lucide:key-round",
+            "title": "Acessos às ferramentas",
+            "text": "Senhas e chaves das integrações guardadas sem cuidado.",
+            "severity": "medium"
+          },
+          {
+            "icon": "lucide:flask-conical",
+            "title": "Testes de regressão",
+            "text": "Uma mudança no formato de entrada quebra o que funcionava.",
+            "severity": "medium"
+          }
+        ]
+      },
+      journey: {
+        "title": "Do mapeamento à rotina que roda sozinha",
+        "lead": "Três fases. A primeira rotina entra em produção antes de qualquer expansão."
+      },
+      process: {
+        "title": "Como começa",
+        "lead": "Você sabe qual rotina vai ser automatizada, e como ela será conferida, antes de aprovar."
+      },
+      triggers: {
+        "title": "Se uma dessas frases soa familiar, é hora de automatizar",
+        "items": [
+          "Passo a manhã copiando dados de uma planilha para outra.",
+          "Cada cliente manda o arquivo num formato diferente.",
+          "O relatório de segunda só fica pronto na quarta.",
+          "Já pagamos caro por um erro de digitação.",
+          "Só uma pessoa sabe fazer esse processo."
+        ]
+      },
+      builtWith: {
+        "label": "Ferramentas que uso",
+        "tools": [
+          "python",
+          "polars",
+          "pandas",
+          "fastapi",
+          "postgres",
+          "gcp"
+        ]
+      },
+      pipeline: {
+        "title": "Do trabalho manual à rotina automática",
+        "lead": "A mesma tarefa, antes e depois. Cada etapa automatizada tem uma conferência própria.",
+        "before": {
+          "title": "Hoje, à mão",
+          "steps": [
+            "Baixar os arquivos",
+            "Copiar para a planilha",
+            "Corrigir formatos",
+            "Conferir linha a linha",
+            "Montar o relatório"
+          ]
+        },
+        "after": {
+          "title": "Depois, automático",
+          "steps": [
+            "Receber os arquivos",
+            "Padronizar os dados",
+            "Validar as regras",
+            "Gravar no destino",
+            "Enviar o relatório"
+          ]
+        }
+      },
       hero: {
         title: "Menos trabalho manual. Mais rotina que roda sozinha.",
         lead: "Mapeio o trabalho repetitivo de hoje, escolho com você a primeira rotina que vale automatizar e entrego funcionando com dados reais, testes e instruções.",
@@ -547,7 +832,7 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
         },
         {
           title: "Primeira automação",
-          text: "Definimos o recorte e o valor da primeira rotina."
+          text: "Definimos o recorte e o resultado esperado da primeira rotina."
         }
       ],
       workflow: [
@@ -681,8 +966,8 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
           answer: "Sim. O mapeamento ajuda a definir esse recorte."
         },
         {
-          question: "Quanto custa?",
-          answer: "O mapeamento tem valor fechado depois da primeira conversa. O valor da primeira rotina vem depois do mapeamento."
+          question: "O que definimos no mapeamento?",
+          answer: "Mapeamos os dados, as ferramentas envolvidas e a primeira rotina que será automatizada."
         },
         {
           question: "Como fico sabendo de falhas?",
@@ -709,6 +994,137 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
     href: '/servicos/governanca-ia',
     // Draft copy, pending Lex review (D-01)
     detail: {
+      readiness: {
+        "title": "Usar IA é diferente de ter um processo com IA",
+        "lead": "Sem regras combinadas, cada pessoa usa o agente de um jeito e ninguém consegue provar o que foi entregue.",
+        "prototype": {
+          "title": "IA sem regras",
+          "items": [
+            "Cada pessoa configura o agente de um jeito",
+            "O agente muda o teste até ele passar",
+            "Mudanças grandes entram sem revisão",
+            "Ninguém sabe o que o agente leu ou alterou",
+            "Segredos e dados sensíveis vão parar no prompt"
+          ]
+        },
+        "production": {
+          "title": "IA com governança",
+          "items": [
+            "Regras do repositório valem para todos os agentes",
+            "Teste existente não se afrouxa",
+            "Revisão obrigatória nos pontos combinados",
+            "Cada entrega traz evidência do que foi feito",
+            "Segredos fora do alcance dos agentes"
+          ]
+        }
+      },
+      risks: {
+        "title": "O que costuma dar errado quando o time programa com agentes",
+        "lead": "É isso que as regras e as verificações precisam barrar.",
+        "items": [
+          {
+            "icon": "lucide:shield-alert",
+            "title": "Segredos expostos",
+            "text": "Chaves e dados de clientes copiados para o contexto do agente.",
+            "severity": "critical"
+          },
+          {
+            "icon": "lucide:flask-conical",
+            "title": "Testes afrouxados",
+            "text": "O agente apaga ou relaxa um teste para a entrega passar.",
+            "severity": "critical"
+          },
+          {
+            "icon": "lucide:git-pull-request",
+            "title": "Mudança sem revisão",
+            "text": "Alterações grandes entram direto, sem ninguém ler.",
+            "severity": "high"
+          },
+          {
+            "icon": "lucide:package",
+            "title": "Dependências sem auditoria",
+            "text": "O agente instala bibliotecas que ninguém avaliou.",
+            "severity": "high"
+          },
+          {
+            "icon": "lucide:users",
+            "title": "Uso desigual",
+            "text": "Cada pessoa tem um jeito, e o resultado muda conforme quem pediu.",
+            "severity": "medium"
+          },
+          {
+            "icon": "lucide:file-text",
+            "title": "Sem evidência",
+            "text": "O time não consegue mostrar o que foi verificado em cada entrega.",
+            "severity": "medium"
+          }
+        ]
+      },
+      journey: {
+        "title": "Da imersão às regras no repositório",
+        "lead": "Três fases. As regras nascem com o time, não prontas de fora."
+      },
+      process: {
+        "title": "Como começa",
+        "lead": "Você sabe o que será avaliado no fluxo do time antes de aprovar a imersão."
+      },
+      triggers: {
+        "title": "Se uma dessas frases soa familiar, é hora de combinar as regras",
+        "items": [
+          "Cada dev usa o agente de um jeito.",
+          "O agente fez o teste passar, mas o bug continuou.",
+          "Ninguém revisou aquele pull request gigante.",
+          "Não sei o que o agente leu do nosso código.",
+          "Precisamos mostrar ao cliente como garantimos a qualidade."
+        ]
+      },
+      builtWith: {
+        "label": "Funciona com os agentes que seu time já usa",
+        "tools": [
+          "claude-code",
+          "codex",
+          "cursor",
+          "copilot",
+          "grok",
+          "agy"
+        ]
+      },
+      autonomy: {
+        "title": "O que o agente faz sozinho, o que exige revisão e o que fica bloqueado",
+        "lead": "Um exemplo de como as regras ficam. Na imersão, o time define os próprios limites.",
+        "columns": [
+          {
+            "tone": "auto",
+            "title": "Faz sozinho",
+            "items": [
+              "Ler o código e propor um plano",
+              "Escrever testes novos",
+              "Corrigir lint e formatação",
+              "Rodar a suíte de testes"
+            ]
+          },
+          {
+            "tone": "review",
+            "title": "Exige revisão",
+            "items": [
+              "Mudar regras de negócio",
+              "Alterar o schema do banco",
+              "Adicionar dependências",
+              "Mexer em autenticação e permissões"
+            ]
+          },
+          {
+            "tone": "blocked",
+            "title": "Bloqueado",
+            "items": [
+              "Apagar ou afrouxar teste existente",
+              "Ler segredos e variáveis de ambiente",
+              "Publicar em produção",
+              "Reescrever o histórico do git"
+            ]
+          }
+        ]
+      },
       hero: {
         title: "Seu time já programa com IA. Falta provar que o código está certo.",
         lead: "Defino com o seu time o que o agente faz sozinho, o que exige revisão e quais verificações barram uma entrega errada, com especificação e testes.",
@@ -885,8 +1301,8 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
           answer: "Ela pode ser contratada depois da imersão."
         },
         {
-          question: "Quanto custa?",
-          answer: "O valor fechado da imersão vem depois da primeira conversa."
+          question: "O que acontece na imersão?",
+          answer: "Alinhamos os riscos, as regras de revisão e as verificações que o time vai usar."
         },
         {
           question: "O time participa da configuração?",
@@ -913,6 +1329,122 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
     href: '/servicos/sites-lojas-virtuais',
     // Draft copy, pending Lex review (D-01)
     detail: {
+      readiness: {
+        "title": "Ter um site é diferente de ter um site que traz cliente",
+        "lead": "Um site bonito que ninguém encontra, ou que não abre no celular, não leva ninguém até você.",
+        "prototype": {
+          "title": "Site que só existe",
+          "items": [
+            "Lento para abrir no celular",
+            "Não aparece no Google",
+            "O cliente não entende o que você faz",
+            "Contato escondido no rodapé",
+            "Ninguém sabe atualizar o conteúdo"
+          ]
+        },
+        "production": {
+          "title": "Site que trabalha por você",
+          "items": [
+            "Abre rápido no celular",
+            "Feito para ser encontrado no Google e por agentes de IA",
+            "Explica o seu trabalho logo na primeira tela",
+            "Contato direto, por WhatsApp ou formulário",
+            "Instruções para você atualizar sozinho"
+          ]
+        }
+      },
+      risks: {
+        "title": "O que costuma fazer um site perder clientes",
+        "lead": "É isso que eu cuido no projeto, do design à publicação.",
+        "items": [
+          {
+            "icon": "lucide:gauge",
+            "title": "Velocidade no celular",
+            "text": "A maioria abre pelo celular, e uma página lenta é fechada antes de carregar.",
+            "severity": "critical"
+          },
+          {
+            "icon": "lucide:search",
+            "title": "Busca no Google",
+            "text": "Sem título, descrição e estrutura certos, o site não aparece para quem procura.",
+            "severity": "critical"
+          },
+          {
+            "icon": "lucide:message-circle",
+            "title": "Contato difícil",
+            "text": "Se o cliente precisa procurar como falar com você, ele desiste.",
+            "severity": "high"
+          },
+          {
+            "icon": "lucide:layout-template",
+            "title": "Mensagem confusa",
+            "text": "A primeira tela não diz o que você faz nem para quem.",
+            "severity": "high"
+          },
+          {
+            "icon": "lucide:shield-check",
+            "title": "Domínio e segurança",
+            "text": "Domínio em nome de terceiros e site sem certificado assustam o cliente.",
+            "severity": "medium"
+          },
+          {
+            "icon": "lucide:pencil",
+            "title": "Atualização",
+            "text": "Conteúdo parado há anos passa a impressão de negócio fechado.",
+            "severity": "medium"
+          }
+        ]
+      },
+      journey: {
+        "title": "Do design ao site no seu domínio",
+        "lead": "Três fases. Você aprova o design antes de eu escrever o código."
+      },
+      process: {
+        "title": "Como começa",
+        "lead": "Você sabe quais páginas entram e como o site vai ficar antes de aprovar."
+      },
+      triggers: {
+        "title": "Se uma dessas frases soa familiar, é hora de um site novo",
+        "items": [
+          "Explico a mesma coisa para cada cliente no WhatsApp.",
+          "Meu trabalho só aparece no Instagram.",
+          "Meu site demora para abrir no celular.",
+          "Quem fez meu site sumiu, e o domínio está no nome dele.",
+          "Quero vender pela internet sem depender de mensagem."
+        ]
+      },
+      builtWith: {
+        "label": "Feito com",
+        "tools": [
+          "astro",
+          "nextjs",
+          "tailwind",
+          "cloudflare",
+          "search-console"
+        ]
+      },
+      pageAnatomy: {
+        "title": "Anatomia de uma página que traz cliente",
+        "lead": "Quatro partes, cada uma com um trabalho a fazer pelo seu negócio.",
+        "callouts": [
+          {
+            "title": "Primeira tela",
+            "text": "Diz o que você faz e para quem, com um botão de contato visível."
+          },
+          {
+            "title": "Serviços ou produtos",
+            "text": "Mostra o que você oferece, com foto, descrição e preço quando fizer sentido."
+          },
+          {
+            "title": "Prova",
+            "text": "Depoimentos, trabalhos e clientes que dão confiança para quem ainda não te conhece."
+          },
+          {
+            "title": "Contato direto",
+            "text": "WhatsApp, formulário e endereço, sem o cliente precisar procurar."
+          }
+        ]
+      },
       hero: {
         title: "Um site que explica o seu trabalho e leva o cliente até você.",
         lead: "Design aprovado antes do código, rápido no celular, feito para ser encontrado no Google e por agentes de IA, com contato direto.",
@@ -955,8 +1487,8 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
           text: "Listamos o material e as contas necessários."
         },
         {
-          title: "Prazo e valor",
-          text: "A proposta registra prazo e valor do projeto."
+          title: "Escopo e etapas",
+          text: "A proposta registra o escopo e as etapas do projeto."
         }
       ],
       workflow: [
@@ -977,7 +1509,7 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
             "Páginas e limites do projeto",
             "Conteúdo e acessos necessários"
           ],
-          summary: "A proposta registra o valor e o prazo do que entra no projeto."
+          summary: "A proposta registra o escopo e as etapas do projeto."
         },
         {
           title: "Design para aprovação",
@@ -1090,15 +1622,14 @@ export const SALES_SERVICES: readonly SalesService[] = z.array(serviceSchema).pa
           answer: "Você aprova o design antes de eu começar o código."
         },
         {
-          question: "Quanto custa e quanto tempo leva?",
-          answer: "A proposta registra o valor fechado e o prazo depois da primeira conversa."
+          question: "Como começa o projeto?",
+          answer: "A primeira conversa define o escopo e os próximos passos do site ou da loja."
         },
         {
           question: "Posso usar meu domínio?",
           answer: "Sim. A publicação é feita no seu domínio."
         }
       ],
-      testimonial: "atelie-eh-pique"
     },
   },
 ]);

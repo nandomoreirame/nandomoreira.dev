@@ -1,0 +1,18 @@
+---
+import ProcessStepList from './ProcessStepList.astro';
+
+interface Step { title: string; text?: string; icon?: string; points?: readonly string[]; summary?: string }
+interface Props { title: string; lead: string; steps: readonly Step[]; /** Section background, set by the page so surfaces alternate. */ surface: boolean }
+
+const { title, lead, steps, surface } = Astro.props;
+---
+
+<section aria-labelledby="process" class:list={['border-t border-border', surface && 'bg-surface']}>
+  <div class="mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl">
+    <div class="flex flex-col gap-md">
+      <h2 id="process" class="font-serif text-h1 text-foreground">{title}</h2>
+      <p class="max-w-measure text-body text-muted-foreground">{lead}</p>
+    </div>
+    <ProcessStepList {steps} {surface} />
+  </div>
+</section>

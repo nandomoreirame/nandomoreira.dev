@@ -1,0 +1,38 @@
+---
+import type { ToolId } from '../../../lib/sales/tools';
+import ToolChip from './ToolChip.astro';
+
+interface Layer { title: string; text: string; tools: readonly ToolId[] }
+interface Props { title: string; lead: string; layers: readonly Layer[]; /** Section background, set by the page so surfaces alternate. */ surface: boolean }
+
+/** The system as stacked layers, top (what people see) to bottom (where it runs). */
+const { title, lead, layers, surface } = Astro.props;
+const card = surface ? 'bg-background' : 'bg-surface';
+---
+
+<section aria-labelledby="architecture" class:list={['border-t border-border', surface && 'bg-surface']}>
+  <div class="mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl">
+    <div class="flex flex-col gap-md">
+      <h2 id="architecture" class="max-w-narrow font-serif text-h1 text-pretty text-foreground">{title}</h2>
+      <p class="max-w-measure text-body text-muted-foreground">{lead}</p>
+    </div>
+    <ol class="relative flex flex-col gap-sm">
+      {layers.map((layer, index) => (
+        <li data-layer class={`relative flex flex-col gap-md rounded-md border border-border ${card} p-lg shadow-window transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong md:flex-row md:items-center md:justify-between`}>
+          <div class="flex items-start gap-md md:max-w-narrow">
+            <span aria-hidden="true" class:list={['grid size-10 shrink-0 place-items-center rounded-md border font-mono text-small', index === 0 ? 'border-primary text-primary' : 'border-border-strong text-muted-foreground']}>
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <div class="flex flex-col gap-xs">
+              <h3 class="text-h3 font-semibold text-foreground">{layer.title}</h3>
+              <p class="text-body text-muted-foreground">{layer.text}</p>
+            </div>
+          </div>
+          <ul class="flex flex-wrap gap-sm md:justify-end">
+            {layer.tools.map(id => <ToolChip {id} />)}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

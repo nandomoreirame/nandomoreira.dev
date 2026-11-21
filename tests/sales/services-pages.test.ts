@@ -38,9 +38,6 @@ describe('audit detail page offer', () => {
   it('renders the audit offer hero, stages, and diagnosis quote CTA', async () => {
     const pt = detailFor('auditoria-apps-ia')!;
     const { html } = await render(Detail, 'https://nandomoreira.dev/servicos/auditoria-apps-ia', 'auditoria-apps-ia');
-    for (const fact of pt.detail.offerFacts ?? []) {
-      expect(html).toContain(fact.value);
-    }
     for (const stage of pt.detail.stages ?? []) {
       expect(html).toContain(stage.title);
     }
@@ -56,7 +53,7 @@ describe('audit detail page offer', () => {
   it('renders the audit workflow and aligned FAQ', async () => {
     const pt = detailFor('auditoria-apps-ia')!;
     const { html } = await render(Detail, 'https://nandomoreira.dev/servicos/auditoria-apps-ia', 'auditoria-apps-ia');
-    expect(html).toMatch(/Como vai funcionar|How it works/i);
+    expect(html).toMatch(/Como começa|How it starts/i);
     for (const step of pt.detail.workflow ?? []) {
       expect(html).toContain(step.title);
     }
@@ -115,7 +112,6 @@ describe('services hub redesign', () => {
     expect(html).toContain('data-hero-art');
     const order = [
       'hero-title',
-      'destaque-auditoria-title',
       'servicos-title',
       'metodo-title',
       'provas-title',
@@ -125,7 +121,6 @@ describe('services hub redesign', () => {
     ].map(id => html.indexOf(`id="${id}"`));
     expect(order.every(index => index >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    expect(html).toContain(hub.featured.cta);
     expect(html).toContain('commandfor="quote-dialog"');
     expect(inventedNumbersIn(visibleText(html))).toEqual([]);
   });
@@ -161,17 +156,10 @@ describe('services pages i18n', () => {
     const hub = salesCopy('en').hub;
     const audit = detailFor('ai-app-audit', 'en')!;
     expect(hubHtml).toContain(hub.hero.title);
-    expect(hubHtml).toContain(hub.featured.cta);
     expect(auditHtml).toContain(audit.detail.hero.title);
     expect(auditHtml).toContain(audit.detail.hero.cta);
     for (const step of audit.detail.workflow ?? []) {
       expect(auditHtml).toContain(step.title);
-    }
-    for (const fact of audit.detail.offerFacts ?? []) {
-      for (const html of [hubHtml, auditHtml]) {
-        expect(html).toContain(fact.label);
-        expect(html).toContain(fact.value);
-      }
     }
     expect(ptLeftovers(hubHtml)).toEqual([]);
     expect(ptLeftovers(auditHtml)).toEqual([]);

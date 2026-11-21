@@ -1,0 +1,17 @@
+---
+import type { ToolId } from '../../../lib/sales/tools';
+import ToolChip from './ToolChip.astro';
+
+interface Props { label: string; tools: readonly ToolId[] }
+
+const { label, tools } = Astro.props;
+---
+
+<section aria-labelledby="built-with" class="border-t border-border">
+  <div class="mx-auto flex w-full max-w-page flex-col gap-md px-lg py-xl md:flex-row md:items-center md:gap-lg">
+    <h2 id="built-with" class="shrink-0 font-mono text-small uppercase tracking-eyebrow text-muted-foreground">{label}</h2>
+    <ul class="flex flex-wrap gap-sm">
+      {tools.map(id => <ToolChip {id} />)}
+    </ul>
+  </div>
+</section>

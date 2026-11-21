@@ -1,0 +1,37 @@
+---
+import { Icon } from 'astro-icon/components';
+import { fillGrid } from '../../../lib/layout/fill-grid';
+import { SEVERITY_BADGE, type Severity } from './severity';
+
+interface Risk { icon: string; title: string; text: string; severity: Severity }
+interface Props { title: string; lead: string; risks: readonly Risk[]; severity: Record<Severity, string>; /** Section background, set by the page so surfaces alternate. */ surface: boolean }
+
+const { title, lead, risks, severity, surface } = Astro.props;
+const card = surface ? 'bg-background' : 'bg-surface';
+const spans = fillGrid(risks.length, { sm: 2, lg: 4 });
+---
+
+<section aria-labelledby="risks" class:list={['border-t border-border', surface && 'bg-surface']}>
+  <div class="mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl">
+    <div class="flex flex-col gap-md">
+      <h2 id="risks" class="max-w-narrow font-serif text-h1 text-pretty text-foreground">{title}</h2>
+      <p class="max-w-measure text-body text-muted-foreground">{lead}</p>
+    </div>
+    <ul class="grid gap-md sm:grid-cols-2 lg:grid-cols-4">
+      {risks.map((risk, index) => (
+        <li data-risk-card class={`flex flex-col gap-sm rounded-md border border-border ${card} ${spans[index]} p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong`}>
+          <div class="flex items-center justify-between gap-sm">
+            <span class="grid size-9 place-items-center rounded-md border border-border bg-surface-elevated text-primary">
+              <Icon name={risk.icon} class="size-5" aria-hidden="true" />
+            </span>
+            <span data-severity={risk.severity} class:list={['rounded-full border px-sm py-xs font-mono text-micro uppercase tracking-eyebrow', SEVERITY_BADGE[risk.severity]]}>
+              {severity[risk.severity]}
+            </span>
+          </div>
+          <h3 class="text-h3 font-semibold text-foreground">{risk.title}</h3>
+          <p class="text-body text-muted-foreground">{risk.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+import { Icon } from 'astro-icon/components';
+import { toolFor, type ToolId } from '../../../lib/sales/tools';
+
+interface Props { id: ToolId }
+
+/** A tool's mark and name; a tool with no real logo shows its initial instead. */
+const tool = toolFor(Astro.props.id);
+---
+
+<li class="inline-flex items-center gap-sm rounded-md border border-border bg-surface-elevated px-md py-sm text-small font-semibold text-foreground transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
+  {tool.icon ? (
+    <Icon data-tool-logo name={tool.icon} class="size-5 shrink-0" aria-hidden="true" />
+  ) : (
+    <span aria-hidden="true" class="grid size-5 shrink-0 place-items-center rounded-sm border border-border-strong font-mono text-micro text-muted-foreground">{tool.name.charAt(0)}</span>
+  )}
+  {tool.name}
+</li>
