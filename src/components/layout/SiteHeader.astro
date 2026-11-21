@@ -43,26 +43,24 @@ const homeHref = routeFor('/', locale);
   data-site-header
   class="sticky top-0 z-40 border-b border-border transition-[background-color] duration-(--duration-base) ease-out data-scrolled:bg-background/40 data-scrolled:backdrop-blur-lg"
 >
-  <div class="mx-auto flex w-full max-w-frame items-center gap-xs px-md py-sm max-md:flex-wrap max-md:justify-between md:gap-xs md:px-md">
+  <div class="mx-auto flex w-full max-w-frame items-center gap-xs px-md py-sm max-md:flex-wrap md:gap-xs md:px-md">
     <div class="contents md:flex md:items-center md:gap-lg">
       <Wordmark name={name} accent={accent} href={homeHref} />
 
       <SiteNav current={current} section={section} hasPosts={hasPosts} locale={locale}>
         <Wordmark slot="wordmark" name={name} accent={accent} href={homeHref} />
         <ResumePill slot="resume" locale={locale} data-menu-resume />
-        <ThemeToggle slot="theme" locale={locale} compact />
+        <ThemeToggle slot="theme" locale={locale} />
       </SiteNav>
     </div>
 
-    <div class="contents md:ml-auto md:flex md:shrink-0 md:items-center">
+    <div data-header-actions class="flex items-center gap-sm max-md:ml-auto md:ml-auto md:shrink-0 md:gap-0">
       <ResumePill locale={locale} data-header-resume />
 
-      {/* The language switch, right of the resume link; below md it sits just left
-          of the menu button. The theme switch moves into the menu there. */}
-      {/* pl-sm below md: the menu icon sits 8px inside its button, so the same
-          padding here leaves EN equally spaced from the resume link and the icon. */}
-      {/* Match the 12px inset from the edge of the theme button to its icon. */}
-      <LanguageSwitch locale={locale} alternates={alternates} class="max-md:pl-sm md:ml-2" />
+      {/* The language switch, right of the resume link; below md joins the right-aligned mobile controls. The theme switch moves into the menu there. */}
+      {/* The language link gets a 44px mobile target; the group gap separates it
+          from the resume link and menu button. */}
+      <LanguageSwitch locale={locale} alternates={alternates} class="max-md:w-11 max-md:justify-center md:ml-2" />
 
       {/* The theme switch (theme-modes, REQ-004), right of the resume link. */}
       <ThemeToggle locale={locale} class="max-md:hidden" />

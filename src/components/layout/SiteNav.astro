@@ -33,13 +33,12 @@ const [featured, ...others] = servicesFor(locale).filter((service) => service.hr
 
 const linkFocus =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
-// Both buttons exist only below md, where the bar is tight: 32px wide keeps the
-// row on one line at 320px; the 44px height keeps the touch target tall.
+// Mobile icon buttons use 44px touch targets.
 const iconButton =
-  `inline-flex h-11 w-8 items-center justify-center text-foreground transition-[color] duration-(--duration-fast) ease-out hover:text-primary ${linkFocus}`;
+  `inline-flex h-11 w-11 items-center justify-center text-foreground transition-[color] duration-(--duration-fast) ease-out hover:text-primary ${linkFocus}`;
 ---
 
-<div class="flex items-center justify-end max-md:order-last md:flex-1 md:justify-start">
+<div class="flex items-center justify-end max-md:order-last max-md:ml-auto md:flex-1 md:justify-start">
   <button
     type="button"
     popovertarget="site-menu"
@@ -116,17 +115,19 @@ const iconButton =
     {/* Tight and wrapping: a narrow screen squeezes the row, never hides a control. */}
     <div class="mx-auto flex w-full max-w-frame flex-wrap items-center justify-between gap-xs px-md py-sm">
       <slot name="wordmark" />
-      <slot name="resume" />
-      <slot name="theme" />
-      <button
-        type="button"
-        popovertarget="site-menu"
-        popovertargetaction="hide"
-        aria-label={t.closeMenu}
-        class={`site-menu-close shrink-0 ${iconButton}`}
-      >
-        <Icon name="lucide:x" aria-hidden="true" class="size-6" />
-      </button>
+      <div data-menu-actions class="ml-auto flex items-center gap-md">
+        <slot name="resume" />
+        <slot name="theme" />
+        <button
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="hide"
+          aria-label={t.closeMenu}
+          class={`site-menu-close shrink-0 ${iconButton}`}
+        >
+          <Icon name="lucide:x" aria-hidden="true" class="size-6" />
+        </button>
+      </div>
     </div>
 
     <nav

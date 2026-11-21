@@ -95,21 +95,22 @@ describe('SiteHeader', () => {
 
   it('keeps the logo and menu together and pushes the controls to the right from md', async () => {
     const html = await render();
-    const controls = html.indexOf('md:ml-auto md:flex md:shrink-0');
+    const controls = html.indexOf('data-header-actions');
     expect(html.indexOf('contents md:flex md:items-center md:gap-lg')).toBeLessThan(html.indexOf('<nav'));
     expect(controls).toBeGreaterThan(html.indexOf('<nav'));
     expect(html.indexOf('data-header-resume')).toBeGreaterThan(controls);
   });
 
-  it('keeps wordmark and hamburger on one row on mobile, left and right', async () => {
+  it('keeps the logo left and groups mobile controls on the right', async () => {
     const html = await render();
     const row = html.match(/<header[\s\S]*?<div([^>]*)>[\s\S]*?href="\/"/)?.[1] ?? '';
 
     expect(row).toMatch(/\bflex\b/);
     expect(row).toMatch(/\bitems-center\b/);
-    expect(row).toContain('max-md:justify-between');
+    expect(row).not.toContain('justify-between');
     expect(row).not.toMatch(/\bflex-col\b/);
     expect(html).toMatch(/aria-label="Abrir menu"/);
+    expect(html).toMatch(/class="[^"]*max-md:order-last max-md:ml-auto/);
   });
 
   it('caps its inner row at the frame token, keeping the hairline full-bleed and always on', async () => {
@@ -216,29 +217,35 @@ describe('SiteHeader mobile menu switches', () => {
     const menuRow = html.match(/id="site-menu"[^>]*>\s*<div class="([^"]*)"/)?.[1] ?? '';
     expect(menuRow).toContain('flex-wrap');
     expect(menuRow).toContain('gap-xs');
+    expect(menuRow).toContain('justify-between');
+    const actions = html.match(/<div[^>]*data-menu-actions[^>]*>/)?.[0] ?? '';
+    expect(actions).toContain('ml-auto');
+    expect(actions).toContain('gap-md');
   });
 });
 
-describe('SiteHeader compact mobile controls', () => {
-  it('narrows the icon buttons that only exist below md to 32px, keeping the 44px height', async () => {
+describe('SiteHeader mobile touch targets', () => {
+  it('gives mobile icon buttons 44px targets', async () => {
     const html = await render();
     for (const label of ['Abrir menu', 'Fechar menu']) {
       const button = html.match(new RegExp(`<button[^>]*aria-label="${label}"[^>]*>`))?.[0] ?? '';
       expect(button).toContain('h-11');
-      expect(button).toContain('w-8');
+      expect(button).toContain('w-11');
       expect(button).not.toContain('size-11');
     }
     const menu = html.slice(html.indexOf('id="site-menu"'));
     const toggle = menu.match(/<button[^>]*data-theme-toggle[^>]*>/)?.[0] ?? '';
-    expect(toggle).toContain('h-11 w-8');
-    expect(toggle).not.toContain('size-11');
+    expect(toggle).toContain('size-11');
+    const language = html.match(/<a[^>]*data-language-switch[^>]*>/)?.[0] ?? '';
+    expect(language).toContain('max-md:w-11');
+    expect(language).toContain('max-md:justify-center');
   });
 
-  it('pads the bar language switch on its left below md, matching the gap to the menu icon', async () => {
+  it('keeps space between the language switch and menu icon below md', async () => {
     const bar = (await render()).slice(
       (await render()).indexOf('</nav></div></div>'),
     );
-    expect(bar.match(/<a[^>]*data-language-switch[^>]*>/)?.[0]).toContain('max-md:pl-sm');
+    expect(bar.match(/<div[^>]*data-header-actions[^>]*>/)?.[0]).toContain('gap-sm');
   });
 });
 
@@ -248,5 +255,6 @@ describe('ResumePill padding', () => {
       (await render()).match(/<a[^>]*data-header-resume[^>]*>/)?.[0] ?? '';
     expect(tag).toMatch(/\bpx-3\b/);
     expect(tag).toMatch(/\bsm:px-md\b/);
+    expect(tag).toContain('max-md:min-h-11');
   });
 });
