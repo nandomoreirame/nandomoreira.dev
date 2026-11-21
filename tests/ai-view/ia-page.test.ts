@@ -41,7 +41,11 @@ describe('/[...path]/ia page', () => {
   });
 
   it('returns 404 when the registry does not know the path', async () => {
-    expect(pageSource).toContain('Astro.response.status = 404');
+    const response = await (await AstroContainer.create()).renderToResponse(IaPage, {
+      params: { path: 'nao-existe' },
+      request: new Request('https://nandomoreira.dev/nao-existe/ia'),
+    });
+    expect(response.status).toBe(404);
     const html = await renderPage('nao-existe');
     expect(html).toMatch(/not found/i);
     expect(html).not.toContain('aria-label="Visão da página"');

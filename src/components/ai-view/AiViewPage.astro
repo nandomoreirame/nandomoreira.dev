@@ -1,0 +1,40 @@
+---
+import { TITLE_SEPARATOR } from '../../lib/seo/meta';
+import AiBar from './AiBar.astro';
+import AiDocument from './AiDocument.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { absoluteUrl, requireSite } from '../../lib/aeo/urls';
+import type { AiPage } from '../../lib/ai-view/registry';
+import { displayNameOf } from '../../lib/content/display-name';
+import { getProfile } from '../../lib/content';
+import { localeOfPath } from '../../lib/i18n/locale';
+import { messagesFor } from '../../lib/i18n/messages';
+
+interface Props {
+  /** The registry entry of the human page; the route answers 404 itself when there is none. */
+  page: AiPage;
+}
+
+/**
+ * The <page>/ia document, shared by the catch-all route and the routes that a
+ * more specific dynamic route would otherwise shadow (/servicos/ia).
+ */
+const site = requireSite(Astro.site ?? new URL('https://nandomoreira.dev'));
+const { page } = Astro.props;
+const locale = localeOfPath(page.humanPath);
+const t = messagesFor(locale).aiView;
+const authorName = displayNameOf(await getProfile(locale));
+---
+
+<BaseLayout
+  title={`${page.title}${TITLE_SEPARATOR}${t.titleTag}${TITLE_SEPARATOR}${authorName}`}
+  description={t.viewOf(page.humanPath)}
+  noindex
+  view="ai"
+  canonicalPath={page.humanPath}
+  markdownAlternate={page.mdPath}
+  locale={locale}
+>
+  <AiBar slot="top" humanPath={page.humanPath} mdPath={page.mdPath} locale={locale} />
+  <AiDocument title={page.title} url={absoluteUrl(site, page.humanPath)} markdown={page.markdown} locale={locale} />
+</BaseLayout>
