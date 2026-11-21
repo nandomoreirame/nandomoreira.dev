@@ -8,7 +8,7 @@ interface Props {
   /** Shows "01 //" before the title and sets it in the sans, as on the Stitch Setup and Now screens. */
   step?: number;
   id?: string;
-  /** The home title style: a dot and "// " in the primary colour, no rule (as on Latest posts). */
+  /** The home title style: "// " in the primary colour, without a rule. */
   accent?: boolean;
 }
 
@@ -18,7 +18,7 @@ const numbered = typeof step === 'number';
 const headingClass = numbered
   ? 'flex items-baseline gap-sm text-h3 font-medium text-foreground'
   : accent
-    ? 'flex items-center gap-sm font-mono text-small uppercase tracking-eyebrow text-primary'
+    ? 'font-mono text-small uppercase tracking-eyebrow text-primary'
     : 'font-mono text-small uppercase tracking-eyebrow text-muted-foreground';
 ---
 
@@ -31,8 +31,7 @@ const headingClass = numbered
       )}
       {accent ? (
         <>
-          <span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-current" />
-          <span><span aria-hidden="true">{'// '}</span>{title}</span>
+          <span aria-hidden="true">{'// '}</span>{title}
         </>
       ) : (
         title

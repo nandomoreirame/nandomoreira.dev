@@ -23,9 +23,8 @@ const postsHref = routeFor('/posts', locale);
     // positioned and runs past the hero's bottom edge.
     <section id="blog" aria-labelledby="blog-title" class="relative w-full pt-2xl lg:pt-3xl">
       <div class="mb-lg flex flex-wrap items-center justify-between gap-md">
-        <h2 id="blog-title" class="flex items-center gap-sm font-mono text-small uppercase tracking-eyebrow text-primary">
-          <span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-current" />
-          <span><span aria-hidden="true">{'// '}</span>{t.title}</span>
+        <h2 id="blog-title" class="font-mono text-small uppercase tracking-eyebrow text-primary">
+          <span aria-hidden="true">{'// '}</span>{t.title}
         </h2>
         <a
           href={postsHref}

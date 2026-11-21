@@ -51,6 +51,7 @@ describe('LatestPosts', () => {
     expect(heading).toContain('POSTS RECENTES');
     expect(heading).toMatch(/<span[^>]*aria-hidden="true"[^>]*>\/\/ <\/span>/);
     expect(heading).toContain('text-primary');
+    expect(heading).not.toContain('rounded-full bg-current');
 
     const link = html.match(/<a[^>]*href="\/posts"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? '';
     expect(link).toContain('Ver todos os posts no blog');
