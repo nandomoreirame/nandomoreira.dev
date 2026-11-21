@@ -1,0 +1,50 @@
+---
+import { Icon } from 'astro-icon/components';
+import { timing } from '../../../lib/sales/scenery';
+import { faint, label, pane } from './classes';
+
+interface Props { labels: readonly string[] }
+
+/**
+ * A flow graph: inputs, the routine and its store on top, forking into the
+ * e-mail and the report below, with the run log underneath. The connectors
+ * are one SVG under the nodes, with packets running along them.
+ */
+const { labels } = Astro.props;
+const FLOW = 'M50 28 H250 M150 28 V80 M50 80 H250 M50 80 V132 M250 80 V132';
+const node = 'grid size-14 place-items-center rounded-md border bg-surface-elevated shadow-window';
+const TOP = ['lucide:files', 'lucide:workflow', 'lucide:database'];
+const BOTTOM = ['lucide:mail', '', 'lucide:chart-no-axes-column-increasing'];
+---
+
+<div class="relative">
+  <div data-parallax style="--depth: 0.035" class="relative h-40">
+    <svg data-art-part="edge" viewBox="0 0 300 160" preserveAspectRatio="none" class="absolute inset-0 size-full" fill="none">
+      <path d={FLOW} stroke="var(--color-primary)" stroke-width="1" stroke-dasharray="3 5" opacity="0.6" vector-effect="non-scaling-stroke" />
+      {[0, 1].map((index) => (
+        <path data-packet style={timing(index, 14, 5, 9)} d={FLOW} pathLength="100" stroke="var(--color-primary)" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+      ))}
+    </svg>
+    {[TOP, BOTTOM].map((row, rowIndex) => (
+      <div class:list={['absolute inset-x-0 grid grid-cols-3 justify-items-center', rowIndex === 0 ? 'top-0' : 'bottom-0']}>
+        {row.map((icon, index) => icon ? (
+          <span data-art-part="node" class:list={[node, rowIndex === 0 && index === 1 ? 'border-primary' : 'border-border']}>
+            <Icon name={icon} class:list={['size-6', rowIndex === 0 && index === 1 ? 'text-primary' : 'text-muted-foreground']} />
+          </span>
+        ) : <span></span>)}
+      </div>
+    ))}
+  </div>
+  <div data-art-part="terminal" data-parallax style="--depth: 0.08" class:list={[pane, 'relative z-10 mx-xl mt-md bg-background']}>
+    <div class="border-b border-border px-md py-sm"><span class={label}>{labels[0]}</span></div>
+    <ul class="flex flex-col gap-sm p-md">
+      {['w-2/3', 'w-1/2', 'w-3/4'].map((width) => (
+        <li class="flex items-center gap-sm">
+          <Icon name="lucide:circle-check" class="size-4 shrink-0 text-success" />
+          <span class:list={[faint, width]}></span>
+          <span class:list={[faint, 'ml-auto w-8 shrink-0']}></span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+---
+import type { Locale } from '../../lib/i18n/locale';
+import type { SalesService } from '../../lib/sales/catalog';
+import { serviceArtFor } from '../../lib/sales/service-art';
+import ServiceScenery from './ServiceScenery.astro';
+import AuditArt from './service-art/AuditArt.astro';
+import AutomationArt from './service-art/AutomationArt.astro';
+import GovernanceArt from './service-art/GovernanceArt.astro';
+import WebProductArt from './service-art/WebProductArt.astro';
+import WebsiteArt from './service-art/WebsiteArt.astro';
+
+interface Props {
+  locale: Locale;
+  service: SalesService['service'];
+}
+
+/**
+ * Decorative, in the hub hero's language (HeroArt): the service's scenery
+ * behind a framed, layered composition. Each service draws its own structure,
+ * so the pages tell apart at a glance.
+ */
+const { locale, service } = Astro.props;
+const { motifs, labels } = serviceArtFor(service, locale);
+const COMPOSITIONS = {
+  'ai-app-audit': AuditArt,
+  'web-product': WebProductArt,
+  automation: AutomationArt,
+  'ai-governance': GovernanceArt,
+  website: WebsiteArt,
+} as const;
+const Composition = COMPOSITIONS[service as keyof typeof COMPOSITIONS];
+---
+
+<div data-parallax-root class="relative hidden lg:block">
+<ServiceScenery {motifs} />
+<div data-hero-art data-service-art={service} data-parallax style="--depth: 0.02" aria-hidden="true" class="relative rounded-lg border border-border bg-surface p-lg">
+  <Composition {labels} />
+</div>
+</div>

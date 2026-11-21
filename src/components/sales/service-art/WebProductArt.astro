@@ -1,0 +1,48 @@
+---
+import { Icon } from 'astro-icon/components';
+import { accent, bar, faint, label, line, pane } from './classes';
+
+interface Props { labels: readonly string[] }
+
+/** An app shell with a sidebar, figures and a chart, and its sign-in on a phone. */
+const { labels } = Astro.props;
+const NAV = ['lucide:layout-dashboard', 'lucide:users', 'lucide:layers', 'lucide:settings'];
+const TREND = '0,52 40,44 80,48 120,30 160,34 200,16 240,22 280,6';
+---
+
+<div class="relative pb-xl">
+  <div data-art-part="shell" data-parallax style="--depth: 0.035" class:list={[pane, 'ml-2xl']}>
+    <div class={bar}><span class={label}>{labels[0]}</span></div>
+    <div class="flex">
+      <div data-art-part="sidebar" class="flex flex-col items-center gap-md border-r border-border px-sm py-md">
+        {NAV.map((icon, index) => <Icon name={icon} class:list={['size-4', index === 0 ? 'text-primary' : 'text-muted-foreground']} />)}
+      </div>
+      <div class="flex flex-1 flex-col gap-md p-md">
+        <div class="grid grid-cols-3 gap-sm">
+          {['w-1/2', 'w-2/3', 'w-1/3'].map((width, index) => (
+            <div data-art-part="kpi" class="flex flex-col gap-xs rounded-sm bg-surface p-sm">
+              <span class:list={[faint, 'w-3/4']}></span>
+              <span class:list={[index === 0 ? accent : line, width]}></span>
+            </div>
+          ))}
+        </div>
+        <svg data-art-part="chart" viewBox="0 0 280 60" preserveAspectRatio="none" class="h-16 w-full" fill="none">
+          <path d="M0 59 H280" stroke="var(--color-border)" />
+          <polyline points={TREND} stroke="var(--color-primary)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div data-art-part="tooltip" data-parallax style="--depth: 0.06" class:list={[pane, 'absolute top-2xl right-md flex items-center gap-xs px-sm py-xs']}>
+    <Icon name="lucide:trending-up" class="size-4 text-primary" />
+    <span class:list={[accent, 'w-8']}></span>
+  </div>
+  <div data-art-part="phone" data-parallax style="--depth: 0.08" class="absolute bottom-0 left-0 flex w-32 flex-col gap-sm rounded-xl border border-border-strong bg-surface-elevated p-sm shadow-window">
+    <span class="mx-auto h-1 w-1/3 rounded-full bg-border-strong"></span>
+    <Icon name="lucide:lock-keyhole" class="mx-auto mt-xs size-5 text-primary" />
+    <p class:list={[label, 'text-center']}>{labels[1]}</p>
+    <span class="h-5 rounded-sm border border-border-strong"></span>
+    <span class="h-5 rounded-sm border border-border-strong"></span>
+    <span class:list={[accent, 'h-5']}></span>
+  </div>
+</div>

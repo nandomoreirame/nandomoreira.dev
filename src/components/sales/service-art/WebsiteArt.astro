@@ -1,0 +1,55 @@
+---
+import { Icon } from 'astro-icon/components';
+import { accent, dot, faint, label, line, pane } from './classes';
+
+interface Props { labels: readonly string[] }
+
+/** A storefront in the browser, the cart filling up and an order coming in. */
+const { labels } = Astro.props;
+const PRODUCTS = ['lucide:shirt', 'lucide:package', 'lucide:shopping-bag', 'lucide:gift'];
+---
+
+<div class="relative pb-lg">
+  <div data-art-part="browser" data-parallax style="--depth: 0.035" class={pane}>
+    <div class="flex items-center gap-sm border-b border-border px-md py-sm">
+      <span class={dot}></span><span class={dot}></span><span class={dot}></span>
+      <span class="ml-sm flex flex-1 items-center gap-xs rounded-full bg-surface px-sm py-xs">
+        <Icon name="lucide:lock" class="size-3 text-muted-foreground" />
+        <span class:list={[faint, 'w-1/3']}></span>
+      </span>
+    </div>
+    <div class="flex flex-col gap-md p-md">
+      <div data-art-part="hero-block" class="grid grid-cols-5 items-center gap-md">
+        <div class="col-span-3 flex flex-col gap-sm">
+          <span class:list={[line, 'w-5/6']}></span>
+          <span class:list={[line, 'w-2/3']}></span>
+          <span class:list={[faint, 'w-3/4']}></span>
+          <span class:list={[accent, 'mt-xs h-5 w-1/2']}></span>
+        </div>
+        <span class="col-span-2 grid aspect-video place-items-center rounded-sm bg-primary/10">
+          <Icon name="lucide:image" class="size-6 text-primary" />
+        </span>
+      </div>
+      <div data-art-part="product-grid" class="grid grid-cols-4 gap-sm">
+        {PRODUCTS.map((icon) => (
+          <div class="flex flex-col gap-xs">
+            <span class="grid aspect-video place-items-center rounded-sm bg-surface"><Icon name={icon} class="size-4 text-muted-foreground" /></span>
+            <span class:list={[faint, 'w-3/4']}></span>
+            <span class:list={[accent, 'h-1.5 w-1/3']}></span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div data-art-part="cart" data-parallax style="--depth: 0.07" class="absolute -top-md right-xl grid size-12 place-items-center rounded-full border border-border-strong bg-surface-elevated shadow-window">
+    <Icon name="lucide:shopping-cart" class="size-5 text-primary" />
+    <span class="absolute -top-xs -right-xs size-4 rounded-full border-2 border-surface-elevated bg-primary"></span>
+  </div>
+  <div data-art-part="toast" data-parallax style="--depth: 0.09" class:list={[pane, 'absolute bottom-0 -left-md flex w-1/2 items-center gap-sm border-primary p-sm']}>
+    <span class="grid size-8 shrink-0 place-items-center rounded-md bg-primary/10"><Icon name="lucide:package-check" class="size-4 text-primary" /></span>
+    <span class="flex flex-1 flex-col gap-xs">
+      <span class={label}>{labels[0]}</span>
+      <span class:list={[faint, 'w-2/3']}></span>
+    </span>
+  </div>
+</div>

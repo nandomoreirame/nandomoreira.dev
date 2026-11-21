@@ -1,0 +1,103 @@
+---
+/*
+ * The scenery behind a detail page's browser windows, in the hub's pattern
+ * (HeroScenery): the first talk as a chat bubble at the top left, the
+ * service's own motifs as line icons round the frame, the last one inside the
+ * live ring at the top right, all joined by the same dashed route.
+ *
+ * Motion is CSS only, from the shared scenery rules in global.css, and only
+ * without reduced motion. Timings come from the same fixed hash as the hub.
+ */
+import { Icon } from 'astro-icon/components';
+import { DOTS, PACKETS, ROUTE, SPARKS, timing } from '../../lib/sales/scenery';
+
+interface Props { motifs: readonly string[] }
+
+const { motifs } = Astro.props;
+const ring = motifs.at(-1)!;
+const tiles = motifs.slice(0, -1);
+/** Framed tiles round the frame, mirroring the hub's tag, calendar, card and envelope. */
+const SLOTS = [
+  { x: 8, y: 200, size: 52, depth: -0.03 },
+  { x: 8, y: 448, size: 64, depth: -0.03 },
+  { x: 556, y: 180, size: 56, depth: -0.045 },
+  { x: 520, y: 466, size: 60, depth: -0.045 },
+];
+const placed = tiles.map((name, index) => ({ name, ...SLOTS[index] }));
+/** Lucide draws on a 24-unit grid; keep the rendered stroke at the scenery's 1.5px. */
+const stroke = (size: number) => `--sw: ${((1.5 * 24) / size).toFixed(2)}; color: var(--color-primary)`;
+const RING_ICON = 28;
+---
+
+<div class="pointer-events-none absolute -inset-2xl opacity-50">
+<svg
+  data-hero-scenery
+  viewBox="0 0 620 540"
+  aria-hidden="true"
+  focusable="false"
+  class="size-full overflow-visible"
+  fill="none"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <g stroke="var(--color-primary)">
+    <g data-parallax style="--depth: -0.015">
+      <path d={ROUTE} stroke-width="1" stroke-dasharray="2 6" opacity="0.45" />
+      {
+        PACKETS.map((index) => (
+          <path data-packet style={timing(index, 2, 7, 12)} d={ROUTE} pathLength="100" stroke-width="2.5" opacity="0.9" />
+        ))
+      }
+    </g>
+
+    {
+      [-0.03, -0.045].map((depth) => (
+        <g data-parallax style={`--depth: ${depth}`} stroke-width="1.5">
+          {placed.filter((slot) => slot.depth === depth).map(({ name, x, y, size }, index) => {
+            const inner = Math.round(size * 0.5);
+            const pad = (size - inner) / 2;
+            return (
+              <g data-float style={timing(index + (depth === -0.03 ? 0 : 3), 4, 6, 10)}>
+                <rect x={x} y={y} width={size} height={size} rx="6" fill="var(--color-background)" opacity="0.9" />
+                <g transform={`translate(${x + pad} ${y + pad})`}>
+                  <Icon data-motif name={name} width={inner} height={inner} style={stroke(inner)} />
+                </g>
+              </g>
+            );
+          })}
+        </g>
+      ))
+    }
+
+    <g data-parallax style="--depth: -0.045" stroke-width="1.5">
+      <g data-float style={timing(2, 4, 6, 10)}>
+        <path d="M18 14 h98 a10 10 0 0 1 10 10 v32 a10 10 0 0 1 -10 10 h-60 l-16 14 v-14 h-22 a10 10 0 0 1 -10 -10 v-32 a10 10 0 0 1 10 -10 z" fill="var(--color-background)" opacity="0.9" />
+        <rect data-typing style="--delay: 0.4s" x="24" y="30" width="62" height="5" rx="1" fill="var(--color-primary)" stroke="none" />
+        <rect data-typing style="--delay: 1.3s" x="24" y="44" width="40" height="5" rx="1" fill="var(--color-primary)" fill-opacity="0.6" stroke="none" />
+        <rect data-cursor x="70" y="42" width="5" height="9" fill="var(--color-primary)" stroke="none" />
+      </g>
+      <g>
+        <circle data-pulse style={timing(5, 6, 3, 5)} cx="572" cy="56" r="40" stroke-width="1" opacity="0.35" />
+        <circle cx="572" cy="56" r="30" fill="var(--color-background)" opacity="0.9" />
+        <g transform={`translate(${572 - RING_ICON / 2} ${56 - RING_ICON / 2})`}>
+          <Icon data-motif name={ring} width={RING_ICON} height={RING_ICON} style={stroke(RING_ICON)} />
+        </g>
+        <circle data-pulse style={timing(6, 6, 2, 3.5)} cx="596" cy="32" r="5" fill="var(--color-success)" stroke="none" />
+      </g>
+    </g>
+
+    <g data-parallax style="--depth: -0.06" fill="var(--color-primary)" stroke="none">
+      {DOTS.map(([cx, cy, r], index) => <circle data-float style={timing(index, 9, 5, 9)} cx={cx} cy={cy} r={r} opacity="0.7" />)}
+    </g>
+    <g data-parallax style="--depth: -0.075" stroke-width="1.5" opacity="0.7">
+      {SPARKS.map(([x, y], index) => <path data-pulse style={timing(index, 11, 3, 6)} d={`M${x - 5} ${y} h10 M${x} ${y - 5} v10`} />)}
+    </g>
+  </g>
+</svg>
+</div>
+
+<style>
+  :global([data-motif] g) {
+    stroke-width: var(--sw);
+  }
+</style>
