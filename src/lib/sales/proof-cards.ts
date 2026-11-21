@@ -30,7 +30,7 @@ export async function proofCardsFor(
       text: override?.text ?? project.summary,
       href: withLocale(`/${collectionOfBlock(project.block)}/${slug}`, locale),
       confidential: project.confidential,
-      ...caseVisual(project, 'card'),
+      ...caseVisual(project),
     }];
   });
 }

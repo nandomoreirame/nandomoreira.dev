@@ -39,7 +39,7 @@ const cards = items.map(project => {
     text: project.summary,
     href: withLocale(`/${collection}/${project.slug}`, locale),
     confidential: Boolean(project.confidential),
-    ...caseVisual(project, 'card'),
+    ...caseVisual(project),
     details: {
       stamp: toCompactStamp(project.date),
       live: host && liveUrl ? { href: liveUrl, label: t.liveOn(host) } : undefined,

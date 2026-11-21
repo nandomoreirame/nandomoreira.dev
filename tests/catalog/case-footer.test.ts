@@ -15,6 +15,7 @@ const project = {
   liveUrl: 'https://forja.example.com',
   featured: true,
   confidential: false,
+  date: '2026-01-01',
 };
 
 const render = async (overrides: Record<string, unknown> = {}) => {
@@ -24,73 +25,34 @@ const render = async (overrides: Record<string, unknown> = {}) => {
   });
 };
 
-describe('CaseArticle footer', () => {
-  it('places links and tech tags below the case content, not in the header', async () => {
+describe('CaseArticle metadata and links', () => {
+  it('shows technologies in the header and keeps project links after the content', async () => {
     const html = await render();
+    const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
+    const footer = html.slice(html.indexOf('<footer'));
 
-    // Both must come after the last prose section, so the reader reaches the
-    // evidence at the end of the case instead of before reading it.
-    expect(html.indexOf('O RESULTADO')).toBeLessThan(html.indexOf('Ver projeto'));
-    expect(html.indexOf('O RESULTADO')).toBeLessThan(html.indexOf('Rust'));
+    expect(header).toContain('Rust');
+    expect(header).not.toContain('Ver projeto');
+    expect(footer).toContain('Ver projeto');
     expect(html.indexOf('<footer')).toBeGreaterThan(html.indexOf('O RESULTADO'));
   });
 
-  it('lays links and tags on one row, links left and tags right', async () => {
-    const html = await render();
-    const footer = html.slice(html.indexOf('<footer'));
-
-    // justify-between puts the two groups at opposite ends; items-center keeps
-    // a tall button and a short badge on the same baseline.
-    expect(footer).toMatch(/<footer[^>]*class="[^"]*flex[^"]*"/);
-    expect(footer).toMatch(/<footer[^>]*class="[^"]*items-center[^"]*"/);
-    expect(footer).toMatch(/<footer[^>]*class="[^"]*justify-between[^"]*"/);
-
-    // DOM order is the horizontal order: the link group precedes the tag list.
-    expect(footer.indexOf('Ver projeto')).toBeLessThan(footer.indexOf('Rust'));
-  });
-
-  it('keeps the tag list right-aligned when the row wraps on narrow screens', async () => {
-    const html = await render();
-    const footer = html.slice(html.indexOf('<footer'));
-
-    // Anchored to the <ul> itself: slicing from the first <ul> would also match
-    // the link list, which carries no alignment of its own.
-    expect(footer).toMatch(/<ul[^>]*class="[^"]*justify-end[^"]*"/);
-  });
-
-  it('still shows the tags when a discontinued case has no links', async () => {
+  it('shows the status and technologies for a discontinued case without external links', async () => {
     const html = await render({ discontinued: true, liveUrl: null, repoUrl: null });
-    const footer = html.slice(html.indexOf('<footer'));
+    const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
 
-    expect(footer).toContain('Rust');
-    expect(footer).not.toContain('Ver projeto');
+    expect(header).toContain('Descontinuado');
+    expect(header).toContain('Rust');
+    expect(html).not.toContain('Ver projeto');
   });
 
-  it('puts the discontinued badge beside the title, never in the footer', async () => {
-    const html = await render({ discontinued: true, liveUrl: null, repoUrl: null });
-    const footer = html.slice(html.indexOf('<footer'));
-
-    // The badge qualifies the case, so it belongs where the reader meets the
-    // name, not at the end next to the evidence that no longer exists.
-    expect(html.indexOf('Descontinuado')).toBeGreaterThan(html.indexOf('<h1'));
-    expect(html.indexOf('Descontinuado')).toBeLessThan(html.indexOf('O PROBLEMA'));
-    expect(footer).not.toContain('Descontinuado');
-
-    // Title and badge share one row, badge to the right of the title. Anchored
-    // to the opening tag itself: slicing to the end of the document would match
-    // the items-center of the footer and pass with the row unstyled.
-    const start = html.lastIndexOf('<div', html.indexOf('<h1'));
-    const openTag = html.slice(start, html.indexOf('>', start) + 1);
-
-    expect(openTag).toMatch(/class="[^"]*items-center[^"]*"/);
-    expect(html.indexOf('Forja')).toBeLessThan(html.indexOf('Descontinuado'));
-  });
-
-  it('still shows the tags when a confidential case has no public evidence', async () => {
+  it('shows the confidentiality notice between the problem and the decisions', async () => {
     const html = await render({ confidential: true, liveUrl: null, repoUrl: null });
-    const footer = html.slice(html.indexOf('<footer'));
+    const notice = html.indexOf('Trabalho sob confidencialidade');
 
-    expect(footer).toMatch(/confidencialidade/i);
-    expect(footer).toContain('Tauri');
+    expect(notice).toBeGreaterThan(html.indexOf('O PROBLEMA'));
+    expect(notice).toBeLessThan(html.indexOf('AS DECISOES'));
+    expect(html).toContain('Tauri');
+    expect(html).not.toContain('Ver projeto');
   });
 });

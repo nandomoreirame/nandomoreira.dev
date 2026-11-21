@@ -15,6 +15,7 @@ const privateRepoProject = {
   liveUrl: 'https://cliente.example.com',
   featured: false,
   confidential: false,
+  date: '2026-01-01',
 };
 
 const renderCase = async (project: Record<string, unknown>) => {

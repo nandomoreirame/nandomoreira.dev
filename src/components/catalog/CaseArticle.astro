@@ -4,7 +4,6 @@ import type { Project } from '../../content/schemas/project';
 import Prose from '../ui/Prose.astro';
 import TechBadge from '../ui/TechBadge.astro';
 import LinkList from './LinkList.astro';
-import { caseVisual } from '../../lib/catalog/case-visual';
 import { collectionOfBlock } from '../../lib/catalog/groups';
 import type { Locale } from '../../lib/i18n/locale';
 import { messagesFor } from '../../lib/i18n/messages';
@@ -21,61 +20,50 @@ const evidenceIsPrivate =
 // The flag wins over the fields: a URL left behind in the frontmatter must not
 // put a dead link back on the page after the site is gone.
 const isDiscontinued = project.discontinued === true;
-const visual = caseVisual(project, 'banner');
 ---
 
-<article class="mt-2xl mb-3xl flex flex-col gap-xl">
-  {visual.image ? (
-    <img
-      {...visual.image}
-      fetchpriority="high"
-      decoding="async"
-      class="aspect-video w-full rounded-md border border-border bg-surface object-contain"
-    />
-  ) : (
-    <div
-      data-art
-      class="art-banner w-full overflow-hidden rounded-md border border-border bg-surface"
-      set:html={visual.art}
-    />
-  )}
-  <header>
-    <p class="font-mono text-small uppercase tracking-eyebrow text-muted-foreground">
-      {t.blocks[project.block]}
-    </p>
-
-    <div class="mt-sm flex flex-wrap items-center gap-md">
-      <h1 class="font-serif text-h1 font-normal tracking-tight text-pretty text-foreground">{project.title}</h1>
-      {
-        isDiscontinued && (
-          <span class="inline-flex items-center rounded-md border border-border-strong px-md py-sm font-mono text-small uppercase tracking-wide text-muted-foreground">
-            {t.discontinued}
-          </span>
-        )
-      }
+<article class="mt-xl mb-3xl flex flex-col gap-xl">
+  <header class="flex flex-col gap-md">
+    <div class="flex flex-wrap items-center gap-sm font-mono text-small uppercase tracking-eyebrow text-muted-foreground">
+      <p>{t.blocks[project.block]}</p>
+      {project.confidential && <span>{t.confidential}</span>}
+      {isDiscontinued && <span>{t.discontinued}</span>}
     </div>
-
-    <p class="mt-md text-body text-muted-foreground">{project.summary}</p>
+    <h1 class="font-serif text-h1 font-normal tracking-tight text-pretty text-foreground">{project.title}</h1>
+    <time datetime={project.date} class="font-mono text-small text-muted-foreground">{project.date.slice(0, 4)}</time>
+    <p class="max-w-measure text-lead text-muted-foreground">{project.summary}</p>
+    <ul class="flex flex-wrap gap-sm">
+      {project.tech.map(item => (
+        <li><TechBadge name={item} /></li>
+      ))}
+    </ul>
   </header>
 
   <section>
     <h2 class="mb-md text-h2 font-semibold text-foreground">{t.problem}</h2>
     <Prose>
-      <p class="whitespace-pre-wrap">{project.problem}</p>
+      <p class="max-w-measure whitespace-pre-wrap">{project.problem}</p>
     </Prose>
   </section>
+
+  {evidenceIsPrivate && (
+    <p class="flex items-start gap-sm rounded-md border border-border bg-surface p-md text-small text-muted-foreground">
+      <Icon name="lucide:lock" class="size-4 shrink-0" aria-hidden="true" />
+      {t.confidentialNotice}
+    </p>
+  )}
 
   <section>
     <h2 class="mb-md text-h2 font-semibold text-foreground">{t.decisions}</h2>
     <Prose>
-      <p class="whitespace-pre-wrap">{project.decisions}</p>
+      <p class="max-w-measure whitespace-pre-wrap">{project.decisions}</p>
     </Prose>
   </section>
 
   <section>
     <h2 class="mb-md text-h2 font-semibold text-foreground">{t.outcome}</h2>
     <Prose>
-      <p class="whitespace-pre-wrap">{project.outcome}</p>
+      <p class="max-w-measure whitespace-pre-wrap">{project.outcome}</p>
     </Prose>
   </section>
 
@@ -157,40 +145,14 @@ const visual = caseVisual(project, 'banner');
     )
   }
 
-  {
-    /* Evidence closes the case instead of opening it: the reader gets the
-       links after the argument, not before. One row, links left and tags
-       right, items-center so a tall button and a short badge share a
-       baseline. */
-  }
-  <footer class="flex flex-wrap items-center justify-between gap-md">
-    {
-      /* A discontinued case has no live evidence to offer, so the left side is
-         empty and justify-between leaves the tags alone on the right. */
-      !isDiscontinued && (
-        <div class="flex items-center">
-          {evidenceIsPrivate ? (
-            <p class="font-mono text-small text-muted-foreground">
-              {t.confidentialNotice}
-            </p>
-          ) : (
-            <LinkList
-              repoUrl={project.repoUrl}
-              liveUrl={project.liveUrl}
-              goBase={`/go/${collectionOfBlock(project.block)}/${project.slug}`}
-              locale={locale}
-            />
-          )}
-        </div>
-      )
-    }
-
-    <ul class="flex flex-wrap items-center justify-end gap-sm">
-      {project.tech.map((item) => (
-        <li>
-          <TechBadge name={item} />
-        </li>
-      ))}
-    </ul>
-  </footer>
+  {!isDiscontinued && !evidenceIsPrivate && (project.repoUrl || project.liveUrl) && (
+    <footer>
+      <LinkList
+        repoUrl={project.repoUrl}
+        liveUrl={project.liveUrl}
+        goBase={`/go/${collectionOfBlock(project.block)}/${project.slug}`}
+        locale={locale}
+      />
+    </footer>
+  )}
 </article>

@@ -15,6 +15,7 @@ const project = {
   liveUrl: null,
   featured: true,
   confidential: false,
+  date: '2026-01-01',
 };
 
 const render = async (overrides: Record<string, unknown> = {}) => {
@@ -55,7 +56,7 @@ describe('CaseArticle', () => {
     });
 
     const visible = (html.match(/<img\b[^>]*>/g) ?? [])
-      .filter(tag => !tag.includes('lightbox-image') && !tag.includes('fetchpriority="high"'));
+      .filter(tag => !tag.includes('lightbox-image'));
     expect(visible).toHaveLength(2);
     expect(html).not.toContain('carousel');
     expect(html).not.toContain('client:');
@@ -115,18 +116,11 @@ describe('CaseArticle', () => {
     });
   });
 
-  it('opens with the generated art band, before the block label and the title', async () => {
+  it('opens with the case title and metadata before the problem', async () => {
     const html = await render();
-    const band = html.indexOf('art-banner');
-
-    expect(band).toBeGreaterThan(-1);
-    expect(band).toBeLessThan(html.indexOf('<h1'));
-    expect(html).toContain('viewBox="0 0 210 90"');
-  });
-
-  it('keeps the band decorative and leaves the pointer field to the layout', async () => {
-    const html = await render();
-    expect(html).toContain('aria-hidden="true"');
-    expect(html).not.toContain('data-pointer-field');
+    expect(html).toMatch(/<article[^>]*>\s*<header\b/);
+    expect(html).toContain('<time datetime=');
+    expect(html.indexOf('<h1')).toBeLessThan(html.indexOf('<h2'));
+    expect(html).not.toContain('art-banner');
   });
 });

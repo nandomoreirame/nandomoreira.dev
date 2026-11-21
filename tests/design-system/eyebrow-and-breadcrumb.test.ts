@@ -18,6 +18,7 @@ const project = {
   liveUrl: null,
   featured: true,
   confidential: false,
+  date: '2026-01-01',
 };
 
 const render = async (Component: unknown, props?: Record<string, unknown>) => {

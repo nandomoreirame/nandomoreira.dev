@@ -27,7 +27,7 @@ describe('case screenshots', () => {
   it.each([
     ['sites-lojas-virtuais', 'pt-BR'],
     ['websites-stores', 'en'],
-  ] as const)('uses the localized project screenshot on %s and on the case page', async (slug, locale) => {
+  ] as const)('uses the localized project screenshot on %s and keeps it in the case gallery', async (slug, locale) => {
     const { project, html: caseHtml } = await renderCase('camilla-saboia', locale);
     const image = project.images![0]!;
     const { html: serviceHtml } = await renderDetail(slug, locale);
@@ -40,7 +40,8 @@ describe('case screenshots', () => {
     expect(proofs).toMatch(
       new RegExp(`<a[^>]*href="${href}"[^>]*hover:border-primary[^>]*>[\\s\\S]*?<img[^>]*src="${image.src}"`),
     );
-    expect(caseHtml.slice(0, caseHtml.indexOf('<h1'))).toContain(`src="${image.src}"`);
+    expect(caseHtml.slice(0, caseHtml.indexOf('<h1'))).not.toContain(`src="${image.src}"`);
+    expect(caseHtml).toMatch(new RegExp(`<figure[^>]*>[\\s\\S]*?<img[^>]*src="${image.src}"`));
   });
 
   it('keeps generated art in the service card when there is no screenshot', async () => {
@@ -69,7 +70,7 @@ describe('operations console case', () => {
       expect(project.liveUrl ?? null).toBeNull();
       expect(project.repoUrl ?? null).toBeNull();
       expect(html).toContain(messagesFor(locale).catalog.confidentialNotice);
-      expect(html).toContain('data-art');
+      expect(html).not.toContain('art-banner');
       if (locale === 'en') expect(ptLeftovers(`<p>${project.summary} ${project.outcome}</p>`)).toEqual([]);
     }
   });
