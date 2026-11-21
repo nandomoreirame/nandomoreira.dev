@@ -160,7 +160,8 @@ describe('SiteHeader', () => {
     ['en', '/en/services', '/en/about/now', '/en/about/setup'],
   ] as const)('links to Services from both %s menus', async (locale, sales, now, setup) => {
     const html = await render({ locale });
-    expect(html.split(`href="${sales}"`)).toHaveLength(3);
+    // Desktop link, the dropdown's "all services" link and the mobile link.
+    expect(html.split(`href="${sales}"`)).toHaveLength(4);
     expect(html).not.toContain(`href="${now}"`);
     expect(html).not.toContain(`href="${setup}"`);
   });

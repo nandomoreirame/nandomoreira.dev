@@ -4,6 +4,7 @@ import { messagesFor } from '../../lib/i18n/messages';
 import type { Locale } from '../../lib/i18n/locale';
 import { routeFor } from '../../lib/i18n/routes';
 import { navCurrent } from '../../lib/layout/nav-current';
+import { servicesFor } from '../../lib/sales/catalog';
 import { salesLabelsFor } from '../../lib/sales/ui';
 
 interface Props {
@@ -19,13 +20,16 @@ const { current, section, hasPosts = false, locale = 'pt-BR' } = Astro.props;
 const t = messagesFor(locale).nav;
 const items = [
   { href: routeFor('/sobre', locale), label: t.about },
-  { href: routeFor('/servicos', locale), label: salesLabelsFor(locale).services },
+  { href: routeFor('/servicos', locale), label: salesLabelsFor(locale).services, dropdown: true },
   ...(hasPosts ? [{ href: routeFor('/posts', locale), label: t.blog }] : []),
   { href: routeFor('/portfolio', locale), label: t.portfolio },
   { href: routeFor('/lab', locale), label: t.lab },
   { href: routeFor('/mcp', locale), label: t.mcp },
   { href: routeFor('/contato', locale), label: t.contact },
 ];
+
+// The Services dropdown: the audit leads, the other pages follow, then the hub.
+const [featured, ...others] = servicesFor(locale).filter((service) => service.href);
 
 const linkFocus =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
@@ -48,16 +52,61 @@ const iconButton =
   <nav aria-label={t.mainNavigation} class="hidden w-full xl:block xl:w-auto">
     <ul class="hidden items-center gap-xs xl:flex xl:gap-sm">
       {items.map((item, index) => (
-        <li class="flex items-center gap-xs lg:gap-sm">
+        <li data-nav-dropdown={item.dropdown ? true : undefined} class:list={['flex items-center gap-xs lg:gap-sm', item.dropdown && 'nav-dropdown relative']}>
           {/* Decorative separator; screen readers already hear a list. */}
           {index > 0 && <span aria-hidden="true" class="font-mono text-micro text-muted-foreground">•</span>}
           <a
             href={item.href}
+            aria-haspopup={item.dropdown ? 'true' : undefined}
             aria-current={navCurrent(item.href, { current, section })}
             class={`nav-underline inline-flex min-h-11 items-center font-mono text-caption uppercase tracking-wide text-muted-foreground transition-[color] duration-(--duration-fast) ease-out hover:text-foreground ${linkFocus} aria-[current=page]:text-primary aria-[current=true]:text-primary`}
           >
             <span class="text-trim-cap">{item.label}</span>
+            {item.dropdown && <Icon name="lucide:chevron-down" aria-hidden="true" class="nav-chevron ml-xs size-3" />}
           </a>
+          {item.dropdown && (
+            <div data-nav-panel class="nav-panel absolute top-full left-0 z-50 pt-sm">
+              <div class="grid w-176 grid-cols-5 gap-sm rounded-lg bg-surface-elevated p-sm shadow-window">
+                <a
+                  href={featured.href}
+                  class={`col-span-2 row-span-2 flex flex-col gap-sm rounded-md bg-surface p-md transition-[background-color] duration-(--duration-fast) ease-out hover:bg-background ${linkFocus}`}
+                >
+                  <Icon name={featured.icon} aria-hidden="true" class="mb-auto size-6 text-primary" />
+                  <span class="text-h3 font-semibold text-foreground">{featured.title}</span>
+                  <ul class="flex flex-col gap-xs border-t border-border pt-sm">
+                    {featured.receives.slice(0, 3).map((item) => (
+                      <li class="flex items-start gap-xs text-small text-muted-foreground">
+                        <Icon name="lucide:check" aria-hidden="true" class="mt-xs size-3 shrink-0 text-primary" />{item}
+                      </li>
+                    ))}
+                  </ul>
+                </a>
+                <ul class="col-span-3 flex flex-col">
+                  {others.map((service) => (
+                    <li>
+                      <a
+                        href={service.href}
+                        class={`flex gap-sm rounded-md p-sm transition-[background-color] duration-(--duration-fast) ease-out hover:bg-surface ${linkFocus}`}
+                      >
+                        <Icon name={service.icon} aria-hidden="true" class="mt-xs size-4 shrink-0 text-primary" />
+                        <span class="flex flex-col gap-xs">
+                          <span class="text-small font-semibold text-foreground">{service.title}</span>
+                          <span class="line-clamp-1 text-small text-muted-foreground">{service.summary}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={item.href}
+                  class={`col-span-5 flex items-center justify-between gap-sm rounded-md border-t border-border px-sm pt-sm pb-xs font-mono text-caption uppercase tracking-wide text-primary transition-[color] duration-(--duration-fast) ease-out hover:text-foreground ${linkFocus}`}
+                >
+                  {t.allServices}
+                  <Icon name="lucide:arrow-right" aria-hidden="true" class="size-4" />
+                </a>
+              </div>
+            </div>
+          )}
         </li>
       ))}
     </ul>
@@ -100,3 +149,51 @@ const iconButton =
     </nav>
   </div>
 </div>
+
+<style>
+  /*
+   * Services dropdown with no script: hover or keyboard focus inside the item
+   * opens it. Opening shows the panel at once (so Tab can enter it); closing
+   * fades out first and hides it only when the fade ends.
+   */
+  .nav-panel {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 calc(var(--spacing-xs) * -1);
+    scale: 0.98;
+    transform-origin: top left;
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      translate var(--duration-fast) var(--ease-out),
+      scale var(--duration-fast) var(--ease-out),
+      visibility 0s linear var(--duration-fast);
+  }
+
+  .nav-dropdown:hover .nav-panel,
+  .nav-dropdown:focus-within .nav-panel {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+    scale: 1;
+    transition-delay: 0s;
+  }
+
+  .nav-chevron {
+    transition: rotate var(--duration-fast) var(--ease-out);
+  }
+
+  .nav-dropdown:hover .nav-chevron,
+  .nav-dropdown:focus-within .nav-chevron {
+    rotate: 180deg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-panel,
+    .nav-chevron {
+      translate: none;
+      scale: none;
+      transition-duration: 0s;
+      transition-delay: 0s;
+    }
+  }
+</style>
