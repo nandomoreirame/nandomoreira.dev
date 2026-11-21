@@ -33,24 +33,24 @@ const [featured, ...others] = servicesFor(locale).filter((service) => service.hr
 
 const linkFocus =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
-// Both buttons exist only below xl, where the bar is tight: 32px wide keeps the
+// Both buttons exist only below md, where the bar is tight: 32px wide keeps the
 // row on one line at 320px; the 44px height keeps the touch target tall.
 const iconButton =
   `inline-flex h-11 w-8 items-center justify-center text-foreground transition-[color] duration-(--duration-fast) ease-out hover:text-primary ${linkFocus}`;
 ---
 
-<div class="flex items-center justify-end max-xl:order-last xl:flex-1 xl:justify-start">
+<div class="flex items-center justify-end max-md:order-last md:flex-1 md:justify-start">
   <button
     type="button"
     popovertarget="site-menu"
     aria-label={t.openMenu}
-    class={`xl:hidden ${iconButton}`}
+    class={`md:hidden ${iconButton}`}
   >
     <Icon name="lucide:menu" aria-hidden="true" class="size-6" />
   </button>
 
-  <nav aria-label={t.mainNavigation} class="hidden w-full xl:block xl:w-auto">
-    <ul class="hidden items-center gap-xs xl:flex xl:gap-sm">
+  <nav aria-label={t.mainNavigation} class="hidden w-full md:block md:w-auto">
+    <ul class="hidden items-center gap-xs md:flex md:gap-xs">
       {items.map((item, index) => (
         <li data-nav-dropdown={item.dropdown ? true : undefined} class:list={['flex items-center gap-xs lg:gap-sm', item.dropdown && 'nav-dropdown relative']}>
           {/* Decorative separator; screen readers already hear a list. */}
@@ -116,7 +116,7 @@ const iconButton =
     {/* Tight and wrapping: a narrow screen squeezes the row, never hides a control. */}
     <div class="mx-auto flex w-full max-w-frame flex-wrap items-center justify-between gap-xs px-md py-sm">
       <slot name="wordmark" />
-      <slot name="availability" />
+      <slot name="resume" />
       <slot name="theme" />
       <button
         type="button"

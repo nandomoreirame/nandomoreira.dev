@@ -1207,3 +1207,22 @@ const extra = hook ? { [`data-${hook}`]: '' } : {};
 **Passo 4:** `npx vitest run tests/home`. Esperado: PASS.
 
 **Passo 5:** `/git commit`
+
+### Tarefa 17: link de currículo no cabeçalho
+
+**Requisito:** REQ-017
+**Arquivos:**
+- Criar: `src/components/layout/ResumePill.astro`
+- Modificar: `src/components/layout/SiteHeader.astro`, `src/components/layout/SiteNav.astro`, `src/layouts/BaseLayout.astro`
+- Preservar: `src/components/layout/AvailabilityPill.astro`; remover o arquivo exige autorização específica
+- Teste: `tests/layout/site-header.test.ts`
+
+**Passo 1: teste vermelho.** O cabeçalho deve mostrar `Currículo` e `Resume` nos idiomas corretos, com link localizado e ícone de arquivo, no cabeçalho e no menu mobile, mesmo sem dados de disponibilidade.
+
+**Passo 2:** `npx vitest run tests/layout/site-header.test.ts`. Esperado: FAIL nas asserções novas.
+
+**Passo 3: implementação.** Criar `ResumePill` com `messagesFor(locale).resume.title`, `routeFor('/curriculo', locale)` e `lucide:file-text`. Substituir as duas pills de disponibilidade no `SiteHeader`; remover a prop de disponibilidade do cabeçalho. A navegação desktop aparece a partir de `md` (768px), e o menu mobile fica abaixo desse breakpoint.
+
+**Passo 4:** `npx vitest run tests/layout/site-header.test.ts` e atualizar snapshots de páginas que renderizam o cabeçalho.
+
+**Passo 5:** `npm run check`, `npm test`, `npm run build` e `/git commit`.

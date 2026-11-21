@@ -9,7 +9,7 @@
 3. [REQ-003] QUANDO a listagem do blog renderizar ENTÃO o resumo do `PostRow` DEVE ocupar a largura da linha, sem o `max-w-[68ch]`.
 4. [REQ-004] QUANDO a `/now` renderizar ENTÃO o bloco "Foco" DEVE seguir o padrão das outras seções (texto e listas, sem `Card`); só o "Disponibilidade" continua em card (o `Alert`).
 
-5. [REQ-005] QUANDO a home renderizar ENTÃO o hero NÃO DEVE ter o link "Disponível para novos projetos · conectar via MCP" e o título DEVE começar a 120px do topo no desktop (`lg:pt-3xl` mais `lg:mt-lg`, sem token novo). A disponibilidade continua na pill do header.
+5. [REQ-005] QUANDO a home renderizar ENTÃO o hero NÃO DEVE ter o link "Disponível para novos projetos · conectar via MCP" e o título DEVE começar a 120px do topo no desktop (`lg:pt-3xl` mais `lg:mt-lg`, sem token novo). A disponibilidade continua nas superfícies próprias; o cabeçalho principal segue o REQ-017.
 6. [REQ-006] QUANDO o hero renderizar ENTÃO a linha abaixo dos botões DEVE ser `STACK: TS, Py, Rust, LLM ops` (rótulo no acento) e `LOCATION: São Paulo / Remote` (rótulo em `success`), em mono, como no Stitch; o texto vem de `HERO_FACTS` em `src/lib/home/hero.ts`, e a prop `stack` derivada do perfil sai.
 7. [REQ-007] QUANDO uma página com `PageHeader`, ou a `/sobre`, renderizar ENTÃO o eyebrow DEVE ser o caminho da página em minúsculas, mono e no acento (`~/contato`, `~/posts`, `~/posts/arquivo/2018`, `~/now`, `~/sobre`), calculado da URL por `terminalPath` em `src/lib/layout/terminal-path.ts`.
 8. [REQ-008] QUANDO a `/posts` renderizar ENTÃO o fim da página DEVE ter o card "Novidades no terminal" (`id="novidades"`): ícone de e-mail, eyebrow "Novidades no terminal", título "Assine o feed de artigos técnicos", a frase "Zero marketing. Apenas novos artigos quando saem no ar.", campo de e-mail com rótulo, botão "Assinar" e uma linha com link para `/privacidade#novidades`. Texto do Stitch, a revisar pelo autor.
@@ -21,6 +21,7 @@
 14. [REQ-014] QUANDO uma página mostrar a disponibilidade ENTÃO ela DEVE usar o componente `AvailabilityCard` (o bloco atual da `/contato`: ponto de status ao lado do rótulo de `AVAILABILITY_LABEL`, o detalhe embaixo, borda hairline sobre `surface`). A `/contato` passa a usar o componente, e a `/now` troca o `Alert` "Disponibilidade" por ele, no mesmo lugar (fim do bloco Foco).
 15. [REQ-015] QUANDO o hero renderizar no desktop ENTÃO o bloco de texto DEVE ter 200px de respiro no topo e 120px embaixo, por dois tokens novos de espaçamento (`--spacing-hero-top: 12.5rem`, `--spacing-hero-bottom: 7.5rem`), sem valor arbitrário. O `lg:mt-lg` do h1 sai.
 16. [REQ-016] QUANDO a home renderizar ENTÃO NÃO DEVE haver `SectionRule` entre o hero e a seção de posts; as demais seções continuam separadas por ela.
+17. [REQ-017] QUANDO o cabeçalho principal renderizar ENTÃO o link à direita DEVE levar ao currículo (`/curriculo` ou `/en/resume`), usar o título localizado do currículo e mostrar um ícone de arquivo. O mesmo link DEVE aparecer no menu mobile abaixo de `md` (768px), mesmo sem dados de disponibilidade. A navegação desktop DEVE aparecer a partir de `md`. A disponibilidade continua na `LiveBar` e nos componentes de disponibilidade.
 ## Decisões
 
 | Pergunta | Decisão |
@@ -59,3 +60,4 @@ Componentes e páginas por AstroContainer; o CSS do checkbox por leitura do `glo
 | REQ-014 | `AvailabilityCard` na /contato e na /now | P1 | Pendente |
 | REQ-015 | Hero com 200px no topo e 120px embaixo | P1 | Pendente |
 | REQ-016 | Sem SectionRule entre hero e posts | P1 | Pendente |
+| REQ-017 | Link de currículo com ícone no cabeçalho e no menu mobile | P1 | Feito |

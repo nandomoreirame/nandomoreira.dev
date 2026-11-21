@@ -21,7 +21,7 @@ const brand = splitWordmark(name, accent);
   {/* One line on purpose: any whitespace between the parts would split the
       brand into words, on screen and for screen readers. The outer span keeps
       the parts as one flex item beside the mark. */}
-  {/* Below md the header is short on room: the brand shrinks to ndm.dev. */}
-  <span class="md:hidden">{SHORT_WORDMARK.before}<span class="text-primary">{SHORT_WORDMARK.accent}</span>{SHORT_WORDMARK.after}</span>
-  <span class="max-md:hidden">{brand.before}{brand.accent && <span class="text-primary">{brand.accent}</span>}{brand.after}</span>
+  {/* Below lg the header is short on room: the brand shrinks to ndm.dev. */}
+  <span class="lg:hidden">{SHORT_WORDMARK.before}<span class="text-primary">{SHORT_WORDMARK.accent}</span>{SHORT_WORDMARK.after}</span>
+  <span class="max-lg:hidden">{brand.before}{brand.accent && <span class="text-primary">{brand.accent}</span>}{brand.after}</span>
 </a>

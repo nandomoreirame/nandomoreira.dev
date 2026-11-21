@@ -1,10 +1,10 @@
 ---
 import SiteNav from './SiteNav.astro';
 import Wordmark from './Wordmark.astro';
-import type { Availability, TranslationPair } from '../../lib/content';
+import type { TranslationPair } from '../../lib/content';
 import type { Locale } from '../../lib/i18n/locale';
 import { routeFor } from '../../lib/i18n/routes';
-import AvailabilityPill from './AvailabilityPill.astro';
+import ResumePill from './ResumePill.astro';
 import LanguageSwitch from './LanguageSwitch.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
@@ -15,8 +15,6 @@ interface Props {
   current?: string;
   section?: string;
   hasPosts?: boolean;
-  /** Tones the brand dot, and shows as a pill on the right edge: one word below lg, the full label from it. */
-  availability?: Availability;
   /** Page language; drives nav labels and the language switch. */
   locale?: Locale;
   /** Reciprocal language pair for the switcher; falls back to the other home. */
@@ -29,7 +27,6 @@ const {
   current,
   section,
   hasPosts = false,
-  availability,
   locale = 'pt-BR',
   alternates,
 } = Astro.props;
@@ -46,29 +43,29 @@ const homeHref = routeFor('/', locale);
   data-site-header
   class="sticky top-0 z-40 border-b border-border transition-[background-color] duration-(--duration-base) ease-out data-scrolled:bg-background/40 data-scrolled:backdrop-blur-lg"
 >
-  <div class="mx-auto flex w-full max-w-frame items-center gap-xs px-md py-sm max-xl:flex-wrap max-xl:justify-between xl:gap-md xl:px-lg">
-    <div class="contents xl:flex xl:items-center xl:gap-lg">
+  <div class="mx-auto flex w-full max-w-frame items-center gap-xs px-md py-sm max-md:flex-wrap max-md:justify-between md:gap-xs md:px-md">
+    <div class="contents md:flex md:items-center md:gap-lg">
       <Wordmark name={name} accent={accent} href={homeHref} />
 
       <SiteNav current={current} section={section} hasPosts={hasPosts} locale={locale}>
         <Wordmark slot="wordmark" name={name} accent={accent} href={homeHref} />
-        {availability && <AvailabilityPill slot="availability" status={availability.status} locale={locale} data-menu-availability />}
-        <ThemeToggle slot="theme" locale={locale} compact class={availability ? undefined : 'ml-auto'} />
+        <ResumePill slot="resume" locale={locale} data-menu-resume />
+        <ThemeToggle slot="theme" locale={locale} compact />
       </SiteNav>
     </div>
 
-    <div class="contents xl:ml-auto xl:flex xl:shrink-0 xl:items-center">
-      {availability && <AvailabilityPill status={availability.status} locale={locale} data-header-availability />}
+    <div class="contents md:ml-auto md:flex md:shrink-0 md:items-center">
+      <ResumePill locale={locale} data-header-resume />
 
-      {/* The language switch, right of the pill; below xl it sits just left of
-          the menu button. The theme switch moves into the menu there. */}
-      {/* pl-sm below xl: the menu icon sits 8px inside its button, so the same
-          padding here leaves EN equally spaced from the pill and from the icon. */}
+      {/* The language switch, right of the resume link; below md it sits just left
+          of the menu button. The theme switch moves into the menu there. */}
+      {/* pl-sm below md: the menu icon sits 8px inside its button, so the same
+          padding here leaves EN equally spaced from the resume link and the icon. */}
       {/* Match the 12px inset from the edge of the theme button to its icon. */}
-      <LanguageSwitch locale={locale} alternates={alternates} class={availability ? 'max-xl:pl-sm xl:ml-3' : 'max-xl:pl-sm'} />
+      <LanguageSwitch locale={locale} alternates={alternates} class="max-md:pl-sm md:ml-2" />
 
-      {/* The theme switch (theme-modes, REQ-004), right of the pill. */}
-      <ThemeToggle locale={locale} class="max-xl:hidden" />
+      {/* The theme switch (theme-modes, REQ-004), right of the resume link. */}
+      <ThemeToggle locale={locale} class="max-md:hidden" />
     </div>
   </div>
 </header>
