@@ -117,7 +117,7 @@ components:
   card:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.foreground}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.md}"
     padding: "{spacing.lg}"
   terminal-window:
     backgroundColor: "{colors.background}"
@@ -257,7 +257,7 @@ Hierarchy comes from luminance steps and hairlines, never from drop shadows on t
 
 ## Shapes
 
-- **Radius:** 4px (`sm`) for badges, technology tags, chips and `kbd`; 6px (`md`) for buttons, inputs and controls; 8px (`lg`) for cards, panels, code blocks and terminal windows; full for avatar and status dot. No pill buttons.
+- **Radius:** 4px (`sm`) for badges, technology tags, chips and `kbd`; 6px (`md`) for buttons, inputs, controls and cards; 8px (`lg`) for panels, code blocks and terminal windows; full for avatar and status dot. No pill buttons.
 - **Borders:** 1px everywhere; 2px only for the focus outline. Edges use the `border` token, never white at low alpha.
 - **Icons:** Lucide through `astro-icon`, outline style, 16 to 20px; service icons at 20px inside a 32px box. Icon-only controls carry an `aria-label`.
 
