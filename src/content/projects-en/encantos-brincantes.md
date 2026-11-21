@@ -15,4 +15,6 @@ outcome: |
   so the evidence is the published site.
 imageAlts:
   - "Encantos Brincantes storefront with colourful cards for early childhood learning resources"
+  - "Canto das Emoções page with nine illustrated activities for exploring feelings"
+  - "O Mistério da Caixa Encantada page with illustrated cards and instructions for a sensory game"
 ---

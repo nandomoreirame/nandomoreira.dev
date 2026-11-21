@@ -24,7 +24,15 @@ images:
   - src: /servicos/projetos/encantos-brincantes.webp
     alt: "Vitrine Encantos Brincantes com cartões coloridos de recursos lúdicos para educação infantil"
     width: 1200
-    height: 1219
+    height: 1788
+  - src: /servicos/projetos/encantos-brincantes-canto-das-emocoes.webp
+    alt: "Página Canto das Emoções com os nove materiais ilustrados para trabalhar sentimentos"
+    width: 1200
+    height: 3324
+  - src: /servicos/projetos/encantos-brincantes-caixa-encantada.webp
+    alt: "Página O Mistério da Caixa Encantada com cartas ilustradas e etapas da brincadeira sensorial"
+    width: 1200
+    height: 3312
 featured: false
 confidential: false
 date: "2025-10-01"

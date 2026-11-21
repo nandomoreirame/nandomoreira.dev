@@ -23,9 +23,14 @@ const t = messagesFor(locale).catalog;
 const { viewCase } = salesCopy(locale).hub.proofs;
 
 const allowed = new Set(blocksOf(collection));
+const pinnedSlugs = collection === 'portfolio' ? ['encantos-brincantes', 'portfoliosnap', 'mousai'] : [];
+const pinRank = new Map(pinnedSlugs.map((slug, index) => [slug, index]));
 const items = projects
   .filter((project) => allowed.has(project.block))
-  .sort((a, b) => b.date.localeCompare(a.date));
+  .sort((a, b) => {
+    const pinOrder = (pinRank.get(a.slug) ?? pinnedSlugs.length) - (pinRank.get(b.slug) ?? pinnedSlugs.length);
+    return pinOrder || b.date.localeCompare(a.date);
+  });
 
 const label = t.collectionLabel[collection];
 

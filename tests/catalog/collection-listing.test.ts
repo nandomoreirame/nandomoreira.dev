@@ -106,6 +106,23 @@ describe('CollectionListing', () => {
     expect(html.indexOf('New')).toBeLessThan(html.indexOf('Old'));
   });
 
+  it.each(['pt-BR', 'en'])('pins the portfolio projects in the configured order in %s', async locale => {
+    const html = await render({
+      collection: 'portfolio',
+      locale,
+      projects: [
+        project({ block: 'professional', slug: 'camilla-saboia', title: 'Camilla Saboia', date: '2026-08-01' }),
+        project({ block: 'professional', slug: 'older-case', title: 'Older Case', date: '2026-02-01' }),
+        project({ block: 'professional', slug: 'encantos-brincantes', title: 'Encantos Brincantes', date: '2025-10-01' }),
+        project({ block: 'ai-product', slug: 'portfoliosnap', title: 'PortfolioSnap', date: '2025-09-01' }),
+        project({ block: 'ai-product', slug: 'mousai', title: 'Mousai', date: '2025-08-01' }),
+      ],
+    });
+
+    const headings = [...html.matchAll(/<h2[^>]*>\s*<a[^>]*>([^<]+)<\/a>/g)].map(match => match[1]);
+    expect(headings).toEqual(['Encantos Brincantes', 'PortfolioSnap', 'Mousai', 'Camilla Saboia', 'Older Case']);
+  });
+
   it('names its region without repeating the page heading or the count', async () => {
     const html = await render({
       collection: 'portfolio',
