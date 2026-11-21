@@ -9,23 +9,63 @@ const { locale = 'pt-BR', showEyebrow = true, slug } = Astro.props;
 const t = salesLabelsFor(locale);
 const testimonials = testimonialsFor(locale).filter(item => !slug || item.slug === slug);
 const Wrapper = slug ? 'div' : 'section';
+const [lead, ...asides] = testimonials;
+/** Initials for the author mark: first and last word of the name. */
+const initials = (name: string) => {
+  const words = name.trim().split(/\s+/);
+  return `${words[0]?.[0] ?? ''}${words.length > 1 ? words.at(-1)![0] : ''}`.toUpperCase();
+};
 
 interface Props { locale?: Locale; showEyebrow?: boolean; slug?: string; }
 ---
 
+{/*
+  Quotes set as text, not cards: the sales pages already stack many cards.
+  The first testimonial leads in the serif face; the others sit beside it,
+  smaller, behind a hairline.
+*/}
 <Wrapper aria-labelledby={slug ? undefined : "depoimentos-title"} class={slug ? undefined : "border-t border-border"}>
   <div class={slug ? undefined : "mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl"}>
     {!slug && <SectionIntro id="depoimentos-title" eyebrow={showEyebrow ? t.testimonialsEyebrow : undefined} title={t.testimonialsTitle} />}
-    <div class={slug ? "max-w-measure" : "grid gap-md md:grid-cols-2"}>
-      {testimonials.map((item) => (
-        <figure data-testimonial={slug} class="flex flex-col gap-md rounded-md border border-border bg-surface p-lg transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong">
-          <Icon name="lucide:quote" class="size-5 text-primary" aria-hidden="true" />
-          <blockquote class="text-lead text-foreground">“{item.text}”</blockquote>
-          <figcaption class="mt-auto text-small text-muted-foreground">
-            <span class="font-semibold text-foreground">{item.name}</span>, {item.company}
+    <div class="grid gap-2xl md:grid-cols-5 md:gap-xl">
+      {lead && (
+        <figure data-testimonial={slug} data-testimonial-weight="lead" class:list={['flex flex-col gap-lg', asides.length > 0 && 'md:col-span-3']}>
+          <Icon name="lucide:quote" class="size-10 text-primary" aria-hidden="true" />
+          <blockquote class="font-serif text-h2 text-pretty text-foreground">“{lead.text}”</blockquote>
+          <figcaption class="flex items-center gap-md">
+            {lead.photo ? (
+              <img src={lead.photo} alt="" width="96" height="96" loading="lazy" decoding="async" class="size-12 shrink-0 rounded-full border border-primary object-cover" />
+            ) : (
+              <span aria-hidden="true" class="grid size-12 shrink-0 place-items-center rounded-full border border-primary font-mono text-small text-primary">{initials(lead.name)}</span>
+            )}
+            <span class="flex flex-col text-small">
+              <span class="font-semibold text-foreground">{lead.name}</span>
+              <span class="text-muted-foreground">{lead.company}</span>
+            </span>
           </figcaption>
         </figure>
-      ))}
+      )}
+      {asides.length > 0 && (
+        <div class="flex flex-col gap-xl border-t border-border pt-xl md:col-span-2 md:border-t-0 md:border-l md:pt-0 md:pl-xl">
+          {asides.map(item => (
+            <figure data-testimonial={slug} data-testimonial-weight="aside" class="flex flex-col gap-md">
+              <Icon name="lucide:quote" class="size-6 text-primary" aria-hidden="true" />
+              <blockquote class="text-lead text-pretty text-foreground">“{item.text}”</blockquote>
+              <figcaption class="flex items-center gap-sm">
+                {item.photo ? (
+                  <img src={item.photo} alt="" width="80" height="80" loading="lazy" decoding="async" class="size-10 shrink-0 rounded-full border border-border-strong object-cover" />
+                ) : (
+                  <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center rounded-full border border-border-strong font-mono text-micro text-muted-foreground">{initials(item.name)}</span>
+                )}
+                <span class="flex flex-col text-small">
+                  <span class="font-semibold text-foreground">{item.name}</span>
+                  <span class="text-muted-foreground">{item.company}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
     </div>
   </div>
 </Wrapper>

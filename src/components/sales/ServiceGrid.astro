@@ -1,0 +1,52 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Locale } from '../../lib/i18n/locale';
+import { messagesFor } from '../../lib/i18n/messages';
+import { serviceAnchor, servicesFor } from '../../lib/sales/catalog';
+import Card from '../ui/Card.astro';
+
+interface Props {
+  locale?: Locale;
+  /** Gives each card the service anchor, for pages that link to #<slug>. */
+  anchors?: boolean;
+}
+
+/**
+ * The services on sale as one grid, shared by the home and /servicos: every
+ * card leads to its detail page and the first (the audit) spans two columns.
+ */
+const { locale = 'pt-BR', anchors = false } = Astro.props;
+const t = messagesFor(locale).home.services;
+const services = servicesFor(locale).filter((service) => service.href);
+---
+
+<ul class="grid grid-cols-1 gap-lg md:grid-cols-2 lg:grid-cols-3">
+  {
+    services.map((service, index) => (
+      <Card
+        as="li"
+        interactive
+        id={anchors ? serviceAnchor(service.slug) : undefined}
+        data-service-card
+        class:list={['relative flex scroll-mt-2xl flex-col gap-sm', index === 0 && 'md:col-span-2 lg:col-span-2']}
+      >
+        <span data-home-service class="inline-flex size-8 items-center justify-center rounded-sm border border-border bg-surface-elevated text-primary">
+          <Icon name={service.icon} aria-hidden="true" class="size-5" />
+        </span>
+        <h3 class="text-h3 font-semibold text-foreground">{service.title}</h3>
+        <p class="text-body text-muted-foreground">{service.summary}</p>
+        <a
+          href={service.href}
+          class="group/detail mt-auto inline-flex min-h-11 items-center gap-xs border-t border-border pt-md font-mono text-small text-primary transition-[color] duration-(--duration-fast) ease-out after:absolute after:inset-0 after:rounded-md hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          {t.detailLink}<span class="sr-only">, {service.title}</span>
+          <Icon
+            name="lucide:arrow-right"
+            aria-hidden="true"
+            class="size-4 shrink-0 transition-transform duration-(--duration-fast) ease-out group-hover/detail:translate-x-xs"
+          />
+        </a>
+      </Card>
+    ))
+  }
+</ul>

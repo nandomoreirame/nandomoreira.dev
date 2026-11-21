@@ -112,9 +112,9 @@ const { opensInNewTab } = messagesFor(locale).posts;
         </div>
         <div
           data-proof-art
-          data-art={proof.details ? true : undefined}
+          data-art
           aria-hidden="true"
-          class="order-1 overflow-hidden rounded-lg bg-background p-md md:order-2"
+          class="order-1 overflow-hidden rounded-lg border border-transparent bg-background p-md transition-[border-color] duration-(--duration-base) ease-out hover:border-border-strong md:order-2"
           set:html={proof.art}
         />
       </li>

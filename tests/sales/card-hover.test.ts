@@ -14,7 +14,7 @@ const cards = (html: string) =>
     );
 
 describe('card hover on the sales pages', () => {
-  it('keeps the unpublished service cards visually static on the hub', async () => {
+  it('gives the hub service cards the home hover', async () => {
     const html = await (
       await AstroContainer.create()
     ).renderToString(Landing, {
@@ -22,9 +22,9 @@ describe('card hover on the sales pages', () => {
     });
     const section = html.match(/<section id="servicos"[\s\S]*?<\/section>/)?.[0] ?? '';
     const list = cards(section);
-    expect(list).toHaveLength(4);
+    expect(list).toHaveLength(5);
     for (const card of list) {
-      expect(card, card).not.toMatch(/hover:|focus-visible:|cursor-pointer/);
+      expect(card, card).toContain('hover:border-border-strong');
     }
   });
 

@@ -9,7 +9,6 @@ import { ptLeftovers } from '../helpers/pt-leftovers';
 
 const ORDER = [
   'hero-title',
-  'destaque-auditoria-title',
   'servicos-title',
   'metodo-title',
   'provas-title',
@@ -31,7 +30,7 @@ describe('Services hub page', () => {
     expect(ptHtml).toContain('rel="canonical" href="https://nandomoreira.dev/servicos"');
     expect(ptHtml).toContain('href="/servicos/auditoria-apps-ia"');
     expect(ptHtml).toContain('commandfor="quote-dialog"');
-    expect(ptHtml).toContain('data-quote-service="web-product"');
+    expect(ptHtml).toContain('href="/servicos/sistemas-web"');
     const ptCards = ptHtml.match(/<section id="servicos"[\s\S]*?<\/section>/)?.[0] ?? '';
     expect(ptCards).not.toContain('Ver o trabalho que prova');
     expect(ptCards).not.toContain('/portfolio/operations-console');

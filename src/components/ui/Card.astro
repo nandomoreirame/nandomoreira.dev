@@ -14,6 +14,8 @@ interface Props {
   id?: string;
   'aria-labelledby'?: string;
   'aria-label'?: string;
+  /** Data attributes pass through to the element, for tests and scripts. */
+  [key: `data-${string}`]: string | boolean | undefined;
 }
 
 const {
@@ -24,6 +26,7 @@ const {
   id,
   'aria-labelledby': ariaLabelledby,
   'aria-label': ariaLabel,
+  ...rest
 } = Astro.props;
 
 const classes = [
@@ -38,4 +41,4 @@ const classes = [
   .join(' ');
 ---
 
-<Tag id={id} class={classes} aria-labelledby={ariaLabelledby} aria-label={ariaLabel}><slot /></Tag>
+<Tag id={id} class={classes} aria-labelledby={ariaLabelledby} aria-label={ariaLabel} {...rest}><slot /></Tag>

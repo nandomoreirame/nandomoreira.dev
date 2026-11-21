@@ -1,18 +1,16 @@
 ---
-import { Icon } from 'astro-icon/components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import type { Locale } from '../../lib/i18n/locale';
 import { routeFor } from '../../lib/i18n/routes';
 import { terminalPath } from '../../lib/layout/terminal-path';
-import { serviceAnchor, servicesFor } from '../../lib/sales/catalog';
 import { salesCopy } from '../../lib/sales/copy';
 import { proofCardsFor } from '../../lib/sales/proof-cards';
 import { TITLE_SEPARATOR } from '../../lib/seo/meta';
 import ClosingCta from '../catalog/ClosingCta.astro';
 import FaqList from '../sales/FaqList.astro';
 import HeroArt from '../sales/HeroArt.astro';
-import IllustrativeSample from '../sales/IllustrativeSample.astro';
-import ProcessColumns from '../sales/ProcessColumns.astro';
+import ProcessStepList from '../sales/structured/ProcessStepList.astro';
+import ServiceGrid from '../sales/ServiceGrid.astro';
 import ProofStack from '../sales/ProofStack.astro';
 import SectionIntro from '../sales/SectionIntro.astro';
 import Testimonials from '../sales/Testimonials.astro';
@@ -21,7 +19,6 @@ import Button from '../ui/Button.astro';
 interface Props { locale?: Locale }
 const { locale = 'pt-BR' } = Astro.props;
 const { hub } = salesCopy(locale);
-const [audit, ...others] = servicesFor(locale);
 const proofCards = await proofCardsFor(hub.proofs.cases.map(({ slug }) => slug), locale, hub.proofs.cases);
 const rpiHref = locale === 'en' ? '/en/ai-harness-with-rpi' : '/meu-harness-de-ia-com-rpi';
 const link =
@@ -46,55 +43,17 @@ const link =
     </div>
   </section>
 
-  <section id={serviceAnchor(audit.slug)} aria-labelledby="destaque-auditoria-title" class="scroll-mt-2xl border-b border-border bg-surface">
-    <div class="mx-auto flex w-full max-w-page flex-col gap-lg px-lg py-2xl lg:py-3xl">
-      <h2 id="destaque-auditoria-title" class="max-w-narrow font-serif text-h1 text-pretty text-foreground">{audit.title}</h2>
-      <p class="max-w-measure text-lead text-muted-foreground">{audit.detail?.hero.lead ?? audit.summary}</p>
-      {audit.detail?.offerFacts && <dl class="grid gap-md border-y border-border py-lg md:grid-cols-3">
-        {audit.detail.offerFacts.map(({ label, value }) => (
-          <div>
-            <dt class="font-semibold text-foreground">{label}</dt>
-            <dd class="mt-xs text-body text-muted-foreground">{value}</dd>
-          </div>
-        ))}
-      </dl>}
-      <IllustrativeSample {locale} />
-      <div class="flex flex-col gap-sm sm:flex-row">
-        <Button arrow command="show-modal" commandfor="quote-dialog" quoteService={audit.service}>{hub.featured.cta}</Button>
-        {audit.href && <Button href={audit.href} variant="secondary">{hub.featured.detailLabel}</Button>}
-      </div>
-    </div>
-  </section>
-
   <section id="servicos" aria-labelledby="servicos-title" class="scroll-mt-2xl border-b border-border">
     <div class="mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl">
       <SectionIntro id="servicos-title" title={hub.services.title} lead={hub.services.lead} />
-      <ul class="grid gap-md md:grid-cols-2">
-        {others.map(service => (
-            <li id={serviceAnchor(service.slug)} class="scroll-mt-2xl flex flex-col gap-md rounded-md border border-border bg-surface p-lg">
-              <Icon name={service.icon} class="size-6 text-primary" aria-hidden="true" />
-              <h3 class="text-h3 font-semibold text-foreground">{service.title}</h3>
-              <p class="text-body text-muted-foreground">{service.summary}</p>
-              <p class="text-small text-muted-foreground">{service.audience}</p>
-              <ul class="flex flex-col gap-xs text-small text-foreground">
-                {service.receives.map(item => (
-                  <li class="flex items-start gap-sm"><Icon name="lucide:check" class="mt-xs size-4 shrink-0 text-primary" aria-hidden="true" />{item}</li>
-                ))}
-              </ul>
-              <div class="mt-auto flex flex-col gap-sm pt-sm">
-                {service.href && <a href={service.href} class={link}>{hub.services.detailLabel}</a>}
-                <Button variant="secondary" command="show-modal" commandfor="quote-dialog" quoteService={service.service}>{hub.services.quote}</Button>
-              </div>
-            </li>
-        ))}
-      </ul>
+      <ServiceGrid {locale} anchors />
     </div>
   </section>
 
   <section aria-labelledby="metodo-title" class="border-b border-border bg-surface">
     <div class="mx-auto flex w-full max-w-page flex-col gap-xl px-lg py-2xl lg:py-3xl">
       <SectionIntro id="metodo-title" title={hub.method.title} lead={hub.method.lead} />
-      <ProcessColumns steps={hub.method.steps} stageLabel={hub.method.stageLabel} />
+      <ProcessStepList steps={hub.method.steps} surface />
       <a href={rpiHref} class={`w-fit ${link}`}>{hub.method.link}</a>
     </div>
   </section>

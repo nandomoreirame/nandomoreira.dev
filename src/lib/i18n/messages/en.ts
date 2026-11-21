@@ -21,6 +21,7 @@ export const en: Messages = {
     about: 'About',
     mcp: 'MCP',
     contact: 'Contact',
+    allServices: 'See all services',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     mainNavigation: 'Main navigation',
@@ -84,6 +85,7 @@ export const en: Messages = {
       title: 'What I build for you',
       description: 'I build web products, automate data workflows, and help teams use AI safely.',
       proofLink: 'See the case that proves it',
+      detailLink: 'See details',
     },
     trajectory: {
       title: 'Trajectory and numbers',

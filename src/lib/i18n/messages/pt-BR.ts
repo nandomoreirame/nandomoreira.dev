@@ -24,6 +24,7 @@ export const ptBR = {
     about: 'Sobre',
     mcp: 'MCP',
     contact: 'Contato',
+    allServices: 'Ver todos os serviços',
     openMenu: 'Abrir menu',
     closeMenu: 'Fechar menu',
     mainNavigation: 'Navegação principal',
@@ -88,6 +89,7 @@ export const ptBR = {
       title: 'O que eu faço por você',
       description: 'Crio produtos web, automatizo processos com dados e ajudo times a usar IA com segurança.',
       proofLink: 'Ver o case que comprova',
+      detailLink: 'Ver detalhes',
     },
     trajectory: {
       title: 'Trajetória e números',
