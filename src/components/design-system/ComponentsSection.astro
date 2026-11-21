@@ -1,0 +1,156 @@
+---
+import Alert from '../ui/Alert.astro';
+import Button from '../ui/Button.astro';
+import Card from '../ui/Card.astro';
+import CodeBlock from '../ui/CodeBlock.astro';
+import CopyButton from '../ui/CopyButton.astro';
+import EmptyState from '../ui/EmptyState.astro';
+import ListRow from '../ui/ListRow.astro';
+import Prose from '../ui/Prose.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import SectionRule from '../ui/SectionRule.astro';
+import StatItem from '../ui/StatItem.astro';
+import StatusDot from '../ui/StatusDot.astro';
+import TechBadge from '../ui/TechBadge.astro';
+import TerminalWindow from '../ui/TerminalWindow.astro';
+import UpdatedAt from '../ui/UpdatedAt.astro';
+import Specimen from './Specimen.astro';
+import type { Locale } from '../../lib/i18n/locale';
+import { routeFor } from '../../lib/i18n/routes';
+import { availabilityLabel } from '../../lib/layout/availability';
+import { designSystemCopy, type SpecimenName } from '../../lib/design-system/copy';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'pt-BR' } = Astro.props;
+const c = designSystemCopy(locale).components;
+const d = c.demo;
+const STATUSES = ['open', 'limited', 'closed'] as const;
+
+/** Props shared by every specimen: copy by name, file by convention. */
+const spec = (name: SpecimenName) => ({
+  name,
+  file: `src/components/ui/${name}.astro`,
+  description: c.specimens[name].description,
+  notes: c.specimens[name].notes,
+});
+---
+
+<section aria-labelledby="components" class="flex flex-col gap-2xl">
+  <SectionHeader id="components" title="Components" description={c.intro} />
+
+  <Specimen {...spec('Button')}>
+    <Button>{d.button.primary}</Button>
+    <Button variant="secondary">{d.button.secondary}</Button>
+    <Button variant="ghost">{d.button.ghost}</Button>
+    <Button arrow>{d.button.arrow}</Button>
+    <Button disabled>{d.button.disabled}</Button>
+  </Specimen>
+
+  <Specimen {...spec('Card')}>
+    <div class="grid w-full grid-cols-1 gap-md sm:grid-cols-2">
+      <Card>
+        <p class="text-h3 font-semibold text-foreground">{d.card.plainTitle}</p>
+        <p class="mt-xs text-small text-muted-foreground">{d.card.plainText}</p>
+      </Card>
+      <Card interactive>
+        <p class="text-h3 font-semibold text-foreground">{d.card.interactiveTitle}</p>
+        <p class="mt-xs text-small text-muted-foreground">{d.card.interactiveText}</p>
+      </Card>
+    </div>
+  </Specimen>
+
+  <Specimen {...spec('TerminalWindow')}>
+    <TerminalWindow filename="AGENTS.md" class="w-full">
+      <CopyButton slot="actions" target="design-system-terminal" compact locale={locale} />
+      <pre id="design-system-terminal" class="overflow-x-auto p-md font-mono text-mono text-muted-foreground"><code><span class="text-primary">POST</span> /api/hire
+<span class="text-success">200</span> <span class="text-foreground">{d.terminalReply}</span></code></pre>
+    </TerminalWindow>
+  </Specimen>
+
+  <Specimen {...spec('CodeBlock')}>
+    <div class="w-full">
+      <CodeBlock language="bash">curl https://nandomoreira.dev/api/resume.json</CodeBlock>
+    </div>
+  </Specimen>
+
+  <Specimen {...spec('CopyButton')}>
+    <code id="design-system-copy" class="min-w-0 font-mono text-small break-all text-foreground">https://nandomoreira.dev/api/mcp</code>
+    <CopyButton target="design-system-copy" locale={locale} />
+    <CopyButton target="design-system-copy" iconOnly label={d.copyLabel} locale={locale} />
+  </Specimen>
+
+  <Specimen {...spec('TechBadge')}>
+    <TechBadge name="Astro" />
+    <TechBadge name="TypeScript" />
+    <TechBadge name="Firebase" />
+    <TechBadge name="Python" />
+  </Specimen>
+
+  <Specimen {...spec('StatusDot')}>
+    {
+      STATUSES.map((status) => (
+        <span class="inline-flex items-center gap-sm rounded-sm border border-border-strong px-sm py-xs font-mono text-small text-foreground">
+          <StatusDot status={status} />
+          {availabilityLabel(status, locale)}
+        </span>
+      ))
+    }
+  </Specimen>
+
+  <Specimen {...spec('StatItem')}>
+    <StatItem value={d.stat.value} label={d.stat.label} context={d.stat.context} />
+  </Specimen>
+
+  <Specimen {...spec('Alert')}>
+    <div class="w-full">
+      <Alert title={d.alert.title}>{d.alert.body}</Alert>
+    </div>
+  </Specimen>
+
+  <Specimen {...spec('EmptyState')}>
+    <div class="w-full">
+      <EmptyState icon="lucide:mail-check" title={d.empty.title} description={d.empty.description} />
+    </div>
+  </Specimen>
+
+  <Specimen {...spec('ListRow')}>
+    <ul class="w-full">
+      <ListRow href={routeFor('/portfolio', locale)} title={d.listRow.title} summary={d.listRow.summary} markers={['Astro', 'MCP']} stamp="11/2026" />
+    </ul>
+  </Specimen>
+
+  <Specimen {...spec('SectionHeader')}>
+    <div class="flex w-full flex-col gap-lg">
+      <SectionHeader level={3} title={d.sectionHeader.plain} description={d.sectionHeader.plainDescription} />
+      <SectionHeader level={3} title={d.sectionHeader.accent} accent />
+      <SectionHeader level={3} title={d.sectionHeader.numbered} step={1} />
+    </div>
+  </Specimen>
+
+  <Specimen {...spec('SectionRule')}>
+    <div class="w-full py-md">
+      <SectionRule />
+    </div>
+  </Specimen>
+
+  <Specimen {...spec('UpdatedAt')}>
+    <UpdatedAt date="2026-11-21" locale={locale} />
+  </Specimen>
+
+  <Specimen {...spec('Prose')}>
+    <Prose>
+      <h3>{d.prose.heading}</h3>
+      <p>
+        {d.prose.before} <code>getCollection</code>{d.prose.after} {d.prose.linkLead}{' '}
+        <a href={routeFor('/sobre', locale)}>{d.prose.linkText}</a>.
+      </p>
+      <ul>
+        {d.prose.items.map((item) => <li>{item}</li>)}
+      </ul>
+      <blockquote>{d.prose.quote}</blockquote>
+    </Prose>
+  </Specimen>
+</section>

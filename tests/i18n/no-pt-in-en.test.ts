@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import AboutPage from '../../src/components/pages/AboutPage.astro';
 import CollectionPage from '../../src/components/pages/CollectionPage.astro';
 import ContactPage from '../../src/components/pages/ContactPage.astro';
+import DesignSystemPage from '../../src/components/pages/DesignSystemPage.astro';
 import HomePage from '../../src/components/pages/HomePage.astro';
 import McpPage from '../../src/components/pages/McpPage.astro';
 import NotFoundPage from '../../src/components/pages/NotFoundPage.astro';
@@ -69,6 +70,7 @@ const PAGES = [
   ['/en/about/setup', SetupPage, {}],
   ['/en/about/now', NowPage, {}],
   ['/en/privacy', PrivacyPage, {}],
+  ['/en/design-system', DesignSystemPage, {}],
   ['/en/posts', PostsPage, {}],
   ['/en/portfolio', CollectionPage, { collection: 'portfolio' }],
   ['/en/lab', CollectionPage, { collection: 'lab' }],

@@ -1,0 +1,79 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+import type { Locale } from '../../lib/i18n/locale';
+import { designSystemCopy } from '../../lib/design-system/copy';
+import { designTokens, pxOf } from '../../lib/design-system/tokens';
+import { FONT_FAMILIES, TYPE_SPECIMENS } from '../../lib/design-system/typography';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'pt-BR' } = Astro.props;
+const t = designSystemCopy(locale).typography;
+const tokens = designTokens(locale);
+const sizeOf = new Map(tokens.text.map((token) => [token.name, token]));
+const families = new Map(tokens.fonts.map((font) => [font.name, font.value]));
+
+const measureOf = (name: string) => {
+  const token = sizeOf.get(name);
+  if (!token) return '';
+  const px = pxOf(token.size);
+  const size = px ? `${token.size} · ${px}` : token.size;
+  return token.lineHeight ? `${size} / ${token.lineHeight}` : size;
+};
+---
+
+<section aria-labelledby="typography" class="flex flex-col gap-2xl">
+  <SectionHeader id="typography" title="Typography" description={t.intro} />
+
+  <div class="flex flex-col gap-lg">
+    <h3 id="familias" class="text-h3 font-semibold text-foreground">{t.families.title}</h3>
+    <ul class="grid grid-cols-1 gap-md lg:grid-cols-3">
+      {
+        FONT_FAMILIES.map((family) => (
+          <li class="flex flex-col gap-sm border-t border-border pt-md">
+            <span aria-hidden="true" class={`text-display leading-none text-foreground ${family.className}`}>Aa</span>
+            <span class={`text-h3 text-foreground ${family.className}`}>{family.name}</span>
+            <span class="font-mono text-small text-muted-foreground">{`--font-${family.token}`}</span>
+            <span class="font-mono text-small break-words text-muted-foreground">{families.get(family.token)}</span>
+            <span class="text-small text-muted-foreground">
+              {t.families.weights} {t.families.items[family.token].weights}.
+            </span>
+            <span class="text-small text-foreground">{t.families.items[family.token].job}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="flex flex-col gap-lg">
+    <h3 id="escala" class="text-h3 font-semibold text-foreground">{t.scale.title}</h3>
+    <p class="max-w-[68ch] text-body text-muted-foreground">{t.scale.intro}</p>
+    <ul class="flex flex-col divide-y divide-border border-y border-border">
+      {
+        TYPE_SPECIMENS.map((specimen) => (
+          <li data-type-token={specimen.token} class="grid gap-sm py-lg md:grid-cols-[12rem_minmax(0,1fr)] md:gap-lg">
+            <div class="flex flex-col gap-xs">
+              <span class="font-mono text-small text-foreground">{`--text-${specimen.token}`}</span>
+              <span class="font-mono text-small text-muted-foreground">{measureOf(specimen.token)}</span>
+              <span class="font-mono text-small text-muted-foreground">{specimen.family}</span>
+            </div>
+            <div class="flex min-w-0 flex-col gap-sm">
+              {specimen.token === 'code-inline' ? (
+                <p class={`text-foreground ${specimen.className}`}>
+                  {t.codeInline.before}{' '}
+                  <code class="rounded-sm border border-border bg-surface px-xs font-mono text-code-inline text-primary">getCollection</code>
+                  {t.codeInline.after}
+                </p>
+              ) : (
+                <p class={`text-pretty break-words text-foreground ${specimen.className}`}>{t.specimens[specimen.token]?.sample}</p>
+              )}
+              <p class="text-small text-muted-foreground">{t.specimens[specimen.token]?.use}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

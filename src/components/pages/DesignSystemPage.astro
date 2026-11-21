@@ -1,0 +1,57 @@
+---
+import { TITLE_SEPARATOR } from '../../lib/seo/meta';
+import PageHeader from '../ui/PageHeader.astro';
+import TocColumns from '../ui/TocColumns.astro';
+import PostTocToggle from '../posts/PostTocToggle.astro';
+import TokensSection from '../design-system/TokensSection.astro';
+import ComponentsSection from '../design-system/ComponentsSection.astro';
+import IconsSection from '../design-system/IconsSection.astro';
+import TypographySection from '../design-system/TypographySection.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { displayNameOf } from '../../lib/content/display-name';
+import { getProfile } from '../../lib/content';
+import { designSystemCopy } from '../../lib/design-system/copy';
+import { ICON_SETS } from '../../lib/design-system/icons';
+import type { Locale } from '../../lib/i18n/locale';
+import type { TocItem } from '../../lib/posts/toc';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'pt-BR' } = Astro.props;
+const copy = designSystemCopy(locale);
+const profile = await getProfile(locale);
+
+// The four section names stay as requested in both languages; the subsections follow the locale.
+const toc: TocItem[] = [
+  { depth: 2, slug: 'design-tokens', text: 'Design tokens' },
+  { depth: 3, slug: 'cores', text: copy.toc.colors },
+  { depth: 3, slug: 'espacamento', text: copy.toc.spacing },
+  { depth: 3, slug: 'raios', text: copy.toc.radius },
+  { depth: 3, slug: 'elevacao', text: copy.toc.elevation },
+  { depth: 3, slug: 'movimento', text: copy.toc.motion },
+  { depth: 3, slug: 'layout', text: copy.toc.layout },
+  { depth: 2, slug: 'components', text: 'Components' },
+  { depth: 2, slug: 'icons', text: 'Icons' },
+  ...ICON_SETS.map((set) => ({ depth: 3 as const, slug: `icones-${set.prefix}`, text: copy.icons.sets[set.prefix].title })),
+  { depth: 2, slug: 'typography', text: 'Typography' },
+  { depth: 3, slug: 'familias', text: copy.toc.families },
+  { depth: 3, slug: 'escala', text: copy.toc.scale },
+];
+---
+
+<BaseLayout title={`${copy.page.title}${TITLE_SEPARATOR}${displayNameOf(profile)}`} description={copy.page.description} locale={locale}>
+  <article class="mb-3xl flex flex-col gap-xl">
+    <PageHeader title={copy.page.heading} description={copy.page.lead} locale={locale} />
+
+    <TocColumns items={toc} locale={locale}>
+      <TokensSection locale={locale} />
+      <ComponentsSection locale={locale} />
+      <IconsSection locale={locale} />
+      <TypographySection locale={locale} />
+    </TocColumns>
+
+    <PostTocToggle locale={locale} />
+  </article>
+</BaseLayout>

@@ -28,6 +28,7 @@ export const STATIC_ROUTES: readonly RoutePair[] = [
   { 'pt-BR': '/sobre/setup', en: '/en/about/setup' },
   { 'pt-BR': '/sobre/agora', en: '/en/about/now' },
   { 'pt-BR': '/privacidade', en: '/en/privacy' },
+  { 'pt-BR': '/design-system', en: '/en/design-system' },
 ];
 
 export const staticCounterpart = (path: string): RoutePair | undefined =>

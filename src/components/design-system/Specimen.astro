@@ -1,0 +1,37 @@
+---
+/**
+ * One component on /design-system: the name as it is imported, what it is for,
+ * where it lives, and a live render on the page ground. The stage clips, so a
+ * full-bleed specimen (SectionRule) stays inside it.
+ */
+interface Props {
+  name: string;
+  file: string;
+  description: string;
+  /** Variants and rules worth knowing before using it. */
+  notes?: string[];
+}
+
+const { name, file, description, notes = [] } = Astro.props;
+const id = `component-${name.toLowerCase()}`;
+---
+
+<article data-specimen={name} aria-labelledby={id} class="flex flex-col gap-md">
+  <div class="flex flex-col gap-xs">
+    <h3 id={id} class="font-mono text-body font-medium text-foreground">{`<${name} />`}</h3>
+    <p class="max-w-[68ch] text-body text-muted-foreground">{description}</p>
+    <p class="font-mono text-small text-muted-foreground">{file}</p>
+  </div>
+  <div class="relative flex flex-wrap items-center gap-md overflow-hidden rounded-lg border border-border bg-background p-lg">
+    <slot />
+  </div>
+  {
+    notes.length > 0 && (
+      <ul class="flex max-w-[68ch] list-disc flex-col gap-xs pl-lg text-small text-muted-foreground marker:text-muted-foreground">
+        {notes.map((note) => (
+          <li>{note}</li>
+        ))}
+      </ul>
+    )
+  }
+</article>

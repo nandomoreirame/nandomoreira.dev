@@ -68,6 +68,11 @@ describe('buildSitemap', () => {
     expect(xml).not.toMatch(/<loc>[^<]*\.md<\/loc>/);
   });
 
+  it('keeps the design system out in both languages, like the pt-BR page (design-system page)', () => {
+    const xml = buildSitemap({ site, projects, enLive: true });
+    expect(xml).not.toContain('/design-system</loc>');
+  });
+
   it('lists the page that teaches agents to connect', () => {
     expect(output()).toContain('<loc>https://nandomoreira.dev/mcp</loc>');
   });

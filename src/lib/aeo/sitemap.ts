@@ -44,8 +44,12 @@ export interface SitemapEntry {
  * `/api/hire` remain absent, being a probe and a write endpoint.
  */
 
-/** Static English routes that enter the sitemap; the noindex résumé pair stays out. */
-const SITEMAP_STATIC_ROUTES = STATIC_ROUTES.filter(route => route.en !== '/en/resume');
+/**
+ * Static English routes that enter the sitemap. The noindex résumé pair stays
+ * out, and so does the design system, which the pt-BR list never had either.
+ */
+const SITEMAP_EXCLUDED = new Set(['/en/resume', '/en/design-system']);
+const SITEMAP_STATIC_ROUTES = STATIC_ROUTES.filter(route => !SITEMAP_EXCLUDED.has(route.en));
 
 export const sitemapEntries = ({
   projects,

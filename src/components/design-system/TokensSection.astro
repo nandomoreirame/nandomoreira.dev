@@ -1,0 +1,181 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+import type { Locale } from '../../lib/i18n/locale';
+import { designSystemCopy } from '../../lib/design-system/copy';
+import { designTokens, formatRatio, pxOf } from '../../lib/design-system/tokens';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'pt-BR' } = Astro.props;
+const t = designSystemCopy(locale).tokens;
+const tokens = designTokens(locale);
+
+const ELEVATION_CLASSES = [
+  'bg-background border border-transparent',
+  'bg-surface border border-border',
+  'bg-surface-elevated border border-border-strong',
+] as const;
+const ELEVATION = t.elevation.layers.map((layer, index) => ({ ...layer, level: String(index), classes: ELEVATION_CLASSES[index] }));
+
+const valueWithPx = (value: string) => {
+  const px = pxOf(value);
+  return px ? `${value} · ${px}` : value;
+};
+---
+
+<section aria-labelledby="design-tokens" class="flex flex-col gap-2xl">
+  <SectionHeader
+    id="design-tokens"
+    title="Design tokens"
+    description={t.intro}
+  />
+
+  <div class="flex flex-col gap-lg">
+    <h3 id="cores" class="text-h3 font-semibold text-foreground">{t.colors.title}</h3>
+    <p class="max-w-[68ch] text-body text-muted-foreground">{t.colors.intro}</p>
+    <ul class="flex flex-col divide-y divide-border border-y border-border">
+      {
+        tokens.colors.map((color) => (
+          <li data-color-token={color.name} class="grid gap-md py-md sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:gap-lg">
+            <div class="flex gap-sm">
+              {(['noir', 'paper'] as const).map((theme) => (
+                <div class="flex flex-col items-center gap-xs">
+                  <span
+                    aria-hidden="true"
+                    class="block size-12 rounded-md border border-border-strong"
+                    style={`background-color: ${color[theme]}`}
+                  />
+                  <span class="font-mono text-small text-muted-foreground">{theme === 'noir' ? 'Noir' : 'Paper'}</span>
+                </div>
+              ))}
+            </div>
+            <div class="flex min-w-0 flex-col gap-xs">
+              <p class="font-mono text-small text-foreground">{`--color-${color.name}`}</p>
+              <p class="text-small text-muted-foreground">{color.role}</p>
+              <p class="flex flex-wrap gap-x-md gap-y-xs font-mono text-small text-muted-foreground">
+                <span>Noir {color.noir}</span>
+                <span>Paper {color.paper}</span>
+                {color.contrast && (
+                  <span>
+                    {formatRatio(color.contrast.noir, locale)} / {formatRatio(color.contrast.paper, locale)} {t.colors.on} {color.against}
+                  </span>
+                )}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="max-w-[68ch] text-small text-muted-foreground">{t.colors.footnote}</p>
+  </div>
+
+  <div class="flex flex-col gap-lg">
+    <h3 id="espacamento" class="text-h3 font-semibold text-foreground">{t.spacing.title}</h3>
+    <p class="max-w-[68ch] text-body text-muted-foreground">{t.spacing.intro}</p>
+    <ul class="flex flex-col gap-md">
+      {
+        tokens.spacing.map((space) => (
+          <li class="grid gap-xs sm:grid-cols-[13rem_minmax(0,1fr)] sm:items-center sm:gap-lg">
+            <div class="flex flex-col">
+              <span class="font-mono text-small text-foreground">{`--spacing-${space.name}`}</span>
+              <span class="font-mono text-small text-muted-foreground">{valueWithPx(space.value)}</span>
+            </div>
+            <div class="flex min-w-0 flex-col gap-xs">
+              <span aria-hidden="true" class="block h-2 max-w-full rounded-sm bg-muted-foreground" style={`width: var(--spacing-${space.name})`} />
+              {t.spacing.uses[space.name] && <span class="text-small text-muted-foreground">{t.spacing.uses[space.name]}</span>}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="flex flex-col gap-lg">
+    <h3 id="raios" class="text-h3 font-semibold text-foreground">{t.radius.title}</h3>
+    <p class="max-w-[68ch] text-body text-muted-foreground">{t.radius.intro}</p>
+    <ul class="grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-4">
+      {
+        tokens.radius.map((radius) => (
+          <li class="flex flex-col gap-sm">
+            <span aria-hidden="true" class="block size-16 border border-border-strong bg-surface" style={`border-radius: var(--radius-${radius.name})`} />
+            <span class="font-mono text-small text-foreground">{`--radius-${radius.name}`}</span>
+            <span class="font-mono text-small text-muted-foreground">{valueWithPx(radius.value)}</span>
+            {t.radius.uses[radius.name] && <span class="text-small text-muted-foreground">{t.radius.uses[radius.name]}</span>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="flex flex-col gap-lg">
+    <h3 id="elevacao" class="text-h3 font-semibold text-foreground">{t.elevation.title}</h3>
+    <p class="max-w-[68ch] text-body text-muted-foreground">{t.elevation.intro}</p>
+    <ul class="grid grid-cols-1 gap-md sm:grid-cols-3">
+      {
+        ELEVATION.map((layer) => (
+          <li class={`flex min-h-32 flex-col justify-end gap-xs rounded-md p-md ${layer.classes}`}>
+            <span class="font-mono text-small text-muted-foreground">{t.elevation.level} {layer.level}</span>
+            <span class="text-small font-medium text-foreground">{layer.name}</span>
+            <span class="font-mono text-small text-muted-foreground">{layer.rule}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <ul class="grid grid-cols-1 gap-md sm:grid-cols-2">
+      {
+        tokens.shadows.map((shadow) => (
+          <li class="flex flex-col gap-sm">
+            <span
+              aria-hidden="true"
+              class="block h-20 rounded-md border border-border bg-surface"
+              style={`box-shadow: var(--shadow-${shadow.name})`}
+            />
+            <span class="font-mono text-small text-foreground">{`--shadow-${shadow.name}`}</span>
+            <span class="font-mono text-small break-words text-muted-foreground">{shadow.value}</span>
+            {t.elevation.uses[shadow.name] && <span class="text-small text-muted-foreground">{t.elevation.uses[shadow.name]}</span>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="flex flex-col gap-lg">
+    <h3 id="movimento" class="text-h3 font-semibold text-foreground">{t.motion.title}</h3>
+    <p class="max-w-[68ch] text-body text-muted-foreground">{t.motion.intro}</p>
+    <dl class="grid grid-cols-1 gap-md sm:grid-cols-2">
+      {
+        [...tokens.durations, ...tokens.easing].map((motion) => {
+          const isDuration = tokens.durations.includes(motion);
+          const prefix = isDuration ? '--duration-' : '--ease-';
+          return (
+            <div class="flex flex-col gap-xs border-t border-border pt-md">
+              <dt class="font-mono text-small text-foreground">{`${prefix}${motion.name}`}</dt>
+              <dd class="font-mono text-small text-muted-foreground">{motion.value}</dd>
+              <dd class="text-small text-muted-foreground">
+                {isDuration ? t.motion.uses[motion.name] : t.motion.easing}
+              </dd>
+            </div>
+          );
+        })
+      }
+    </dl>
+  </div>
+
+  <div class="flex flex-col gap-lg">
+    <h3 id="layout" class="text-h3 font-semibold text-foreground">{t.layout.title}</h3>
+    <p class="max-w-[68ch] text-body text-muted-foreground">{t.layout.intro}</p>
+    <dl class="grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-3">
+      {
+        tokens.containers.map((container) => (
+          <div class="flex flex-col gap-xs border-t border-border pt-md">
+            <dt class="font-mono text-small text-foreground">{`--container-${container.name}`}</dt>
+            <dd class="font-mono text-small text-muted-foreground">{valueWithPx(container.value)}</dd>
+            {t.layout.uses[container.name] && <dd class="text-small text-muted-foreground">{t.layout.uses[container.name]}</dd>}
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+---
+import { Icon } from 'astro-icon/components';
+import SectionHeader from '../ui/SectionHeader.astro';
+import type { Locale } from '../../lib/i18n/locale';
+import { designSystemCopy } from '../../lib/design-system/copy';
+import { ICON_SETS } from '../../lib/design-system/icons';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'pt-BR' } = Astro.props;
+const t = designSystemCopy(locale).icons;
+const total = ICON_SETS.reduce((sum, set) => sum + set.icons.length, 0);
+---
+
+<section aria-labelledby="icons" class="flex flex-col gap-2xl">
+  <SectionHeader id="icons" title="Icons" count={total} description={t.intro} />
+
+  {
+    ICON_SETS.map((set) => (
+      <div class="flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h3 id={`icones-${set.prefix}`} class="text-h3 font-semibold text-foreground">
+            {t.sets[set.prefix].title} <span class="font-mono text-small font-normal text-muted-foreground">({set.icons.length})</span>
+          </h3>
+          <p class="max-w-[68ch] text-body text-muted-foreground">{t.sets[set.prefix].description}</p>
+        </div>
+        <ul class="grid grid-cols-1 gap-sm sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {set.icons.map((icon) => (
+            <li class="flex min-h-11 min-w-0 items-center gap-sm rounded-md border border-border bg-surface px-sm py-xs text-foreground">
+              <Icon name={icon} class="size-5 shrink-0" aria-hidden="true" />
+              <span class="min-w-0 font-mono text-small break-all text-muted-foreground">{icon}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</section>

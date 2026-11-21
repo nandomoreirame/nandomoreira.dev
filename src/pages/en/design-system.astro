@@ -1,0 +1,11 @@
+---
+import DesignSystemPage from '../../components/pages/DesignSystemPage.astro';
+import { EN_PUBLISHED } from '../../lib/i18n/live';
+
+// Tokens are read from global.css at build time (src/lib/design-system/tokens.ts).
+export const prerender = true;
+
+if (!EN_PUBLISHED) return new Response(null, { status: 404 });
+---
+
+<DesignSystemPage locale="en" />
