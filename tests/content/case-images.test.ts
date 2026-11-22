@@ -50,8 +50,9 @@ describe('case images', () => {
     const collection = collectionOfBlock(block!);
     const slug = file.replace(/\.md$/, '');
     const casePath = new RegExp(`^/${collection}/${slug}/[a-z0-9-]+\\.webp$`);
-    const sharedSalesImages = [`/servicos/projetos/${slug}.webp`, `/servicos/trabalhos/${slug}-ampliada.webp`];
-    if (collection === 'lab' || !sharedSalesImages.includes(src)) expect(src).toMatch(casePath);
+    // The sales catalog shares the cover and any extra shots named after the slug.
+    const sharedSalesImage = new RegExp(`^/servicos/(projetos/${slug}(-[a-z0-9-]+)?|trabalhos/${slug}-ampliada)\\.webp$`);
+    if (collection === 'lab' || !sharedSalesImage.test(src)) expect(src).toMatch(casePath);
     const path = join('public', src);
     expect(existsSync(path)).toBe(true);
     expect(webpSize(readFileSync(path))).toEqual({ width, height });

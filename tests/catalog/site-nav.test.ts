@@ -171,17 +171,17 @@ describe('SiteNav item boxes', () => {
 });
 
 describe('SiteNav mobile hamburger menu', () => {
-  it('opens a full-viewport popover from a hamburger that is hidden from xl up', async () => {
+  it('opens a full-viewport popover from a hamburger that is hidden from md up', async () => {
     const html = await render({ hasPosts: true });
 
     expect(html).toMatch(
       /<button\b[^>]*type="button"[^>]*popovertarget="site-menu"[^>]*aria-label="Abrir menu"|<button\b[^>]*type="button"[^>]*aria-label="Abrir menu"[^>]*popovertarget="site-menu"/,
     );
     const open = html.match(/<button\b[^>]*aria-label="Abrir menu"[^>]*>/)?.[0] ?? '';
-    expect(open).toMatch(/\bxl:hidden\b/);
-    // 44px tall, 32px wide: above the 24px minimum target (WCAG 2.5.8) and it fits the 320px row.
+    expect(open).toMatch(/\bmd:hidden\b/);
+    // 44px square touch target, above the 24px minimum (WCAG 2.5.8).
     expect(open).toMatch(/\bh-11\b/);
-    expect(open).toMatch(/\bw-8\b/);
+    expect(open).toMatch(/\bw-11\b/);
 
     expect(html).toMatch(
       /<div\b[^>]*id="site-menu"[^>]*popover[^>]*role="dialog"|<div\b[^>]*id="site-menu"[^>]*role="dialog"[^>]*popover/,
@@ -199,7 +199,7 @@ describe('SiteNav mobile hamburger menu', () => {
     expect(close).toContain('popovertarget="site-menu"');
     expect(close).toContain('popovertargetaction="hide"');
     expect(close).toMatch(/\bh-11\b/);
-    expect(close).toMatch(/\bw-8\b/);
+    expect(close).toMatch(/\bw-11\b/);
   });
 
   it('marks the close button as the animated one', async () => {
@@ -220,12 +220,12 @@ describe('SiteNav mobile hamburger menu', () => {
     for (const item of items) expect(item).toMatch(/class="[^"]*\bflex-1\b/);
   });
 
-  it('keeps the desktop list hidden on small screens and flex from xl up', async () => {
+  it('keeps the desktop list hidden on small screens and flex from md up', async () => {
     const html = await render();
     const desktopList = html.match(/<nav[^>]*aria-label="Navegação principal"[^>]*>[\s\S]*?<ul([^>]*)>/)?.[1] ?? '';
 
     expect(desktopList).toMatch(/\bhidden\b/);
-    expect(desktopList).toMatch(/\bxl:flex\b/);
+    expect(desktopList).toMatch(/\bmd:flex\b/);
   });
 
   it('lists every item in the mobile menu in the same order as the desktop list', async () => {
