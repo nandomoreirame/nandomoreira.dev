@@ -14,10 +14,12 @@ interface Props {
   text?: string;
   /** 32px high, caption text: a toolbar beside the reading mode switch. */
   compact?: boolean;
+  /** No fill at rest or on hover: sits on the page, not on a surface. */
+  flat?: boolean;
   locale?: Locale;
 }
 
-const { target, label, iconOnly = false, compact = false, locale = 'pt-BR' } = Astro.props;
+const { target, label, iconOnly = false, compact = false, flat = false, locale = 'pt-BR' } = Astro.props;
 const labels = aiViewLabels(locale);
 const text = Astro.props.text ?? labels.copy;
 
@@ -26,6 +28,8 @@ const shape = iconOnly
   : compact
     ? 'min-h-8 gap-xs px-sm text-caption'
     : 'min-h-11 gap-xs px-md text-small';
+const fill = flat ? '' : 'bg-surface';
+const hoverFill = flat ? '' : 'hover:bg-surface-elevated';
 ---
 
 {/* Ships hidden: the site script (SiteControls) reveals it and wires the copy,
@@ -38,7 +42,7 @@ const shape = iconOnly
   aria-label={label}
   aria-live="polite"
   hidden
-  class={`group/copy inline-flex shrink-0 items-center ${shape} rounded-md border border-border-strong bg-surface font-mono text-foreground transition-[border-color,color,background-color] duration-(--duration-fast) ease-out hover:border-primary hover:bg-surface-elevated hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
+  class={`group/copy inline-flex shrink-0 items-center ${shape} rounded-md border border-border-strong ${fill} font-mono text-foreground transition-[border-color,color,background-color] duration-(--duration-fast) ease-out hover:border-primary ${hoverFill} hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
 >
   <Icon
     name="lucide:copy"

@@ -117,9 +117,9 @@ describe('reading mode styles', () => {
 
   it('marks the post chrome and the cover or art for hiding', () => {
     expect(page).toContain('<ReaderMode');
-    // Toolbar AI/copy group, hairline, cover, art banner, side column, related posts,
+    // Toolbar AI/copy group, cover, art banner, side column, related posts,
     // and the toolbar's inner divider that would leave an empty bordered box.
-    expect(page.match(/data-reader-hide/g)?.length).toBe(7);
+    expect(page.match(/data-reader-hide/g)?.length).toBe(6);
     expect(readFileSync('src/components/layout/SiteFooter.astro', 'utf8')).toContain('data-reader-hide');
     expect(readFileSync('src/components/ai-view/AiSwitcher.astro', 'utf8')).toContain('data-reader-hide');
   });

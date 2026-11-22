@@ -113,17 +113,17 @@ const postsHref = withLocale('/posts', locale);
 
       <div
         data-post-toolbar
-        class="mt-md flex flex-col gap-md rounded-lg border border-border bg-surface p-md md:flex-row md:items-start md:justify-between md:p-lg"
+        class="mt-md flex flex-col gap-md md:flex-row md:items-start md:justify-between"
       >
         <ReaderMode locale={locale} />
-        <div data-reader-hide class="flex flex-wrap items-center gap-sm md:border-l md:border-border md:pl-lg">
+        <div data-reader-hide class="flex flex-wrap items-center gap-sm">
           <AiSummaryLink labelled markdownUrl={markdownUrl} locale={locale} />
           <div data-reader-hide class="flex flex-wrap gap-xs">
             <span id="post-url" hidden>{canonical}</span>
-            <CopyButton target="post-url" text={t.copyLink} locale={locale} compact />
+            <CopyButton target="post-url" text={t.copyLink} locale={locale} compact flat />
             <a
               href={markdownPath}
-              class="inline-flex min-h-8 items-center gap-xs rounded-md border border-border-strong bg-surface px-sm font-mono text-caption text-muted-foreground transition-[color,border-color] duration-(--duration-fast) ease-out hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              class="inline-flex min-h-8 items-center gap-xs rounded-md border border-border-strong px-sm font-mono text-caption text-muted-foreground transition-[color,border-color] duration-(--duration-fast) ease-out hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <Icon name="lucide:file-text" class="size-3.5 shrink-0" aria-hidden="true" />
               .md
@@ -132,7 +132,6 @@ const postsHref = withLocale('/posts', locale);
         </div>
       </div>
       <span data-post-toolbar-end hidden></span>
-      <hr class="m-0 border-border" data-reader-hide />
 
       {
         post.cover && (
