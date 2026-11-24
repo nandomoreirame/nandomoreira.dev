@@ -127,6 +127,15 @@ export const en: Messages = {
     },
   },
 
+  aboutCommand: {
+    heading: 'Meet Fernando in your terminal',
+    body: 'One command prints my card. With --open, it opens my profiles in your browser.',
+    scriptBefore: 'The script is open:',
+    scriptLink: 'read it before you run it',
+    copyLabel: 'Copy the command',
+    inlineLabel: 'Command to meet Fernando in your terminal',
+  },
+
   footer: {
     privacy: 'Privacy',
     designSystem: 'Design system',

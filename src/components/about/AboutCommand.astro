@@ -1,0 +1,58 @@
+---
+import type { Locale } from '../../lib/i18n/locale';
+import { messagesFor } from '../../lib/i18n/messages';
+import CopyButton from '../ui/CopyButton.astro';
+import TerminalWindow from '../ui/TerminalWindow.astro';
+
+/**
+ * The `curl | sh` about command (links.nandomoreira.dev/about). `card` is the
+ * full block for /sobre; `inline` is the one-row version under the home hero.
+ * The copied text is only the command: the prompt sits outside the code element.
+ */
+interface Props {
+  variant: 'card' | 'inline';
+  /** Id of the code element, unique per page: the Copy button names it in data-copy. */
+  id: string;
+  locale?: Locale;
+}
+
+const COMMAND = 'curl -fsSL links.nandomoreira.dev/about | sh';
+const SCRIPT_URL = 'https://links.nandomoreira.dev/about';
+
+const { variant, id, locale = 'pt-BR' } = Astro.props;
+const t = messagesFor(locale).aboutCommand;
+const link =
+  'text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+---
+
+{variant === 'card' ? (
+  <section aria-labelledby={`${id}-heading`} class="mt-2xl flex flex-col gap-md">
+    <h2 id={`${id}-heading`} class="font-serif text-h2 font-normal tracking-tight text-foreground">
+      {t.heading}
+    </h2>
+    <p class="text-body text-muted-foreground">{t.body}</p>
+    <TerminalWindow filename="about.sh">
+      <CopyButton slot="actions" target={id} label={t.copyLabel} compact locale={locale} />
+      <p class="flex gap-sm overflow-x-auto p-md font-mono text-small text-foreground">
+        <span aria-hidden="true" class="text-primary">$</span>
+        <code id={id} tabindex="0" class="whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{COMMAND}</code>
+      </p>
+    </TerminalWindow>
+    <p class="text-small text-muted-foreground">
+      {t.scriptBefore}{' '}
+      <a href={SCRIPT_URL} target="_blank" rel="noopener" class={link}>{t.scriptLink}</a>.
+    </p>
+  </section>
+) : (
+  <div
+    role="group"
+    aria-label={t.inlineLabel}
+    class="flex items-center justify-between gap-md rounded-lg border border-border bg-surface py-xs pr-xs pl-md"
+  >
+    <p class="flex min-w-0 gap-sm overflow-x-auto font-mono text-small text-foreground">
+      <span aria-hidden="true" class="text-primary">$</span>
+      <code id={id} tabindex="0" class="whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{COMMAND}</code>
+    </p>
+    <CopyButton target={id} label={t.copyLabel} compact locale={locale} />
+  </div>
+)}
