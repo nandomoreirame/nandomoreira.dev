@@ -5,7 +5,7 @@ import { en } from '../../src/lib/i18n/messages/en';
 import { ptBR } from '../../src/lib/i18n/messages/pt-BR';
 import { ptLeftovers } from '../helpers/pt-leftovers';
 
-const COMMAND = 'curl -fsSL links.nandomoreira.dev/about | sh';
+const COMMAND = 'curl -fsSL links.nandomoreira.dev | sh';
 
 const render = async (props: Record<string, unknown>) =>
   (await AstroContainer.create()).renderToString(AboutCommand, { props });
@@ -13,28 +13,26 @@ const render = async (props: Record<string, unknown>) =>
 const codeOf = (html: string) => html.match(/<code[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/code>/);
 
 describe('AboutCommand card', () => {
-  it('shows the heading, the command, a hidden Copy button and the script link', async () => {
+  it('is a heading plus the command row, with an icon-only hidden Copy button and nothing else', async () => {
     const html = await render({ variant: 'card', id: 'about-command' });
     expect(html).toContain(ptBR.aboutCommand.heading);
     expect(html).toMatch(/<h2[^>]*>/);
     const [, id, text] = codeOf(html) ?? [];
     expect(id).toBe('about-command');
     expect(text?.trim()).toBe(COMMAND);
-    expect(html).toMatch(/<button[^>]*data-copy="about-command"[^>]*hidden/);
-    expect(html).toContain('href="https://links.nandomoreira.dev/about"');
+    const button = html.match(/<button[^>]*data-copy="about-command"[^>]*>([\s\S]*?)<\/button>/);
+    expect(button?.[0]).toContain('hidden');
+    expect(button?.[1]).toContain('<svg');
+    expect(button?.[1]).toMatch(/<span class="sr-only">[^<]+<\/span>/);
+    expect(html).not.toContain('<a ');
+    expect(html).not.toContain('about.sh');
+    expect(html).not.toContain('--open');
   });
 
   it('keeps the prompt out of the copied text', async () => {
     const html = await render({ variant: 'card', id: 'about-command' });
     expect(codeOf(html)?.[2]).not.toContain('$');
     expect(html).toMatch(/<span[^>]*aria-hidden="true"[^>]*>\$<\/span>/);
-  });
-
-  it('opens the script link safely in a new tab', async () => {
-    const html = await render({ variant: 'card', id: 'about-command' });
-    const link = html.match(/<a[^>]*href="https:\/\/links\.nandomoreira\.dev\/about"[^>]*>/)?.[0] ?? '';
-    expect(link).toContain('target="_blank"');
-    expect(link).toContain('rel="noopener"');
   });
 
   it('renders the English copy with no Portuguese left', async () => {

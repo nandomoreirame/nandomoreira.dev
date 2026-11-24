@@ -3,6 +3,7 @@ import { TITLE_SEPARATOR } from '../../lib/seo/meta';
 import { Icon } from 'astro-icon/components';
 import { contactGoPath } from '../../lib/analytics/outbound';
 import { contactIconFor } from '../../lib/ui/contact-icons';
+import AboutCommand from '../about/AboutCommand.astro';
 import Experience from '../about/Experience.astro';
 import ClosingCta from '../catalog/ClosingCta.astro';
 import Button from '../ui/Button.astro';
@@ -99,6 +100,8 @@ const serviceProjects = projects.map((project) => ({
 
       <Portrait name={displayNameOf(profile)} locale={locale} />
     </div>
+
+    <AboutCommand variant="card" id="about-command" locale={locale} />
 
     <ul class="mt-xl grid gap-md sm:grid-cols-2">
       <Card as="li" interactive class="relative">

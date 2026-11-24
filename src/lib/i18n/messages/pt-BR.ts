@@ -132,12 +132,9 @@ export const ptBR = {
   },
 
   aboutCommand: {
-    heading: 'Conheça o Fernando pelo terminal',
-    body: 'Um comando imprime meu cartão. Com --open, abre minhas redes no navegador.',
-    scriptBefore: 'O script é aberto:',
-    scriptLink: 'leia antes de rodar',
+    heading: 'Veja os links no seu terminal',
     copyLabel: 'Copiar o comando',
-    inlineLabel: 'Comando para conhecer o Fernando pelo terminal',
+    inlineLabel: 'Comando para ver os links no terminal',
   },
 
   footer: {

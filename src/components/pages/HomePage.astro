@@ -1,4 +1,5 @@
 ---
+import AboutCommand from '../about/AboutCommand.astro';
 import AgentBrief from '../contact/AgentBrief.astro';
 import { buildHireBrief } from '../../lib/aeo/hire-brief';
 import { requireSite } from '../../lib/aeo/urls';
@@ -53,6 +54,9 @@ const hireBrief = buildHireBrief({
     positioning={profile.positioning}
     locale={locale}
   />
+  <div class="pb-lg">
+    <AboutCommand variant="inline" id="about-command-home" locale={locale} />
+  </div>
   <LatestPosts posts={recentPosts} locale={locale} />
   {/* Quiet submit: the hero keeps the home's one primary CTA. */}
   <div class="pt-lg lg:pt-xl">
