@@ -101,8 +101,6 @@ const serviceProjects = projects.map((project) => ({
       <Portrait name={displayNameOf(profile)} locale={locale} />
     </div>
 
-    <AboutCommand id="about-command" locale={locale} class="mt-2xl" />
-
     <ul class="mt-xl grid gap-md sm:grid-cols-2">
       <Card as="li" interactive class="relative">
         <h2 class="font-serif text-h2 text-primary">
@@ -127,6 +125,8 @@ const serviceProjects = projects.map((project) => ({
         <p class="mt-xs text-body text-muted-foreground">{nowPage.description}</p>
       </Card>
     </ul>
+
+    <AboutCommand id="about-command" locale={locale} class="mt-md" />
 
     <section id="resultados" class="mt-2xl" aria-labelledby="resultados-heading">
       <SectionHeader

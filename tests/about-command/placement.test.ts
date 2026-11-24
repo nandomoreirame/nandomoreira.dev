@@ -13,23 +13,26 @@ const main = async (page: unknown, locale: string, url: string) => {
 
 describe('about command placement', () => {
   it.each([
-    ['pt-BR', 'https://nandomoreira.dev/sobre', 'Veja os links no seu terminal'],
-    ['en', 'https://nandomoreira.dev/en/about', 'See my links in your terminal'],
-  ])('the %s about page carries the full card after the bio block', async (locale, url, heading) => {
+    ['pt-BR', 'https://nandomoreira.dev/sobre', 'Veja os links no seu terminal', '/sobre/agora"'],
+    ['en', 'https://nandomoreira.dev/en/about', 'See my links in your terminal', '/en/about/now"'],
+  ])('the %s about page puts the command card after the Setup and Now cards', async (locale, url, heading, nowLink) => {
     const html = await main(AboutPage, locale, url);
     expect(html).toContain(heading);
     expect(html).toContain('data-copy="about-command"');
-    expect(html.indexOf('data-copy="about-command"')).toBeGreaterThan(html.indexOf('<h1'));
-    expect(html.indexOf('data-copy="about-command"')).toBeLessThan(html.indexOf('id="resultados"'));
+    const card = html.indexOf('data-copy="about-command"');
+    expect(card).toBeGreaterThan(html.indexOf('/setup"'));
+    expect(card).toBeGreaterThan(html.indexOf(nowLink));
+    expect(card).toBeLessThan(html.indexOf('id="resultados"'));
   });
 
   it.each([
     ['pt-BR', 'https://nandomoreira.dev/'],
     ['en', 'https://nandomoreira.dev/en'],
-  ])('the %s home carries the command card right after the hero', async (locale, url) => {
+  ])('the %s home closes with the command card, right after the AGENTS.md section', async (locale, url) => {
     const html = await main(HomePage, locale, url);
     const at = html.indexOf('data-copy="about-command-home"');
-    expect(at).toBeGreaterThan(html.indexOf('id="inicio"'));
-    expect(at).toBeLessThan(html.indexOf('id="blog"'));
+    expect(at).toBeGreaterThan(html.indexOf('id="agents-heading"'));
+    expect(at).toBeGreaterThan(html.indexOf('data-copy="agent-brief"'));
+    expect(html.indexOf('id="servicos"')).toBeLessThan(html.indexOf('id="agents-heading"'));
   });
 });
