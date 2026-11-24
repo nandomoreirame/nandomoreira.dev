@@ -133,8 +133,8 @@ export const ptBR = {
 
   aboutCommand: {
     heading: 'Veja os links no seu terminal',
+    body: 'Um comando imprime meus links no terminal e, se você quiser, abre todos no navegador.',
     copyLabel: 'Copiar o comando',
-    inlineLabel: 'Comando para ver os links no terminal',
   },
 
   footer: {

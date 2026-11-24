@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- Add a command card to the home and the about page, in pt-BR and English: text on the left, the `curl -fsSL links.nandomoreira.dev | sh` field and an icon-only Copy button on the right. It reuses the existing copy script, so no client JavaScript is added.
+
 ## [0.1.1] - 2026-11-07
 
 ### Fixed

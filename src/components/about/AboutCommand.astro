@@ -5,47 +5,41 @@ import CopyButton from '../ui/CopyButton.astro';
 
 /**
  * The `curl | sh` command (links.nandomoreira.dev answers non-HTML clients
- * with the script). One row: the command and an icon-only Copy button. `card`
- * adds a heading above it, for /sobre; `inline` is the row alone, under the
- * home hero. The copied text is only the command: the prompt sits outside the
- * code element.
+ * with the script): the text on the left, the command field and an icon-only
+ * Copy button on the right. The field is 520px wide on wide screens (a
+ * deliberate choice, so the gap before the button stays small), and on a phone the
+ * command wraps. The copied text is only the command:
+ * the prompt sits outside the code element.
  */
 interface Props {
-  variant: 'card' | 'inline';
   /** Id of the code element, unique per page: the Copy button names it in data-copy. */
   id: string;
+  /** Spacing from the page, e.g. the top margin. */
+  class?: string;
   locale?: Locale;
 }
 
 const COMMAND = 'curl -fsSL links.nandomoreira.dev | sh';
 
-const { variant, id, locale = 'pt-BR' } = Astro.props;
+const { id, class: extra = '', locale = 'pt-BR' } = Astro.props;
 const t = messagesFor(locale).aboutCommand;
 ---
 
-{variant === 'card' ? (
-  <section aria-labelledby={`${id}-heading`} class="mt-2xl flex flex-col gap-md">
+<section
+  aria-labelledby={`${id}-heading`}
+  class={`flex flex-col gap-lg rounded-lg border border-border bg-surface p-lg lg:flex-row lg:items-center lg:justify-between ${extra}`}
+>
+  <div class="flex min-w-0 max-w-[60ch] flex-col gap-xs">
     <h2 id={`${id}-heading`} class="font-serif text-h2 font-normal tracking-tight text-foreground">
       {t.heading}
     </h2>
-    <div class="flex items-center justify-between gap-md rounded-lg border border-border bg-surface py-xs pr-xs pl-md">
-      <p class="flex min-w-0 gap-sm overflow-x-auto font-mono text-small text-foreground">
-        <span aria-hidden="true" class="text-primary">$</span>
-        <code id={id} tabindex="0" class="whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{COMMAND}</code>
-      </p>
-      <CopyButton target={id} label={t.copyLabel} iconOnly locale={locale} />
-    </div>
-  </section>
-) : (
-  <div
-    role="group"
-    aria-label={t.inlineLabel}
-    class="flex items-center justify-between gap-md rounded-lg border border-border bg-surface py-xs pr-xs pl-md"
-  >
-    <p class="flex min-w-0 gap-sm overflow-x-auto font-mono text-small text-foreground">
+    <p class="text-body text-muted-foreground">{t.body}</p>
+  </div>
+  <div class="flex w-full min-w-0 items-center justify-between gap-md rounded-md bg-background py-xs pr-xs pl-md lg:w-130 lg:shrink-0">
+    <p class="flex min-w-0 gap-sm font-mono text-small text-foreground">
       <span aria-hidden="true" class="text-primary">$</span>
-      <code id={id} tabindex="0" class="whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{COMMAND}</code>
+      <code id={id} tabindex="0" class="wrap-anywhere focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{COMMAND}</code>
     </p>
     <CopyButton target={id} label={t.copyLabel} iconOnly locale={locale} />
   </div>
-)}
+</section>

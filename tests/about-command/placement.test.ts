@@ -26,11 +26,10 @@ describe('about command placement', () => {
   it.each([
     ['pt-BR', 'https://nandomoreira.dev/'],
     ['en', 'https://nandomoreira.dev/en'],
-  ])('the %s home carries the one-row command right after the hero', async (locale, url) => {
+  ])('the %s home carries the command card right after the hero', async (locale, url) => {
     const html = await main(HomePage, locale, url);
     const at = html.indexOf('data-copy="about-command-home"');
     expect(at).toBeGreaterThan(html.indexOf('id="inicio"'));
     expect(at).toBeLessThan(html.indexOf('id="blog"'));
-    expect(html).not.toContain('See my links in your terminal</h2>');
   });
 });

@@ -37,8 +37,8 @@ describe('home page assembly', () => {
   });
 
   it('no longer mounts the home About or Contact sections', () => {
-    expect(page).not.toContain('<About');
-    expect(page).not.toContain('<Contact');
+    expect(page).not.toMatch(/<About[\s/>]/);
+    expect(page).not.toMatch(/<Contact[\s/>]/);
   });
 
   it('feeds LatestPosts the three newest posts', () => {

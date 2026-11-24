@@ -129,8 +129,8 @@ export const en: Messages = {
 
   aboutCommand: {
     heading: 'See my links in your terminal',
+    body: 'One command prints my links in your terminal and, if you want, opens them all in your browser.',
     copyLabel: 'Copy the command',
-    inlineLabel: 'Command to see the links in your terminal',
   },
 
   footer: {
