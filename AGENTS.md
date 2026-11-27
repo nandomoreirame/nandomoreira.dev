@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for coding agents (Claude Code, Codex, Grok, agy, opencode) working in this repository.
 
 ## Estado atual
 
@@ -146,7 +146,6 @@ No `astro dev`, a Dev Toolbar tem o app "Revisar texto": grife um trecho de um p
 ### Idiomas (`docs/specs/i18n-foundation`, `docs/specs/i18n-content`)
 
 A landing inglesa vive em `/en` no subdomínio de vendas; pares em `src/lib/sales/i18n.ts`, catálogo em `catalog-en.ts` e copy em `copy-en.ts`. Só serviços com detalhe escrito ganham rota própria.
-
 
 pt-BR na raiz e inglês em `/en`. Mapa de rotas em `src/lib/i18n/routes.ts`; pares
 `hreflang` em `alternates.ts`. Corpo das páginas em `src/components/pages/`, com cascas
@@ -333,7 +332,7 @@ disponível nesta superfície, rode `claude import` no terminal.
 
 ## Armadilhas já pagas (movidas do ~/.claude/CLAUDE.md)
 
-As duas lições abaixo saíram do `CLAUDE.md` global em 12/08/2026. Elas são específicas
+As duas lições abaixo saíram do `AGENTS.md` global em 12/08/2026. Elas são específicas
 deste projeto (Astro), então carregavam em toda sessão de toda máquina sem servir a
 ninguém fora daqui. Aqui carregam exatamente quando importam.
 
