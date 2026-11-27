@@ -1354,7 +1354,7 @@ portfoliosnap https://www.portfoliosnap.com.br
 bragstack https://bragstack.app
 mousai https://mousai.gallery
 EOF
-magick ~/dev/projects/ascode.com.br/src/images/team/fernando-moreira.jpg -resize 480x480 -quality 82 public/servicos/fernando.webp
+magick ~/hub/projects/ascode.com.br/src/images/team/fernando-moreira.jpg -resize 480x480 -quality 82 public/servicos/fernando.webp
 ```
 
 Abra cada `.webp` e confira que mostra o site (não um banner de cookie ou tela em branco). Se algum vier errado, refaça só ele com `--wait-for-timeout` maior.

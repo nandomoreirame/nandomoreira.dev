@@ -82,7 +82,7 @@ permissão de existir pela regra 1. **Nenhum case de cliente cabe no schema hoje
 | `tumodori`, `hypr-switcher`, `flipclock-app`, `amnesia-claude-code` são públicos | API devolve 200 | sim |
 | O schema exige ao menos um link | `src/content/schemas/project.ts`, primeiro `refine` | sim |
 | O schema proíbe cliente identificado em case confidencial | mesmo arquivo, segundo `refine` | sim |
-| O cliente tem 16 projetos e 36 bases | `~/dev/clients/liquid/` | sim |
+| O cliente tem 16 projetos e 36 bases | `~/hub/clients/liquid/` | sim |
 
 ## Requirements
 

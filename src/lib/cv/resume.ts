@@ -1,6 +1,6 @@
 /**
  * The content of /curriculo and /en/resume, word for word the full-stack variant
- * of the CV (~/dev/career, the markdown each PDF is built from; since
+ * of the CV (~/hub/career, the markdown each PDF is built from; since
  * 2026-11-14). Human layer: pt-BR at the root, English under /en. No e-mail here
  * on purpose: reaching for the PDF goes through the dialog, which asks who is
  * downloading.

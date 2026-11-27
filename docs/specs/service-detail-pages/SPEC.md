@@ -32,7 +32,7 @@ Only one of the five services has a detail page: `/servicos/auditoria-apps-ia`. 
 | `src/lib/sales/catalog.ts`, `catalog-en.ts` | Title, summary, audience, `receives`, `caseSlug` of each service |
 | `docs/research/services-pricing/DELIVERY-AND-PRICING.md` §2.1 to §2.4 | Journey and first paid phase of each service |
 | `src/content/projects/*.md`, `projects-en/*.md` | Proof cases (already published text; confidential ones stay redacted) |
-| `src/content/profile/profile.md`, `~/dev/career/src/CV-fde-Fernando-Moreira-20261114.md` | "Quem faz o trabalho" facts |
+| `src/content/profile/profile.md`, `~/hub/career/src/CV-fde-Fernando-Moreira-20261114.md` | "Quem faz o trabalho" facts |
 | `src/lib/sales/proof.ts` | The Ateliê Eh Pique testimonial (a store) |
 | `src/content/posts/meu-harness-de-ia-com-rpi.md` | Method behind Governança de IA |
 

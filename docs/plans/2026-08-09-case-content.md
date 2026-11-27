@@ -438,7 +438,7 @@ skills `pt-br-accent-fix` · painel `business-logic-reviewer`
 **Depende de:** T1, T2
 **Arquivo:** `src/content/projects/financial-normalization.md` (criar)
 
-Material verificado em `~/dev/clients/liquid/projects/play-pre-normalize-v2`:
+Material verificado em `~/hub/clients/liquid/projects/play-pre-normalize-v2`:
 serviço Python de pré-processamento e normalização de dados financeiros para
 incorporadoras, em DDD com arquitetura hexagonal. O workspace tem 36 bases.
 
@@ -489,7 +489,7 @@ painel `security-reviewer`, `business-logic-reviewer`
 **Depende de:** T1, T2
 **Arquivo:** `src/content/projects/data-insights-platform.md` (criar)
 
-Material verificado em `~/dev/clients/liquid/projects/liquid-play-data-insights`:
+Material verificado em `~/hub/clients/liquid/projects/liquid-play-data-insights`:
 "Plataforma de data insights com IA generativa para análise e transformação de
 dados", Node.js 22+.
 

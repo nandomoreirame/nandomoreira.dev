@@ -32,7 +32,7 @@ A landing é uma superfície separada do site: moldura própria, servida em
 | Formulário | Reusa `POST /api/hire` com o campo opcional `service` | Endpoint novo (duplicaria rate limit, store e notificação); só WhatsApp (sem registro) |
 | WhatsApp | Novo `kind: whatsapp` em `profile.contacts` (`5511917493331`); o clique passa pelo `/go`; o número fica fora das rotas de máquina | Constante só da landing (sem medir clique); expor aos agentes |
 | Imagens dos projetos | Screenshots reais dos 4 sites no ar, capturados uma vez e versionados em `public/servicos/projetos/` | Imagens do Stitch (falsas); arte generativa (não mostra o produto); ascode (não tem as imagens) |
-| Foto | Foto real `~/dev/projects/ascode.com.br/src/images/team/fernando-moreira.jpg`, copiada como `public/servicos/fernando.webp` | `Portrait` ilustrado |
+| Foto | Foto real `~/hub/projects/ascode.com.br/src/images/team/fernando-moreira.jpg`, copiada como `public/servicos/fernando.webp` | `Portrait` ilustrado |
 | Conteúdo do Stitch | Textos do prompt aprovado e da tela; **todo número, métrica, preço, prazo e selo inventado pelo Stitch fica fora** | `99.98% no ar`, `R$ 14.890 hoje`, `< 1.5s`, `R$ 0`, `99.99% Uptime`, `100 pontos de presença`, `Retorno em 24 horas úteis`, `© 2025`, "Termos de Serviço" (RISK-004) |
 | Preço | Nenhuma página promete valor fechado, faixa ou prazo; tudo vem da proposta, depois da conversa | |
 

@@ -132,7 +132,7 @@ Os `entryPoints` dizem o que o plugin tem. O mínimo para aparecer na barra é `
 Para instalar o meu durante o desenvolvimento, um symlink basta:
 
 ```bash
-ln -s ~/dev/projects/noctalia-gistbar ~/.config/noctalia/plugins/gistbar
+ln -s ~/hub/projects/noctalia-gistbar ~/.config/noctalia/plugins/gistbar
 ```
 
 Depois é ativar em Configurações > Plugins e pôr o widget na barra.

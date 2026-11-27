@@ -7,7 +7,7 @@
 **Tech Stack:** Astro 7, Tailwind 4, Shiki (dual theme com os temas do Terminal Noir), Vitest, happy-dom, astro-icon (lucide).
 **Total Tasks:** 12 (mais 5 no Terminal Noir, em `contrast-gate`)
 **Estimated Complexity:** large
-**Depends on:** `contrast-gate` do Terminal Noir (`~/dev/projects/terminalnoir/docs/plans/2026-10-20-contrast-gate.md`), implementada antes da tarefa 8: ela corrige a Paper e gera o port Shiki que este plano copia. Também `i18n-foundation` (plan-complete) também mexe em `src/layouts/BaseLayout.astro` e no header. Sequenciar: quem for implementado depois refaz o merge nesses dois arquivos.
+**Depends on:** `contrast-gate` do Terminal Noir (`~/hub/projects/terminalnoir/docs/plans/2026-10-20-contrast-gate.md`), implementada antes da tarefa 8: ela corrige a Paper e gera o port Shiki que este plano copia. Também `i18n-foundation` (plan-complete) também mexe em `src/layouts/BaseLayout.astro` e no header. Sequenciar: quem for implementado depois refaz o merge nesses dois arquivos.
 
 ---
 
@@ -810,7 +810,7 @@ Run: `/git commit`
 **Requirement:** REQ-007, REQ-013
 **Depends on:** Task 4 e a `contrast-gate` do Terminal Noir concluída (`ports/shiki/*.json` existe lá)
 **Files:**
-- Create: `src/lib/code/themes/terminal-noir.json`, `src/lib/code/themes/terminal-noir-paper.json` (cópias de `~/dev/projects/terminalnoir/ports/shiki/`)
+- Create: `src/lib/code/themes/terminal-noir.json`, `src/lib/code/themes/terminal-noir-paper.json` (cópias de `~/hub/projects/terminalnoir/ports/shiki/`)
 - Modify: `astro.config.mjs:1-15,90-103`
 - Modify: `src/styles/global.css:560-565` (bloco `.astro-code`) e logo depois de `.astro-code code { … }`
 - Modify: `tests/design-system/code-contrast.test.ts` (reescrita)

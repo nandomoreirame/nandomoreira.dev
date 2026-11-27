@@ -1,7 +1,7 @@
 # Spec: theme-modes
 
 > Aprovada em 2026-10-20. Fonte das cores: `palette/palette.json` do Terminal Noir
-> (`~/dev/projects/terminalnoir`), variantes `dark` (Noir) e `light` (Paper).
+> (`~/hub/projects/terminalnoir`), variantes `dark` (Noir) e `light` (Paper).
 > Depende de `contrast-gate` do Terminal Noir (`docs/specs/contrast-gate/SPEC.md` lá), que
 > corrige a Paper para AA em todas as superfícies e publica o port Shiki. Primeiro uso real
 > da Paper: todo par de cor do site precisa passar AA, não só os blocos de código

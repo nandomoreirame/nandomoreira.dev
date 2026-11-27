@@ -20,7 +20,7 @@ next_command: /rpi:kickoff
 Reconstrução do portfólio pessoal como portfólio "agent-ready", posicionado em
 IA e agentes. Referência de objetivo (não de forma): rubenmarcus.dev.
 
-Projeto anterior: `~/dev/projects/nandomoreira.dev-chat` (Next.js 16, interface de
+Projeto anterior: `~/hub/projects/nandomoreira.dev-chat` (Next.js 16, interface de
 chat com slash commands), descontinuado como site principal e reaproveitado como
 case no novo portfólio.
 

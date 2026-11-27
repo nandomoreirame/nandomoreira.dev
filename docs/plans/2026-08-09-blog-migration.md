@@ -16,7 +16,7 @@
 
 | O quê | Onde |
 |---|---|
-| 38 posts do Gatsby | `~/dev/projects/blog-import-gatsby/<ano>/<slug>/index.md` |
+| 38 posts do Gatsby | `~/hub/projects/blog-import-gatsby/<ano>/<slug>/index.md` |
 | Imagens do Gatsby | tarball extraído, `content/assets/<ano>/<mês>/` |
 | 2 posts do Notion | `~/Downloads/posts/*/ExportBlock-*/…md` |
 
@@ -212,7 +212,7 @@ para `../../assets/posts/<ano>/<arquivo>`, copiando o arquivo junto.
 **Step 2 — Rodar em modo seco**
 
 ```bash
-node scripts/migrate-blog.mjs --dry-run --source ~/dev/projects/blog-import-gatsby
+node scripts/migrate-blog.mjs --dry-run --source ~/hub/projects/blog-import-gatsby
 # espera: relatório com 38 posts, 54 imagens copiadas, 1 ausente
 ```
 
@@ -228,7 +228,7 @@ skills `bash-linux` · painel `business-logic-reviewer`, `test-reviewer`
 **Depende de:** T4
 
 ```bash
-node scripts/migrate-blog.mjs --images-only --source ~/dev/projects/blog-import-gatsby
+node scripts/migrate-blog.mjs --images-only --source ~/hub/projects/blog-import-gatsby
 ```
 
 **Verificação**
@@ -254,7 +254,7 @@ painel `consequences-reviewer`
 **Depende de:** T5
 
 ```bash
-node scripts/migrate-blog.mjs --source ~/dev/projects/blog-import-gatsby
+node scripts/migrate-blog.mjs --source ~/hub/projects/blog-import-gatsby
 node scripts/migrate-blog.mjs --source ~/Downloads/posts --notion --current
 ```
 

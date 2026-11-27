@@ -59,7 +59,7 @@ O resto da interface é manual e pequena: `save` (que pergunta a camada antes de
 
 Migrar memória sem perder nada era o requisito que eu não queria negociar. O `migrate-memory.sh` roda em três fases (backup, consolidação da memória automática, conversão das entidades do amnesia), tem `--dry-run` e grava um marcador para não rodar duas vezes.
 
-Um detalhe me custou mais do que parecia. O Claude Code guarda a memória automática numa pasta com o caminho do projeto codificado num hash, e decodificar esse hash de volta para o caminho é ambíguo. A saída foi fazer o caminho contrário: percorrer `~/dev`, codificar cada caminho candidato do mesmo jeito e ver qual batia.
+Um detalhe me custou mais do que parecia. O Claude Code guarda a memória automática numa pasta com o caminho do projeto codificado num hash, e decodificar esse hash de volta para o caminho é ambíguo. A saída foi fazer o caminho contrário: percorrer `~/hub`, codificar cada caminho candidato do mesmo jeito e ver qual batia.
 
 A remoção do plugin antigo ficou atrás de um portão: o `--finalize` roda o `audit` e se recusa a continuar se ainda existir alguém chamando `/amnesia`. Na primeira tentativa o audit reclamou de cinco coisas, e nenhuma era real. `USER.md` e `SOUL.md` têm nome de arquivo diferente do campo `name` (de propósito, são arquivos para gente ler), e as skills novas citavam `/amnesia` em texto, justamente para dizer "não use `/amnesia`". O regex não distingue chamada de aviso. Ajustei a lista de exceções, o audit ficou limpo e o `--finalize` rodou. O plugin saiu de vez em 18 de junho.
 

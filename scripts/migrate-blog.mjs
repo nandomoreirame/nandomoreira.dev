@@ -3,7 +3,7 @@
  * Migrate Gatsby (and Notion) blog posts into src/content/posts + src/assets/posts.
  *
  * Usage:
- *   node scripts/migrate-blog.mjs --dry-run --source ~/dev/projects/blog-import-gatsby
+ *   node scripts/migrate-blog.mjs --dry-run --source ~/hub/projects/blog-import-gatsby
  *   node scripts/migrate-blog.mjs --images-only --source ... [--assets ...]
  *   node scripts/migrate-blog.mjs --source ... [--assets ...]
  *   node scripts/migrate-blog.mjs --source ~/Downloads/posts --notion --current

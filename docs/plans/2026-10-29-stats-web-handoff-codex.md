@@ -58,7 +58,7 @@ A CSP do painel bloqueia estilo inline (`style-src 'self'`), então `page.add_st
 
 1. **NÃO rode nenhum comando git** (commit, push, branch, merge, add, stash, checkout, reset). **NÃO invoque a skill git-commit.** Quem commita é o Claude, depois de conferir o seu relatório. O "Step 5: Commit" de cada tarefa do plano não é seu: pule-o.
 2. Leia antes de começar: `CLAUDE.md` da raiz do repositório, a spec e as tarefas 18 a 21 do plano (seções "Task 18" a "Task 21").
-3. Tudo roda da raiz do repositório (`~/dev/projects/nandomoreira.dev`).
+3. Tudo roda da raiz do repositório (`~/hub/projects/nandomoreira.dev`).
 4. TDD em toda tarefa: o teste fica vermelho antes da implementação. A T18 já está vermelha pela causa acima.
 5. Portão depois de cada tarefa. A evidência é a linha impressa, nunca o código de saída de um pipeline:
    - `cargo fmt --manifest-path tools/stats/Cargo.toml --check`

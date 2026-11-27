@@ -2,7 +2,7 @@
 
 Base para o plano em `docs/research/services-pricing/DELIVERY-AND-PRICING.md`. Serve para o Fernando precificar e descrever o workflow da auditoria de apps feitos com IA e, em seguida, dos demais serviços.
 
-- **Projeto:** `~/dev/projects/nandomoreira.dev`
+- **Projeto:** `~/hub/projects/nandomoreira.dev`
 - **Data da coleta:** 19 de novembro de 2026, America/Sao_Paulo
 - **Complementa:** `docs/research/services-pages/RESEARCH.md` e `COMPARISON.md` (páginas de venda e preços internacionais já levantados)
 - **Método:** leitura das revisões de design e copy, do catálogo e de `src/lib/audit/offer.ts` / `payment.ts`; WebFetch das páginas de consultorias brasileiras e internacionais; verificação HTTP com curl (200, salvo indicação em contrário). Nenhum preço do Fernando foi inventado como fato de mercado: faixas propostas no plano estão rotuladas como **estimativas**.

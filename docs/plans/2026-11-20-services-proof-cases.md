@@ -15,8 +15,8 @@
 ## Fixed decisions
 
 - The four proof cases, in the order of the services they prove: `operations-console` (Produtos web), `financial-normalization` (IA, dados e automação), `ai-dev-framework` (Governança de IA), `encantos-brincantes` (Sites e lojas).
-- Write case text only from facts in `~/dev/career/src/CV-fde-Fernando-Moreira-20261114.md`, `~/dev/career/LINKEDIN.md`, `~/dev/career/apply-answers.md`, `~/dev/career/freelance-profiles.md`, `~/dev/career/brag/2026-Q2-brag-gestao.html` and `~/dev/brain/clients/liquid/`.
-- Use no number from the framework README (`~/dev/brain/clients/liquid/claude-code-framework/README.md`): its percentages are goals, not measurements.
+- Write case text only from facts in `~/hub/career/src/CV-fde-Fernando-Moreira-20261114.md`, `~/hub/career/LINKEDIN.md`, `~/hub/career/apply-answers.md`, `~/hub/career/freelance-profiles.md`, `~/hub/career/brag/2026-Q2-brag-gestao.html` and `~/hub/brain/clients/liquid/`.
+- Use no number from the framework README (`~/hub/brain/clients/liquid/claude-code-framework/README.md`): its percentages are goals, not measurements.
 - Keep the hero art (A-01), the standard closing CTA cards (A-02) and the layout fix (A-06). Do not edit `src/styles/global.css`, `src/lib/art/index.ts`, `src/components/layout/SiteControls.astro`, `tests/art/*` or `src/assets/posts/2026/terminal-noir-desktop.webp`.
 - Commit only when Fernando asks. Never push.
 - On the author's machine mise shims break `npm` and `npx`. Use `./node_modules/.bin/vitest` and put `~/.local/share/mise/installs/node/22.22.3/bin` first on `PATH` for `npm run verify`.

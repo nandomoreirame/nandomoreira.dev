@@ -2,7 +2,7 @@
 
 Estudo de referências para melhorar a venda dos serviços de Fernando Moreira, com foco no hub `/servicos` e na página de detalhe `/servicos/auditoria-apps-ia`. Serve de base para o plano de design (Lina) e de copy (Lex), e para o molde das demais páginas de detalhe.
 
-- **Projeto:** `~/dev/projects/nandomoreira.dev` (Astro)
+- **Projeto:** `~/hub/projects/nandomoreira.dev` (Astro)
 - **Destino desta pesquisa:** `docs/research/services-pages/` (neste repositório, não no vault)
 - **Data da coleta:** 19 de novembro de 2026, America/Sao_Paulo
 - **Método:** leitura do código-fonte e do HTML renderizado em `http://localhost:4321`; WebFetch das páginas da Avexlab e dos concorrentes; verificação de HTTP com curl (`200` confirmado nas URLs listadas abaixo). O screenshot do hub enviado pelo Fernando não pôde ser relido por este executor (arquivo privado); a descrição visual do hub combina o HTML/CSS renderizado, o código e a descrição do pedido.

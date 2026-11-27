@@ -15,7 +15,7 @@ tasks: 15
 
 ## Contexto descoberto (2026-08-09)
 
-Inventário levantado de `~/dev/projects/` (10 diretórios) e da API do GitHub
+Inventário levantado de `~/hub/projects/` (10 diretórios) e da API do GitHub
 (`nandomoreirame`, duas páginas de 100).
 
 ### RISK-004 confirmado com número

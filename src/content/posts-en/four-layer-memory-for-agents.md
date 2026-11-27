@@ -57,7 +57,7 @@ The rest of the interface is manual and small: `save` (which asks for the layer 
 
 Migrating memory without losing anything was the requirement I would not negotiate. `migrate-memory.sh` runs in three phases (backup, consolidate automatic memory, convert amnesia entities), has `--dry-run` and writes a marker so it does not run twice.
 
-One detail cost me more than it looked. Claude Code stores automatic memory in a folder with the project path encoded as a hash, and decoding that hash back to the path is ambiguous. The way out was to go the other direction: walk `~/dev`, encode each candidate path the same way and see which one matched.
+One detail cost me more than it looked. Claude Code stores automatic memory in a folder with the project path encoded as a hash, and decoding that hash back to the path is ambiguous. The way out was to go the other direction: walk `~/hub`, encode each candidate path the same way and see which one matched.
 
 Removal of the old plugin stayed behind a gate: `--finalize` runs `audit` and refuses to continue if anyone is still calling `/amnesia`. On the first attempt the audit complained about five things, and none was real. `USER.md` and `SOUL.md` have a filename different from the `name` field (on purpose, they are files for people to read), and the new skills cited `/amnesia` in text, exactly to say "do not use `/amnesia`". The regex does not tell a call from a warning. I adjusted the exception list, the audit went clean and `--finalize` ran. The plugin left for good on June 18.
 

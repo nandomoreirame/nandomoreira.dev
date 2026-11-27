@@ -168,7 +168,7 @@ Extracted from the built system on 2026-11-21: src/styles/global.css (@theme and
 the Paper blocks), src/components/ui/*.astro and docs/DESIGN-GUIDELINES.md, which
 holds the pt-BR history and rationale of each decision. Front matter tokens are the
 Noir (default) values; Paper is mapped in Colors > Named Rules.
-Source of the palette: ~/dev/projects/terminalnoir/palette/palette.json.
+Source of the palette: ~/hub/projects/terminalnoir/palette/palette.json.
 Validate with: npx -y @google/design.md lint docs/DESIGN.md
 Written in English on purpose: DESIGN.md-aware tools parse these headings.
 -->

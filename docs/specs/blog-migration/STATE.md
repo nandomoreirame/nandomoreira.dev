@@ -21,7 +21,7 @@ tasks: 16
 
 Distribuição: 2015 (17), 2016 (11), 2017 (4), 2018 (4), 2019 (2), 2024 (2).
 
-Material baixado em `~/dev/projects/blog-import-gatsby/` e `~/Downloads/posts/`.
+Material baixado em `~/hub/projects/blog-import-gatsby/` e `~/Downloads/posts/`.
 As imagens de origem estão no tarball extraído, em `content/assets/<ano>/<mês>/`.
 
 ## Decisões pendentes, com default aplicado no plano
