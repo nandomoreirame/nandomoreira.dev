@@ -33,6 +33,24 @@ describe('CaseArticle', () => {
     expect(html.indexOf('AS DECISOES')).toBeLessThan(html.indexOf('O RESULTADO'));
   });
 
+  it('renders inline HTTPS links without interrupting the outcome text', async () => {
+    const html = await render({
+      outcome:
+        'Publicado no [GitHub](https://github.com/x/forja) sob [licença MIT](https://github.com/x/forja/blob/main/LICENSE).',
+    });
+
+    expect(html).toContain(
+      'Publicado no <a href="https://github.com/x/forja">GitHub</a> sob <a href="https://github.com/x/forja/blob/main/LICENSE">licença MIT</a>.',
+    );
+  });
+
+  it('leaves unsafe link syntax and raw HTML as text', async () => {
+    const html = await render({ outcome: '[Link](javascript:alert(1)) <em>texto</em>' });
+
+    expect(html).toContain('[Link](javascript:alert(1)) &lt;em&gt;texto&lt;/em&gt;');
+    expect(html).not.toContain('href="javascript:');
+  });
+
   it('starts the heading hierarchy at h1 and never skips a level', async () => {
     const html = await render();
     const levels = [...html.matchAll(/<h([1-6])/g)].map(match => Number(match[1]));
